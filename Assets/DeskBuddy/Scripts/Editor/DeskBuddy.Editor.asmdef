@@ -1,0 +1,22 @@
+{
+    "name": "DeskBuddy.Editor",
+    "rootNamespace": "DeskBuddy.EditorTools",
+    "references": [
+        "DeskBuddy.Runtime",
+        "Unity.ProBuilder",
+        "Unity.InputSystem",
+        "Unity.InferenceEngine",
+        "UnityEngine.UI",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime"
+    ],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

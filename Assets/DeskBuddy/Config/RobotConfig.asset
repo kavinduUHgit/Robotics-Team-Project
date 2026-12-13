@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9469758c1555a4e7483755350adcd286, type: 3}
+  m_Name: RobotConfig
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Core.RobotConfig
+  mass: 0.31
+  wheelRadius: 0.032
+  trackWidth: 0.084
+  encoderCPR: 360
+  encoderSlipNoise: 0.01
+  maxWheelRPM: 100
+  ratedVoltage: 6
+  stallTorque: 0.15
+  stallCurrent: 0.4
+  noLoadCurrent: 0.04
+  pwmDeadband: 0.15
+  l298nDrop: 2
+  accelLimit: 0.6
+  maxAngularSpeed: 3
+  speedNormal: 0.15
+  speedCareful: 0.08
+  speedDockFinal: 0.04
+  wheelSpeedKi: 3
+  wheelSpeedIntegralLimit: 0.3

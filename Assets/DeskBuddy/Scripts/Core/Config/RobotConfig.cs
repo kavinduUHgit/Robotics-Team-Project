@@ -1,0 +1,59 @@
+using UnityEngine;
+
+namespace DeskBuddy.Core
+{
+    /// <summary>
+    /// Physical robot and drive-train values (N20 gear motors driven by an L298N from a 2S LiPo).
+    /// All values are approximate data-sheet numbers; see README for sources.
+    /// </summary>
+    [CreateAssetMenu(menuName = "DeskBuddy/Config/Robot", fileName = "RobotConfig")]
+    public class RobotConfig : ScriptableObject
+    {
+        [Header("Body")]
+        [Tooltip("Total mass (kg).")] public float mass = 0.31f;
+        [Tooltip("Wheel radius (m).")] public float wheelRadius = 0.032f;
+        [Tooltip("Distance between the wheel contact points (m).")] public float trackWidth = 0.084f;
+
+        [Header("Encoders")]
+        [Tooltip("Encoder counts per wheel revolution.")] public int encoderCPR = 360;
+        [Tooltip("Std-dev of wheel slip as a fraction of the distance rolled (adds odometry drift).")]
+        public float encoderSlipNoise = 0.01f;
+
+        [Header("N20 motor (values at the wheel)")]
+        [Tooltip("No-load wheel speed (RPM) at the rated voltage.")] public float maxWheelRPM = 100f;
+        [Tooltip("Voltage the RPM and torque are rated at (V).")] public float ratedVoltage = 6f;
+        [Tooltip("Stall torque at the wheel at rated voltage (N·m).")] public float stallTorque = 0.15f;
+        [Tooltip("Stall current at rated voltage (A).")] public float stallCurrent = 0.4f;
+        [Tooltip("Current drawn by one motor running free (A).")] public float noLoadCurrent = 0.04f;
+        [Tooltip("PWM fraction below which the motor does not turn (static friction).")]
+        [Range(0f, 0.5f)] public float pwmDeadband = 0.15f;
+
+        [Header("L298N driver")]
+        [Tooltip("Voltage lost across the L298N's bipolar transistors (V).")] public float l298nDrop = 2.0f;
+
+        [Header("Motion limits")]
+        [Tooltip("Max change of each wheel's speed (m/s²). Emergency brakes ignore it.")]
+        public float accelLimit = 0.6f;
+        [Tooltip("Largest turn rate the brain may ask for (rad/s).")] public float maxAngularSpeed = 3.0f;
+
+        [Header("Speed caps (m/s), applied by the SafetyVeto")]
+        public float speedNormal = 0.15f;
+        public float speedCareful = 0.08f;
+        public float speedDockFinal = 0.04f;
+
+        [Header("Firmware wheel-speed controller")]
+        [Tooltip("Integral gain of the per-wheel speed loop (PWM per (m/s · s)).")]
+        public float wheelSpeedKi = 3f;
+        [Tooltip("Clamp on the integral term (PWM fraction).")] public float wheelSpeedIntegralLimit = 0.3f;
+
+        /// <summary>Volts available to the motors for a given battery voltage.</summary>
+        public float MotorVoltage(float batteryVolts) => Mathf.Max(0f, batteryVolts - l298nDrop);
+
+        /// <summary>No-load wheel surface speed (m/s) at full PWM for a battery voltage.</summary>
+        public float MaxWheelSpeed(float batteryVolts)
+        {
+            float rpm = maxWheelRPM * MotorVoltage(batteryVolts) / ratedVoltage;
+            return rpm * 2f * Mathf.PI / 60f * wheelRadius;
+        }
+    }
+}

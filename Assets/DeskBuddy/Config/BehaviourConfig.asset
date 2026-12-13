@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 656130117eeb8482caa536974e17bca4, type: 3}
+  m_Name: BehaviourConfig
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Core.BehaviourConfig
+  brainHz: 10
+  idleFidgetMinInterval: 10
+  idleFidgetMaxInterval: 30
+  spinSpeed: 2
+  spinMinSpeed: 0.6
+  spinKp: 3
+  spinTolerance: 1.5
+  moveSpeed: 0.1
+  moveMinSpeed: 0.035
+  moveTolerance: 0.003
+  motionTimeout: 15
+  exploreSpeed: 0.12
+  avoidDistance: 0.2
+  lookAngle: 30
+  exploreGoalRange: 0.35
+  exploreGoalTimeout: 8
+  recoverBackoff: 0.04
+  recoverTurnMinDeg: 90
+  recoverTurnMaxDeg: 150
+  dockSearchSpeed: 1
+  dockAlignSpeed: 0.06
+  dockAlignTurnDeg: 55
+  dockApproachSpeed: 0.07
+  dockSteer: 0.5
+  dockContactTimeout: 3
+  dockBackoff: 0.1
+  dockMaxRetries: 3
+  dockSeekRescanInterval: 6
+  dockTimeout: 120
+  chargeUntilPercent: 95
+  undockDistance: 0.1
+  findMemoryMaxAge: 300
+  findStopDistance: 0.08
+  findScanStep: 45
+  findScanPause: 0.6
+  findTimeout: 60
