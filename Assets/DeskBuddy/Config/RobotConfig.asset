@@ -15,6 +15,7 @@ MonoBehaviour:
   mass: 0.31
   wheelRadius: 0.032
   trackWidth: 0.084
+  effectiveTrackWidth: 0.086
   encoderCPR: 360
   encoderSlipNoise: 0.01
   maxWheelRPM: 100
@@ -23,6 +24,8 @@ MonoBehaviour:
   stallCurrent: 0.4
   noLoadCurrent: 0.04
   pwmDeadband: 0.15
+  gearboxHoldTorque: 0.05
+  gearboxHoldStiffness: 2
   l298nDrop: 2
   accelLimit: 0.6
   maxAngularSpeed: 3

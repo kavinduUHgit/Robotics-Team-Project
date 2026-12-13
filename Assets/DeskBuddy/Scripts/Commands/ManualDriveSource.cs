@@ -19,11 +19,6 @@ namespace DeskBuddy.Commands
         [Tooltip("Send straight to the robot. The brain turns this off when it takes over.")]
         public bool sendDirectlyToRobot = true;
 
-        /// <summary>
-        /// Set while a text field (the console) has keyboard focus, so typing "w" does not drive.
-        /// </summary>
-        public static bool InputSuppressed { get; set; }
-
         /// <summary>True while any drive key is held.</summary>
         public bool IsActive { get; private set; }
 
@@ -42,7 +37,7 @@ namespace DeskBuddy.Commands
         void ReadKeys()
         {
             var kb = Keyboard.current;
-            if (kb == null || InputSuppressed)
+            if (kb == null || InputGate.Blocked)
             {
                 IsActive = false;
                 Request = new MotorRequest(0f, 0f, DriveMode.Manual);
@@ -60,8 +55,5 @@ namespace DeskBuddy.Commands
             // Ask for the normal speed cap; the veto lowers it further when it must.
             Request = new MotorRequest(fwd * Cfg.robot.speedNormal, turn * Cfg.behaviour.manualTurnRate, DriveMode.Manual);
         }
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetStatics() => InputSuppressed = false;
     }
 }

@@ -169,7 +169,7 @@ namespace DeskBuddy.Firmware
             _lastTicksRight = _encRight.Ticks;
             EncoderDistance += 0.5f * (dl + dr);
             // Left wheel further than right = turned right = heading increases.
-            EncoderHeading = Pose2D.WrapAngle(EncoderHeading + (dl - dr) / Cfg.robot.trackWidth);
+            EncoderHeading = Pose2D.WrapAngle(EncoderHeading + (dl - dr) / Cfg.robot.effectiveTrackWidth);
         }
 
         /// <summary>Battery, charger contacts and the voltage/percent "fuel gauge". Returns true on the dock contacts.</summary>

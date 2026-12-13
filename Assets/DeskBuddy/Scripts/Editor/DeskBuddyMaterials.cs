@@ -139,11 +139,15 @@ namespace DeskBuddy.EditorTools
         {
             Directory.CreateDirectory(PmDir);
             Phys("PM_Wood_Desk", 0.45f, 0.55f, PhysicsMaterialCombine.Average);
-            Phys("PM_Rubber", 0.9f, 1.0f, PhysicsMaterialCombine.Maximum);
+            // Rubber multiplies with the other surface: 0.9/1.0 on the wood desk (what the odometry
+            // slip was calibrated with), ~0.7 on plastic, and it slides on the slick dock rails so they
+            // funnel the robot in instead of jamming a tyre.
+            Phys("PM_Rubber", 2.0f, 1.82f, PhysicsMaterialCombine.Multiply);
             Phys("PM_Skid", 0.02f, 0.02f, PhysicsMaterialCombine.Minimum);
             Phys("PM_Paper", 0.4f, 0.5f, PhysicsMaterialCombine.Average);
             Phys("PM_Plastic", 0.35f, 0.4f, PhysicsMaterialCombine.Average);
             Phys("PM_Ceramic", 0.5f, 0.6f, PhysicsMaterialCombine.Average);
+            Phys("PM_SlickPlastic", 0.08f, 0.1f, PhysicsMaterialCombine.Average);   // glossy dock guide rails
         }
 
         static void Phys(string name, float dyn, float stat, PhysicsMaterialCombine combine)

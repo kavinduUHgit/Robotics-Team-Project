@@ -46,6 +46,19 @@ namespace DeskBuddy.EditorTools
             return "M_PLA_Body";
         }
 
+        /// <summary>Tyre crown: edge radius is this much smaller than the centre radius (m).</summary>
+        const float TyreCrown = 0.0025f;
+
+        /// <summary>Rear skid ball centre height (r 4 mm): 2 mm clearance under a level robot.</summary>
+        const float SkidCentreY = 0.006f;
+
+        /// <summary>
+        /// Front skid ball centre height: 6 mm clearance. The centre of mass is behind the axle, so the robot
+        /// rests on its tyres and the rear skid; the front skid only catches a nose-dive. Lower, it reached the
+        /// 15° dock ramp before the tyres did (they touch the slope only 25 mm later) and jammed the robot.
+        /// </summary>
+        const float FrontSkidCentreY = 0.010f;
+
         static bool IsWheelPart(string n) => n.StartsWith("Tyre_") || n.StartsWith("Rim_") || n.StartsWith("Axle_");
 
         /// <summary>
@@ -179,16 +192,19 @@ namespace DeskBuddy.EditorTools
                 d.target = 0f;
                 d.targetVelocity = 0f;
                 ab.xDrive = d;
-                // Tyre collider: a 48-sided convex cylinder as wide as the CAD tyre. (A sphere would
-                // bulge 25 mm sideways and jam between the dock's guide rails.)
+                // Tyre collider: a crowned convex tyre as wide as the CAD tyre. A sphere would bulge
+                // 25 mm sideways and jam between the dock's guide rails; a flat cylinder touches along a
+                // 16 mm patch that scrubs so hard on pivot turns that the body turns ~half as far as
+                // the wheels say. The crown gives single-point contact like a real rubber tyre.
                 var tyreCol = DBGeo.Empty("TyreCollider", w, Vector3.zero);
-                tyreCol.transform.localRotation = Quaternion.Euler(0f, 0f, 90f);   // cylinder axis Y -> X
-                DBGeo.ConvexMesh(tyreCol, DBGeo.Cylinder(wheelRadius, tyreWidth, 48), PM("PM_Rubber"));
+                DBGeo.ConvexMesh(tyreCol, DBGeo.CrownedTyre(wheelRadius, tyreWidth, TyreCrown), PM("PM_Rubber"));
             }
 
-            var skidF = DBGeo.Empty("Skid_Front", root.transform, new Vector3(0f, 0.004f, 0.044f));
+            // Skids sit clear of the desk when level (rear 2 mm, front 6 mm), so the weight is on the tyres,
+            // as on the real robot, which rests on the rear skid. Level skids carried the load and the tyres slipped.
+            var skidF = DBGeo.Empty("Skid_Front", root.transform, new Vector3(0f, FrontSkidCentreY, 0.044f));
             DBGeo.Sphere(skidF, Vector3.zero, 0.004f, PM("PM_Skid"));
-            var skidB = DBGeo.Empty("Skid_Back", root.transform, new Vector3(0f, 0.004f, -0.044f));
+            var skidB = DBGeo.Empty("Skid_Back", root.transform, new Vector3(0f, SkidCentreY, -0.044f));
             DBGeo.Sphere(skidB, Vector3.zero, 0.004f, PM("PM_Skid"));
 
             // body collider: chassis + front plate, starting 8 mm above the ground (only wheels + skids touch)

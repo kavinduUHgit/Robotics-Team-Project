@@ -62,7 +62,7 @@ namespace DeskBuddy.Firmware
                 return;
             }
 
-            Kinematics(request.Linear, request.Angular, _cfg.trackWidth, out float wantLeft, out float wantRight);
+            Kinematics(request.Linear, request.Angular, _cfg.effectiveTrackWidth, out float wantLeft, out float wantRight);
 
             // Acceleration limit: wheels cannot change speed faster than accelLimit (avoids slip and tipping).
             float maxStep = _cfg.accelLimit * dt;

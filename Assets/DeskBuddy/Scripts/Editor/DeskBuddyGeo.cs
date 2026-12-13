@@ -79,6 +79,52 @@ namespace DeskBuddy.EditorTools
         }
 
         /// <summary>
+        /// Crowned (barrel-shaped) tyre along X, centred on the origin: full radius in the middle,
+        /// <paramref name="crown"/> less at the edges. It touches a flat floor at one point, like a
+        /// real rubber tyre, instead of along a flat patch that scrubs when the robot pivots.
+        /// </summary>
+        public static Mesh CrownedTyre(float r, float width, float crown, int sides = 48, int rings = 5)
+        {
+            return Cached($"Tyre_{F(r)}x{F(width)}_c{F(crown)}_s{sides}_r{rings}", () =>
+            {
+                var verts = new List<Vector3>();
+                var tris = new List<int>();
+                for (int i = 0; i < rings; i++)
+                {
+                    float u = (float)i / (rings - 1) * 2f - 1f;          // -1..1 across the width
+                    float ring = r - crown * u * u;
+                    for (int k = 0; k < sides; k++)
+                    {
+                        float a = 2f * Mathf.PI * k / sides;
+                        verts.Add(new Vector3(u * width * 0.5f, Mathf.Sin(a) * ring, Mathf.Cos(a) * ring));
+                    }
+                }
+                for (int i = 0; i < rings - 1; i++)
+                for (int k = 0; k < sides; k++)
+                {
+                    int a = i * sides + k, b = i * sides + (k + 1) % sides, c = a + sides, d = b + sides;
+                    tris.AddRange(new[] { a, c, b, b, c, d });
+                }
+                // Caps (fans to centre points).
+                int c0 = verts.Count; verts.Add(new Vector3(-width * 0.5f, 0f, 0f));
+                int c1 = verts.Count; verts.Add(new Vector3(width * 0.5f, 0f, 0f));
+                int last = (rings - 1) * sides;
+                for (int k = 0; k < sides; k++)
+                {
+                    int k2 = (k + 1) % sides;
+                    tris.AddRange(new[] { c0, k2, k });
+                    tris.AddRange(new[] { c1, last + k, last + k2 });
+                }
+                var m = new Mesh();
+                m.SetVertices(verts);
+                m.SetTriangles(tris, 0);
+                m.RecalculateNormals();
+                m.RecalculateBounds();
+                return m;
+            });
+        }
+
+        /// <summary>
         /// Hollow tube along Y, centred on the origin. Optional taper (bottom/top radius scale) and
         /// inner faces on sub-mesh 1 (for a different inside material).
         /// </summary>

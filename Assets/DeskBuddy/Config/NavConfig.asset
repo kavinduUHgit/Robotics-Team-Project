@@ -35,6 +35,9 @@ MonoBehaviour:
   goalTolerance: 0.02
   turnInPlaceAngle: 50
   replanAfterStuck: 2.5
+  minDriveSpeed: 0.03
+  approachSlowGain: 1.2
+  maxTurnRate: 2
   frontSpot: {x: 0, y: -0.12}
   frontHeadingDeg: 180
   centre: {x: 0, y: 0}

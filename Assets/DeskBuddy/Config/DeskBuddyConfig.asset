@@ -21,3 +21,4 @@ MonoBehaviour:
   personality: {fileID: 11400000, guid: 3eab6d452b43549568a9568714430522, type: 2}
   voice: {fileID: 11400000, guid: ea7997788bed1413986dc794f68e2320, type: 2}
   sim: {fileID: 11400000, guid: 79f6a262c39a6479cbcbbc43985ce80c, type: 2}
+  hud: {fileID: 11400000, guid: e14fd3122b79b4e71a746b6a2708b254, type: 2}

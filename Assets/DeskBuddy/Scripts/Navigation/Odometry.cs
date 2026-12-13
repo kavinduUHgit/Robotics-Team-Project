@@ -1,0 +1,81 @@
+using DeskBuddy.Core;
+using UnityEngine;
+
+namespace DeskBuddy.Navigation
+{
+    /// <summary>
+    /// Dead reckoning from the wheel encoders: integrates tick differences into a Pose2D.
+    /// It drifts (encoder slip noise, real tyre slip), and that drift is shown against ground
+    /// truth on the minimap. Docking re-localises it to the known dock pose.
+    /// Pure C#, so the maths is unit tested.
+    /// </summary>
+    public class Odometry
+    {
+        readonly float _metresPerTick;
+        readonly float _track;
+        long _lastLeft, _lastRight;
+        bool _hasTicks;
+
+        /// <summary>Create from wheel geometry.</summary>
+        public Odometry(float wheelRadius, int encoderCpr, float trackWidth)
+        {
+            _metresPerTick = 2f * Mathf.PI * wheelRadius / encoderCpr;
+            _track = trackWidth;
+        }
+
+        /// <summary>Create from the robot config.</summary>
+        public Odometry(RobotConfig cfg) : this(cfg.wheelRadius, cfg.encoderCPR, cfg.effectiveTrackWidth) { }
+
+        /// <summary>Current pose estimate.</summary>
+        public Pose2D Pose { get; private set; }
+
+        /// <summary>Total distance driven (m, always positive).</summary>
+        public float TotalDistance { get; private set; }
+
+        /// <summary>Signed distance along the robot's forward axis since start (m).</summary>
+        public float SignedDistance { get; private set; }
+
+        /// <summary>Total heading change since start, not wrapped (rad). Spin uses this.</summary>
+        public float TotalTurn { get; private set; }
+
+        /// <summary>Distance moved in the last update (m, signed).</summary>
+        public float LastStep { get; private set; }
+
+        /// <summary>Integrate new cumulative encoder counts.</summary>
+        public void Update(long ticksLeft, long ticksRight)
+        {
+            if (!_hasTicks)
+            {
+                _lastLeft = ticksLeft;
+                _lastRight = ticksRight;
+                _hasTicks = true;
+                return;
+            }
+            float dl = (ticksLeft - _lastLeft) * _metresPerTick;
+            float dr = (ticksRight - _lastRight) * _metresPerTick;
+            _lastLeft = ticksLeft;
+            _lastRight = ticksRight;
+            Integrate(dl, dr);
+        }
+
+        /// <summary>
+        /// Integrate one step of wheel travel (m). Uses the mid-point heading, which is exact for
+        /// a constant-curvature arc to second order.
+        /// </summary>
+        public void Integrate(float dl, float dr)
+        {
+            float ds = 0.5f * (dl + dr);
+            float dTheta = (dl - dr) / _track;      // left wheel further = turned right = heading up
+            var p = Pose;
+            float mid = p.Heading + 0.5f * dTheta;
+            Pose = new Pose2D(p.X + ds * Mathf.Sin(mid), p.Z + ds * Mathf.Cos(mid), p.Heading + dTheta);
+            TotalDistance += Mathf.Abs(ds);
+            SignedDistance += ds;
+            TotalTurn += dTheta;
+            LastStep = ds;
+        }
+
+        /// <summary>Overwrite the pose (re-localisation on the dock, or a test placing the robot).</summary>
+        public void SetPose(Pose2D pose) => Pose = pose;
+    }
+}

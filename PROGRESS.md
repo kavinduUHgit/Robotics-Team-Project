@@ -6,7 +6,7 @@ Spec: `DESKBUDDY_SPEC.md` (pasted into the Claude Code session). Phases run in o
 |---|---|---|
 | 0 | Audit and setup | done |
 | 1 | Hardware model (firmware layer) | done |
-| 2 | Brain and core behaviours | todo |
+| 2 | Brain and core behaviours | done |
 | 3 | Navigation and memory | todo |
 | 4 | Commands, console and voice | todo |
 | 5 | Perception ("find my phone") | todo |
@@ -98,7 +98,7 @@ Spec: `DESKBUDDY_SPEC.md` (pasted into the Claude Code session). Phases run in o
 - World (`Scripts/World`):
   - `DockBeacon`: LEFT/RIGHT ±60° fans, ±3° centre band, 10 cm near-field, cos/d² strength, line of sight, fan gizmos.
   - `DockStation`: charge-contact detection and the dock's charge LED.
-- Commands: `ManualDriveSource` (WASD/arrows, Input System). Phase 1 also uses Space for E-STOP; this moves to the keyboard command source in Phase 4.
+- Commands: `ManualDriveSource` (WASD/arrows, Input System). (Space as E-STOP lives in Phase 2's `KeyboardCommandSource`.)
 - Editor: the installer now adds the sensors and firmware to the PerceptBot prefab, and DockStation/DockBeacon to the Dock prefab.
 - **Deleted** `Scripts/Robot/DiffDriveTest.cs` (after ManualDrive was verified) and the old `Testing/PhysicsSmokeTest.cs`. The scene builder no longer adds DiffDriveTest.
 
@@ -140,3 +140,119 @@ Play, then click the Game view. Drive with **W/A/S/D**; **Space** toggles E-STOP
 
 ### Known issues
 - With the ±7.5° beam, the HC-SR04 model does see the 3.3 cm keyboard. The spec expected it to be missed; see the table above.
+
+---
+
+## Phase 2: Brain and core behaviours (done)
+
+### Files
+- Core:
+  - `IBehaviour` (Name, Priority, Status, Reason, WantsControl, OnEnter, Tick → MotorRequest, OnExit) and `BehaviourStatus`.
+  - `Config/HudConfig` (HUD colours and sizes; `DeskBuddyConfig.hud`).
+- Brain (`Scripts/Brain`):
+  - `RobotBrain`: 10 Hz, run from FixedUpdate every physicsHz/brainHz steps, execution order −50 (the firmware is −100). Each tick:
+    - odometry;
+    - dock re-localisation;
+    - manual drive;
+    - hazard capture;
+    - arbiter;
+    - one MotorRequest to the link.
+  - `BlackBoard`: the brain's only view of the world. It holds telemetry, odometry, the router, the hazard and flags. Safety flags are OR'd from every 50 Hz telemetry packet so a short event isn't missed between brain ticks.
+  - `BehaviourArbiter`: subsumption, a stable sort by priority; the first behaviour with WantsControl wins. Every switch is logged as `Behaviour SWITCH: A → B: reason`.
+  - `BehaviourPriority`, `HazardInfo`.
+- Behaviours (`Scripts/Behaviours`):
+  - `BehaviourBase`: status, reason, timing, child behaviour.
+  - `TaskFactory`: command → task. Its trip/explore hooks are filled in by Phase 3.
+  - Slots, in priority order:
+    - `EStopBehaviour` (100);
+    - `SafetyRecoverBehaviour` (90): back off, turn away 90–150°, then a short go-around step;
+      - a one-sided cliff turns away from that side;
+      - repeated hazards within 8 s flip direction;
+    - `BatteryDockBehaviour` as CriticalBattery (80, < 15 %, cancels everything);
+    - `UserCommandBehaviour` (70);
+    - `UserCommandBehaviour` in scheduled mode (60);
+    - `BatteryDockBehaviour` as LowBattery (50, < 30 %, after the current command);
+    - (Autonomous 40 comes in Phase 6);
+    - `IdleBehaviour` (0): fidgets every 10–30 s, but not on the dock or while asleep.
+  - Tasks:
+    - `SpinBehaviour`: closed loop on the encoders; reports the final error.
+    - `MoveExactBehaviour`: heading hold; reports the final error.
+    - `SequenceBehaviour`.
+    - `DriveToPointBehaviour`.
+    - `ExploreBehaviour`: sonar < 0.20 m → slow, look ±30°, turn to the open side.
+    - `DockBehaviour`, in three parts: the main file, `.Scan` and `.Seek`.
+    - `ChargingBehaviour`.
+    - `SleepBehaviour`.
+    - `ComeHereBehaviour`: front spot, face −Z, `CHIRP_HAPPY`.
+    - `DanceBehaviour`.
+- Commands:
+  - `Command`, `CommandType`, `CommandSource`, `CommandStatus`.
+  - `CommandRouter` (pure C#: stop wins; motion commands pre-empt or queue; non-motion commands run immediately).
+  - `InputGate`.
+  - `KeyboardCommandSource`: Space E-STOP, G dock, C come here, R spin 360, E explore, F focus, B break, J dance, Z sleep/wake, N phone notify, U presence.
+- Navigation: `Odometry` (mid-point integration on the calibrated track width) and `PointController`.
+- UI: `HudFactory` and `EventLogPanel` (bottom-left, the last 8 EventBus events, colour-coded).
+- World: `SimulationOracle`. It holds ground truth for metrics and tests only, and the brain never reads it.
+- Testing:
+  - `DockTrialRunner`: teleport, Dock, then score with ground truth. Phase 8's T3 reuses it.
+  - `WheelSlipProbe`: a slip diagnostic.
+- Editor: `DeskBuddySoftwareInstaller.Brain` (brain + keyboard source on `Systems/CompanionApp`, the HUD canvas, the robot placed on the dock).
+
+### Docking (spec: SEARCH → SEEK → ALIGN → APPROACH → CONTACT → CHARGING)
+It uses only the IR receiver, the contacts, odometry and the remembered dock position.
+- **SEARCH**: a 360° scan, or a local sweep of ±70° (±35° right in front of the dock). The beam bearing is the **midpoint of the 80 %-of-peak crossings**, not the single strongest reading: the receiver's cos response is flat at the top, and the strongest reading was up to 20° off. A full scan that starts already facing the beam switches to a centred sweep.
+- **FACEBEACON**: turn to the bearing, then listen for 0.3 s and take a majority vote of the codes.
+- **SEEK**: there is no beam (we are outside both ±60° fans), so drive to the remembered approach point (0.56, 0.05), facing the dock, then sweep. If that fails, explore.
+- **HOME-IN**: the beam is weak (far away), so drive 15 cm along it, then scan again.
+- **ALIGN**: only L or only R is heard.
+  1. Turn out 55°.
+  2. Drive until the other code appears, plus the receiver's 5 cm lead.
+  3. Turn back and scan.
+
+  If the robot is already close, it backs away along the beam first.
+- **APPROACH**:
+  - Steering is proportional to the codes in the last 5 readings, capped at ±15° from the start heading.
+  - Within about 13 cm, steering on codes stops and the robot **holds a straight heading** onto the ramp.
+  - In the near field: DockFinal speed, and the sonar rule and SafetyRecover stand down.
+  - No contact within 3 s, or a bump, → back off 0.10 m and retry. After 3 retries it fails with `DOCK_FAILED`.
+- **CONTACT** → `DOCKED` → **CHARGING**: the LED goes green, the robot stays until ≥ 95 % or a command arrives, and odometry is re-localised to the dock pose (`RELOCALISED`, showing the error it had).
+
+### Robot/scene hardware changes in this phase (all in the builder/installer)
+- **Crowned tyre collider** (`DeskBuddyGeo.CrownedTyre`, r 32 mm, 16 mm wide, 2.5 mm crown). The flat cylinder from Phase 1 scrubbed on pivot turns, so the body turned only about 60 % as far as the wheels said. With the crown, yaw slip is about 2–4 %.
+- **Skids raised**:
+  - rear skid: 2 mm clear of the desk;
+  - **front skid: 6 mm clear**.
+
+  The centre of mass is behind the axle, so the robot rests on its tyres and the rear skid, and the front skid only catches a nose-dive. Previously the skids touched the desk and carried the load, so the tyres slipped. Also, the low front skid reached the 15° dock ramp 25 mm before the tyres did, and jammed the robot at the dock mouth.
+- **`RobotConfig.effectiveTrackWidth` = 0.086 m**, calibrated by a 360° spin: odometry 359.4° vs truth 359.4°. It is used by odometry, the motor kinematics and the firmware's encoder heading.
+- **Tyre friction**: `PM_Rubber` is now 2.0/1.82 with the *Multiply* combine. That gives 0.9/1.0 on the wood desk (unchanged), about 0.7 on plastic, and lets the tyre slide on the dock's glossy rails.
+- **Dock guide rails**: `PM_SlickPlastic` (0.08/0.10). There is also a **30 mm lead-in flare** at each rail mouth (35° outward), like the flared entry on a real dock, so an off-centre tyre slides in instead of jamming on the rail's blunt end.
+- The robot now starts **on the dock** at (0.56, 0.195), facing +Z, so a fresh Play wakes on the dock (spec definition of done).
+
+### Play-mode checks (MCP, timeScale 3–4)
+| Check | Result |
+|---|---|
+| Fresh Play | `BOOT`, `RELOCALISED` (0 mm), Idle "resting on the dock", IR `LRN`, console clean (only Unity's own AI-generator "NoSubscription" editor message) |
+| Spin 360 / 720 | odometry 359.4° vs truth 359.4°; 362.0° and 718.1° reported (±2°) |
+| Move 5 cm off the dock | moved 4.9 cm (error −1 mm) |
+| **Dock from 8 start poses** (`TestResults/phase2_dock_trials.csv`) | **8/8 docked**, 9.9–75.8 s (median 31 s), 0–1 retries, final lateral error −7.4..+6.1 mm, yaw error −7.3..+5.0°. The slowest start (0.35, −0.20) got tangled with the phone first. |
+| Low battery (forced 25 %) | `BATTERY_LOW` → LowBattery → docked → `CHARGING`, LED green, `RELOCALISED` (odometry had drifted 479 mm / 169° after phone stalls). |
+| Critical battery (forced 12 % during Explore) | `BATTERY_CRITICAL`, Explore `CANCELLED: critical battery`, switch to CriticalBattery → dock search. The robot was behind the monitor at that moment; its SEEK route to the dock crosses the phone, and it was **still stalling on the phone after 140 s** (no fall). This is retested in Phase 3, once stall spots go on the map. |
+| Explore 40 s from the dock | undock 15 cm, 1.3 m covered, sonar looks at 17 cm, 2× `CLIFF_FRONT` → SafetyRecover → back to Explore, **0 falls** |
+| ComeHere / Dance / Sleep → Wake | `CHIRP_HAPPY "Here I am!"`; dance done; `SLEEP`, Idle "asleep" (no fidgets), `WAKE` |
+| E-STOP | latches, EStop behaviour takes over, motion commands are **rejected** ("E-STOP is on") rather than queued; release works |
+| HUD event log | `TestResults/Screenshots/phase2_hud.png`: bottom-left, colour-coded dock/behaviour/veto events |
+| Behaviour switches | logged with reasons, e.g. `Behaviour SWITCH: Idle → LowBattery: battery 25% < 30%`, `UserCommand → SafetyRecover: STALLED: backing off, turning 107°, going round` |
+
+### How to test by hand
+Play.
+- The HUD log (bottom-left) shows `RELOCALISED`, then Idle "resting on the dock".
+- **R** spins 360° (undocks first).
+- **G** docks from anywhere.
+- **E** explores; **C** comes to the front spot; **J** dances; **Z** sleeps or wakes.
+- **Space** toggles E-STOP; WASD overrides any command.
+- Low battery: in the console during Play, call `FindFirstObjectByType<FirmwareLoop>().ForceBatteryPercent(25)`. Phase 4 adds a console command for this.
+
+### Known issues
+- The phone in this scene is 8 mm tall and face-down, so the sonar can't see it. Driving into it gives `STALLED` → SafetyRecover → a detour. Before Phase 3's map, the dock seek path can hit it several times. Phase 3 marks stall and cliff spots in the occupancy grid, so the planner avoids them.
+- Odometry drifts badly while the wheels slip against an obstacle (hundreds of mm). The dock re-localisation fixes this, and Phase 3 adds map-based safeguards.

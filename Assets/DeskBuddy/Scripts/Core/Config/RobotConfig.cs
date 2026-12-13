@@ -12,7 +12,12 @@ namespace DeskBuddy.Core
         [Header("Body")]
         [Tooltip("Total mass (kg).")] public float mass = 0.31f;
         [Tooltip("Wheel radius (m).")] public float wheelRadius = 0.032f;
-        [Tooltip("Distance between the wheel contact points (m).")] public float trackWidth = 0.084f;
+        [Tooltip("Distance between the wheel centres (m), from the CAD.")] public float trackWidth = 0.084f;
+        [Tooltip("Effective track width for kinematics and odometry (m), calibrated with a 360° spin test " +
+                 "(UMBmark style). Slightly wider than the geometric value because the rubber tyres scrub when pivoting.")]
+        public float effectiveTrackWidth = 0.086f;
+        [Tooltip("How far the IR receiver sits ahead of the wheel axle (m). Known robot geometry, used by docking.")]
+        public float irReceiverForward = 0.05f;
 
         [Header("Encoders")]
         [Tooltip("Encoder counts per wheel revolution.")] public int encoderCPR = 360;

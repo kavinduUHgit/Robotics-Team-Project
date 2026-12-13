@@ -11,10 +11,16 @@ namespace DeskBuddy.Core
 
         [Header("Manual drive (WASD)")]
         [Tooltip("Turn rate while A/D is held (rad/s).")] public float manualTurnRate = 1.6f;
+        [Tooltip("After 'stop', stay still this long unless a new command arrives (s).")] public float stopHoldTime = 15f;
+        [Tooltip("A forward request blocked by the sonar veto this long counts as a hazard (s).")]
+        public float blockedHazardTime = 1.0f;
+        [Tooltip("Wait this long with the motors stopped before reading the result of a motion (s).")]
+        public float settleTime = 0.3f;
 
         [Header("Idle")]
         public float idleFidgetMinInterval = 10f;
         public float idleFidgetMaxInterval = 30f;
+        [Tooltip("Size of an idle fidget turn (deg).")] public float idleFidgetAngle = 12f;
 
         [Header("Turning (Spin / MoveExact)")]
         [Tooltip("Turn rate far from the target (rad/s).")] public float spinSpeed = 2.0f;
@@ -24,6 +30,9 @@ namespace DeskBuddy.Core
         [Tooltip("Forward speed for MoveExact (m/s).")] public float moveSpeed = 0.10f;
         [Tooltip("Slowest speed near the end of a MoveExact (m/s).")] public float moveMinSpeed = 0.035f;
         [Tooltip("Stop when within this distance (m).")] public float moveTolerance = 0.003f;
+        [Tooltip("Proportional gain on the remaining distance (1/s).")] public float moveKp = 2.0f;
+        [Tooltip("Heading-hold gain while driving straight (1/s).")] public float headingHoldKp = 3.0f;
+        [Tooltip("Fail a move if the veto blocks it this long (s).")] public float moveBlockedTimeout = 1.5f;
         [Tooltip("Give up a spin/move after this long (s).")] public float motionTimeout = 15f;
 
         [Header("Explore")]
@@ -32,11 +41,20 @@ namespace DeskBuddy.Core
         [Tooltip("Look left/right this far to find the open side (deg).")] public float lookAngle = 30f;
         [Tooltip("How far ahead to score unvisited cells (m).")] public float exploreGoalRange = 0.35f;
         [Tooltip("Pick a new exploration goal after this long (s).")] public float exploreGoalTimeout = 8f;
+        [Tooltip("Wait this long after a look turn so the median-filtered sonar settles (s).")]
+        public float exploreLookSettle = 0.35f;
+        [Tooltip("Turn towards the open side by at least this much (deg).")] public float exploreTurnMinDeg = 45f;
+        [Tooltip("... and at most this much (deg).")] public float exploreTurnMaxDeg = 110f;
+        [Tooltip("Random heading change while wandering in the open (deg, +/-).")] public float exploreWanderDeg = 35f;
 
         [Header("Safety recover")]
         public float recoverBackoff = 0.04f;
         public float recoverTurnMinDeg = 90f;
         public float recoverTurnMaxDeg = 150f;
+        [Tooltip("After turning away, drive this far to get round the hazard before resuming (m).")]
+        public float recoverDetour = 0.08f;
+        [Tooltip("A new hazard within this time of the last counts as 'still stuck': try the other directions (s).")]
+        public float recoverRepeatWindow = 8f;
 
         [Header("Dock")]
         [Tooltip("Rotation speed while scanning for the beacon (rad/s).")] public float dockSearchSpeed = 1.0f;
@@ -44,13 +62,48 @@ namespace DeskBuddy.Core
         [Tooltip("Angle to turn away from the beacon to cross into the centre band (deg).")] public float dockAlignTurnDeg = 55f;
         [Tooltip("Approach speed before the near field (m/s).")] public float dockApproachSpeed = 0.07f;
         [Tooltip("Steering rate while approaching (rad/s).")] public float dockSteer = 0.5f;
+        [Tooltip("Largest heading swing away from the approach start heading (deg).")]
+        public float dockApproachMaxSwing = 15f;
+        [Tooltip("In the centre band, turn back towards the approach start heading at this gain (1/s).")]
+        public float dockSteerReturnGain = 1.5f;
+        [Tooltip("Beam this strong in the centre band (about 13 cm out): stop steering on codes, drive straight in.")]
+        public float dockHoldHeadingStrength = 0.6f;
+        [Tooltip("The straight-in heading may differ from the approach start heading by at most this (deg).")]
+        public float dockHoldMaxOffset = 5f;
         [Tooltip("Back off and retry if no contact this long after the near field (s).")] public float dockContactTimeout = 3f;
         [Tooltip("Back-off distance on retry (m).")] public float dockBackoff = 0.10f;
         public int dockMaxRetries = 3;
         [Tooltip("Search again after seeking for this long (s).")] public float dockSeekRescanInterval = 6f;
         [Tooltip("Give up docking after this long (s).")] public float dockTimeout = 120f;
+        [Tooltip("A scan has passed the beacon when strength drops below this fraction of the peak.")]
+        public float dockPeakDropFraction = 0.8f;
+        [Tooltip("Half-width of a local scan around the current heading (deg).")] public float dockSweepHalfAngle = 70f;
+        [Tooltip("Local sweep half-angle right in front of the dock (deg): narrower so the corners miss the ramp.")]
+        public float dockSweepHalfAngleNear = 35f;
+        [Tooltip("Lose the beam this long during the approach and scan again (s).")] public float dockLostSignalTime = 1.5f;
+        [Tooltip("Stop crossing towards the centre band after this long (s).")] public float dockAlignTimeout = 8f;
+        [Tooltip("When the turn-out alone swung the receiver across the band, drive just this far (m).")]
+        public float dockAlignSmallStep = 0.02f;
+        [Tooltip("Beam this strong means right in front of the dock (about 15 cm): sweep narrowly, handle bumps in the dock behaviour, back off before aligning.")]
+        public float dockNearStrength = 0.45f;
+        [Tooltip("Arrive at the remembered approach point within this distance (m).")] public float dockSeekTolerance = 0.04f;
+        [Tooltip("Beam weaker than this (= far from the dock, about 0.3 m): home in on it before aligning on the codes.")]
+        public float dockAlignMinStrength = 0.12f;
+        [Tooltip("Drive this far towards a weak beam before scanning again (m).")] public float dockHomeInStep = 0.15f;
         [Tooltip("Stay on the dock until this charge (%).")] public float chargeUntilPercent = 95f;
-        [Tooltip("Reverse this far to leave the dock (m).")] public float undockDistance = 0.10f;
+        [Tooltip("After a critical-battery dock, commands may interrupt charging once the battery is this far above critical (%).")]
+        public float batteryHysteresis = 5f;
+        [Tooltip("Reverse this far to leave the dock (m): far enough that turning on the spot clears the ramp and rails.")]
+        public float undockDistance = 0.15f;
+
+        [Header("Go to / come here")]
+        [Tooltip("Arrive within this distance (m).")] public float gotoTolerance = 0.03f;
+        [Tooltip("Give up a trip after this long (s).")] public float gotoTimeout = 45f;
+
+        [Header("Dance")]
+        [Tooltip("Turn rate of a dance wiggle (rad/s).")] public float danceTurnRate = 2.5f;
+        [Tooltip("Length of one wiggle step (s).")] public float danceStepTime = 0.25f;
+        [Tooltip("Number of left-right wiggles.")] public int danceRepeats = 3;
 
         [Header("Find")]
         [Tooltip("Remembered positions younger than this are trusted (s).")] public float findMemoryMaxAge = 300f;

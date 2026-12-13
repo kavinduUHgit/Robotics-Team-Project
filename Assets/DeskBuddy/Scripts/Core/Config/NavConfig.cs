@@ -39,6 +39,10 @@ namespace DeskBuddy.Core
         [Tooltip("Turn on the spot first if the path heading error is larger than this (deg).")]
         public float turnInPlaceAngle = 50f;
         [Tooltip("Replan if no progress along the path for this long (s).")] public float replanAfterStuck = 2.5f;
+        [Tooltip("Slowest speed when driving to a point (m/s); above the motor deadband.")] public float minDriveSpeed = 0.03f;
+        [Tooltip("Speed falls off by this gain times the remaining distance near a goal (1/s).")]
+        public float approachSlowGain = 1.2f;
+        [Tooltip("Largest turn rate the path follower asks for (rad/s).")] public float maxTurnRate = 2.0f;
 
         [Header("Named places (map frame = desk frame; metres / degrees)")]
         [Tooltip("Where the robot waits to face the user (x, z). Just behind the keyboard.")]

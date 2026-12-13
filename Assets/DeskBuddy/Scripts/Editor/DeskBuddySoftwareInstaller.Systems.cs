@@ -20,11 +20,18 @@ namespace DeskBuddy.EditorTools
 
             InstallDock(cfg);
 
+            // ---- ground truth for metrics/tests/minimap ghost (never read by the brain)
+            var oracle = Ensure<SimulationOracle>(EnsureChild(systems, "SimulationOracle"));
+            oracle.robot = robot != null ? robot.transform : null;
+
             // ---- companion app (runs on the laptop/phone in the real design)
             var app = EnsureChild(systems, "CompanionApp");
             var manual = Ensure<ManualDriveSource>(app);
             manual.config = cfg;
             manual.robot = firmware;
+            InstallBrain(cfg, app, firmware, manual);
+            InstallHud(cfg, systems);
+            PlaceRobotOnDock(robot, cfg);
         }
 
         /// <summary>Dock: contact detection, charge LED and the IR beacon.</summary>
@@ -48,6 +55,15 @@ namespace DeskBuddy.EditorTools
             var glow = led != null ? led.Find("Glow") : null;
             station.chargeGlow = glow != null ? glow.gameObject : null;
 
+            // Guide rails are glossy moulded plastic: a tyre touching one slides along the funnel.
+            foreach (var railName in new[] { "GuideRail_L", "GuideRail_R" })
+            {
+                var rail = dockT.Find(railName);
+                var col = rail != null ? rail.GetComponent<Collider>() : null;
+                if (col != null) col.sharedMaterial = DeskBuddyMaterials.PM("PM_SlickPlastic");
+                if (rail != null) AddRailFlare(rail, railName.EndsWith("_L") ? -1f : 1f);
+            }
+
             var beaconT = dockT.Find("IRWindow/IRBeacon") ?? dockT.Find("IRBeacon");
             if (beaconT != null)
             {
@@ -59,6 +75,38 @@ namespace DeskBuddy.EditorTools
             if (PrefabUtility.IsPartOfPrefabInstance(dock) && PrefabUtility.IsOutermostPrefabInstanceRoot(dock) &&
                 PrefabUtility.HasPrefabInstanceAnyOverrides(dock, false))
                 PrefabUtility.ApplyPrefabInstance(dock, InteractionMode.AutomatedAction);
+        }
+
+        const float FlareLength = 0.03f;     // m, lead-in length
+        const float FlareAngle = 35f;        // deg outward from the rail line
+
+        /// <summary>
+        /// Adds a short angled lead-in at the mouth of a dock guide rail, like the flared entry on a real
+        /// charging dock: a tyre that arrives a little off-centre slides along it instead of jamming on the
+        /// blunt end of the rail. outwardSign is the sign of the rail's local X that points away from the slot.
+        /// </summary>
+        static void AddRailFlare(Transform rail, float outwardSign)
+        {
+            var box = rail.GetComponent<BoxCollider>();
+            if (box == null) return;
+            var flareT = rail.Find("Flare");
+            if (flareT == null)
+            {
+                var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                go.name = "Flare";
+                flareT = go.transform;
+                flareT.SetParent(rail, false);
+            }
+            float a = FlareAngle * Mathf.Deg2Rad;
+            float end = box.center.z + box.size.z * 0.5f;     // local +Z end faces the dock entrance
+            flareT.localRotation = Quaternion.Euler(0f, outwardSign * FlareAngle, 0f);
+            flareT.localPosition = new Vector3(box.center.x + outwardSign * Mathf.Sin(a) * FlareLength * 0.5f,
+                                               box.center.y, end + Mathf.Cos(a) * FlareLength * 0.5f);
+            flareT.localScale = new Vector3(box.size.x, box.size.y, FlareLength);
+            var mr = rail.GetComponent<MeshRenderer>();
+            if (mr != null) flareT.GetComponent<MeshRenderer>().sharedMaterial = mr.sharedMaterial;
+            flareT.GetComponent<BoxCollider>().sharedMaterial = DeskBuddyMaterials.PM("PM_SlickPlastic");
+            flareT.gameObject.isStatic = rail.gameObject.isStatic;
         }
     }
 }
