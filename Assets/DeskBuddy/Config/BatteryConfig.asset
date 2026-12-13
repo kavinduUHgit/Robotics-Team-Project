@@ -121,4 +121,4 @@ MonoBehaviour:
   ccToCvPercent: 80
   terminationC: 0.05
   adcNoise: 0.01
-  demoDrainMultiplier: 30
+  demoDrainMultiplier: 45

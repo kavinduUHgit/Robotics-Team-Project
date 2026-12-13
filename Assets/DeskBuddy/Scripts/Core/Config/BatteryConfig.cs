@@ -39,8 +39,8 @@ namespace DeskBuddy.Core
 
         [Header("Demo mode")]
         [Tooltip("Battery drain/charge speed-up while SimClock demo mode is on. " +
-                 "30 makes a full pack last about 4 minutes of mixed driving.")]
-        public float demoDrainMultiplier = 30f;
+                 "45 makes a full pack last about 4-5 minutes of driving.")]
+        public float demoDrainMultiplier = 45f;
 
         /// <summary>Capacity in coulombs (A·s).</summary>
         public float CapacityCoulombs => capacityMah * 3.6f;

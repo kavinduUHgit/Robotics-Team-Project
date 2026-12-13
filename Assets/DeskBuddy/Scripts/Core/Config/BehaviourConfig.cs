@@ -9,6 +9,9 @@ namespace DeskBuddy.Core
         [Header("Brain")]
         [Tooltip("Brain tick rate (Hz).")] public float brainHz = 10f;
 
+        [Header("Manual drive (WASD)")]
+        [Tooltip("Turn rate while A/D is held (rad/s).")] public float manualTurnRate = 1.6f;
+
         [Header("Idle")]
         public float idleFidgetMinInterval = 10f;
         public float idleFidgetMaxInterval = 30f;

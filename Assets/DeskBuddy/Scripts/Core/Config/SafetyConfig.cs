@@ -23,10 +23,14 @@ namespace DeskBuddy.Core
         [Tooltip("PWM fraction above which a stall is possible.")] public float stallPwm = 0.4f;
         [Tooltip("Encoder speed below this fraction of the expected speed counts as stalled.")]
         public float stallSpeedFraction = 0.10f;
-        [Tooltip("Motor current above this fraction of stall current also counts (wheels slipping against an obstacle).")]
-        public float stallCurrentFraction = 0.6f;
+        [Tooltip("Winding current above this fraction of the rated stall current also counts (tyres slipping against an obstacle; normal driving uses under 5 %).")]
+        public float stallCurrentFraction = 0.25f;
         [Tooltip("How long the condition must last (s).")] public float stallTime = 0.4f;
         [Tooltip("Motors stay off this long after a stall (s).")] public float stallHoldTime = 0.5f;
+
+        [Header("Link watchdog")]
+        [Tooltip("Stop if no motor request arrives from the brain for this long (s), e.g. Bluetooth dropped.")]
+        public float linkTimeout = 0.5f;
 
         [Header("Events")]
         [Tooltip("The same veto reason is not re-published more often than this (s).")]

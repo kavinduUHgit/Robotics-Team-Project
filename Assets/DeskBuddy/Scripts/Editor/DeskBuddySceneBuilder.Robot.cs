@@ -113,13 +113,14 @@ namespace DeskBuddy.EditorTools
             // ---- collect the mesh leaves (hierarchy in the FBX: Name:1/Name/Name)
             var leaves = new List<MeshFilter>(inst.GetComponentsInChildren<MeshFilter>(true));
             Vector3 wheelLPos = new Vector3(-0.042f, 0.032f, 0.008f), wheelRPos = new Vector3(0.042f, 0.032f, 0.008f);
-            float wheelRadius = 0.032f;
+            float wheelRadius = 0.032f, tyreWidth = 0.012f;
             foreach (var mf in leaves)
             {
                 if (!mf.name.StartsWith("Tyre_")) continue;
                 var c = mf.GetComponent<Renderer>().bounds;
                 if (c.center.x < 0f) wheelLPos = c.center; else wheelRPos = c.center;
                 wheelRadius = Mathf.Max(c.extents.y, c.extents.z);
+                tyreWidth = c.size.x;
             }
             var wheelL = DBGeo.Empty("Wheel_L", root.transform, wheelLPos).transform;
             var wheelR = DBGeo.Empty("Wheel_R", root.transform, wheelRPos).transform;
@@ -178,7 +179,11 @@ namespace DeskBuddy.EditorTools
                 d.target = 0f;
                 d.targetVelocity = 0f;
                 ab.xDrive = d;
-                DBGeo.Sphere(w.gameObject, Vector3.zero, wheelRadius, PM("PM_Rubber"));
+                // Tyre collider: a 48-sided convex cylinder as wide as the CAD tyre. (A sphere would
+                // bulge 25 mm sideways and jam between the dock's guide rails.)
+                var tyreCol = DBGeo.Empty("TyreCollider", w, Vector3.zero);
+                tyreCol.transform.localRotation = Quaternion.Euler(0f, 0f, 90f);   // cylinder axis Y -> X
+                DBGeo.ConvexMesh(tyreCol, DBGeo.Cylinder(wheelRadius, tyreWidth, 48), PM("PM_Rubber"));
             }
 
             var skidF = DBGeo.Empty("Skid_Front", root.transform, new Vector3(0f, 0.004f, 0.044f));
@@ -215,13 +220,10 @@ namespace DeskBuddy.EditorTools
             camData.renderPostProcessing = true;
             camData.antialiasing = AntialiasingMode.FastApproximateAntialiasing;
 
-            // ---- layers, test drive, placement
+            // ---- layers, placement. The robot software (firmware, sensors, LED) is added by
+            // DeskBuddySoftwareInstaller, which LinkReferences runs after every build.
             DBGeo.SetLayerRecursive(root, LayerRobot);
             cam.cullingMask = ~(1 << LayerRobot);
-            var drive = root.AddComponent<DiffDriveTest>();
-            drive.wheelL = wheelL.GetComponent<ArticulationBody>();
-            drive.wheelR = wheelR.GetComponent<ArticulationBody>();
-            drive.wheelRadius = wheelRadius;
 
             // wheels exactly touching the desk: the lowest wheel point is at local y = 0
             float lift = -(wheelLPos.y - wheelRadius);

@@ -21,7 +21,8 @@ MonoBehaviour:
   reverseTimeout: 1.5
   stallPwm: 0.4
   stallSpeedFraction: 0.1
-  stallCurrentFraction: 0.6
+  stallCurrentFraction: 0.25
   stallTime: 0.4
   stallHoldTime: 0.5
+  linkTimeout: 0.5
   eventRepeatInterval: 1

@@ -5,7 +5,7 @@ Spec: `DESKBUDDY_SPEC.md` (pasted into the Claude Code session). Phases run in o
 | Phase | Title | Status |
 |---|---|---|
 | 0 | Audit and setup | done |
-| 1 | Hardware model (firmware layer) | todo |
+| 1 | Hardware model (firmware layer) | done |
 | 2 | Brain and core behaviours | todo |
 | 3 | Navigation and memory | todo |
 | 4 | Commands, console and voice | todo |
@@ -75,3 +75,68 @@ Spec: `DESKBUDDY_SPEC.md` (pasted into the Claude Code session). Phases run in o
 ### Known issues
 - The existing scene-builder files are longer than 300 lines (`DeskBuddySceneBuilder.Environment.cs` is 816). They predate this spec and are left alone; all new code follows the rule.
 - TextMeshPro needs its "Essential Resources" imported into `Assets/TextMesh Pro`, which is outside the allowed folders. The HUD therefore uses uGUI with the built-in `LegacyRuntime.ttf` font (see Phase 7).
+
+---
+
+## Phase 1: Hardware model, firmware layer (done)
+
+### Files
+- Core: `Telemetry`, `IrReading`, `SafetyFlags`, `IRobotLink`, `ConfiguredBehaviour` (base class with config fallback), `PhysicsLayers`.
+- Firmware (`Scripts/Firmware`):
+  - `FirmwareLoop`: 50 Hz accumulator in FixedUpdate. It is also the robot end of the link (`IRobotLink`).
+  - `MotorDriver`: kinematics, 0.6 m/s² ramp, feed-forward + encoder integral, dead-band compensation.
+  - `DcMotorModel`: N20 + L298N torque/speed line mapped onto the ArticulationBody drive, current model, gearbox hold.
+  - `WheelEncoder`: 360 CPR, quantised, 1 % slip noise.
+  - `BatteryModel`: OCV curve, I·R sag, coulomb counting, CC/CV charging, cut-off latch.
+  - `StallDetector`.
+  - `SafetyVeto`, with `SafetyInputs` and `SafetyOutput`.
+- Sensors (`Scripts/Sensors`):
+  - `SonarHCSR04`: 7 rays, specular rule, noise, 3 mm steps, dropouts, median-of-3, gizmos.
+  - `CliffSensor`: 3 cm threshold, 1 % false positives, 3-sample debounce.
+  - `IRBeaconReceiver`: ±70°, noise, missed codes.
+  - `MedianFilter`, `LowPassFilter`.
+- World (`Scripts/World`):
+  - `DockBeacon`: LEFT/RIGHT ±60° fans, ±3° centre band, 10 cm near-field, cos/d² strength, line of sight, fan gizmos.
+  - `DockStation`: charge-contact detection and the dock's charge LED.
+- Commands: `ManualDriveSource` (WASD/arrows, Input System). Phase 1 also uses Space for E-STOP; this moves to the keyboard command source in Phase 4.
+- Editor: the installer now adds the sensors and firmware to the PerceptBot prefab, and DockStation/DockBeacon to the Dock prefab.
+- **Deleted** `Scripts/Robot/DiffDriveTest.cs` (after ManualDrive was verified) and the old `Testing/PhysicsSmokeTest.cs`. The scene builder no longer adds DiffDriveTest.
+
+### Robot hardware changes (all in the builder/installer, documented in README)
+- **Wheel colliders**: sphere (r 32 mm) → 48-sided convex cylinder, 16 mm wide (the CAD tyre width). The sphere bulged 25 mm sideways at the dock's guide-rail height, so the robot jammed between the rails.
+- **Front cliff sensors** moved from x = ±24 mm to ±32 mm (chassis front corners). With this, a cliff sensor reaches the edge before the wheel axle unless the robot meets the edge within about 13° of parallel.
+- **Added `CliffSensor_B`** at (0, 0.01, -0.05), the proposed third TCRT5000.
+- **Added `Sensors/ChargePads`** at (0, 0.004, 0.03), the pogo-pin pads that touch the dock contacts.
+
+### Measured facts used by the code
+- ArticulationDrive (revolute): `targetVelocity` is in deg/s, while `damping` is N·m per **rad/s**. Measured: `driveForce` = damping × 2π for a 360 deg/s target. So DC-motor damping = τ_stall / ω_no-load = 0.15 / 10.47 = 0.0143.
+
+### Play-mode checks (via MCP: injected Input System key states, teleports, EventBus history)
+| Check | Result |
+|---|---|
+| Hold **W** from (0, -0.12) | drives at 0.15 m/s through ManualDriveSource → link → veto → motors |
+| Edge, head-on, right edge (x 0.70) | `CLIFF_FRONT` (both sensors), braked, `CLIFF_REVERSED` 31 mm, then `FORWARD_LOCKED` every second while W is held. Robot front 21 mm inside the edge, axle 69 mm. **No fall.** |
+| Front-left corner at 45°, W held | `CLIFF_FRONT` (right sensor) → reverse 30 mm → `FORWARD_LOCKED` events |
+| Mug, head-on, W held | `SONAR_BLOCK` at 5.4 cm; stopped 50 mm from the mug, never touched |
+| Notebook (1.8 cm tall), W held | the sonar loses it within about 10 cm (beam passes over) → bump → **`STALLED`**, repeated each time W pushes again |
+| Monitor stand base (8 mm) | `STALLED`, then the robot climbs the 8 mm plate (realistic for 32 mm wheels) |
+| Keyboard | **The sonar sees it**: in this scene its back edge is 3.3 cm tall, higher than the 3.2 cm sonar, so the lower beam rays echo off it → `SONAR_BLOCK`. Low obstacles that really are under the beam (notebook, monitor base) give `STALLED`. Recorded for T10. |
+| Battery (demo mode) | driving in circles: 0.19 A, voltage 8.373 → 8.359 V, about 7 min per pack at ×30. Changed to ×45 (about 4-5 min). |
+| Dock | robot parked on the dock: contacts touch, `CHARGING` event, -0.19 A (0.25 A CC minus 0.06 A load), dock LED on, IR `LRN` (both codes + near field) |
+| IR map | LEFT on the robot's left of the dock axis, LR only within ±3° (x 0.555..0.565 at z 0.10), near-field within 10 cm, blocked behind the mug |
+
+### Config changes in this phase
+- `SafetyConfig.stallCurrentFraction` = 0.25 of rated stall current. A rubber tyre on wood slips at about 30 % of stall torque, so "encoder speed < 10 %" alone never fires against a fixed obstacle; the over-current test catches the slip. Normal driving uses under 5 %.
+- `SafetyConfig.linkTimeout` = 0.5 s: the firmware stops if the brain goes quiet.
+- `RobotConfig.gearboxHoldTorque` 0.05 N·m / `gearboxHoldStiffness` 2. A parked wheel is held by gearbox friction; without it the robot crept down the dock ramp.
+- `BatteryConfig.demoDrainMultiplier` = 45.
+
+### How to test by hand
+Play, then click the Game view. Drive with **W/A/S/D**; **Space** toggles E-STOP. Turn on Gizmos in the Game view to see:
+- sonar rays: green = valid echo, grey = rejected by the specular rule, red = the chosen hit,
+- cliff rays: cyan = desk seen, orange = raw cliff, red = debounced cliff,
+- the IR fans: yellow = LEFT, magenta = RIGHT, white = centre band, green sphere = near field,
+- the velocity arrow.
+
+### Known issues
+- With the ±7.5° beam, the HC-SR04 model does see the 3.3 cm keyboard. The spec expected it to be missed; see the table above.

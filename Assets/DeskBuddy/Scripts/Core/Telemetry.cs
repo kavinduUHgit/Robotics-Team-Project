@@ -1,0 +1,76 @@
+namespace DeskBuddy.Core
+{
+    /// <summary>
+    /// Everything the on-board firmware reports to the companion app each tick (over the
+    /// Bluetooth link in the real design). The brain decides ONLY from this, its odometry and
+    /// its memory: it never reads transforms.
+    /// </summary>
+    [System.Serializable]
+    public struct Telemetry
+    {
+        /// <summary>Simulation time of this report (s).</summary>
+        public float Time;
+
+        // ---- HC-SR04 sonar
+        /// <summary>Last sonar reading (m); max range if no echo.</summary>
+        public float SonarRaw;
+        /// <summary>Median-filtered sonar reading (m).</summary>
+        public float SonarFiltered;
+        /// <summary>True if the filtered reading is a real echo (not max range).</summary>
+        public bool SonarEcho;
+
+        // ---- cliff sensors (debounced)
+        /// <summary>Front-left cliff sensor sees no desk.</summary>
+        public bool CliffLeft;
+        /// <summary>Front-right cliff sensor sees no desk.</summary>
+        public bool CliffRight;
+        /// <summary>Back cliff sensor sees no desk.</summary>
+        public bool CliffBack;
+
+        // ---- IR dock receiver
+        /// <summary>Dock beacon codes and strength.</summary>
+        public IrReading Ir;
+
+        // ---- wheel encoders
+        /// <summary>Left encoder count (360 per revolution).</summary>
+        public long TicksLeft;
+        /// <summary>Right encoder count.</summary>
+        public long TicksRight;
+        /// <summary>Left wheel speed from the encoder (m/s).</summary>
+        public float WheelSpeedLeft;
+        /// <summary>Right wheel speed from the encoder (m/s).</summary>
+        public float WheelSpeedRight;
+
+        // ---- motors
+        /// <summary>Left PWM duty sent to the L298N (-1..1).</summary>
+        public float PwmLeft;
+        /// <summary>Right PWM duty (-1..1).</summary>
+        public float PwmRight;
+
+        // ---- power
+        /// <summary>Measured battery voltage (V).</summary>
+        public float BatteryVoltage;
+        /// <summary>Estimated state of charge (0..100 %).</summary>
+        public float BatteryPercent;
+        /// <summary>Total current drawn from the battery (A); negative while charging.</summary>
+        public float BatteryCurrent;
+        /// <summary>Charger connected and charging.</summary>
+        public bool Charging;
+        /// <summary>Charge voltage seen on the robot's contacts (it is sitting on the dock).</summary>
+        public bool OnDockContacts;
+
+        // ---- safety
+        /// <summary>What the SafetyVeto is doing.</summary>
+        public SafetyFlags Safety;
+        /// <summary>The request the brain sent.</summary>
+        public MotorRequest Requested;
+        /// <summary>The request after the SafetyVeto.</summary>
+        public MotorRequest Applied;
+
+        /// <summary>Either front cliff sensor triggered.</summary>
+        public bool CliffFront => CliffLeft || CliffRight;
+
+        /// <summary>A flag is set.</summary>
+        public bool Has(SafetyFlags f) => (Safety & f) != 0;
+    }
+}

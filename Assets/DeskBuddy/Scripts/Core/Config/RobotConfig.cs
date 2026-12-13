@@ -28,6 +28,11 @@ namespace DeskBuddy.Core
         [Tooltip("PWM fraction below which the motor does not turn (static friction).")]
         [Range(0f, 0.5f)] public float pwmDeadband = 0.15f;
 
+        [Tooltip("Torque the N20's 1:150 gearbox friction can hold when the motor is stopped (N·m at the wheel). " +
+                 "Keeps the robot parked on the dock ramp.")]
+        public float gearboxHoldTorque = 0.05f;
+        [Tooltip("Stiffness of that hold (N·m per rad of wheel creep).")] public float gearboxHoldStiffness = 2f;
+
         [Header("L298N driver")]
         [Tooltip("Voltage lost across the L298N's bipolar transistors (V).")] public float l298nDrop = 2.0f;
 

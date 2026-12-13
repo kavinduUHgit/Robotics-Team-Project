@@ -1,0 +1,110 @@
+using DeskBuddy.Core;
+using UnityEngine;
+
+namespace DeskBuddy.Firmware
+{
+    /// <summary>
+    /// Firmware motor controller (runs on the Arduino). Turns a body-velocity MotorRequest into a
+    /// PWM duty for each wheel:
+    ///  1. differential-drive kinematics (track 0.084 m),
+    ///  2. acceleration limit (0.6 m/s² per wheel, skipped for emergency braking),
+    ///  3. feed-forward from the battery voltage + integral correction from the encoders,
+    ///  4. dead-band compensation (the N20 needs about 15 % PWM before it moves).
+    /// Pure C#, so it can be unit tested.
+    /// </summary>
+    public class MotorDriver
+    {
+        readonly RobotConfig _cfg;
+        float _setLeft, _setRight;      // accel-limited wheel speed set-points (m/s)
+        float _intLeft, _intRight;      // integral terms (PWM)
+
+        /// <summary>Create a driver.</summary>
+        public MotorDriver(RobotConfig cfg) => _cfg = cfg;
+
+        /// <summary>Left wheel speed set-point after the acceleration limit (m/s).</summary>
+        public float SetPointLeft => _setLeft;
+
+        /// <summary>Right wheel speed set-point after the acceleration limit (m/s).</summary>
+        public float SetPointRight => _setRight;
+
+        /// <summary>Last left PWM (-1..1).</summary>
+        public float PwmLeft { get; private set; }
+
+        /// <summary>Last right PWM (-1..1).</summary>
+        public float PwmRight { get; private set; }
+
+        /// <summary>
+        /// Wheel surface speeds (m/s) for a body velocity. Turning right (angular &gt; 0) needs the
+        /// LEFT wheel to go faster.
+        /// </summary>
+        public static void Kinematics(float linear, float angular, float track, out float left, out float right)
+        {
+            left = linear + angular * track * 0.5f;
+            right = linear - angular * track * 0.5f;
+        }
+
+        /// <summary>Compute both PWMs for one firmware tick.</summary>
+        /// <param name="request">Request after the SafetyVeto.</param>
+        /// <param name="brake">Emergency stop: PWM 0 at once, no acceleration ramp.</param>
+        /// <param name="batteryVolts">Measured battery voltage.</param>
+        /// <param name="measuredLeft">Left encoder speed (m/s).</param>
+        /// <param name="measuredRight">Right encoder speed (m/s).</param>
+        /// <param name="dt">Tick length (s).</param>
+        public void Update(MotorRequest request, bool brake, float batteryVolts,
+                           float measuredLeft, float measuredRight, float dt)
+        {
+            if (brake)
+            {
+                // Hard stop: the L298N shorts the motor windings (both inputs low) which brakes hard.
+                _setLeft = _setRight = 0f;
+                _intLeft = _intRight = 0f;
+                PwmLeft = PwmRight = 0f;
+                return;
+            }
+
+            Kinematics(request.Linear, request.Angular, _cfg.trackWidth, out float wantLeft, out float wantRight);
+
+            // Acceleration limit: wheels cannot change speed faster than accelLimit (avoids slip and tipping).
+            float maxStep = _cfg.accelLimit * dt;
+            _setLeft = Mathf.MoveTowards(_setLeft, wantLeft, maxStep);
+            _setRight = Mathf.MoveTowards(_setRight, wantRight, maxStep);
+
+            float vMax = Mathf.Max(0.05f, _cfg.MaxWheelSpeed(batteryVolts));
+            PwmLeft = WheelPwm(_setLeft, measuredLeft, vMax, dt, ref _intLeft);
+            PwmRight = WheelPwm(_setRight, measuredRight, vMax, dt, ref _intRight);
+        }
+
+        float WheelPwm(float setPoint, float measured, float vMax, float dt, ref float integral)
+        {
+            if (Mathf.Abs(setPoint) < 1e-4f)
+            {
+                integral = 0f;
+                return 0f;
+            }
+            // Feed-forward: the duty that would give this speed with no load at this battery voltage.
+            float ff = setPoint / vMax;
+            // Integral on the encoder error fixes load, slope and battery-estimate errors.
+            integral += _cfg.wheelSpeedKi * (setPoint - measured) * dt;
+            integral = Mathf.Clamp(integral, -_cfg.wheelSpeedIntegralLimit, _cfg.wheelSpeedIntegralLimit);
+            float u = Mathf.Clamp(ff + integral, -1f, 1f);
+            return CompensateDeadband(u, _cfg.pwmDeadband);
+        }
+
+        /// <summary>
+        /// Map a wanted effort (0..1) onto PWM so that any non-zero effort clears the motor's
+        /// dead band: effort 0.01 becomes PWM 0.1585 instead of a PWM that would not move the wheel.
+        /// </summary>
+        public static float CompensateDeadband(float effort, float deadband)
+        {
+            if (Mathf.Abs(effort) < 1e-4f) return 0f;
+            return Mathf.Sign(effort) * Mathf.Min(1f, deadband + (1f - deadband) * Mathf.Abs(effort));
+        }
+
+        /// <summary>Forget ramps and integrals (e.g. after an E-STOP).</summary>
+        public void Reset()
+        {
+            _setLeft = _setRight = _intLeft = _intRight = 0f;
+            PwmLeft = PwmRight = 0f;
+        }
+    }
+}
