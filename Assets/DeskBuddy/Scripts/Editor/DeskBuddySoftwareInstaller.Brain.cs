@@ -45,6 +45,17 @@ namespace DeskBuddy.EditorTools
             float lineHeight = cfg.hud.fontSize * 1.25f;
             rt.sizeDelta = new Vector2(cfg.hud.logWidth, cfg.hud.logLines * lineHeight + 2f * cfg.hud.padding);
             Ensure<EventLogPanel>(logGo).config = cfg;
+
+            // Minimap, top-right.
+            var mapGo = EnsureChild(hudGo, "Minimap");
+            var mrt = Ensure<RectTransform>(mapGo);
+            mrt.anchorMin = mrt.anchorMax = new Vector2(1f, 1f);
+            mrt.pivot = new Vector2(1f, 1f);
+            mrt.anchoredPosition = new Vector2(-16f, -16f);
+            mrt.sizeDelta = cfg.hud.minimapSize;
+            var minimap = Ensure<MinimapPanel>(mapGo);
+            minimap.config = cfg;
+            minimap.brain = systems.GetComponentInChildren<RobotBrain>(true);
         }
 
         /// <summary>

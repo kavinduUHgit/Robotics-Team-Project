@@ -16,6 +16,7 @@ namespace DeskBuddy.Behaviours
 
         readonly float _duration;
         Phase _phase;
+        bool _mapTurnReady = true;     // one map-based turn, then drive clear before the next
         float _phaseStart;
         float _leftRange;
         float _nextWander;
@@ -66,6 +67,21 @@ namespace DeskBuddy.Behaviours
                         SetPhase(Phase.LookLeft, bb);
                         return MotorRequest.Stop;
                     }
+                    // A desk edge or a bumped obstacle already on the map just ahead: turn away now
+                    // rather than meet it again (the cliff sensors would stop us, but that is the last resort).
+                    if (bb.Costs != null && !bb.Costs.LineClear(bb.Pose.Position,
+                            bb.RobotToMap(bb.Config.nav.robotRadius + bb.Config.nav.edgeMargin, 0f)) && _mapTurnReady)
+                    {
+                        _mapTurnReady = false;
+                        float? away = PickWanderHeading?.Invoke(bb);
+                        Reason = "known edge or obstacle ahead on the map: turning away";
+                        StartChild(away.HasValue ? SpinBehaviour.ToHeading(away.Value, "AvoidMapped")
+                                                 : SpinBehaviour.By(c.exploreTurnMaxDeg, "AvoidMapped"), bb);
+                        SetPhase(Phase.Turn, bb);
+                        return MotorRequest.Stop;
+                    }
+                    if (bb.Costs != null && bb.Costs.LineClear(bb.Pose.Position, bb.RobotToMap(bb.Config.nav.robotRadius, 0f)))
+                        _mapTurnReady = true;
                     if (bb.Time >= _nextWander)
                     {
                         _nextWander = bb.Time + c.exploreGoalTimeout;

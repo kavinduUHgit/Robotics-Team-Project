@@ -1,0 +1,139 @@
+using System;
+using System.Globalization;
+using System.IO;
+using DeskBuddy.Navigation;
+using UnityEngine;
+
+namespace DeskBuddy.Memory
+{
+    /// <summary>
+    /// The robot's long-term memory: name, mood, lifetime stats, where objects were last seen,
+    /// and the map. Stored as JSON in Application.persistentDataPath/deskbuddy_memory.json, so it
+    /// survives Play-mode restarts. Pure C# apart from the default path.
+    /// </summary>
+    public class RobotMemory
+    {
+        /// <summary>File name inside the persistent data folder.</summary>
+        public const string FileName = "deskbuddy_memory.json";
+
+        readonly string _path;
+        readonly string _defaultName;
+
+        /// <summary>The data (always non-null).</summary>
+        public MemoryData Data { get; private set; }
+
+        /// <summary>Where the file lives.</summary>
+        public string FilePath => _path;
+
+        /// <summary>Raised after a successful save.</summary>
+        public event Action Saved;
+
+        /// <summary>Raised after "forget everything".</summary>
+        public event Action Forgotten;
+
+        /// <summary>Default file location.</summary>
+        public static string DefaultPath => Path.Combine(Application.persistentDataPath, FileName);
+
+        /// <summary>Create a memory bound to a file (not loaded yet).</summary>
+        public RobotMemory(string path, string defaultName)
+        {
+            _path = path;
+            _defaultName = defaultName;
+            Data = Fresh();
+        }
+
+        /// <summary>Whole days since the robot first woke up.</summary>
+        public int DaysTogether
+        {
+            get
+            {
+                if (!DateTime.TryParse(Data.stats.firstMet, CultureInfo.InvariantCulture,
+                        DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var first)) return 0;
+                return Math.Max(0, (int)(DateTime.UtcNow - first).TotalDays);
+            }
+        }
+
+        /// <summary>Load from disk into this memory and the grid. Returns false if there was no usable file.</summary>
+        public bool Load(OccupancyGrid grid, out string detail)
+        {
+            Data = Fresh();
+            if (!File.Exists(_path)) { detail = "no memory file yet: starting fresh"; return false; }
+            try
+            {
+                var loaded = JsonUtility.FromJson<MemoryData>(File.ReadAllText(_path));
+                if (loaded == null) { detail = "memory file was empty"; return false; }
+                Data = loaded;
+                if (string.IsNullOrEmpty(Data.robotName)) Data.robotName = _defaultName;
+                if (Data.stats == null) Data.stats = new MemoryStats();
+                if (string.IsNullOrEmpty(Data.stats.firstMet)) Data.stats.firstMet = Now();
+                if (Data.objects == null) Data.objects = new System.Collections.Generic.List<RememberedObject>();
+                bool mapOk = grid != null && grid.FromData(Data.grid);
+                detail = $"loaded ({Data.objects.Count} objects, {(mapOk ? "map restored" : "no map")})";
+                return true;
+            }
+            catch (Exception e)
+            {
+                Data = Fresh();
+                detail = "memory file unreadable (" + e.Message + "): starting fresh";
+                return false;
+            }
+        }
+
+        /// <summary>Write memory and the grid to disk. Returns false (with the reason) on failure.</summary>
+        public bool Save(OccupancyGrid grid, out string detail)
+        {
+            try
+            {
+                Data.grid = grid?.ToData();
+                Data.stats.lastSaved = Now();
+                Directory.CreateDirectory(Path.GetDirectoryName(_path) ?? ".");
+                File.WriteAllText(_path, JsonUtility.ToJson(Data));
+                detail = "saved";
+                Saved?.Invoke();
+                return true;
+            }
+            catch (Exception e)
+            {
+                detail = "save failed: " + e.Message;
+                return false;
+            }
+        }
+
+        /// <summary>Delete the file and start over (name back to default, stats zero, map empty).</summary>
+        public void Forget(OccupancyGrid grid)
+        {
+            if (File.Exists(_path)) File.Delete(_path);
+            Data = Fresh();
+            grid?.Clear();
+            Forgotten?.Invoke();
+        }
+
+        /// <summary>Record where an object was seen.</summary>
+        public void Remember(string name, Vector2 position, float confidence)
+        {
+            name = name.ToLowerInvariant();
+            var o = Data.objects.Find(x => x.name == name);
+            if (o == null) { o = new RememberedObject { name = name }; Data.objects.Add(o); }
+            o.x = position.x;
+            o.z = position.y;
+            o.confidence = confidence;
+            o.lastSeen = Now();
+        }
+
+        /// <summary>Look up an object's last-seen place.</summary>
+        public bool TryRecall(string name, out RememberedObject obj)
+        {
+            name = name.ToLowerInvariant();
+            obj = Data.objects.Find(x => x.name == name);
+            return obj != null;
+        }
+
+        MemoryData Fresh() => new MemoryData
+        {
+            robotName = _defaultName,
+            stats = new MemoryStats { firstMet = Now() }
+        };
+
+        static string Now() => DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture);
+    }
+}

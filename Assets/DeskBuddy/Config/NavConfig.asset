@@ -20,6 +20,7 @@ MonoBehaviour:
   logOddsClamp: 4
   occupiedThreshold: 1
   maxFreeRange: 0.5
+  bumpMarkRadius: 0.03
   assumeDeskBoundsKnown: 0
   deskMin: {x: -0.7, y: -0.35}
   deskMax: {x: 0.7, y: 0.35}
@@ -35,6 +36,10 @@ MonoBehaviour:
   goalTolerance: 0.02
   turnInPlaceAngle: 50
   replanAfterStuck: 2.5
+  replanLookahead: 0.15
+  maxReplans: 12
+  frontierRays: 16
+  frontierRange: 0.35
   minDriveSpeed: 0.03
   approachSlowGain: 1.2
   maxTurnRate: 2

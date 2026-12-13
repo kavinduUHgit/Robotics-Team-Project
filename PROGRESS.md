@@ -7,7 +7,7 @@ Spec: `DESKBUDDY_SPEC.md` (pasted into the Claude Code session). Phases run in o
 | 0 | Audit and setup | done |
 | 1 | Hardware model (firmware layer) | done |
 | 2 | Brain and core behaviours | done |
-| 3 | Navigation and memory | todo |
+| 3 | Navigation and memory | done |
 | 4 | Commands, console and voice | todo |
 | 5 | Perception ("find my phone") | todo |
 | 6 | Companion features | todo |
@@ -256,3 +256,44 @@ Play.
 ### Known issues
 - The phone in this scene is 8 mm tall and face-down, so the sonar can't see it. Driving into it gives `STALLED` → SafetyRecover → a detour. Before Phase 3's map, the dock seek path can hit it several times. Phase 3 marks stall and cliff spots in the occupancy grid, so the planner avoids them.
 - Odometry drifts badly while the wheels slip against an obstacle (hundreds of mm). The dock re-localisation fixes this, and Phase 3 adds map-based safeguards.
+
+---
+
+## Phase 3: Navigation and memory — DONE
+
+### What was built
+- **OccupancyGrid** (`Navigation/`):
+  - 2 cm log-odds cells from the sonar. Cells along the beam are free; at the hit, the whole cone arc is marked occupied, because an HC-SR04 can't say where in its ±7.5° cone the echo came from.
+  - Cliff detections mark **edge** cells; a stall marks a **bump** (it stands for the unseen flat phone or keyboard); cells under the footprint are marked **visited**.
+  - Cells start as **unknown**. The desk size is not known (`assumeDeskBoundsKnown` is false; that flag is for tests).
+- **CostMap + AStarPlanner**:
+  - Obstacles are inflated by the robot radius (0.06); edges by the radius plus a 0.05 margin.
+  - A 4 cm soft clearance band (cost 4) keeps paths away from obstacles when there is room.
+  - Unknown cells cost 3 but are allowed; 8-connected A* with line-of-sight smoothing; it can escape when the start lies inside the inflation.
+- **PathFollower** (pure pursuit, lookahead 0.06, heading PID) and **GoToBehaviour**:
+  - It replans when the path ahead becomes blocked on the map, when progress stalls, or when it resumes after an interruption.
+  - It gives up after 12 replans.
+- Every trip now uses GoTo: ComeHere, dock SEEK, and dock HOME-IN when the map shows something in the way.
+- **Named places**: dock/home, front/me, centre/middle, any remembered object, or "x, z" in metres.
+- **FrontierPicker**: Explore heads for unknown space.
+- **RobotMemory**:
+  - Stored as JSON in `persistentDataPath/deskbuddy_memory.json`.
+  - Contents: grid, objects, stats (distance, docks, commands, falls prevented, first met), mood, the name Percy.
+  - Loaded on start; saved on DOCKED and when Play stops or the app quits.
+  - "Forget everything" works as a command (the confirm step comes in Phase 4) and as the menu item **DeskBuddy/Forget Everything**. Also added: **DeskBuddy/Reveal Memory File**.
+- **HUD minimap** (top-right) shows unknown/free/visited/occupied/edge cells, the path, the dock and objects, the **orange pose estimate** and a faint white **oracle ghost**, so drift is visible.
+- RobotBrain is split into partials: `RobotBrain.Memory.cs` and `RobotBrain.Commands.cs`.
+
+### Play-mode checks
+| Check | Result |
+|---|---|
+| GoTo through a 5 cm box placed on the straight line | Sonar mapped it, then "REPLAN: path blocked": a 4-waypoint detour. Arrived in 4.3 s with 0 contacts. |
+| Map fills while exploring (60 s) | Known cells 170 → 856, visited 102 → 232; 0 falls |
+| Memory survives a Play restart | Before stop: 856 known / 1.34 m. After restart: "MEMORY_LOADED: map restored", 888 known / 1.44 m (it kept exploring until the save). |
+| "go home" from (0, −0.1) with the phone in the way | Docked after 114 s. Two bumps on the phone were marked, then replanned. RELOCALISED corrected a 540 mm / 42° drift. |
+| Minimap screenshot | `TestResults/Screenshots/phase3_minimap.png` |
+
+### Known issue (documented for the README)
+- The flat phone (8 mm) is still the hardest obstacle. The sonar can't see it, and the robot only learns it is there by stalling against it.
+- When a skid rides onto it, the wheels spin with no load. Odometry then turns while the robot doesn't; the real robot has no IMU to notice.
+- Bump marking makes the robot avoid the phone afterwards, but the heading error from the first contact stays until it re-localises on the dock. A gyro (e.g. MPU-6050) is the recommended hardware fix.

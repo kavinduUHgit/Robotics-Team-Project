@@ -24,6 +24,21 @@ namespace DeskBuddy.Core
         [Tooltip("Battery/dock events.")] public Color batteryColour = new Color(0.5f, 1f, 0.55f, 1f);
         [Tooltip("Everything else.")] public Color otherColour = new Color(0.75f, 0.78f, 0.82f, 1f);
 
+        [Header("Minimap")]
+        [Tooltip("On-screen size of the minimap (px).")] public Vector2 minimapSize = new Vector2(440f, 308f);
+        [Tooltip("Texture pixels per map cell.")] public int minimapPixelsPerCell = 3;
+        [Tooltip("Redraw interval (s, real time).")] public float minimapRefresh = 0.2f;
+        public Color mapUnknown = new Color(0.10f, 0.11f, 0.13f, 0.85f);
+        public Color mapFree = new Color(0.30f, 0.33f, 0.36f, 0.9f);
+        public Color mapVisited = new Color(0.45f, 0.50f, 0.55f, 0.95f);
+        public Color mapOccupied = new Color(0.85f, 0.85f, 0.85f, 1f);
+        public Color mapEdge = new Color(1f, 0.30f, 0.25f, 1f);
+        public Color mapPath = new Color(0.30f, 0.85f, 1f, 1f);
+        [Tooltip("The robot's own pose estimate.")] public Color mapPose = new Color(1f, 0.6f, 0.1f, 1f);
+        [Tooltip("Ground truth from the SimulationOracle (debug ghost).")] public Color mapGhost = new Color(1f, 1f, 1f, 0.45f);
+        public Color mapDock = new Color(0.4f, 1f, 0.5f, 1f);
+        public Color mapObject = new Color(1f, 0.9f, 0.2f, 1f);
+
         [Header("Toasts")]
         [Tooltip("How long a toast stays (s, real time).")] public float toastSeconds = 3.5f;
         [Tooltip("Toast background.")] public Color toastColour = new Color(0.12f, 0.14f, 0.2f, 0.9f);

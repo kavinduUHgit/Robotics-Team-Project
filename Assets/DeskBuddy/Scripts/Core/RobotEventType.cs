@@ -24,6 +24,8 @@ namespace DeskBuddy.Core
         /// <summary>Start-up, memory, demo director and other system messages.</summary>
         System,
         /// <summary>Automated test runner.</summary>
-        Test
+        Test,
+        /// <summary>Long-term memory loaded, saved or forgotten.</summary>
+        Memory
     }
 }

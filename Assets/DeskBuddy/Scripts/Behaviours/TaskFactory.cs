@@ -1,6 +1,7 @@
 using DeskBuddy.Brain;
 using DeskBuddy.Commands;
 using DeskBuddy.Core;
+using DeskBuddy.Navigation;
 using UnityEngine;
 
 namespace DeskBuddy.Behaviours
@@ -23,6 +24,9 @@ namespace DeskBuddy.Behaviours
         /// Returns null if the command can't be carried out.
         /// </summary>
         public System.Func<BlackBoard, Command, IBehaviour> MakeExtra;
+
+        /// <summary>Where Explore should head next (Phase 3: unvisited map cells), or null to wander.</summary>
+        public System.Func<BlackBoard, float?> PickWanderHeading;
 
         /// <summary>Create a factory with the default straight-line trips.</summary>
         public TaskFactory()
@@ -47,7 +51,7 @@ namespace DeskBuddy.Behaviours
                     task = new MoveExactBehaviour(c.HasValue ? c.Value : 0.1f);
                     break;
                 case CommandType.Explore:
-                    task = new ExploreBehaviour(c.HasValue ? c.Value : 0f);
+                    task = new ExploreBehaviour(c.HasValue ? c.Value : 0f) { PickWanderHeading = PickWanderHeading };
                     break;
                 case CommandType.Dock:
                     return DockAndCharge(true);
@@ -59,6 +63,17 @@ namespace DeskBuddy.Behaviours
                     break;
                 case CommandType.Sleep:
                     return new SleepBehaviour();
+                case CommandType.GoTo:
+                    switch (NamedPlaces.Resolve(c.Target, bb.Config.nav, bb.Memory, out var place, out var heading))
+                    {
+                        case NamedPlaces.Kind.Dock: return DockAndCharge(true);
+                        case NamedPlaces.Kind.Spot: task = MakeTrip(bb, place, heading); break;
+                        // An object: the goal cell is the object itself, so the planner stops at the
+                        // nearest free cell next to it.
+                        case NamedPlaces.Kind.Object: task = MakeTrip(bb, place, null); break;
+                        default: task = MakeExtra?.Invoke(bb, c); break;
+                    }
+                    break;
                 default:
                     task = MakeExtra?.Invoke(bb, c);
                     break;
@@ -68,7 +83,7 @@ namespace DeskBuddy.Behaviours
 
         /// <summary>Dock, then charge (until full, or until a command arrives if <paramref name="yieldToCommands"/>).</summary>
         public IBehaviour DockAndCharge(bool yieldToCommands) =>
-            new SequenceBehaviour("DockAndCharge", new DockBehaviour(), new ChargingBehaviour(yieldToCommands));
+            new SequenceBehaviour("DockAndCharge", new DockBehaviour(this), new ChargingBehaviour(yieldToCommands));
 
         /// <summary>If the robot is on the dock, reverse off it first (it faces the dock wall).</summary>
         public IBehaviour WithUndock(BlackBoard bb, IBehaviour task)

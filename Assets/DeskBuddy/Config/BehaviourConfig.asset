@@ -43,11 +43,17 @@ MonoBehaviour:
   recoverBackoff: 0.04
   recoverTurnMinDeg: 90
   recoverTurnMaxDeg: 150
+  recoverDetour: 0.08
+  recoverRepeatWindow: 8
   dockSearchSpeed: 1
   dockAlignSpeed: 0.06
   dockAlignTurnDeg: 55
   dockApproachSpeed: 0.07
   dockSteer: 0.5
+  dockApproachMaxSwing: 15
+  dockSteerReturnGain: 1.5
+  dockHoldHeadingStrength: 0.6
+  dockHoldMaxOffset: 5
   dockContactTimeout: 3
   dockBackoff: 0.1
   dockMaxRetries: 3
@@ -55,10 +61,14 @@ MonoBehaviour:
   dockTimeout: 120
   dockPeakDropFraction: 0.8
   dockSweepHalfAngle: 70
+  dockSweepHalfAngleNear: 35
   dockLostSignalTime: 1.5
   dockAlignTimeout: 8
+  dockAlignSmallStep: 0.02
+  dockNearStrength: 0.45
   dockSeekTolerance: 0.04
   dockAlignMinStrength: 0.12
+  dockHomeInStep: 0.15
   chargeUntilPercent: 95
   batteryHysteresis: 5
   undockDistance: 0.15

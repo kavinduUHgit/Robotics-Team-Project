@@ -19,6 +19,15 @@ namespace DeskBuddy.Core
         [Tooltip("How far the IR receiver sits ahead of the wheel axle (m). Known robot geometry, used by docking.")]
         public float irReceiverForward = 0.05f;
 
+        [Header("Known sensor geometry (robot frame: +forward, +right; m). The brain may use these.")]
+        [Tooltip("Sonar transducers ahead of the axle centre.")] public float sonarForward = 0.057f;
+        [Tooltip("Front cliff sensors ahead of the centre.")] public float cliffFrontForward = 0.05f;
+        [Tooltip("Front cliff sensors either side of the centre line.")] public float cliffFrontLateral = 0.032f;
+        [Tooltip("Back cliff sensor behind the centre.")] public float cliffBackForward = -0.05f;
+        [Tooltip("Front/back bumper (body end) distance from the centre, where an unseen obstacle was hit.")]
+        public float bumperForward = 0.065f;
+        [Tooltip("Radius of the robot's footprint marked as visited in the map.")] public float footprintRadius = 0.03f;
+
         [Header("Encoders")]
         [Tooltip("Encoder counts per wheel revolution.")] public int encoderCPR = 360;
         [Tooltip("Std-dev of wheel slip as a fraction of the distance rolled (adds odometry drift).")]

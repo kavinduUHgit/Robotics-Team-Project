@@ -16,6 +16,13 @@ MonoBehaviour:
   wheelRadius: 0.032
   trackWidth: 0.084
   effectiveTrackWidth: 0.086
+  irReceiverForward: 0.05
+  sonarForward: 0.057
+  cliffFrontForward: 0.05
+  cliffFrontLateral: 0.032
+  cliffBackForward: -0.05
+  bumperForward: 0.065
+  footprintRadius: 0.03
   encoderCPR: 360
   encoderSlipNoise: 0.01
   maxWheelRPM: 100

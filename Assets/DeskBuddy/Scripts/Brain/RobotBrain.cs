@@ -15,7 +15,7 @@ namespace DeskBuddy.Brain
     /// safety veto has the last word). It only ever sees telemetry, never Unity transforms.
     /// </summary>
     [DefaultExecutionOrder(-50)]
-    public class RobotBrain : ConfiguredBehaviour
+    public partial class RobotBrain : ConfiguredBehaviour
     {
         [Tooltip("The robot's firmware: the far end of the (simulated) Bluetooth link.")]
         public FirmwareLoop robot;
@@ -96,6 +96,8 @@ namespace DeskBuddy.Brain
             // such as focus mode, chain onto this one.)
             Router.Gate = c => c.IsMotion && robot.EStopLatched ? "E-STOP is on (Space to release)" : null;
 
+            SetupNavigationAndMemory(cfg);
+
             int physicsHz = Mathf.RoundToInt(1f / Time.fixedDeltaTime);
             _fixedStepsPerTick = Mathf.Max(1, Mathf.RoundToInt(physicsHz / cfg.behaviour.brainHz));
         }
@@ -105,12 +107,15 @@ namespace DeskBuddy.Brain
             if (robot != null) robot.TelemetryReceived += OnTelemetry;
             // From now on manual driving goes through the brain (and so through the arbiter).
             if (manualDrive != null) manualDrive.sendDirectlyToRobot = false;
+            EventBus.Published += OnRobotEvent;
         }
 
         void OnDisable()
         {
             if (robot != null) robot.TelemetryReceived -= OnTelemetry;
             if (manualDrive != null) manualDrive.sendDirectlyToRobot = true;
+            EventBus.Published -= OnRobotEvent;
+            SaveMemory("brain stopped");
         }
 
         /// <summary>Submit a command (keyboard, console, voice, schedule, demo, tests).</summary>
@@ -142,6 +147,7 @@ namespace DeskBuddy.Brain
             UpdateDock(bb);
             UpdateManual(bb);
             UpdateHazards(bb);
+            UpdateNavigationAndMemory(bb);
 
             var request = Arbiter.Tick(bb, bb.Dt);
             LastRequest = request;
@@ -211,40 +217,6 @@ namespace DeskBuddy.Brain
                 Code = code, Message = message, Time = bb.Time, Pose = bb.Pose,
                 CliffLeft = left, CliffRight = right, Pending = true, Requested = LastRequest
             };
-        }
-
-        void OnDispatched(Command c)
-        {
-            var bb = BlackBoard;
-            if (c.IsMotion)
-            {
-                bb.StopHoldUntil = float.NegativeInfinity;
-                return;
-            }
-            switch (c.Type)
-            {
-                case CommandType.Stop:
-                    bb.StopHoldUntil = SimClock.Now + Cfg.behaviour.stopHoldTime;
-                    break;
-                case CommandType.EStopToggle:
-                    bool latch = !robot.EStopLatched;
-                    robot.SetEStop(latch);
-                    if (latch) Router.CancelAll("E-STOP");
-                    c.Detail = latch ? "E-STOP latched" : "E-STOP released";
-                    break;
-                case CommandType.Wake:
-                    bb.Sleeping = false;
-                    EventBus.Publish(RobotEventType.Personality, "WAKE", "Awake!");
-                    break;
-                case CommandType.Battery:
-                    c.Detail = $"battery {bb.BatteryPercent:F0}% ({bb.Telemetry.BatteryVoltage:F2} V){(bb.Telemetry.Charging ? ", charging" : "")}";
-                    EventBus.Publish(RobotEventType.Battery, "BATTERY_REPORT", c.Detail);
-                    break;
-                case CommandType.Name:
-                    c.Detail = $"I'm {Cfg.personality.robotName}";
-                    EventBus.Publish(RobotEventType.Personality, "NAME", c.Detail);
-                    break;
-            }
         }
 
         void OnSwitched(IBehaviour from, IBehaviour to, string reason)

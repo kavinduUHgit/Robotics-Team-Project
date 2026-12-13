@@ -26,5 +26,18 @@ MonoBehaviour:
   behaviourColour: {r: 0.35, g: 0.9, b: 1, a: 1}
   batteryColour: {r: 0.5, g: 1, b: 0.55, a: 1}
   otherColour: {r: 0.75, g: 0.78, b: 0.82, a: 1}
+  minimapSize: {x: 440, y: 308}
+  minimapPixelsPerCell: 3
+  minimapRefresh: 0.2
+  mapUnknown: {r: 0.1, g: 0.11, b: 0.13, a: 0.85}
+  mapFree: {r: 0.3, g: 0.33, b: 0.36, a: 0.9}
+  mapVisited: {r: 0.45, g: 0.5, b: 0.55, a: 0.95}
+  mapOccupied: {r: 0.85, g: 0.85, b: 0.85, a: 1}
+  mapEdge: {r: 1, g: 0.3, b: 0.25, a: 1}
+  mapPath: {r: 0.3, g: 0.85, b: 1, a: 1}
+  mapPose: {r: 1, g: 0.6, b: 0.1, a: 1}
+  mapGhost: {r: 1, g: 1, b: 1, a: 0.45}
+  mapDock: {r: 0.4, g: 1, b: 0.5, a: 1}
+  mapObject: {r: 1, g: 0.9, b: 0.2, a: 1}
   toastSeconds: 3.5
   toastColour: {r: 0.12, g: 0.14, b: 0.2, a: 0.9}

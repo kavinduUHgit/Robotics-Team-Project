@@ -31,7 +31,10 @@ namespace DeskBuddy.Behaviours
         int _codeIndex;
 
         /// <summary>Create the dock behaviour.</summary>
-        public DockBehaviour() : base("Dock") { }
+        /// <param name="factory">Builds trips (planned on the map) and explore runs for SEEK and HOME-IN.</param>
+        public DockBehaviour(TaskFactory factory) : base("Dock") { _factory = factory; }
+
+        readonly TaskFactory _factory;
 
         /// <summary>Current state (for the HUD and tests).</summary>
         public DockState State => _state;
