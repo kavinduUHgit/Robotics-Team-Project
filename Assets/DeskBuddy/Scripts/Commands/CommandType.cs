@@ -56,6 +56,8 @@ namespace DeskBuddy.Commands
         /// <summary>Simulate a phone notification (N key).</summary>
         PhoneNotify,
         /// <summary>Toggle user present/away (U key).</summary>
-        PresenceToggle
+        PresenceToggle,
+        /// <summary>A companion routine run by the robot itself (Target names it: focus-rest, break, greet, attention, phone, nap).</summary>
+        Routine
     }
 }

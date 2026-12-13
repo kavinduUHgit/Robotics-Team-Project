@@ -110,8 +110,7 @@ namespace DeskBuddy.Brain
                     break;
                 case CommandType.Remember:
                     c.Detail = DescribeMemory();
-                    EventBus.Publish(RobotEventType.Personality, "REMEMBER", c.Detail);
-                    Toasts.Show(c.Detail, ToastKind.Info);
+                    EventBus.Publish(RobotEventType.Personality, "REMEMBER", c.Detail);   // the HUD shows the remember panel
                     break;
                 case CommandType.WhatDoYouSee:
                     c.Detail = DescribeView != null ? DescribeView() : "my camera isn't connected yet";

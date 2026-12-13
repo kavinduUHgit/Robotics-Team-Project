@@ -31,6 +31,7 @@ namespace DeskBuddy.Core
         [Tooltip("Robot camera: image aspect ratio (width / height).")] public float cameraAspect = 4f / 3f;
         [Tooltip("Robot camera: distance ahead of the robot centre (m).")] public float cameraForward = 0.053f;
         [Tooltip("Robot camera: lens height above the desk (m), from the CAD model. The camera looks level.")] public float cameraHeight = 0.062f;
+        [Tooltip("Camera pitch above level (deg): the robot sits nose-up on its skids. Calibrated once, like a real camera.")] public float cameraPitchUpDeg = 2f;
 
         [Header("Encoders")]
         [Tooltip("Encoder counts per wheel revolution.")] public int encoderCPR = 360;

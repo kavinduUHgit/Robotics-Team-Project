@@ -56,6 +56,9 @@ namespace DeskBuddy.Commands
             result.Value = best.value;
             result.Target = best.target;
             result.Confidence = best.score;
+            // Explore durations are in seconds; "explore for 2 minutes" means 120.
+            if (result.Type == CommandType.Explore && result.Value > 0f && tokens.Any(t => t.StartsWith("min")))
+                result.Value *= 60f;
             // "go to your dock" through the GoTo pattern is just Dock.
             if (result.Type == CommandType.GoTo && result.Target == "dock") { result.Type = CommandType.Dock; result.Target = null; }
             return result;

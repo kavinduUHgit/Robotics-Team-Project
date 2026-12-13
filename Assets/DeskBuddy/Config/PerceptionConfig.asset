@@ -55,12 +55,16 @@ MonoBehaviour:
     height: 0.35
     width: 0.55
   flatObjectHeight: 0.05
+  minGroundAngle: 2
+  maxHalfDepth: 0.08
   recallMaxAge: 600
   findStopDistance: 0.08
   scanStep: 45
   scanPause: 0.8
   findExploreTime: 60
   findConfidence: 0.5
+  retargetDistance: 0.04
+  retargetInterval: 1
   wiggleAngle: 15
   wiggleCount: 3
   faceUserHeading: 180

@@ -55,6 +55,9 @@ namespace DeskBuddy.Core
         };
         [Tooltip("Objects shorter than this use the width for the range estimate (m).")] public float flatObjectHeight = 0.05f;
         [Tooltip("Ground-plane range needs the box bottom at least this far below the horizon (deg).")] public float minGroundAngle = 2f;
+        [Tooltip("Don't update object memory while turning faster than this (rad/s).")] public float memoryMaxTurnRate = 0.6f;
+        [Tooltip("Only remember sightings within this range (m).")] public float memoryMaxRange = 0.7f;
+        [Tooltip("Sonar range is used for an object only if it agrees with the ground-plane range within this fraction.")] public float sonarAgreement = 0.3f;
         [Tooltip("Largest half-depth added to reach an object's centre from its near edge (m).")] public float maxHalfDepth = 0.08f;
 
         [Header("Find")]

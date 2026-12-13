@@ -7,7 +7,8 @@ namespace DeskBuddy.Navigation
     /// Planning costs derived from the occupancy grid: obstacles inflated by the robot radius,
     /// learnt edges by the radius plus an edge margin (both impassable), and a per-cell cost
     /// that prefers cells driven before over ones only seen, and those over unknown ones.
-    /// Rebuilt only when the grid's version changes.
+    /// Remembered low objects (below the sonar beam) add one keep-out rectangle each.
+    /// Rebuilt only when the grid or the keep-outs change.
     /// </summary>
     public class CostMap
     {
@@ -18,6 +19,8 @@ namespace DeskBuddy.Navigation
         readonly NavConfig _cfg;
         readonly float[] _cost;
         int _builtVersion = -1;
+        readonly System.Collections.Generic.List<Vector4> _keepOuts = new System.Collections.Generic.List<Vector4>();
+        int _keepOutVersion, _builtKeepOutVersion = -1;
 
         /// <summary>The grid this cost map is built on.</summary>
         public OccupancyGrid Grid => _grid;
@@ -61,10 +64,25 @@ namespace DeskBuddy.Navigation
             return true;
         }
 
+        /// <summary>
+        /// Replace the keep-out rectangles: (x, z, half-width x, half-depth z) in metres, grown by
+        /// the robot radius. Used for objects the camera has placed but the sonar can't see.
+        /// </summary>
+        public void SetKeepOuts(System.Collections.Generic.IReadOnlyList<Vector4> boxes)
+        {
+            bool same = boxes.Count == _keepOuts.Count;
+            for (int i = 0; same && i < boxes.Count; i++) same = boxes[i] == _keepOuts[i];
+            if (same) return;
+            _keepOuts.Clear();
+            _keepOuts.AddRange(boxes);
+            _keepOutVersion++;
+        }
+
         void Refresh()
         {
-            if (_builtVersion == _grid.Version) return;
+            if (_builtVersion == _grid.Version && _builtKeepOutVersion == _keepOutVersion) return;
             _builtVersion = _grid.Version;
+            _builtKeepOutVersion = _keepOutVersion;
             int w = _grid.Width, h = _grid.Height;
             for (int iz = 0; iz < h; iz++)
             for (int ix = 0; ix < w; ix++)
@@ -82,6 +100,25 @@ namespace DeskBuddy.Navigation
                 var s = _grid.Get(ix, iz);
                 if (s == CellState.Occupied) { Inflate(ix, iz, obstacleR + _cfg.clearanceMargin, _cfg.clearanceCost); Inflate(ix, iz, obstacleR, Blocked); }
                 else if (s == CellState.Edge) { Inflate(ix, iz, edgeR + _cfg.clearanceMargin, _cfg.clearanceCost); Inflate(ix, iz, edgeR, Blocked); }
+            }
+            foreach (var k in _keepOuts)
+            {
+                InflateBox(k, obstacleR + _cfg.clearanceMargin, _cfg.clearanceCost);
+                InflateBox(k, obstacleR, Blocked);
+            }
+        }
+
+        // Raise cells within a rectangle grown by a margin to at least the given cost.
+        void InflateBox(Vector4 k, float grow, float cost)
+        {
+            var lo = _grid.ToCell(new Vector2(k.x - k.z - grow, k.y - k.w - grow));
+            var hi = _grid.ToCell(new Vector2(k.x + k.z + grow, k.y + k.w + grow));
+            for (int iz = lo.y; iz <= hi.y; iz++)
+            for (int ix = lo.x; ix <= hi.x; ix++)
+            {
+                if (!_grid.InBounds(ix, iz)) continue;
+                int i = ix + iz * _grid.Width;
+                if (_cost[i] < cost) _cost[i] = cost;
             }
         }
 

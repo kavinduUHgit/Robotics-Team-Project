@@ -10,7 +10,7 @@ Spec: `DESKBUDDY_SPEC.md` (pasted into the Claude Code session). Phases run in o
 | 3 | Navigation and memory | done |
 | 4 | Commands, console and voice | done |
 | 5 | Perception (find my phone) | done |
-| 6 | Companion features | todo |
+| 6 | Companion features (mood, focus, presence, phone) | done |
 | 7 | HUD polish and Demo Director | todo |
 | 8 | Testing | todo |
 | 9 | Documentation | todo |
@@ -392,3 +392,79 @@ Play.
 ### Notes
 - YOLOv8n is GPL-3.0 (Ultralytics); credited. It is 6 MB, so it is committed (Whisper is not).
 - T7 (Phase 8) will measure SimDetector vs YOLO: success rate, time and detections per frame.
+
+---
+
+## Phase 6: Companion features — DONE
+
+### What was built
+- **MoodModel** (`Personality/MoodModel.cs`, pure C#):
+  - **energy** = 60 % battery + 40 % rest; rest goes up while asleep or docked and down while driving;
+  - **curiosity** +1 %/s while idle, −2 %/s while exploring;
+  - **social** decays slowly and rises with each user command;
+  - mood → **Happy / Curious / Sleepy / Lonely / Focused / Charging**, with a 5 s history kept for the sparkline;
+  - mood **scales Normal-mode speed** (sleepy 0.75×, curious/happy 1.1×) and **gesture size** (sleepy/lonely 0.6×).
+- **AutonomousBehaviour** (priority 40, a utility AI) is re-evaluated every 5 s:
+  - **Nap**: low energy, or the user away > 5 min → dock and sleep;
+  - **SeekAttention**: lonely and the user present, at most once per 3 min → front spot, wiggle, happy chirp, "Hi! Got a minute?";
+  - **Explore**: curious and the battery healthy → 40 s explore;
+  - otherwise Idle.
+  - Never runs in focus mode, over a command, after a stop, or while driving manually.
+- **Gestures and routines** (`Behaviours/CompanionRoutines.cs`): wiggle (±15° ×3), nod (±1 cm ×2), look-at-user (turn to 180°), startle (2 cm back-off). Routines: focus-rest, nap, break reminder, greet, seek attention, phone alert. All run as robot-initiated `Routine` commands, so the arbiter, router and HUD show them like any other task.
+- **ExpressionController + StatusLED**: a 12 mm emissive dome on top of the robot (the proposed WS2812). Colours:
+  - error/E-STOP red;
+  - privacy purple double blink;
+  - listening purple pulse;
+  - command accepted white flash;
+  - warning/break/low battery amber pulse;
+  - charging green;
+  - sleeping blue breathing (dim and steady in focus);
+  - idle cyan.
+  - Chirps: ack, listening, alert on a hazard (startle), sad on low battery, happy on docking.
+  - Focus mode is quiet: only alerts play.
+- **PresenceModel**: U toggles; auto-away after 2 min with no input.
+  - Returning triggers a greeting: turn to face the user, wiggle, LED flash, happy chirp, "Welcome back!". On the dock it uses sound and light only, so it stays on the contacts.
+- **Focus** ("focus for N minutes" / F):
+  - dock and sleep with a dim blue LED and do-not-disturb (the router gate from Phase 4);
+  - at the end, drive to the front spot, nod, alert chirp, amber LED, "Break time! Stand up and stretch";
+  - the **break clock only starts once the reminder is delivered**, then ends with a happy chirp ("Break over. Back to it!");
+  - demo mode: 1 min = 1 s.
+- **PhoneNotifier** (N), on the phone prop: it vibrates in bursts and glows. It lies face-down, so a small light also spills around its edges.
+  - Not focusing: Find the phone (memory first) → stop 8 cm away → face the user → wiggle → alert chirp and "Your phone is ringing".
+  - Focusing: an amber LED pulse only, no movement and no sound.
+  - The robot only gets the event "a notification arrived", never its content.
+- **Remember panel**: stats, last-seen objects with age, and the energy/curiosity/social sparkline.
+- "explore for N seconds/minutes" added to the parser.
+
+### Perception fixes found while testing (Phase 5 code)
+- **Camera pitch calibration**: the robot sits 2° nose-up on its skids, so the camera looks slightly up. Ground-plane ranges were up to 11 cm short at 0.5 m. Added `RobotConfig.cameraPitchUpDeg = 2`, a one-off calibration like on a real camera. At a known pose, the phone is now within **3 mm** and the mug within **3.5 cm**.
+- The sim detector **clips each object's box at the surface it rests on**: the mouse mesh is sunk 3.4 cm into the desk, which no camera could see.
+- The memory ignores sightings that are:
+  - taken while turning > 0.6 rad/s (frame/pose mismatch);
+  - further than 0.7 m;
+  - from boxes cut off at the image side (wrong centre);
+  - estimated off the desk.
+  - Sonar range is used for a tall object only if it agrees with the ground-plane range within 30 %; before this, a nearer echo was being used for the plant.
+- **Low-object keep-outs**: the phone is 8 mm tall and the body clearance 6 mm. In one autonomous explore the robot **high-centred on the phone**: wheels spinning in the air, encoders counting, no motion.
+  - Fix: each remembered object lower than the sonar beam (phone, mouse, keyboard, notebook, laptop base) is now **one keep-out rectangle** on the cost map, at its current estimate.
+  - This replaces a first attempt that stamped sticky marks every frame; noisy estimates filled the whole map with them.
+  - Long flat objects are assumed parallel to the desk front.
+  - The A* planner already falls back to the nearest free cell when a goal ends up inside a keep-out.
+
+### Checks (Play mode, timeScale 4, demo mode where timing matters)
+| Check | Result |
+|---|---|
+| Fresh Play, curious | Undocked and explored on its own; edge and stall recoveries worked, 0 falls |
+| N, not focusing, from the dock | Undock → saw the phone → approach → faced the user → wiggle → "Your phone is ringing" in **15.5 s**; robot centre 10.7 cm from the phone edge |
+| "focus for 20 minutes" (20 s in demo) | Docked in 19.7 s and slept; LED dim blue (0.25); N → **amber pulse only, no movement**; "spin" → refused with the focus message |
+| Focus 1 min → break | FOCUS_START → sleep → BREAK_START → undock → front spot → nod → **"Break time!"** → 5 s break → "Break over" |
+| U away → U back (away 9 s) | USER_BACK → turned 150° to face the user, wiggle, **"Welcome back!"** |
+| Lonely (social 0.1), autonomy on | AUTONOMOUS "lonely: coming to say hello" → front → "Hi! Got a minute?" (once; 3 min cooldown) |
+| Curious | AUTONOMOUS "curious: having a look around" → 40 s explore |
+| Remember panel | Screenshot `TestResults/Screenshots/phase6_remember_panel.png` |
+| EditMode tests | 86/86 pass |
+
+### Known issues
+- **Low obstacles vs odometry**: the keyboard (2.5 cm) and mouse (3.7 cm) are below the sonar. Until the camera has placed them, the robot finds them by stalling. Repeated stalls make the wheels slip, and in one run the **pose estimate drifted ~60 cm**. The next docking fixes it (RELOCALISED). A real D2 would have the same problem without an IMU or bumper switches; listed in the README as a sim-to-real gap.
+- Long objects seen at an angle are placed towards their near end (the box centre isn't the object centre): keyboard up to ~20 cm off along its length.
+- The break reminder is delivered even if the robot couldn't reach the front spot (best effort: reminding matters more than position).

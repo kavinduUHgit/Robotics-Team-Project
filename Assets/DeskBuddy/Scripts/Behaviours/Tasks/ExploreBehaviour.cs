@@ -51,6 +51,7 @@ namespace DeskBuddy.Behaviours
         /// <inheritdoc/>
         public override MotorRequest Tick(BlackBoard bb, float dt)
         {
+            bb.Exploring = true;
             if (Status != BehaviourStatus.Running) return MotorRequest.Stop;
             var c = bb.Config.behaviour;
             if (_duration > 0f && Elapsed(bb) >= _duration) return Succeed($"explored for {_duration:F0} s");
@@ -147,5 +148,12 @@ namespace DeskBuddy.Behaviours
         }
 
         static string Fmt(float d) => float.IsInfinity(d) ? "clear" : $"{d * 100f:F0} cm";
+
+        /// <inheritdoc/>
+        public override void OnExit(BlackBoard bb)
+        {
+            bb.Exploring = false;
+            base.OnExit(bb);
+        }
     }
 }

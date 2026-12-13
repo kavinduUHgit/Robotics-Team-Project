@@ -31,6 +31,9 @@ namespace DeskBuddy.Behaviours
             _factory = factory;
         }
 
+        /// <summary>No "Found your ..." toast (used when another routine announces the result).</summary>
+        public bool Quiet { get; set; }
+
         /// <summary>Friendly name for messages ("cell phone" → "phone").</summary>
         public static string Friendly(string label) => label == "cell phone" ? "phone" : label == "cup" ? "mug" : label;
 
@@ -137,8 +140,11 @@ namespace DeskBuddy.Behaviours
                         Reason = "wiggle!";
                         return MotorRequest.Stop;
                     }
-                    Toasts.Show($"Found your {Friendly(_label)}!", ToastKind.Success);
-                    EventBus.Publish(RobotEventType.Personality, "FOUND", $"Found your {Friendly(_label)}!");
+                    if (!Quiet)
+                    {
+                        Toasts.Show($"Found your {Friendly(_label)}!", ToastKind.Success);
+                        EventBus.Publish(RobotEventType.Personality, "FOUND", $"Found your {Friendly(_label)}!");
+                    }
                     return Succeed($"found the {Friendly(_label)}");
             }
             return MotorRequest.Stop;

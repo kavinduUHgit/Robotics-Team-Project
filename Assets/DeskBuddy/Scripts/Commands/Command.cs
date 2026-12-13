@@ -71,7 +71,7 @@ namespace DeskBuddy.Commands
                     case CommandType.Dock: case CommandType.ComeHere: case CommandType.Spin:
                     case CommandType.Move: case CommandType.Turn: case CommandType.Explore:
                     case CommandType.Find: case CommandType.GoTo: case CommandType.Dance:
-                    case CommandType.Sleep:
+                    case CommandType.Sleep: case CommandType.Routine:
                         return true;
                     default:
                         return false;

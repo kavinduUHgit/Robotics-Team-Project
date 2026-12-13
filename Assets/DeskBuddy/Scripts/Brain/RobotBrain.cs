@@ -82,6 +82,7 @@ namespace DeskBuddy.Brain
             Arbiter.Add(new UserCommandBehaviour(Tasks, false));
             Arbiter.Add(new UserCommandBehaviour(Tasks, true));
             Arbiter.Add(new BatteryDockBehaviour(Tasks, false));
+            Arbiter.Add(new AutonomousBehaviour(Tasks));
             Arbiter.Add(new IdleBehaviour());
             Arbiter.Switched += OnSwitched;
 
@@ -94,6 +95,7 @@ namespace DeskBuddy.Brain
 
             SetupNavigationAndMemory(cfg);
             SetupCompanion(cfg);
+            SetupPersonality(cfg);
 
             int physicsHz = Mathf.RoundToInt(1f / Time.fixedDeltaTime);
             _fixedStepsPerTick = Mathf.Max(1, Mathf.RoundToInt(physicsHz / cfg.behaviour.brainHz));
@@ -146,8 +148,9 @@ namespace DeskBuddy.Brain
             UpdateHazards(bb);
             UpdateNavigationAndMemory(bb);
             UpdateCompanion(bb);
+            UpdatePersonality(bb);
 
-            var request = Arbiter.Tick(bb, bb.Dt);
+            var request = ApplyMood(bb, Arbiter.Tick(bb, bb.Dt));
             LastRequest = request;
             robot.SendMotorRequest(request);
             bb.RecentFlags = 0;

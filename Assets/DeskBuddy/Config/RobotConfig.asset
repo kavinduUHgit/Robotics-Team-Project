@@ -26,6 +26,7 @@ MonoBehaviour:
   cameraVerticalFov: 62
   cameraAspect: 1.3333334
   cameraForward: 0.053
+  cameraHeight: 0.062
   encoderCPR: 360
   encoderSlipNoise: 0.01
   maxWheelRPM: 100

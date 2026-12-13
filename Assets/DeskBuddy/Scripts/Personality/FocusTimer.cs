@@ -61,6 +61,18 @@ namespace DeskBuddy.Personality
             BreakStarted?.Invoke();
         }
 
+        /// <summary>
+        /// Hold the clock (it won't run out) until <see cref="RestartClock"/>: the break only
+        /// starts counting once the robot has actually delivered the reminder.
+        /// </summary>
+        public void Hold() => _endsAt = float.PositiveInfinity;
+
+        /// <summary>Restart the current phase's countdown from now, without raising events.</summary>
+        public void RestartClock(float minutes, float now)
+        {
+            if (State != FocusState.Off) _endsAt = now + _minutesToSeconds(minutes);
+        }
+
         /// <summary>End focus (or a break) early.</summary>
         public void End()
         {

@@ -19,11 +19,21 @@ MonoBehaviour:
   socialGainPerInteraction: 0.25
   energyRestGain: 0.004
   energyActivityCost: 0.002
+  energyBatteryWeight: 0.6
+  sleepyMargin: 0.1
+  chargingMoodBelow: 95
+  sleepySpeedScale: 0.75
+  livelySpeedScale: 1.1
+  subduedGestureScale: 0.6
+  moodSampleInterval: 5
+  moodHistoryLength: 120
   exploreCuriosity: 0.6
   seekAttentionSocial: 0.25
   napEnergy: 0.25
   seekAttentionCooldown: 180
   autonomousExploreDuration: 40
+  autonomousDecisionInterval: 5
+  exploreBatteryMargin: 10
   autoAwayAfter: 120
   napWhenAwayAfter: 300
   focusMinutes: 25
@@ -36,4 +46,16 @@ MonoBehaviour:
   ledError: {r: 1, g: 0.05, b: 0.05, a: 1}
   ledPrivacy: {r: 0.45, g: 0.1, b: 0.6, a: 1}
   ledIntensity: 4
+  ledFlashTime: 0.15
+  ledBreathePeriod: 4
+  ledPulsePeriod: 0.6
+  ledFocusDim: 0.25
+  phoneRingSeconds: 3
+  phoneShake: 0.002
+  phoneGlow: {r: 0.6, g: 0.8, b: 1, a: 1}
+  phoneGlowIntensity: 2
+  nodDistance: 0.01
+  nodCount: 2
+  startleDistance: 0.02
+  rememberPanelSeconds: 12
   chirpVolume: 0.35

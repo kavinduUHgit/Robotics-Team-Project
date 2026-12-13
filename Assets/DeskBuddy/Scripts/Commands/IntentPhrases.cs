@@ -45,7 +45,7 @@ namespace DeskBuddy.Commands
         /// <summary>Other unit words that are simply skipped.</summary>
         public static readonly HashSet<string> OtherUnits = new HashSet<string>
         {
-            "degrees", "degree", "deg", "degs", "minutes", "minute", "min", "mins"
+            "degrees", "degree", "deg", "degs", "minutes", "minute", "min", "mins", "seconds", "second", "secs", "sec"
         };
 
         /// <summary>Spoken object words → COCO class labels used by the detector.</summary>
@@ -91,6 +91,7 @@ namespace DeskBuddy.Commands
 
             P(CommandType.Explore, "explore"), P(CommandType.Explore, "look around"), P(CommandType.Explore, "patrol"),
             P(CommandType.Explore, "have a wander"), P(CommandType.Explore, "wander around"),
+            P(CommandType.Explore, "explore for # seconds"), P(CommandType.Explore, "explore for # minutes"),
 
             P(CommandType.Find, "find my @o"), P(CommandType.Find, "where is my @o"), P(CommandType.Find, "look for @o"),
             P(CommandType.Find, "search for @o"),
