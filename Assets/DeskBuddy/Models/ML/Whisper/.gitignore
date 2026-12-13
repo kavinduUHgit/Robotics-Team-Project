@@ -1,0 +1,3 @@
+# Large model files are downloaded by the menu DeskBuddy/Download ML Models (see README_DeskBuddy.md).
+*.onnx
+*.onnx.meta

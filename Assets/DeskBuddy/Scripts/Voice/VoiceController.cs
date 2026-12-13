@@ -1,0 +1,145 @@
+using DeskBuddy.Brain;
+using DeskBuddy.Commands;
+using DeskBuddy.Core;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace DeskBuddy.Voice
+{
+    /// <summary>What the voice pipeline is doing (HUD and status LED).</summary>
+    public enum VoiceState
+    {
+        /// <summary>Waiting for push-to-talk.</summary>
+        Idle,
+        /// <summary>Recording (V held).</summary>
+        Listening,
+        /// <summary>Transcribing.</summary>
+        Thinking,
+        /// <summary>Privacy mode: the microphone is off.</summary>
+        Privacy,
+        /// <summary>No microphone or no speech engine (use the console).</summary>
+        Unavailable
+    }
+
+    /// <summary>
+    /// Companion-app voice front end: hold V to talk → MicrophoneCapture → ISpeechToText
+    /// (Whisper, or the stub) → the shared TextCommandInterpreter (same path as the console).
+    /// M toggles privacy mode (microphone fully off). Tracks transcript, intent, confidence and
+    /// latency for the HUD voice panel.
+    /// </summary>
+    public class VoiceController : ConfiguredBehaviour
+    {
+        [Tooltip("Where commands go.")] public RobotBrain brain;
+        [Tooltip("Push-to-talk microphone.")] public MicrophoneCapture microphone;
+        [Tooltip("Whisper engine (left empty or failing to load → stub, console only).")] public WhisperSpeechToText whisper;
+        [Tooltip("Hotkeys, to register M and V in the help list.")] public KeyboardCommandSource keyboard;
+
+        ISpeechToText _stt;
+        float _releasedAt;
+
+        /// <summary>Shared text → command path (the console uses it too).</summary>
+        public TextCommandInterpreter Interpreter { get; private set; }
+
+        /// <summary>The speech engine in use.</summary>
+        public ISpeechToText SpeechToText => _stt;
+
+        /// <summary>Current state.</summary>
+        public VoiceState State
+        {
+            get
+            {
+                if (brain != null && brain.Ready && brain.BlackBoard.PrivacyMode) return VoiceState.Privacy;
+                if (microphone != null && microphone.Recording) return VoiceState.Listening;
+                if (_stt != null && _stt.Busy) return VoiceState.Thinking;
+                if (_stt == null || !_stt.Available || microphone == null || !microphone.HasMicrophone) return VoiceState.Unavailable;
+                return VoiceState.Idle;
+            }
+        }
+
+        /// <summary>Last transcript (or "" if none yet).</summary>
+        public string Transcript { get; private set; } = "";
+
+        /// <summary>Release-of-V to intent latency of the last utterance (ms).</summary>
+        public float LatencyMs { get; private set; }
+
+        /// <summary>Live microphone level 0..1.</summary>
+        public float Level => microphone != null ? microphone.Level : 0f;
+
+        void Start()
+        {
+            Interpreter = new TextCommandInterpreter(brain, Cfg.voice.confidenceThreshold);
+            _stt = whisper != null && whisper.Load() ? whisper : (ISpeechToText)new StubSpeechToText(
+                whisper == null ? "no Whisper component" : whisper.Status);
+            EventBus.Publish(RobotEventType.System, "VOICE", $"Speech-to-text: {(_stt.Available ? _stt.EngineName : _stt.Status)}");
+            if (microphone != null) microphone.Captured += OnCaptured;
+            if (keyboard != null)
+            {
+                keyboard.Bind(Key.M, "microphone mute (privacy mode)", TogglePrivacy);
+                keyboard.Bind(Key.V, "hold to talk", () => { });   // listed for the help panel; handled in Update
+            }
+        }
+
+        void OnDestroy()
+        {
+            if (microphone != null) microphone.Captured -= OnCaptured;
+        }
+
+        void TogglePrivacy()
+        {
+            if (brain == null || !brain.Ready) return;
+            brain.Submit(new Command(brain.BlackBoard.PrivacyMode ? CommandType.Unmute : CommandType.Privacy, CommandSource.Keyboard));
+        }
+
+        void Update()
+        {
+            if (microphone == null || brain == null || !brain.Ready) return;
+            if (brain.BlackBoard.PrivacyMode)
+            {
+                if (microphone.Recording) microphone.End(true);   // privacy wins immediately; nothing kept
+                return;
+            }
+            var kb = Keyboard.current;
+            if (kb == null || InputGate.Blocked) return;
+            if (kb.vKey.wasPressedThisFrame)
+            {
+                if (_stt == null || !_stt.Available)
+                    Toasts.Show("Voice unavailable: type commands in the console (` key)", ToastKind.Refused);
+                else if (!microphone.Begin())
+                    Toasts.Show("No microphone found: use the console (` key)", ToastKind.Refused);
+                else
+                    EventBus.Publish(RobotEventType.Command, "LISTENING", "Listening...");
+            }
+            if (kb.vKey.wasReleasedThisFrame && microphone.Recording)
+            {
+                _releasedAt = Time.realtimeSinceStartup;
+                microphone.End();
+            }
+        }
+
+        void OnCaptured(float[] samples, float rms)
+        {
+            if (_releasedAt <= 0f) _releasedAt = Time.realtimeSinceStartup;   // hit the time limit
+            if (rms < Cfg.voice.silenceRms)
+            {
+                Transcript = "(silence)";
+                Toasts.Show("I didn't hear anything. Hold V while you speak.", ToastKind.Refused);
+                return;
+            }
+            _stt.Transcribe(samples, OnTranscribed);
+        }
+
+        /// <summary>Handle a transcript (also used by tests to inject text as if spoken).</summary>
+        public void OnTranscribed(string text)
+        {
+            LatencyMs = (Time.realtimeSinceStartup - _releasedAt) * 1000f;
+            _releasedAt = 0f;
+            Transcript = string.IsNullOrWhiteSpace(text) ? "(nothing recognised)" : text;
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                Toasts.Show("Sorry, I didn't catch that.", ToastKind.Refused);
+                return;
+            }
+            Interpreter.Handle(text, CommandSource.Voice);
+        }
+    }
+}

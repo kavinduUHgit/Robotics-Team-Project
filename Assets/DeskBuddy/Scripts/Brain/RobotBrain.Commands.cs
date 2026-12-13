@@ -37,9 +37,8 @@ namespace DeskBuddy.Brain
                     c.Detail = $"I'm {RobotName}";
                     EventBus.Publish(RobotEventType.Personality, "NAME", c.Detail);
                     break;
-                case CommandType.Forget:
-                    ForgetEverything();
-                    c.Detail = "forgot everything: map, objects and stats";
+                default:
+                    OnCompanionCommand(c);
                     break;
             }
         }

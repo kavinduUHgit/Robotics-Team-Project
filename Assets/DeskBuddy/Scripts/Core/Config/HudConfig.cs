@@ -39,6 +39,15 @@ namespace DeskBuddy.Core
         public Color mapDock = new Color(0.4f, 1f, 0.5f, 1f);
         public Color mapObject = new Color(1f, 0.9f, 0.2f, 1f);
 
+        [Header("Console and voice")]
+        [Tooltip("Lines of console history shown.")] public int consoleLines = 5;
+        [Tooltip("Console width (px).")] public float consoleWidth = 900f;
+        [Tooltip("Voice panel size (px).")] public Vector2 voicePanelSize = new Vector2(440f, 150f);
+        [Tooltip("Microphone level bar.")] public Color levelColour = new Color(0.6f, 0.3f, 1f, 1f);
+        [Tooltip("Accent for good news.")] public Color successColour = new Color(0.4f, 1f, 0.55f, 1f);
+        [Tooltip("Accent for attention.")] public Color alertColour = new Color(1f, 0.7f, 0.2f, 1f);
+        [Tooltip("Toasts shown at once.")] public int maxToasts = 3;
+
         [Header("Toasts")]
         [Tooltip("How long a toast stays (s, real time).")] public float toastSeconds = 3.5f;
         [Tooltip("Toast background.")] public Color toastColour = new Color(0.12f, 0.14f, 0.2f, 0.9f);

@@ -8,7 +8,7 @@ Spec: `DESKBUDDY_SPEC.md` (pasted into the Claude Code session). Phases run in o
 | 1 | Hardware model (firmware layer) | done |
 | 2 | Brain and core behaviours | done |
 | 3 | Navigation and memory | done |
-| 4 | Commands, console and voice | todo |
+| 4 | Commands, console and voice | done |
 | 5 | Perception ("find my phone") | todo |
 | 6 | Companion features | todo |
 | 7 | HUD polish and Demo Director | todo |
@@ -297,3 +297,56 @@ Play.
 - The flat phone (8 mm) is still the hardest obstacle. The sonar can't see it, and the robot only learns it is there by stalling against it.
 - When a skid rides onto it, the wheels spin with no load. Odometry then turns while the robot doesn't; the real robot has no IMU to notice.
 - Bump marking makes the robot avoid the phone afterwards, but the heading error from the first contact stays until it re-localises on the dock. A gyro (e.g. MPU-6050) is the recommended hardware fix.
+
+---
+
+## Phase 4: Commands, console and voice — DONE
+
+### What was built
+- **IntentParser** (`Commands/`, pure C#, no Unity dependencies):
+  - `TextNormaliser`: lowercase, strip punctuation, "20cm" → "20 cm", number words → digits (including "three sixty", "one eighty", "a hundred and eighty").
+  - Phrase table `IntentPhrases` covers all the intents in the spec, plus synonyms, object and place vocabularies (COCO labels) and units.
+  - Token-based fuzzy match: Levenshtein per token, plus a sound-alike fold, so "fone" matches "phone".
+  - Output is intent, slots and confidence. Below 0.6 it says "didn't catch that" and gives the top 2 suggestions. An "override" prefix is flagged.
+- **TextCommandInterpreter**: the single text → command path, shared by the console and voice.
+- **Focus gate** (`RobotBrain.Companion.cs`):
+  - During focus, only stop, E-STOP, end focus, battery, what do you see, privacy/unmute and "override ..." are accepted.
+  - Everything else is rejected politely with a soft confused chirp and a red toast.
+  - `FocusTimer` (Pomodoro state; minutes follow SimClock demo mode). Phase 6 adds the dock-and-sleep and break behaviours.
+- **Forget everything** now asks for confirmation: say or type "confirm" within 15 s. The menu item still forgets at once.
+- **Console** (backtick): a uGUI InputField; history shows intent, status and detail. Hotkeys and WASD are off while typing (InputGate).
+- **Voice** (`Voice/`):
+  - `MicrophoneCapture`: push-to-talk on V, 16 kHz mono (resampled if the device can't do 16 kHz), 6 s maximum, RMS level meter. Audio is kept only in memory.
+  - `WhisperSpeechToText : ISpeechToText`: Whisper-tiny on Unity Inference Engine 2.6.1 (GPUCompute/Metal), following Unity's RunWhisper sample (log-mel → encoder → decoder + decoder-with-past → argmax).
+    - Each token step awaits its readback, so decoding is spread over frames.
+    - Byte-level BPE vocab is decoded by `WhisperTokenizer` (no JSON library needed).
+  - `StubSpeechToText` is the fallback if Whisper fails to load.
+  - `VoiceController`: V to talk, M for privacy (the mic is fully off and recording is cut immediately).
+- **HUD**:
+  - toasts at the top centre;
+  - console above the event log;
+  - voice panel bottom-right: mic state, level bar, transcript, intent, confidence, latency;
+  - help overlay on **H**, listing the hotkeys live from `KeyboardCommandSource` plus example phrases.
+  - An EventSystem with InputSystemUIInputModule was added for the console.
+- **ChirpSynth** on the robot: procedural sine/square sweeps (happy, confused, sad, alert, listening, sleepy, ack) on a 3D AudioSource. Toasts play the matching chirp.
+- **Models**: Whisper-tiny downloaded from huggingface.co/unity/inference-engine-whisper-tiny (Apache-2.0, credited in CREDITS.md).
+  - The `.onnx` files total about 425 MB, so they are **git-ignored** (`Models/ML/Whisper/.gitignore`).
+  - The menu **DeskBuddy/Download ML Models** fetches them on a fresh clone; then re-run Install Robot Software.
+
+### Checks
+| Check | Result |
+|---|---|
+| EditMode: IntentParser (80 labelled phrases + normaliser cases) | **86/86 pass** |
+| Whisper on real speech audio: macOS `say` → 16 kHz WAV → Whisper | "do a three sixty" → **"Do a 360"** |
+| Voice end to end: the "go home" WAV → Whisper → parser → router | "Go home." → Dock (conf 1.00) → **docked in 36.8 s**, 0 retries |
+| Console "do a 360" | Spin 360 → turned 358.7° (−1.3°) |
+| Console "go to the centre" | Planned 0.89 m path, followed it (see the known issue below) |
+| Focus gate | "do a 360" **rejected** ("focus mode is on..."); "how's your battery" allowed; "override do a 360" accepted; "end focus" restores normal behaviour |
+| "dunce wiggle" | not understood (0.53) → "Try: dance" |
+| Screenshot | `TestResults/Screenshots/phase4_console_voice-1.png` |
+
+### Notes
+- **Latency**: with the editor in the background (about 1 fps while I drive it remotely), Whisper took about 20 s. That is editor throttling, not the model. Decoding needs one frame per token, so it should be well under a second with the Game view focused. **Please try V with a real microphone**: macOS will ask for microphone permission the first time.
+- **"go to the mug"** parses correctly (GoTo "cup"). The robot only knows where the mug is after Phase 5 (perception); until then an unknown object fails. In Phase 5, GoTo to an unseen object falls back to Find.
+- **HUD text**: the HUD uses uGUI with legacy `Text`, not TMP, because TMP Essentials would have to be imported outside Assets/DeskBuddy.
+- **Known issue (low obstacles)**: the mouse (3.7 cm) on the pad is below the sonar beam, like the phone. On a route past the mouse pad the robot stalled against it several times before GoTo timed out. Each stall is marked on the map, but wheel slip during the stalls corrupts odometry. T2/T10 will measure this.

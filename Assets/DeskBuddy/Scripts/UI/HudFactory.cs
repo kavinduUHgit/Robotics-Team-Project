@@ -62,6 +62,26 @@ namespace DeskBuddy.UI
             return t;
         }
 
+        /// <summary>A horizontal fill bar (background + fill image); set fill.fillAmount 0..1.</summary>
+        public static Image Bar(RectTransform rt, Color background, Color fill)
+        {
+            Panel(rt, background);
+            var f = Panel(Fill(Rect("Fill", rt, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero), 2f), fill);
+            f.type = Image.Type.Filled;
+            f.fillMethod = Image.FillMethod.Horizontal;
+            f.sprite = WhiteSprite;
+            return f;
+        }
+
+        static Sprite s_white;
+
+        // Filled images need a sprite.
+        static Sprite WhiteSprite => s_white != null ? s_white
+            : (s_white = Sprite.Create(Texture2D.whiteTexture, new UnityEngine.Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f)));
+
+        /// <summary>Hex colour for rich text.</summary>
+        public static string Hex(Color c) => "#" + ColorUtility.ToHtmlStringRGB(c);
+
         /// <summary>Colour for an event type (log colour coding).</summary>
         public static Color EventColour(HudConfig hud, RobotEvent e)
         {

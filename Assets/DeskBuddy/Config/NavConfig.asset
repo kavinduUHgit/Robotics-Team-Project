@@ -21,11 +21,14 @@ MonoBehaviour:
   occupiedThreshold: 1
   maxFreeRange: 0.5
   bumpMarkRadius: 0.03
+  sonarMarkHalfAngle: 7.5
   assumeDeskBoundsKnown: 0
   deskMin: {x: -0.7, y: -0.35}
   deskMax: {x: 0.7, y: 0.35}
   robotRadius: 0.06
   edgeMargin: 0.05
+  clearanceMargin: 0.04
+  clearanceCost: 4
   unknownCost: 3
   seenFreeCost: 1.5
   maxExpansions: 40000

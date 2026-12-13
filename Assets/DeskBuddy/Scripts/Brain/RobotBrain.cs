@@ -91,12 +91,9 @@ namespace DeskBuddy.Brain
             Router.Failed += c => Log("FAILED", c, $"{c.Describe()}: {c.Detail}");
             Router.Cancelled += c => Log("CANCELLED", c, $"{c.Describe()}: {c.Detail}");
             Router.Dispatched += OnDispatched;
-            // While E-STOP is latched, motion commands are refused rather than queued: a command that
-            // silently starts the moment E-STOP is released would be a nasty surprise. (Later gates,
-            // such as focus mode, chain onto this one.)
-            Router.Gate = c => c.IsMotion && robot.EStopLatched ? "E-STOP is on (Space to release)" : null;
 
             SetupNavigationAndMemory(cfg);
+            SetupCompanion(cfg);
 
             int physicsHz = Mathf.RoundToInt(1f / Time.fixedDeltaTime);
             _fixedStepsPerTick = Mathf.Max(1, Mathf.RoundToInt(physicsHz / cfg.behaviour.brainHz));
@@ -148,6 +145,7 @@ namespace DeskBuddy.Brain
             UpdateManual(bb);
             UpdateHazards(bb);
             UpdateNavigationAndMemory(bb);
+            UpdateCompanion(bb);
 
             var request = Arbiter.Tick(bb, bb.Dt);
             LastRequest = request;

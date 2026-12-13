@@ -39,5 +39,12 @@ MonoBehaviour:
   mapGhost: {r: 1, g: 1, b: 1, a: 0.45}
   mapDock: {r: 0.4, g: 1, b: 0.5, a: 1}
   mapObject: {r: 1, g: 0.9, b: 0.2, a: 1}
+  consoleLines: 5
+  consoleWidth: 900
+  voicePanelSize: {x: 440, y: 150}
+  levelColour: {r: 0.6, g: 0.3, b: 1, a: 1}
+  successColour: {r: 0.4, g: 1, b: 0.55, a: 1}
+  alertColour: {r: 1, g: 0.7, b: 0.2, a: 1}
+  maxToasts: 3
   toastSeconds: 3.5
   toastColour: {r: 0.12, g: 0.14, b: 0.2, a: 0.9}

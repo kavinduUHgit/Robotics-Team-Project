@@ -12,6 +12,7 @@ namespace DeskBuddy.Core
         [Header("Manual drive (WASD)")]
         [Tooltip("Turn rate while A/D is held (rad/s).")] public float manualTurnRate = 1.6f;
         [Tooltip("After 'stop', stay still this long unless a new command arrives (s).")] public float stopHoldTime = 15f;
+        [Tooltip("How long a \"forget everything\" waits for \"confirm\" (s).")] public float confirmWindow = 15f;
         [Tooltip("A forward request blocked by the sonar veto this long counts as a hazard (s).")]
         public float blockedHazardTime = 1.0f;
         [Tooltip("Wait this long with the motors stopped before reading the result of a motion (s).")]

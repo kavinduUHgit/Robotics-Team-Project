@@ -15,6 +15,7 @@ MonoBehaviour:
   brainHz: 10
   manualTurnRate: 1.6
   stopHoldTime: 15
+  confirmWindow: 15
   blockedHazardTime: 1
   settleTime: 0.3
   idleFidgetMinInterval: 10

@@ -30,7 +30,9 @@ namespace DeskBuddy.EditorTools
             manual.config = cfg;
             manual.robot = firmware;
             InstallBrain(cfg, app, firmware, manual);
+            InstallVoice(cfg, app, robot);
             InstallHud(cfg, systems);
+            InstallCompanionHud(cfg, systems, app);
             PlaceRobotOnDock(robot, cfg);
         }
 
