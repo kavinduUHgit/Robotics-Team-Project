@@ -24,6 +24,9 @@ namespace DeskBuddy.Core
         [Tooltip("Battery/dock events.")] public Color batteryColour = new Color(0.5f, 1f, 0.55f, 1f);
         [Tooltip("Everything else.")] public Color otherColour = new Color(0.75f, 0.78f, 0.82f, 1f);
 
+        [Header("Robot camera panel")]
+        [Tooltip("On-screen size of the robot camera view (px, 4:3).")] public Vector2 robotCamSize = new Vector2(440f, 330f);
+
         [Header("Minimap")]
         [Tooltip("On-screen size of the minimap (px).")] public Vector2 minimapSize = new Vector2(440f, 308f);
         [Tooltip("Texture pixels per map cell.")] public int minimapPixelsPerCell = 3;

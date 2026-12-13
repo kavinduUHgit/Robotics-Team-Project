@@ -33,6 +33,7 @@ namespace DeskBuddy.EditorTools
             InstallVoice(cfg, app, robot);
             InstallHud(cfg, systems);
             InstallCompanionHud(cfg, systems, app);
+            InstallPerception(cfg, systems, app, robot);
             PlaceRobotOnDock(robot, cfg);
         }
 

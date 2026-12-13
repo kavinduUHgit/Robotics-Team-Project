@@ -22,6 +22,9 @@ namespace DeskBuddy.UI
 
         public int Current { get; private set; } = -1;
 
+        /// <summary>The full-screen robot-camera image (for the detection overlay), once built.</summary>
+        public RawImage FeedImage { get; private set; }
+
         GUIStyle _hint;
         GameObject _robotCamOverlay;
 
@@ -48,6 +51,7 @@ namespace DeskBuddy.UI
             img.transform.SetParent(_robotCamOverlay.transform, false);
             img.GetComponent<RawImage>().texture = robotCamTexture;
             img.GetComponent<RawImage>().raycastTarget = false;
+            FeedImage = img.GetComponent<RawImage>();
             var fit = img.GetComponent<AspectRatioFitter>();
             fit.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
             fit.aspectRatio = (float)robotCamTexture.width / robotCamTexture.height;

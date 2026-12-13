@@ -27,6 +27,10 @@ namespace DeskBuddy.Core
         [Tooltip("Front/back bumper (body end) distance from the centre, where an unseen obstacle was hit.")]
         public float bumperForward = 0.065f;
         [Tooltip("Radius of the robot's footprint marked as visited in the map.")] public float footprintRadius = 0.03f;
+        [Tooltip("Robot camera: vertical field of view (deg).")] public float cameraVerticalFov = 62f;
+        [Tooltip("Robot camera: image aspect ratio (width / height).")] public float cameraAspect = 4f / 3f;
+        [Tooltip("Robot camera: distance ahead of the robot centre (m).")] public float cameraForward = 0.053f;
+        [Tooltip("Robot camera: lens height above the desk (m), from the CAD model. The camera looks level.")] public float cameraHeight = 0.062f;
 
         [Header("Encoders")]
         [Tooltip("Encoder counts per wheel revolution.")] public int encoderCPR = 360;

@@ -25,6 +25,13 @@ namespace DeskBuddy.Behaviours
         /// </summary>
         public System.Func<BlackBoard, Command, IBehaviour> MakeExtra;
 
+        /// <summary>An explore run (0 = until stopped) that steers towards unmapped space.</summary>
+        public IBehaviour MakeExploreRun(float seconds) => new ExploreBehaviour(seconds) { PickWanderHeading = PickWanderHeading };
+
+        /// <summary>True for the object classes the robot can look for.</summary>
+        public static bool IsObjectLabel(string label) =>
+            !string.IsNullOrEmpty(label) && System.Linq.Enumerable.Contains(Commands.IntentPhrases.Objects.Values, label);
+
         /// <summary>Where Explore should head next (Phase 3: unvisited map cells), or null to wander.</summary>
         public System.Func<BlackBoard, float?> PickWanderHeading;
 
@@ -51,7 +58,7 @@ namespace DeskBuddy.Behaviours
                     task = new MoveExactBehaviour(c.HasValue ? c.Value : 0.1f);
                     break;
                 case CommandType.Explore:
-                    task = new ExploreBehaviour(c.HasValue ? c.Value : 0f) { PickWanderHeading = PickWanderHeading };
+                    task = MakeExploreRun(c.HasValue ? c.Value : 0f);
                     break;
                 case CommandType.Dock:
                     return DockAndCharge(true);
@@ -63,6 +70,10 @@ namespace DeskBuddy.Behaviours
                     break;
                 case CommandType.Sleep:
                     return new SleepBehaviour();
+                case CommandType.Find:
+                    if (string.IsNullOrEmpty(c.Target)) break;
+                    task = new FindBehaviour(c.Target, this);
+                    break;
                 case CommandType.GoTo:
                     switch (NamedPlaces.Resolve(c.Target, bb.Config.nav, bb.Memory, out var place, out var heading))
                     {
@@ -71,7 +82,8 @@ namespace DeskBuddy.Behaviours
                         // An object: the goal cell is the object itself, so the planner stops at the
                         // nearest free cell next to it.
                         case NamedPlaces.Kind.Object: task = MakeTrip(bb, place, null); break;
-                        default: task = MakeExtra?.Invoke(bb, c); break;
+                        // An object we have never seen (or can't place): look for it.
+                        default: task = IsObjectLabel(c.Target) ? new FindBehaviour(c.Target, this) : MakeExtra?.Invoke(bb, c); break;
                     }
                     break;
                 default:

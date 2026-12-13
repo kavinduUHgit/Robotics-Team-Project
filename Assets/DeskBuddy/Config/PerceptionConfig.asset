@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 723a33038b76c4c50b45649bb5f03754, type: 3}
+  m_Name: PerceptionConfig
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Core.PerceptionConfig
+  maxRange: 1
+  falseNegativeRate: 0.05
+  confidenceNoise: 0.05
+  baseConfidence: 0.95
+  confidencePerMetre: 0.35
+  edgePenalty: 0.2
+  occlusionRays: 5
+  maxOcclusion: 0.75
+  yoloInputSize: 640
+  yoloScoreThreshold: 0.25
+  yoloIouThreshold: 0.5
+  memoryMinConfidence: 0.4
+  sonarBearingWindow: 5
+  sonarMaxRange: 1
+  mergeDistance: 0.15
+  mergeWeight: 0.3
+  borderMargin: 0.02
+  sizes:
+  - label: cup
+    height: 0.095
+    width: 0.08
+  - label: cell phone
+    height: 0.008
+    width: 0.145
+  - label: keyboard
+    height: 0.025
+    width: 0.44
+  - label: mouse
+    height: 0.037
+    width: 0.07
+  - label: laptop
+    height: 0.02
+    width: 0.31
+  - label: book
+    height: 0.03
+    width: 0.24
+  - label: potted plant
+    height: 0.2
+    width: 0.12
+  - label: tv
+    height: 0.35
+    width: 0.55
+  flatObjectHeight: 0.05
+  recallMaxAge: 600
+  findStopDistance: 0.08
+  scanStep: 45
+  scanPause: 0.8
+  findExploreTime: 60
+  findConfidence: 0.5
+  wiggleAngle: 15
+  wiggleCount: 3
+  faceUserHeading: 180

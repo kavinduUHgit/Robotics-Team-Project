@@ -120,7 +120,12 @@ namespace DeskBuddy.Memory
             o.lastSeen = Now();
         }
 
-        /// <summary>Look up an object's last-seen place.</summary>
+        /// <summary>Seconds since the object was last seen (wall clock; memory spans sessions).</summary>
+        public double AgeSeconds(RememberedObject o) =>
+            DateTime.TryParse(o.lastSeen, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out var t)
+                ? (DateTime.UtcNow - t).TotalSeconds : double.PositiveInfinity;
+
+        /// <summary>Look up a remembered object by name.</summary>
         public bool TryRecall(string name, out RememberedObject obj)
         {
             name = name.ToLowerInvariant();

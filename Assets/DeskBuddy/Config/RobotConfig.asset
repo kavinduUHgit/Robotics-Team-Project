@@ -23,6 +23,9 @@ MonoBehaviour:
   cliffBackForward: -0.05
   bumperForward: 0.065
   footprintRadius: 0.03
+  cameraVerticalFov: 62
+  cameraAspect: 1.3333334
+  cameraForward: 0.053
   encoderCPR: 360
   encoderSlipNoise: 0.01
   maxWheelRPM: 100

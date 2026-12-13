@@ -9,7 +9,7 @@ Spec: `DESKBUDDY_SPEC.md` (pasted into the Claude Code session). Phases run in o
 | 2 | Brain and core behaviours | done |
 | 3 | Navigation and memory | done |
 | 4 | Commands, console and voice | done |
-| 5 | Perception ("find my phone") | todo |
+| 5 | Perception (find my phone) | done |
 | 6 | Companion features | todo |
 | 7 | HUD polish and Demo Director | todo |
 | 8 | Testing | todo |
@@ -350,3 +350,45 @@ Play.
 - **"go to the mug"** parses correctly (GoTo "cup"). The robot only knows where the mug is after Phase 5 (perception); until then an unknown object fails. In Phase 5, GoTo to an unseen object falls back to Find.
 - **HUD text**: the HUD uses uGUI with legacy `Text`, not TMP, because TMP Essentials would have to be imported outside Assets/DeskBuddy.
 - **Known issue (low obstacles)**: the mouse (3.7 cm) on the pad is below the sonar beam, like the phone. On a route past the mouse pad the robot stalled against it several times before GoTo timed out. Each stall is marked on the map, but wheel slip during the stalls corrupts odometry. T2/T10 will measure this.
+
+---
+
+## Phase 5: Perception ("find my phone") — DONE
+
+### What was built
+- **DetectableObject** (COCO label) on the props: CoffeeMug = cup, Phone = cell phone, Keyboard, Mouse, Laptop, BookStack and Notebook = book, Plant = potted plant, Monitor = tv.
+- **IObjectDetector**, with two implementations; **T** switches between them (HUD toast):
+  - `SimulatedDetector` (the default) is a sensor model and uses ground truth, which is allowed in a sensor simulator (commented). An object is detected if it is:
+    - in the RobotCam frustum and within 1.0 m;
+    - and less than 75 % occluded (5 sight-line raycasts).
+    - Confidence = 0.95 − 0.35/m − edge penalty, × (1 − occlusion), + noise; 5 % false negatives.
+    - Boxes are the renderer bounds projected into the camera.
+  - `YoloDetector`: YOLOv8n (Unity's HF sample, NMS in the graph, plus scores as a third output) on `RT_RobotCam` through Inference Engine GPUCompute, at 5 Hz. Readback is async and frames are skipped while busy. "tv monitor" is mapped to "tv".
+- **PerceptionSystem** (companion app) runs the detector at `SimConfig.detectorHz` and hands **only labels, confidences and image boxes** to the brain.
+- **ObjectMemory** (brain side) turns detections into desk positions using the pose estimate and camera calibration (vertical FOV 62°, 4:3, height 6.2 cm, 5.3 cm ahead of the centre). Range comes from, in order:
+  1. the **sonar**, if the object is within ±5° of the centre and tall enough to be in the sonar beam;
+  2. otherwise the **ground plane**: the box's bottom edge angle below the horizon and the camera height. Added because the spec's box-height heuristic was badly wrong for a flat phone seen end-on (out by 0.86 m);
+  3. otherwise the **box-size** heuristic (typical size per class).
+  - Sightings within 15 cm of the stored position are averaged (weight 0.3); otherwise the object "moved". Stored with a timestamp in RobotMemory.
+- **FindBehaviour**:
+  - If the object was seen within 10 min, go to where it was. Otherwise scan (8 × 45° steps with 0.8 s pauses), then explore for up to 60 s.
+  - If the box is cut off at the image edge, turn towards it first.
+  - The approach re-aims when a closer sighting moves the estimate by more than 4 cm.
+  - It stops 8 cm short, turns to face the user (heading 180°), wiggles ±15° ×3, and shows the toast "Found your phone!" with a happy chirp.
+- **GoTo an object the robot doesn't know falls back to Find**; GoTo a remembered object plans straight there.
+- **What do you see**: "I see: tv (0.85), cup (0.74), cell phone (0.66) (Simulated)".
+- **HUD**: robot camera view top-right with boxes, labels and confidences (green ≥ 0.5, amber below), minimap underneath; the same boxes on the full-screen camera 4 view.
+- Replan loop fix: `PathFollower.BlockedAhead` now ignores cells within robotRadius + edgeMargin of the robot. Standing inside a just-marked bump used to cause a replan every tick.
+
+### Checks
+| Check | Result |
+|---|---|
+| "find my phone", no memory, start (−0.20, −0.05) facing away | Scanned, saw it at the 7th step (ground-plane estimate (0.15, 0.04); truth centre (0.23, 0.00)), approached and found it in **26 s**. That run stopped 17 cm off because it aimed at the first estimate; re-aiming was added after it. |
+| "find my mug" (remembered), start (−0.25, −0.08) | Recalled (0.34, 0.22), saw it on the way, re-aimed 4 times. **Found in 16 s, finished 9.7 cm from the mug** (target 8 cm). |
+| Objects remembered | cup, cell phone, keyboard, mouse, tv, laptop, book, potted plant (in `deskbuddy_memory.json`) |
+| YOLO | Loads and runs on GPUCompute. Facing the keyboard: **"keyboard 0.67"** box drawn. Screenshot `TestResults/Screenshots/phase5_yolo_hud.png` |
+| Position accuracy (ground plane, after averaging) | keyboard about 4 cm, mug about 5 cm, phone about 3–8 cm. The mouse was out by 15–20 cm: it sits on the pad near the image bottom, where the estimate is weakest. |
+
+### Notes
+- YOLOv8n is GPL-3.0 (Ultralytics); credited. It is 6 MB, so it is committed (Whisper is not).
+- T7 (Phase 8) will measure SimDetector vs YOLO: success rate, time and detections per frame.

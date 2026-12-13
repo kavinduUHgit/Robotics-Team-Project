@@ -63,6 +63,7 @@ namespace DeskBuddy.EditorTools
             root.voice = LoadOrCreate<VoiceConfig>("VoiceConfig");
             root.sim = LoadOrCreate<SimConfig>("SimConfig");
             root.hud = LoadOrCreate<HudConfig>("HudConfig");
+            root.perception = LoadOrCreate<PerceptionConfig>("PerceptionConfig");
             EditorUtility.SetDirty(root);
             AssetDatabase.SaveAssets();
             return root;

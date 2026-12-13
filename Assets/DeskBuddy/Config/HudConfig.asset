@@ -26,6 +26,7 @@ MonoBehaviour:
   behaviourColour: {r: 0.35, g: 0.9, b: 1, a: 1}
   batteryColour: {r: 0.5, g: 1, b: 0.55, a: 1}
   otherColour: {r: 0.75, g: 0.78, b: 0.82, a: 1}
+  robotCamSize: {x: 440, y: 330}
   minimapSize: {x: 440, y: 308}
   minimapPixelsPerCell: 3
   minimapRefresh: 0.2

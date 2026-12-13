@@ -94,7 +94,7 @@ namespace DeskBuddy.Behaviours
                 StartChild(SpinBehaviour.ToHeading(_finalHeading.Value), bb);
                 return MotorRequest.Stop;
             }
-            if (_follower.BlockedAhead(bb.Costs, nav.replanLookahead, out var where))
+            if (_follower.BlockedAhead(bb.Costs, nav.replanLookahead, out var where, nav.robotRadius + nav.edgeMargin))
             {
                 RequestReplan($"path blocked at ({where.x:F2}, {where.y:F2})");
                 return MotorRequest.Stop;

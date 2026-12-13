@@ -84,12 +84,15 @@ namespace DeskBuddy.Navigation
         }
 
         /// <summary>The first path point (after the robot) whose cell is blocked, if any, within <paramref name="ahead"/> metres.</summary>
-        public bool BlockedAhead(CostMap map, float ahead, out Vector2 where)
+        public bool BlockedAhead(CostMap map, float ahead, out Vector2 where, float skip = 0f)
         {
-            for (float s = Progress; s <= Mathf.Min(Length, Progress + ahead); s += map.Grid.CellSize)
+            // Cells within `skip` of the robot are ignored: if it is standing inside an inflated
+            // zone (it just bumped into something), the planner's escape step crosses them on purpose.
+            float from = Progress + Mathf.Max(skip, map.Grid.CellSize);
+            for (float s = from; s <= Mathf.Min(Length, Progress + ahead); s += map.Grid.CellSize)
             {
                 var p = PointAt(s);
-                if (map.IsBlocked(p) && s > Progress + map.Grid.CellSize) { where = p; return true; }
+                if (map.IsBlocked(p)) { where = p; return true; }
             }
             where = default;
             return false;
