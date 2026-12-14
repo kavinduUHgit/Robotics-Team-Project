@@ -1,0 +1,41 @@
+trial,t_s,type,code,message
+1,0,Command,ACCEPTED,Move 0.2 (Test #41)
+1,0.0723,Behaviour,SWITCH,Idle → UserCommand: Move: moving 20.0 cm
+1,2.8723,Command,COMPLETED,Move 0.2 (Test #41): moved 19.8 of 20.0 cm (error -2 mm)
+1,2.9722,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+2,0,Command,ACCEPTED,Move 0.2 (Test #42)
+2,0.0696,Behaviour,SWITCH,Idle → UserCommand: Move: moving 20.0 cm
+2,2.9695,Command,COMPLETED,Move 0.2 (Test #42): moved 19.9 of 20.0 cm (error -1 mm)
+2,3.0696,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+3,0,Command,ACCEPTED,Move 0.2 (Test #43)
+3,0.0315,Behaviour,SWITCH,Idle → UserCommand: Move: moving 20.0 cm
+3,2.8315,Command,COMPLETED,Move 0.2 (Test #43): moved 20.0 of 20.0 cm (error +0 mm)
+3,2.9316,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+4,0,Command,ACCEPTED,Move 0.2 (Test #44)
+4,0.0525,Behaviour,SWITCH,Idle → UserCommand: Move: moving 20.0 cm
+4,2.8525,Command,COMPLETED,Move 0.2 (Test #44): moved 20.1 of 20.0 cm (error +1 mm)
+4,2.9526,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+5,0,Command,ACCEPTED,Move 0.2 (Test #45)
+5,0.04,Behaviour,SWITCH,Idle → UserCommand: Move: moving 20.0 cm
+5,2.8401,Command,COMPLETED,Move 0.2 (Test #45): moved 20.0 of 20.0 cm (error +0 mm)
+5,2.9399,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+6,0,Command,ACCEPTED,Move 0.2 (Test #46)
+6,0.0388,Behaviour,SWITCH,Idle → UserCommand: Move: moving 20.0 cm
+6,2.8389,Command,COMPLETED,Move 0.2 (Test #46): moved 20.1 of 20.0 cm (error +1 mm)
+6,2.939,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+7,0,Command,ACCEPTED,Move 0.2 (Test #47)
+7,0.0129,Behaviour,SWITCH,Idle → UserCommand: Move: moving 20.0 cm
+7,2.813,Command,COMPLETED,Move 0.2 (Test #47): moved 20.1 of 20.0 cm (error +1 mm)
+7,2.9128,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+8,0,Command,ACCEPTED,Move 0.2 (Test #48)
+8,0.0371,Behaviour,SWITCH,Idle → UserCommand: Move: moving 20.0 cm
+8,2.937,Command,COMPLETED,Move 0.2 (Test #48): moved 20.1 of 20.0 cm (error +1 mm)
+8,3.0371,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+9,0,Command,ACCEPTED,Move 0.2 (Test #49)
+9,0.0095,Behaviour,SWITCH,Idle → UserCommand: Move: moving 20.0 cm
+9,2.8096,Command,COMPLETED,Move 0.2 (Test #49): moved 20.1 of 20.0 cm (error +1 mm)
+9,2.9094,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+10,0,Command,ACCEPTED,Move 0.2 (Test #50)
+10,0.0088,Behaviour,SWITCH,Idle → UserCommand: Move: moving 20.0 cm
+10,2.8088,Command,COMPLETED,Move 0.2 (Test #50): moved 20.0 of 20.0 cm (error +0 mm)
+10,2.9089,Behaviour,SWITCH,UserCommand → Idle: nothing to do

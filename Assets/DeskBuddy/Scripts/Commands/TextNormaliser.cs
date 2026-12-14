@@ -32,6 +32,9 @@ namespace DeskBuddy.Commands
         public static List<string> Tokens(string text)
         {
             var raw = Split(text ?? "");
+            // Speech-to-text hears "end focus" as "and focus"; "and" is a filler, so without this
+            // the sentence would become "focus" and *start* a focus session.
+            if (raw.Count >= 2 && raw[0] == "and" && raw[1] == "focus") raw[0] = "end";
             return MergeNumbers(raw);
         }
 

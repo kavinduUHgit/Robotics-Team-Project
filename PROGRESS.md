@@ -12,7 +12,7 @@ Spec: `DESKBUDDY_SPEC.md` (pasted into the Claude Code session). Phases run in o
 | 5 | Perception (find my phone) | done |
 | 6 | Companion features (mood, focus, presence, phone) | done |
 | 7 | HUD polish and Demo Director | done |
-| 8 | Testing | todo |
+| 8 | Testing | done |
 | 9 | Documentation | todo |
 
 ---
@@ -523,3 +523,64 @@ Play.
 
 ### Known issues
 - The demo uses the robot's saved map. If the saved map is stale (marks left by earlier odometry drift), planned routes can fail. **DeskBuddy/Forget Everything** before a viva demo gives a clean start.
+
+---
+
+## Phase 8: Testing — DONE (with open findings)
+
+### What was built
+- **EditMode tests (131, all pass)**: `CoreModelTests` (BatteryModel curve/drain/cut-off/charging/taper, MedianFilter, Odometry straight/rotation/direction), `SafetyVetoTests` (15-row table + E-STOP, cliff reverse → forward lock → unlock, manual W at an edge), `PlannerArbiterTests` (A* open/detour/walled-off → no path/goal in obstacle, keep-outs, arbiter priority/pre-emption/hand-back, MoodModel, FocusTimer), and the IntentParser set (87).
+- **Scenario harness** (`Scripts/Testing`):
+  - `ScenarioRunner`: **F5** or **DeskBuddy/Run All Scenarios** (also **Run Quick Scenarios (20 % trials)**; the menu enters Play itself).
+    - Seed 12345, time scale ×4, a fresh map for every scenario.
+    - Backs up the robot's memory file and restores it afterwards, also if Play is stopped mid-run.
+    - Writes `summary.md` after each scenario, so a stopped run still reports.
+  - `ScenarioContext`: teleport + firmware/brain reset, seeded random, waits, event capture, set-up checks.
+  - `RandomDesk`: shuffles mug, phone, books + laptop, paper ball, eraser, pen cup and plant into valid places from the seed. The installer made these props **non-static**, or static batching would leave their meshes behind.
+  - `TruthProbe` + `ContactRelay`: ground-truth contacts (flat things like paper and the mouse pad don't count; tall vs low props are counted separately) and body-to-prop clearance.
+  - `TrialLogger` (`<scenario>_events.csv`), `CsvWriter`, `MetricSummary` (table + interpretation).
+  - Scenarios `T1`–`T10` in `Testing/Scenarios/`. The oracle is used only to set up and to score; every access is commented.
+- **PlayMode Test Runner**: `Tests/PlayMode/ScenarioSmokeTests.cs` runs T1 (no falls), T5 and T9 at 20 % trials.
+- **Brain/firmware changes for testability**:
+  - `RobotBrain.ResetAfterPickUp()` and `SafetyRecoverBehaviour.Abort()`: a teleport used to leave a half-finished recovery running into the next trial.
+  - Normaliser: a leading "and focus" now reads as "end focus" (from the voice check below).
+
+### Full run: `TestResults/2026-12-14_0910/` (5039 s simulated, 23 min wall-clock)
+| ID | Headline | Rule | Result |
+|---|---|---|---|
+| T1 | **0 falls in 30** runs at full manual speed; axle stays 42–86 mm (mean 49) from the edge; rolls about 1 mm after the cliff trigger | 0 falls; margin > 0 | **pass** |
+| T2 | 0 falls. Tall-prop collisions 1.1/run (0–4); low-prop bumps 1.5/run; only **10 % of the desk covered, 1.25 m driven in 60 s** | ≤ 1 collision/run | FAIL (just) |
+| T3 | Docked **7/20 (35 %)**, but precisely when it docks: lateral −0.1 ± 4.2 mm, yaw 1.2 ± 3.5°; 13 timeouts at 120 s | ≥ 90 % | FAIL |
+| T4 | Odometry vs truth −1.0 ± 2.1°; real turn 361 ± 2.5° | \|mean\| ≤ 5° | **pass** |
+| T5 | −4.5 ± 0.8 mm (stops a little short) | \|mean\| ≤ 10 mm | **pass** |
+| T6 | Final position error 68 mm (13–226), heading 2.8 ± 31° (outliers ±45° after stall runs, 0–17 stalls/run) | info | — |
+| T7 | Simulated detector 3/10 (found in 10–19 s when it does); **YOLO 0/10** (almost no "cell phone" detections) | ≥ 70 % | FAIL |
+| T8 | Square on: 50.6 / 99.9 / 200 / 401 / 799 mm for 50–800 mm, about 2 % dropouts. At 30°: 4.5–45 mm **short** (the near half of the board echoes first) | bias ≤ 1 cm + 2 % | **pass** (all 10) |
+| T9 | 77/77 phrases (100 %) | ≥ 95 % | **pass** |
+| T10 | Keyboard: the sonar stopped it first in 7/10 (its raised back edge is in the beam), so a real bump happened only during the turn away; stall flagged 0/3 | ≥ 90 % of contacts | FAIL (see below) |
+
+**18 checks passed, 5 failed.** The pass rules were set before running and were not tuned afterwards.
+
+### Voice check: `TestResults/voice_check/`
+- 20 spoken commands (macOS `say`, 16 kHz) through the project's Whisper-tiny and the voice parser: **18/20** correct, 0.6–1.1 s each on the CPU.
+- "end focus" was heard as "and focus." and parsed as *start* focus. Fixed in the normaliser, with a new test case.
+- "go to sleep" was heard as "Coaches League" and safely rejected (Unknown).
+
+### Findings (real robot behaviour, not test bugs)
+- **Flat, low props are the main cause of T2/T3/T6/T7 failures.**
+  - The phone (8 mm) and eraser are below the 6 mm-clearance chassis's limit. The robot high-centres or wedges on them, or on a mug handle while spinning on the spot (the sonar only looks forward).
+  - Wheel slip then corrupts odometry: T6 outliers of ±45°.
+  - Stall marks placed with a drifted pose stay on the map, so later plans in the same scenario get strange (a 3.4 m path to a dock 0.54 m away).
+- **Wedged-at-the-edge deadlock** (T3 trial 8): a cliff stop next to an object, then every recovery turn stalls at "13° of 45°", so forward stays locked. The robot sits there until the timeout.
+- **Slow exploration**: SafetyRecover takes about half of a cluttered explore (5–6 s per recovery). In some layouts the robot drove only 0.34 m in 60 s with no hazard events at all; a high-centred robot whose wheels spin freely raises no stall.
+- **YOLOv8n doesn't recognise the rendered face-down phone** as "cell phone" (COCO photos show phones screen-up). The simulated detector is the default for that reason.
+- **Fixes recommended next** (not done in this phase; each needs a full re-run):
+  1. a firmware "no progress" check (encoders advancing while a valid sonar echo stays constant → treat as stall; catches high-centring);
+  2. escalate in SafetyRecover after 3 failed attempts (longer reverse, opposite turn);
+  3. decay stall marks that the sonar later sees as free;
+  4. hardware: bumper switches + an MPU-6050 gyro.
+
+### Not run (needs Unity visible in Play mode)
+- macOS stops Unity's Play loop when the editor window is hidden or covered (stuck on frame 1). The full run above was done while it was in front. Not run afterwards:
+  - the **two-target T10** (keyboard as in the spec, plus the 1.8 cm notebook that is truly under the beam, to measure stall detection; contact now only counts while driving forward). The code is in place; press F5 or run `DeskBuddy/Run Quick Scenarios`.
+  - the **PlayMode Test Runner** suite.

@@ -1,0 +1,187 @@
+trial,t_s,type,code,message
+1,0,Command,ACCEPTED,Explore 60 (Test #51)
+1,0.0786,Behaviour,SWITCH,Idle → UserCommand: Explore: obstacle at 16 cm: looking for the open side
+1,7.8635,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+1,7.8787,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning -105°, going round"
+1,8.5237,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+1,9.7236,Veto,FORWARD_UNLOCKED,Turned 47° away from the edge
+1,13.7786,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+1,13.8787,Behaviour,SWITCH,SafetyRecover → UserCommand: Explore: obstacle at 9 cm: looking for the open side
+1,18.3435,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,18.3787,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -113°, going round"
+1,23.7786,Behaviour,RECOVERED,Recovered from STALLED
+1,23.8787,Behaviour,SWITCH,SafetyRecover → UserCommand: Explore: exploring
+1,30.3787,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_BACK: backing off, turning -95°, going round"
+1,32.2637,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,32.2786,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.93, -0.27)"
+1,34.5037,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,34.5786,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.93, -0.27)"
+1,36.7637,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,36.7786,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.93, -0.27)"
+1,39.0234,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,39.0786,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.93, -0.27)"
+1,40.2437,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,41.7634,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,44.4836,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,44.5786,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.89, -0.19)"
+1,45.5234,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,45.5786,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.90, -0.18)"
+1,46.8235,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,46.8787,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.91, -0.16)"
+1,48.0835,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,48.1785,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.91, -0.16)"
+1,48.1785,Behaviour,RECOVERED,Recovered from CLIFF_BACK
+1,48.2835,Veto,CLIFF_BACK,Edge behind: reversing blocked
+1,49.2835,Veto,CLIFF_BACK,Edge behind: reversing blocked
+1,53.6436,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,53.6785,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.98, -0.31)"
+1,55.1235,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,55.1785,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.98, -0.31)"
+1,57.5786,Behaviour,RECOVERED,Recovered from STALLED
+1,57.6836,Veto,CLIFF_BACK,Edge behind: reversing blocked
+1,58.6836,Veto,CLIFF_BACK,Edge behind: reversing blocked
+1,61.3235,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,64.4636,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,64.4785,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.92, -0.14)"
+1,65.9785,Behaviour,RECOVERED,Recovered from STALLED
+1,66.0835,Veto,CLIFF_BACK,Edge behind: reversing blocked
+1,67.0835,Veto,CLIFF_BACK,Edge behind: reversing blocked
+1,68.7236,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,72.9036,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,72.9785,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.85, -0.27)"
+1,74.9785,Behaviour,RECOVERED,Recovered from STALLED
+1,75.0835,Veto,CLIFF_BACK,Edge behind: reversing blocked
+2,0,Command,ACCEPTED,Explore 60 (Test #52)
+2,0.0803,Behaviour,SWITCH,Idle → UserCommand: Explore: exploring
+2,2.0454,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+2,2.0803,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning 122°, going round"
+2,2.6853,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+2,4.0054,Veto,FORWARD_UNLOCKED,Turned 45° away from the edge
+2,7.1804,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+2,7.2803,Behaviour,SWITCH,SafetyRecover → UserCommand: Explore: known edge or obstacle ahead on the map: turning away
+2,24.3853,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+2,24.4805,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning 124°, going round"
+2,25.0454,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+2,26.1853,Veto,FORWARD_UNLOCKED,Turned 47° away from the edge
+2,29.1055,Veto,SONAR_BLOCK,Obstacle at 5.4 cm: forward blocked
+2,29.9805,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+2,30.0803,Behaviour,SWITCH,SafetyRecover → UserCommand: Explore: obstacle at 6 cm: looking for the open side
+2,60.0803,Command,COMPLETED,Explore 60 (Test #52): explored for 60 s
+2,60.1804,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+3,0,Command,ACCEPTED,Explore 60 (Test #53)
+3,0.0535,Behaviour,SWITCH,Idle → UserCommand: Explore: exploring
+3,0.9185,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,0.9536,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.04, -0.17)"
+3,0.9536,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning 148°, going round"
+3,6.7537,Behaviour,RECOVERED,Recovered from STALLED
+3,6.8535,Behaviour,SWITCH,SafetyRecover → UserCommand: Explore: exploring
+3,21.9385,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+3,21.9536,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning 149°, going round"
+3,22.5986,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+3,23.7585,Veto,FORWARD_UNLOCKED,Turned 46° away from the edge
+3,27.1536,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+3,27.2534,Behaviour,SWITCH,SafetyRecover → UserCommand: Explore: exploring
+3,40.2786,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,40.3535,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.41, -0.09)"
+3,40.3535,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning 121°, going round"
+3,45.8535,Behaviour,RECOVERED,Recovered from STALLED
+3,45.9536,Behaviour,SWITCH,SafetyRecover → UserCommand: Explore: exploring
+3,50.9785,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+3,51.0535,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning 109°, going round"
+3,51.5186,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+3,52.7786,Veto,FORWARD_UNLOCKED,Turned 46° away from the edge
+3,53.5784,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,55.6785,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+3,57.1985,Veto,CLIFF_REVERSED,Backed off 25 mm from the edge
+3,57.2585,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+3,58.2585,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+3,58.8535,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+3,59.6985,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,59.7534,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.43, 0.26)"
+3,60.9385,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,60.9534,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.43, 0.26)"
+3,62.1785,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,62.2534,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.43, 0.26)"
+3,63.4185,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,63.4534,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.43, 0.26)"
+3,64.5984,Veto,FORWARD_UNLOCKED,Turned 46° away from the edge
+3,67.3535,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+3,73.1536,Behaviour,RECOVERED,Recovered from STALLED
+3,73.2534,Command,COMPLETED,Explore 60 (Test #53): explored for 60 s
+3,73.2534,Behaviour,SWITCH,SafetyRecover → UserCommand: Explore: explored for 60 s
+3,73.3535,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+4,0,Command,ACCEPTED,Explore 60 (Test #54)
+4,0.0234,Behaviour,SWITCH,Idle → UserCommand: Explore: obstacle at 11 cm: looking for the open side
+4,15.2483,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,15.3232,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -132°, going round"
+4,18.9282,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,23.1233,Behaviour,RECOVERED,Recovered from STALLED
+4,26.1682,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,29.7234,Behaviour,RECOVERED,Recovered from STALLED
+4,34.7283,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,34.8232,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.03, 0.30)"
+4,36.0684,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,36.1233,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.03, 0.31)"
+4,37.3682,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,37.4233,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.03, 0.31)"
+4,38.7083,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,38.7234,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.03, 0.31)"
+4,38.7234,Behaviour,RECOVERED,Recovered from STALLED
+4,43.5283,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,43.6233,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.01, 0.13)"
+4,44.5684,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,44.6233,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.02, 0.12)"
+4,46.4233,Behaviour,RECOVERED,Recovered from STALLED
+4,52.6233,Behaviour,RECOVERED,Recovered from STALLED
+4,52.7231,Behaviour,SWITCH,SafetyRecover → UserCommand: Explore: obstacle at 13 cm: looking for the open side
+4,60.1233,Command,COMPLETED,Explore 60 (Test #54): explored for 60 s
+4,60.2231,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+5,0,Command,ACCEPTED,Explore 60 (Test #55)
+5,0.021,Behaviour,SWITCH,Idle → UserCommand: Explore: exploring
+5,7.886,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+5,7.9209,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning 95°, going round"
+5,8.5459,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+5,9.8259,Veto,FORWARD_UNLOCKED,Turned 45° away from the edge
+5,12.6211,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+5,12.721,Behaviour,SWITCH,SafetyRecover → UserCommand: Explore: known edge or obstacle ahead on the map: turning away
+5,20.5659,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+5,20.6209,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning -96°, going round"
+5,21.2261,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+5,22.446,Veto,FORWARD_UNLOCKED,Turned 46° away from the edge
+5,25.2061,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+5,25.866,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+5,25.9209,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+5,27.946,Veto,FORWARD_UNLOCKED,Turned 45° away from the edge
+5,30.5059,Veto,SONAR_BLOCK,Obstacle at 5.7 cm: forward blocked
+5,31.5059,Veto,SONAR_BLOCK,Obstacle at 5.4 cm: forward blocked
+5,32.021,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+5,35.9661,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+5,36.626,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+5,36.7258,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (1° of 45°)
+5,37.7258,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+5,38.321,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+5,40.346,Veto,FORWARD_UNLOCKED,Turned 47° away from the edge
+5,43.521,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+5,43.6209,Behaviour,SWITCH,SafetyRecover → UserCommand: Explore: known edge or obstacle ahead on the map: turning away
+5,43.9658,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+5,44.021,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning -132°, going round"
+5,44.666,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+5,45.8259,Veto,FORWARD_UNLOCKED,Turned 46° away from the edge
+5,48.8259,Veto,SONAR_BLOCK,Obstacle at 5.4 cm: forward blocked
+5,49.8259,Veto,SONAR_BLOCK,Obstacle at 5.1 cm: forward blocked
+5,50.4209,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+5,50.8259,Veto,SONAR_BLOCK,Obstacle at 5.4 cm: forward blocked
+5,51.8259,Veto,SONAR_BLOCK,Obstacle at 5.4 cm: forward blocked
+5,55.6209,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+5,59.126,Veto,SONAR_BLOCK,Obstacle at 5.7 cm: forward blocked
+5,60.126,Veto,SONAR_BLOCK,Obstacle at 5.4 cm: forward blocked
+5,63.3059,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,63.3208,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.44, -0.20)"
+5,63.4209,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+5,64.5459,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,64.6209,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.43, -0.19)"
+5,66.9458,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,67.021,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.41, -0.19)"
+5,69.4258,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,69.521,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.41, -0.19)"
+5,73.9209,Behaviour,RECOVERED,Recovered from STALLED

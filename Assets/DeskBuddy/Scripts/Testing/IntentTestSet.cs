@@ -50,6 +50,7 @@ namespace DeskBuddy.Testing
             C("focus for 25 minutes", CommandType.Focus, 25f), C("focus for ten minutes", CommandType.Focus, 10f),
             C("start focus", CommandType.Focus, 25f), C("pomodoro", CommandType.Focus, 25f), C("do not disturb", CommandType.Focus, 25f),
             C("end focus", CommandType.EndFocus), C("stop focus", CommandType.EndFocus), C("I'm done", CommandType.EndFocus),
+            C("and focus.", CommandType.EndFocus),   // Whisper's usual mishearing of "end focus"
             C("take a break", CommandType.Break), C("break time", CommandType.Break),
             C("dance", CommandType.Dance), C("celebrate", CommandType.Dance), C("do a happy dance", CommandType.Dance),
             C("go to sleep", CommandType.Sleep), C("nap", CommandType.Sleep), C("wake up", CommandType.Wake),

@@ -1,0 +1,78 @@
+phrase,expected_type,expected_value,expected_target,got_type,got_value,got_target,confidence,correct
+stop,Stop,,,Stop,,,1,1
+Freeze!,Stop,,,Stop,,,1,1
+halt,Stop,,,Stop,,,1,1
+wait,Stop,,,Stop,,,1,1
+go to your dock,Dock,,,Dock,,,1,1
+go home,Dock,,,Dock,,,1,1
+charge yourself,Dock,,,Dock,,,1,1
+go charge please,Dock,,,Dock,,,1,1
+go hom,Dock,,,Dock,,,1,1
+come here,ComeHere,,,ComeHere,,,1,1
+come to me,ComeHere,,,ComeHere,,,1,1
+over here Percy,ComeHere,,,ComeHere,,,1,1
+do a 360,Spin,360,,Spin,360,,1,1
+do a three sixty,Spin,360,,Spin,360,,1,1
+spin around,Spin,360,,Spin,360,,1,1
+turn around,Spin,180,,Spin,180,,1,1
+spin 90,Spin,90,,Spin,90,,1,1
+spin ninety,Spin,90,,Spin,90,,1,1
+spin one eighty,Spin,180,,Spin,180,,1,1
+forward 20 cm,Move,0.2,,Move,0.2,,1,1
+go back 5 centimetres,Move,-0.05,,Move,-0.05,,1,1
+move forward twenty five centimeters,Move,0.25,,Move,0.25,,1,1
+forward 20cm,Move,0.2,,Move,0.2,,1,1
+turn left 45 degrees,Turn,-45,,Turn,-45,,1,1
+turn right ninety degrees,Turn,90,,Turn,90,,1,1
+turn left,Turn,-90,,Turn,-90,,1,1
+explore,Explore,,,Explore,,,1,1
+look around,Explore,,,Explore,,,1,1
+patrol,Explore,,,Explore,,,1,1
+have a wander,Explore,,,Explore,,,1,1
+explor,Explore,,,Explore,,,0.8571,1
+find my phone,Find,,cell phone,Find,,cell phone,1,1
+find my mug,Find,,cup,Find,,cup,1,1
+find my cup,Find,,cup,Find,,cup,1,1
+find my keyboard,Find,,keyboard,Find,,keyboard,1,1
+find my plant,Find,,potted plant,Find,,potted plant,1,1
+find my book,Find,,book,Find,,book,1,1
+find my laptop,Find,,laptop,Find,,laptop,1,1
+find my mouse,Find,,mouse,Find,,mouse,1,1
+where is my fone,Find,,cell phone,Find,,cell phone,1,1
+go to the mug,GoTo,,cup,GoTo,,cup,1,1
+go to the centre,GoTo,,centre,GoTo,,centre,1,1
+go to the center,GoTo,,centre,GoTo,,centre,1,1
+go to the plant,GoTo,,potted plant,GoTo,,potted plant,1,1
+focus for 25 minutes,Focus,25,,Focus,25,,1,1
+focus for ten minutes,Focus,10,,Focus,10,,1,1
+start focus,Focus,25,,Focus,25,,1,1
+pomodoro,Focus,25,,Focus,25,,1,1
+do not disturb,Focus,25,,Focus,25,,1,1
+end focus,EndFocus,,,EndFocus,,,1,1
+stop focus,EndFocus,,,EndFocus,,,1,1
+I'm done,EndFocus,,,EndFocus,,,1,1
+take a break,Break,,,Break,,,1,1
+break time,Break,,,Break,,,1,1
+dance,Dance,,,Dance,,,1,1
+celebrate,Dance,,,Dance,,,1,1
+do a happy dance,Dance,,,Dance,,,1,1
+go to sleep,Sleep,,,Sleep,,,1,1
+nap,Sleep,,,Sleep,,,1,1
+wake up,Wake,,,Wake,,,1,1
+how's your battery?,Battery,,,Battery,,,1,1
+battery level,Battery,,,Battery,,,1,1
+what do you see,WhatDoYouSee,,,WhatDoYouSee,,,1,1
+what's in front of you,WhatDoYouSee,,,WhatDoYouSee,,,1,1
+what do you remember,Remember,,,Remember,,,1,1
+stats,Remember,,,Remember,,,1,1
+privacy mode,Privacy,,,Privacy,,,1,1
+mute,Privacy,,,Privacy,,,1,1
+stop listening,Privacy,,,Privacy,,,1,1
+unmute,Unmute,,,Unmute,,,1,1
+forget everything,Forget,,,Forget,,,1,1
+confirm,Confirm,,,Confirm,,,1,1
+what's your name,Name,,,Name,,,1,1
+override dance,Dance,,,Dance,,,1,1
+please could you spin around,Spin,360,,Spin,360,,1,1
+banana telephone sandwich,Unknown,,,Unknown,,,0.5,1
+,Unknown,,,Unknown,,,0,1

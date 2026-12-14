@@ -2,9 +2,11 @@ using DeskBuddy.Brain;
 using DeskBuddy.Commands;
 using DeskBuddy.Core;
 using DeskBuddy.Personality;
+using DeskBuddy.Perception;
 using DeskBuddy.Testing;
 using DeskBuddy.UI;
 using DeskBuddy.Voice;
+using UnityEditor;
 using UnityEngine;
 
 namespace DeskBuddy.EditorTools
@@ -54,6 +56,24 @@ namespace DeskBuddy.EditorTools
             director.voice = app.GetComponent<VoiceController>();
             director.manualDrive = Object.FindFirstObjectByType<ManualDriveSource>();
             director.captions = captions;
+
+            // Test scenarios (F5 / DeskBuddy/Run All Scenarios).
+            var runner = Ensure<ScenarioRunner>(app);
+            runner.config = cfg;
+            runner.brain = brain;
+            runner.manualDrive = director.manualDrive;
+            runner.perception = Object.FindFirstObjectByType<PerceptionSystem>();
+            runner.captions = captions;
+            runner.demo = director;
+
+            // The props the test runner shuffles must not be static (static batching would leave
+            // their meshes behind when they move).
+            var props = GameObject.Find("Environment/Props");
+            if (props != null)
+                foreach (Transform t in props.transform)
+                    if (System.Array.IndexOf(RandomDesk.Movable, t.name) >= 0 || t.name == "Laptop")
+                        foreach (var child in t.GetComponentsInChildren<Transform>(true))
+                            GameObjectUtility.SetStaticEditorFlags(child.gameObject, 0);
 
             // Overlays last so they draw on top.
             foreach (var name in new[] { "Captions", "Toasts", "Remember", "Console", "Help" })

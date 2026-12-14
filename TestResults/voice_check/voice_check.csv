@@ -1,0 +1,21 @@
+said,whisper_heard,expected_intent,parsed_intent,confidence,correct,seconds
+go home,Go home.,Dock,Dock,1.00,1,0.8
+do a 360,Do a 360,Spin 360,Spin 360,1.00,1,0.8
+find my phone,Find my phone.,Find cell phone,Find cell phone,1.00,1,0.9
+go to the mug,Go to the mug,GoTo cup,GoTo cup,1.00,1,0.8
+come here,Come here.,ComeHere,ComeHere,1.00,1,0.8
+turn left 45 degrees,Turn left 45 degrees.,Turn -45,Turn -45,1.00,1,1.0
+move forward 20 centimetres,Move forward 20 centimeters.,Move 0.2,Move 0.2,1.00,1,1.1
+explore for 30 seconds,Explore for 30 seconds,Explore 30,Explore 30,1.00,1,0.8
+how's your battery,How's your battery?,Battery,Battery,1.00,1,0.9
+what do you see,What do you see?,WhatDoYouSee,WhatDoYouSee,1.00,1,0.9
+focus for 25 minutes,Focus for 25 minutes,Focus 25,Focus 25,1.00,1,0.6
+end focus,and focus.,EndFocus,Focus 25,1.00,0,0.6
+take a break,Take a break.,Break,Break,1.00,1,0.7
+dance,dance.,Dance,Dance,1.00,1,0.6
+go to sleep,Coaches League,Sleep,Unknown,0.00,0,0.6
+wake up,Wake up.,Wake,Wake,1.00,1,0.7
+stop,Stop.,Stop,Stop,1.00,1,0.6
+privacy mode,privacy mode.,Privacy,Privacy,1.00,1,0.7
+what do you remember,What do you remember?,Remember,Remember,1.00,1,1.1
+go to the centre,Go to the center.,GoTo centre,GoTo centre,1.00,1,0.9

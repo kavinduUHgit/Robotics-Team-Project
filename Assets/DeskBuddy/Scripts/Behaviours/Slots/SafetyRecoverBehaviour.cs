@@ -42,6 +42,13 @@ namespace DeskBuddy.Behaviours
             return true;
         }
 
+        /// <summary>Drop any recovery in progress (the robot was picked up and put somewhere else).</summary>
+        public void Abort()
+        {
+            _active = false;
+            _streak = 0;
+        }
+
         /// <inheritdoc/>
         public override void OnEnter(BlackBoard bb)
         {

@@ -38,6 +38,8 @@ namespace DeskBuddy.Brain
         /// <summary>Command router: submit commands here.</summary>
         public CommandRouter Router { get; private set; }
 
+        SafetyRecoverBehaviour _recover;
+
         /// <summary>Builds behaviours for commands (later phases plug navigation and perception in).</summary>
         public TaskFactory Tasks { get; private set; }
 
@@ -77,7 +79,7 @@ namespace DeskBuddy.Brain
 
             Arbiter = new BehaviourArbiter();
             Arbiter.Add(new EStopBehaviour());
-            Arbiter.Add(new SafetyRecoverBehaviour());
+            Arbiter.Add(_recover = new SafetyRecoverBehaviour());
             Arbiter.Add(new BatteryDockBehaviour(Tasks, true));
             Arbiter.Add(new UserCommandBehaviour(Tasks, false));
             Arbiter.Add(new UserCommandBehaviour(Tasks, true));
@@ -122,6 +124,16 @@ namespace DeskBuddy.Brain
 
         /// <summary>Overwrite the pose estimate (tests placing the robot; never used by behaviours).</summary>
         public void SetPoseEstimate(Pose2D pose) => Odometry.SetPose(pose);
+
+        /// <summary>
+        /// The robot was picked up and put down somewhere else (tests, FallDetector): forget the
+        /// hazard it was recovering from, as a real robot's brain would on a reset button.
+        /// </summary>
+        public void ResetAfterPickUp()
+        {
+            BlackBoard.Hazard.Pending = false;
+            _recover?.Abort();
+        }
 
         void OnTelemetry(Telemetry t) => BlackBoard.RecentFlags |= t.Safety;   // 50 Hz: don't miss short flags
 
