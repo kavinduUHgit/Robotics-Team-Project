@@ -56,6 +56,9 @@ MonoBehaviour:
     width: 0.55
   flatObjectHeight: 0.05
   minGroundAngle: 2
+  memoryMaxTurnRate: 0.6
+  memoryMaxRange: 0.7
+  sonarAgreement: 0.3
   maxHalfDepth: 0.08
   recallMaxAge: 600
   findStopDistance: 0.08

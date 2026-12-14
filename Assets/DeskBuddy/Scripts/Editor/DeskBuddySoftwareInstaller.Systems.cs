@@ -35,6 +35,7 @@ namespace DeskBuddy.EditorTools
             InstallCompanionHud(cfg, systems, app);
             InstallPerception(cfg, systems, app, robot);
             InstallPersonality(cfg, systems, app, robot);
+            InstallHudPolish(cfg, systems, app);
             PlaceRobotOnDock(robot, cfg);
         }
 

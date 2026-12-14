@@ -16,6 +16,22 @@ namespace DeskBuddy.Core
         [Tooltip("Padding inside panels (px).")] public float padding = 12f;
 
         [Header("Event log")]
+        [Header("Status and sensor panels")]
+        [Tooltip("Status/sensor refresh interval (s, real time).")] public float statusRefresh = 0.1f;
+        [Tooltip("Status panel size (px).")] public Vector2 statusSize = new Vector2(520f, 170f);
+        [Tooltip("Longest behaviour reason shown (chars).")] public int statusReasonChars = 48;
+        [Tooltip("LED swatch size (px).")] public float ledSwatchSize = 22f;
+        [Tooltip("Swatch brightness floor so a dark LED still shows.")] public float ledSwatchMin = 0.15f;
+        [Tooltip("Sensor panel size (px).")] public Vector2 sensorSize = new Vector2(380f, 330f);
+        [Tooltip("Sonar bar range (m).")] public float sensorSonarMax = 0.5f;
+        [Tooltip("Sensor bar height (px).")] public float sensorBarHeight = 14f;
+        [Tooltip("Indicator size (px).")] public float sensorDotSize = 14f;
+        [Tooltip("First indicator x (px).")] public float sensorDotStart = 90f;
+        [Tooltip("Indicator spacing (px).")] public float sensorDotSpacing = 70f;
+        [Tooltip("Indicator/bar off colour.")] public Color sensorOffColour = new Color(1f, 1f, 1f, 0.12f);
+        [Header("Demo captions")]
+        [Tooltip("Caption size (px).")] public Vector2 captionSize = new Vector2(1100f, 70f);
+        [Tooltip("Caption font size.")] public int captionFontSize = 28;
         [Tooltip("Events shown in the log.")] public int logLines = 8;
         [Tooltip("Width of the log panel (px).")] public float logWidth = 900f;
         [Tooltip("Safety veto events.")] public Color vetoColour = new Color(1f, 0.38f, 0.35f, 1f);

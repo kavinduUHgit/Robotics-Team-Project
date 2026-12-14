@@ -23,3 +23,4 @@ MonoBehaviour:
   sim: {fileID: 11400000, guid: 79f6a262c39a6479cbcbbc43985ce80c, type: 2}
   hud: {fileID: 11400000, guid: e14fd3122b79b4e71a746b6a2708b254, type: 2}
   perception: {fileID: 11400000, guid: 6036269c7c734420faedaf86bb3f6a47, type: 2}
+  demo: {fileID: 11400000, guid: 313ec591b131e4d35829bbb2ad119b2b, type: 2}

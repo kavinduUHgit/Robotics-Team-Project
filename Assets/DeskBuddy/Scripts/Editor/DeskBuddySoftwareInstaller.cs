@@ -64,6 +64,7 @@ namespace DeskBuddy.EditorTools
             root.sim = LoadOrCreate<SimConfig>("SimConfig");
             root.hud = LoadOrCreate<HudConfig>("HudConfig");
             root.perception = LoadOrCreate<PerceptionConfig>("PerceptionConfig");
+            root.demo = LoadOrCreate<DemoConfig>("DemoConfig");
             EditorUtility.SetDirty(root);
             AssetDatabase.SaveAssets();
             return root;

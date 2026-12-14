@@ -11,7 +11,7 @@ Spec: `DESKBUDDY_SPEC.md` (pasted into the Claude Code session). Phases run in o
 | 4 | Commands, console and voice | done |
 | 5 | Perception (find my phone) | done |
 | 6 | Companion features (mood, focus, presence, phone) | done |
-| 7 | HUD polish and Demo Director | todo |
+| 7 | HUD polish and Demo Director | done |
 | 8 | Testing | todo |
 | 9 | Documentation | todo |
 
@@ -468,3 +468,58 @@ Play.
 - **Low obstacles vs odometry**: the keyboard (2.5 cm) and mouse (3.7 cm) are below the sonar. Until the camera has placed them, the robot finds them by stalling. Repeated stalls make the wheels slip, and in one run the **pose estimate drifted ~60 cm**. The next docking fixes it (RELOCALISED). A real D2 would have the same problem without an IMU or bumper switches; listed in the README as a sim-to-real gap.
 - Long objects seen at an angle are placed towards their near end (the box centre isn't the object centre): keyboard up to ~20 cm off along its length.
 - The break reminder is delivered even if the robot couldn't reach the front spot (best effort: reminding matters more than position).
+
+---
+
+## Phase 7: HUD polish and Demo Director — DONE
+
+### What was built
+- **Status panel** (top-left, `UI/StatusPanel.cs`):
+  - name, mood face and word;
+  - current behaviour and its reason, and the active command;
+  - safety state: amber when only speed-capped, red otherwise;
+  - E-STOP banner and focus/break time left;
+  - user here/away, "mic off" and a DEMO tag;
+  - a swatch showing the real StatusLED colour.
+- **Sensor panel** (left, `UI/SensorPanel.cs`):
+  - sonar raw and filtered bars with the 6 cm stop and 12 cm slow marks;
+  - cliff L/R/B dots;
+  - IR LEFT/RIGHT/near dots plus strength;
+  - wheel speeds in cm/s;
+  - battery V / % / mA with a charging flag and bar.
+- **Captions** (top centre, `UI/CaptionPanel.cs`): title + text, used by the demo and the test runner. Toasts moved below them.
+- **HudToggle**: **H** shows or hides all panels. The help overlay moved from H to **?** (slash) and now lists H, ?, F1 and F5.
+- **TextMeshPro is not used.** TMP's Essential Resources would have to be imported into `Assets/TextMesh Pro`, outside the allowed folders, so all panels use uGUI `Text` with the built-in font (same as Phases 2–6).
+- **DemoDirector** (`Testing/DemoDirector.cs`, **F1** starts and F1 again aborts; `DemoConfig` asset):
+  - demo mode on, fixed seed, autonomy off, a caption before each step;
+  - commands go through the same text interpreter as the console (`CommandSource.Demo`).
+  - Steps:
+    1. sleep → "wake up";
+    2. "explore for 20 seconds";
+    3. "go to the mug";
+    4. edge veto: drive to a clear spot by the right edge, face it, "forward 40 cm" → `CLIFF_FRONT`;
+    5. manual override: hold W into the edge for 3 s → `FORWARD_LOCKED`;
+    6. "find my phone";
+    7. "do a 360", the caption shows the real heading error from the oracle;
+    8. phone notification (N);
+    9. "focus for 1 minute" → break reminder;
+    10. battery forced to 22 % → low-battery dock → charging (+ `RELOCALISED`).
+- `ManualDriveSource.Injected`: a scripted stick value (demo step 5 and test T1), used instead of the keys when set.
+
+### Fixes found by the demo runs
+- **Explore N seconds overran** (20 s ran for 60 s): the run timer restarted each time SafetyRecover interrupted it. It now counts from the first start (`ExploreBehaviour._runStart`).
+- **Phone routine looped** when the phone was right in front of the camera (box clipped at the bottom → spin → oscillate). `FindBehaviour` now treats "box touches the bottom edge, centre within ±20 % of the image" as found (`PerceptionConfig.rightInFrontHalfWidth`).
+- **Keep-outs walled off half the desk**: estimates of long objects (keyboard, books) were off by 15–35 cm, so their keep-out rectangles blocked the demo's GoTo routes ("no path"). Keep-outs are now only for **compact** low objects (phone, mouse). Long ones are left to stall-marking.
+- **Low-battery docking looped**: HOME-IN on a weak beam planned a detour around a remembered obstacle; when the plan failed it went back to scanning, forever. If the detour can't be planned, it now follows the beam straight (sonar and cliff veto still protect it).
+- **Demo edge spot**: the first spot (−0.45, 0) facing −X drove into the desk lamp and timed out. It is now (0.52, −0.03) facing +X, a clear stretch of the right edge.
+
+### Checks
+| Check | Result |
+|---|---|
+| HUD layout | Screenshot `TestResults/Screenshots/phase7_hud.png`: status top-left, sensors left, captions top centre, camera + minimap right, log bottom-left, voice bottom-right. H hides and shows all panels. |
+| Demo run 1 (before the fixes) | Explore overran to 60 s; both GoTos "no path" (keep-out wall); find phone 12.5 s; 360 error +0.2°; phone routine stuck 60 s; focus → break OK |
+| **Demo run 2** (timeScale 3, after Forget Everything), 296 s in total | 1 wake ✓ · 2 explore 20 s ended at 20 s with 2 cliff stops and 0 falls ✓ · 3 "go to the mug" → mug unknown → Find → **FOUND** ✓ · 4 GoTo the old edge spot timed out (stalls near the lamp) ✗ → spot moved · 5 override refused, but it was facing a prop, so it showed `SONAR_BLOCK` rather than `FORWARD_LOCKED` (depends on step 4) · 6 find phone **FOUND** in 17 s ✓ · 7 spin 360, error −1.3° ✓ · 8 phone notification → `PHONE_ALERT` in 18 s ✓ · 9 focus 1 min → `BREAK_REMINDER` ✓ · 10 low battery → dock: **looped** on HOME-IN ✗ → straight-beam fallback added |
+| Demo run 3 (to confirm the step 4 and 10 fixes) | **Not run.** macOS stops Unity's Play loop when the editor window isn't visible (stuck on frame 1), and the editor couldn't be kept in front. **Check by eye:** press F1 and watch steps 4–5 (cliff stop at the right edge, then `FORWARD_LOCKED` while W is held) and step 10 (dock and charge). |
+
+### Known issues
+- The demo uses the robot's saved map. If the saved map is stale (marks left by earlier odometry drift), planned routes can fail. **DeskBuddy/Forget Everything** before a viva demo gives a clean start.

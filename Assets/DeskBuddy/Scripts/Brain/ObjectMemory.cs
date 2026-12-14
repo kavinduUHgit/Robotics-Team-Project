@@ -21,10 +21,9 @@ namespace DeskBuddy.Brain
 
         /// <summary>
         /// Objects lower than the sonar beam (phone, mouse, keyboard, notebook) are invisible to
-        /// it, and a phone is just tall enough to high-centre the robot. So each remembered low
-        /// object becomes one keep-out rectangle on the cost map, at its current best estimate
-        /// (never accumulated, so a few bad sightings can't fill the map). Assumption: long flat
-        /// things (keyboard, laptop base, books) lie parallel to the desk's front edge.
+        /// it, and a phone is just tall enough to high-centre the robot. So each remembered
+        /// compact low object (phone, mouse) becomes one keep-out square on the cost map, at its
+        /// current best estimate (never accumulated, so a few bad sightings can't fill the map).
         /// </summary>
         public void UpdateKeepOuts(BlackBoard bb)
         {
@@ -33,9 +32,13 @@ namespace DeskBuddy.Brain
             _keepOuts.Clear();
             foreach (var o in bb.Memory.Data.objects)
             {
-                if (!p.TryGetSize(o.name, out var size) || size.height >= p.flatObjectHeight) continue;
-                float halfDepth = Mathf.Min(size.width * 0.5f, p.maxHalfDepth);
-                _keepOuts.Add(new Vector4(o.x, o.z, Mathf.Max(size.width * 0.5f, halfDepth), halfDepth));
+                // Compact objects only. Long ones (keyboard, laptop, notebook) are placed towards
+                // their visible end, up to ~20 cm off along their length: as full-size rectangles
+                // they walled off half the desk in testing, which is worse than finding them by
+                // bumping (stall detection marks the map).
+                if (!p.TryGetSize(o.name, out var size) || size.height >= p.flatObjectHeight || size.width > 2f * p.maxHalfDepth) continue;
+                float half = size.width * 0.5f;
+                _keepOuts.Add(new Vector4(o.x, o.z, half, half));
             }
             bb.Costs.SetKeepOuts(_keepOuts);
         }

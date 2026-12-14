@@ -21,10 +21,12 @@ namespace DeskBuddy.Core
         public HudConfig hud;
         /// <summary>Object detection, object memory and find.</summary>
         public PerceptionConfig perception;
+        /// <summary>Demo and test pacing.</summary>
+        public DemoConfig demo;
 
         /// <summary>True when every sub-config is assigned.</summary>
         public bool IsComplete =>
-            robot && battery && sensors && safety && nav && behaviour && personality && voice && sim && hud && perception;
+            robot && battery && sensors && safety && nav && behaviour && personality && voice && sim && hud && perception && demo;
 
         /// <summary>
         /// Build a config with default values in memory (no assets). Used by unit tests and as a
@@ -51,6 +53,7 @@ namespace DeskBuddy.Core
             if (!sim) sim = CreateInstance<SimConfig>();
             if (!hud) hud = CreateInstance<HudConfig>();
             if (!perception) perception = CreateInstance<PerceptionConfig>();
+            if (!demo) demo = CreateInstance<DemoConfig>();
         }
     }
 }

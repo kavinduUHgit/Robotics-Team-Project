@@ -69,6 +69,7 @@ namespace DeskBuddy.Core
         [Tooltip("A detection must reach this confidence to count as found.")] public float findConfidence = 0.5f;
         [Tooltip("Re-aim the approach if a new sighting moves the object by more than this (m).")] public float retargetDistance = 0.04f;
         [Tooltip("At most one re-aim per this many seconds.")] public float retargetInterval = 1f;
+        [Tooltip("A box cut off at the bottom within this distance of the image centre (fraction) means the object is right in front.")] public float rightInFrontHalfWidth = 0.2f;
         [Tooltip("Wiggle angle (deg).")] public float wiggleAngle = 15f;
         [Tooltip("Wiggle repeats.")] public int wiggleCount = 3;
         [Tooltip("Heading that faces the user (deg; the user sits at the front, -Z).")] public float faceUserHeading = 180f;

@@ -8,7 +8,7 @@ using UnityEngine.UI;
 namespace DeskBuddy.UI
 {
     /// <summary>
-    /// Help overlay (H): every hotkey (read live from KeyboardCommandSource, so it never goes out
+    /// Help overlay (? / slash key): every hotkey (read live from KeyboardCommandSource, so it never goes out
     /// of date) and example phrases for voice and the console.
     /// </summary>
     public class HelpPanel : ConfiguredBehaviour
@@ -42,7 +42,7 @@ namespace DeskBuddy.UI
         {
             var kb = Keyboard.current;
             if (kb == null || InputGate.TextInputActive) return;
-            if (kb.hKey.wasPressedThisFrame) Toggle();
+            if (kb.slashKey.wasPressedThisFrame) Toggle();
         }
 
         /// <summary>Show or hide the overlay.</summary>
@@ -58,14 +58,17 @@ namespace DeskBuddy.UI
             string accent = HudFactory.Hex(hud.behaviourColour);
             string dim = HudFactory.Hex(hud.dimTextColour);
             var sb = new StringBuilder();
-            sb.Append($"<size={hud.titleFontSize}><b>DeskBuddy controls</b></size>   <color={dim}>(H to close)</color>\n\n");
+            sb.Append($"<size={hud.titleFontSize}><b>DeskBuddy controls</b></size>   <color={dim}>(? to close)</color>\n\n");
             sb.Append($"<color={accent}>WASD / arrows</color>  manual drive (the safety veto still applies)\n");
             if (keyboard != null)
                 foreach (var b in keyboard.Bindings)
                     sb.Append($"<color={accent}>{KeyName(b.Key)}</color>  {b.Description}\n");
             sb.Append($"<color={accent}>`</color>  console (type any voice command)\n");
             sb.Append($"<color={accent}>1-4</color>  cameras\n");
-            sb.Append($"<color={accent}>H</color>  this help\n");
+            sb.Append($"<color={accent}>H</color>  show / hide the HUD\n");
+            sb.Append($"<color={accent}>?</color>  this help\n");
+            sb.Append($"<color={accent}>F1</color>  scripted demo (F1 again aborts)\n");
+            sb.Append($"<color={accent}>F5</color>  run all test scenarios\n");
             sb.Append($"\n<b>Say (hold V) or type (`)</b>\n<color={dim}>");
             sb.Append(string.Join("  ·  ", Phrases));
             sb.Append("</color>");

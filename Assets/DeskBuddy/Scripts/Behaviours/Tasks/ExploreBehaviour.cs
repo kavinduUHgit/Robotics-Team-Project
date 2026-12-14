@@ -15,6 +15,7 @@ namespace DeskBuddy.Behaviours
         enum Phase { Cruise, LookLeft, SettleLeft, LookRight, SettleRight, Turn }
 
         readonly float _duration;
+        float _runStart = float.NaN;
         Phase _phase;
         bool _mapTurnReady = true;     // one map-based turn, then drive clear before the next
         float _phaseStart;
@@ -37,6 +38,9 @@ namespace DeskBuddy.Behaviours
         public override void OnEnter(BlackBoard bb)
         {
             base.OnEnter(bb);
+            // The run length counts from the first start: a safety recovery that interrupts
+            // and resumes it must not restart "explore for 20 seconds".
+            if (float.IsNaN(_runStart)) _runStart = bb.Time;
             SetPhase(Phase.Cruise, bb);
             _nextWander = bb.Time + bb.Config.behaviour.exploreGoalTimeout;
             Reason = "exploring";
@@ -54,7 +58,7 @@ namespace DeskBuddy.Behaviours
             bb.Exploring = true;
             if (Status != BehaviourStatus.Running) return MotorRequest.Stop;
             var c = bb.Config.behaviour;
-            if (_duration > 0f && Elapsed(bb) >= _duration) return Succeed($"explored for {_duration:F0} s");
+            if (_duration > 0f && bb.Time - _runStart >= _duration) return Succeed($"explored for {_duration:F0} s");
 
             switch (_phase)
             {

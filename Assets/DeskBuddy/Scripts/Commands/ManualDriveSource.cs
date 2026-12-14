@@ -34,8 +34,22 @@ namespace DeskBuddy.Commands
             if (sendDirectlyToRobot && robot != null) robot.SendMotorRequest(Request);
         }
 
+        /// <summary>
+        /// Scripted stick input (forward, turn), each −1..1, used by the demo and tests instead
+        /// of the keys: it goes through exactly the same path, veto included. Null = use keys.
+        /// </summary>
+        public Vector2? Injected { get; set; }
+
         void ReadKeys()
         {
+            if (Injected.HasValue)
+            {
+                var v = Injected.Value;
+                IsActive = v != Vector2.zero;
+                if (IsActive) LastInputTime = SimClock.Now;
+                Request = new MotorRequest(v.x * Cfg.robot.speedNormal, v.y * Cfg.behaviour.manualTurnRate, DriveMode.Manual);
+                return;
+            }
             var kb = Keyboard.current;
             if (kb == null || InputGate.Blocked)
             {

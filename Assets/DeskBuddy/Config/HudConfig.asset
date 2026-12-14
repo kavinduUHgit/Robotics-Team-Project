@@ -19,6 +19,20 @@ MonoBehaviour:
   fontSize: 17
   titleFontSize: 22
   padding: 12
+  statusRefresh: 0.1
+  statusSize: {x: 520, y: 170}
+  statusReasonChars: 48
+  ledSwatchSize: 22
+  ledSwatchMin: 0.15
+  sensorSize: {x: 380, y: 330}
+  sensorSonarMax: 0.5
+  sensorBarHeight: 14
+  sensorDotSize: 14
+  sensorDotStart: 90
+  sensorDotSpacing: 70
+  sensorOffColour: {r: 1, g: 1, b: 1, a: 0.12}
+  captionSize: {x: 1100, y: 70}
+  captionFontSize: 28
   logLines: 8
   logWidth: 900
   vetoColour: {r: 1, g: 0.38, b: 0.35, a: 1}

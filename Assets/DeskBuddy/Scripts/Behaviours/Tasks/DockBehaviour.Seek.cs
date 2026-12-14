@@ -93,6 +93,17 @@ namespace DeskBuddy.Behaviours
             {
                 drive = TickChild(bb, dt);
                 stepDone = !ChildRunning;
+                // The map can be wrong (odometry drift after stalls puts marks in the wrong place).
+                // If the detour can't even be planned, trust the beam instead: drive straight
+                // along it; the sonar and the cliff veto still protect the robot.
+                if (stepDone && Child != null && Child.Status == BehaviourStatus.Failed)
+                {
+                    StopChild(bb);
+                    _homeTrip = false;
+                    _homeStart = bb.Odometry.SignedDistance;
+                    Reason = "the map path failed: following the beam straight";
+                    return MotorRequest.Stop;
+                }
             }
             else
             {

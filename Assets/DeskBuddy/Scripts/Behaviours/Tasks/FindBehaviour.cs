@@ -69,6 +69,16 @@ namespace DeskBuddy.Behaviours
                         EventBus.Publish(RobotEventType.Behaviour, "FIND_SEEN", Reason);
                     }
                 }
+                else if (RightInFront(det, p))
+                {
+                    // Cut off only at the bottom and roughly centred: it is just in front of the
+                    // robot, too close to range. That's "found" (turning would not help).
+                    StopChild(bb);
+                    StartChild(SpinBehaviour.ToHeading(p.faceUserHeading * Mathf.Deg2Rad, "FaceUser"), bb);
+                    _step = Step.FaceUser;
+                    Reason = $"the {Friendly(_label)} is right here: turning to face you";
+                    EventBus.Publish(RobotEventType.Behaviour, "FIND_SEEN", Reason);
+                }
                 else if (_step != Step.Centre)
                 {
                     // Cut off at the image edge: turn towards it to get a proper look.
@@ -170,6 +180,9 @@ namespace DeskBuddy.Behaviours
         }
 
         // Trip to a stand-off point in front of the object, on the line from where we are now.
+        static bool RightInFront(Detection d, PerceptionConfig p) =>
+            d.Box.yMin < p.borderMargin && Mathf.Abs(d.Box.center.x - 0.5f) < p.rightInFrontHalfWidth;
+
         void Go(BlackBoard bb, Vector2 target, Step step, string why)
         {
             StopChild(bb);
