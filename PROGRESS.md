@@ -13,7 +13,7 @@ Spec: `DESKBUDDY_SPEC.md` (pasted into the Claude Code session). Phases run in o
 | 6 | Companion features (mood, focus, presence, phone) | done |
 | 7 | HUD polish and Demo Director | done |
 | 8 | Testing | done |
-| 9 | Documentation | todo |
+| 9 | Documentation | done |
 
 ---
 
@@ -584,3 +584,30 @@ Play.
 - macOS stops Unity's Play loop when the editor window is hidden or covered (stuck on frame 1). The full run above was done while it was in front. Not run afterwards:
   - the **two-target T10** (keyboard as in the spec, plus the 1.8 cm notebook that is truly under the beam, to measure stall detection; contact now only counts while driving forward). The code is in place; press F5 or run `DeskBuddy/Run Quick Scenarios`.
   - the **PlayMode Test Runner** suite.
+
+---
+
+## Phase 9: Documentation — DONE
+
+`README_DeskBuddy.md` in the project root:
+1. overview and a mermaid architecture diagram (firmware vs companion-app layers, the serial-link boundary, oracle for tests only);
+2. every hotkey and menu, and phrase examples, all checked against the parser;
+3. how each sensor is simulated and why (sonar specular rule, cliff debounce, coded IR beams, encoders, motors, battery, camera, stall);
+4. veto order and behaviour priorities;
+5. how to run the unit and scenario tests, and where results go, with the latest numbers and what to check by eye;
+6. sim vs hardware: the real BOM and the proposed additions;
+7. limitations and sim-to-real gaps;
+8. ethics and privacy;
+9. credits.
+
+### Definition of done: where each item stands
+| Item | Status |
+|---|---|
+| Fresh Play wakes on the dock and behaves on its own | yes (Phases 2 and 6) |
+| T1 = 0 falls | **yes: 0/30** |
+| Voice/console control | yes: console (Phase 4), voice 18/20 spoken commands (Phase 8) |
+| Focus and privacy | yes (Phases 4 and 6) |
+| F1 demo | runs end to end; the step 4 and 10 fixes still need checking by eye (Phase 7) |
+| F5 / menu → CSVs + summary.md | yes (`TestResults/2026-12-14_0910/`) |
+| EditMode tests pass | **131/131** |
+| README + PROGRESS complete, every phase committed | yes |
