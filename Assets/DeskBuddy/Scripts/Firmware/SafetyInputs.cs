@@ -25,5 +25,25 @@ namespace DeskBuddy.Firmware
         public float EncoderHeading;
         /// <summary>Distance integrated from the encoders (m, signed).</summary>
         public float EncoderDistance;
+
+        // ---- D3 inputs (defaults are "nothing to report", so D2 behaves exactly as before) ----
+        /// <summary>Any rear cliff sensor's raw (undebounced) reading this tick: used only while reversing.</summary>
+        public bool CliffBackRaw;
+        /// <summary>The ToF bottom row sees a drop-off ahead.</summary>
+        public bool DropOffAhead;
+        /// <summary>An IR proximity sensor is above its obstacle threshold.</summary>
+        public bool ProximityNear;
+        /// <summary>The IMU says the robot is picked up.</summary>
+        public bool PickedUp;
+        /// <summary>Body tilt from level (deg); NaN or 0 = unknown/level.</summary>
+        public float TiltDeg;
+        /// <summary>Battery terminal voltage (V); 0 = not measured.</summary>
+        public float BatteryVolts;
+        /// <summary>SoC temperature (°C); 0 = not measured.</summary>
+        public float SocTempC;
+        /// <summary>The brain (PBP) owns the current motion action.</summary>
+        public bool BrainOwnsMotion;
+        /// <summary>Seconds since the brain's last heartbeat.</summary>
+        public float BrainHeartbeatAge;
     }
 }

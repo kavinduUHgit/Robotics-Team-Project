@@ -18,6 +18,7 @@ namespace DeskBuddy.Firmware
         [Tooltip("Main firmware loop (E-STOP state).")] public FirmwareLoop firmware;
 
         ServoController _ctrl;
+        bool _relaxedBySafety;
         float _wantPan, _wantTilt, _speed;
 
         /// <summary>Last pan command sent to the servo (deg, + = right). This is what telemetry reports.</summary>
@@ -65,6 +66,13 @@ namespace DeskBuddy.Firmware
         void FixedUpdate()
         {
             if (servos == null || _ctrl == null) return;
+            // Picked up: the safety layer wants the servos limp (fingers near the neck). Power back when put down.
+            bool relax = firmware != null && firmware.LastSafety.RelaxServos;
+            if (relax != _relaxedBySafety)
+            {
+                _relaxedBySafety = relax;
+                SetRelaxed(relax);
+            }
             // E-STOP: servos hold where they are (no new commands). Relaxed: nothing to command.
             if (firmware != null && firmware.EStopLatched || servos.Relaxed) return;
             _ctrl.Update(_wantPan, _wantTilt, _speed, Time.fixedDeltaTime);

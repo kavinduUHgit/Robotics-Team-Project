@@ -7,8 +7,8 @@ using UnityEngine;
 namespace DeskBuddy.Firmware
 {
     /// <summary>
-    /// The on-board "Arduino Nano" program. Runs at 50 Hz (an accumulator inside FixedUpdate,
-    /// physics is 200 Hz): sample sensors → count encoders → battery → stall check → SafetyVeto
+    /// The on-board microcontroller program (D2: "Arduino Nano" at 50 Hz; D3: RP2040 at 200 Hz, one tick per
+    /// physics step; the rate is SimConfig.firmwareHz, run by an accumulator inside FixedUpdate): sample sensors → count encoders → battery → stall check → SafetyVeto
     /// → motor driver → motors, then send telemetry. It is also the robot end of the Bluetooth
     /// link (IRobotLink): the brain sends MotorRequests here and reads Telemetry.
     /// </summary>
@@ -91,8 +91,8 @@ namespace DeskBuddy.Firmware
             _driver = new MotorDriver(c.robot);
             _motorLeft = new DcMotorModel(c.robot, TrackSide(wheelLeft, trackLinksLeft));
             _motorRight = new DcMotorModel(c.robot, TrackSide(wheelRight, trackLinksRight));
-            _encLeft = new WheelEncoder(c.robot, SimRandom.CreateStream("encoder-left"));
-            _encRight = new WheelEncoder(c.robot, SimRandom.CreateStream("encoder-right"));
+            _encLeft = new WheelEncoder(c.robot, SimRandom.CreateStream("encoder-left"), c.sim.firmwareHz);
+            _encRight = new WheelEncoder(c.robot, SimRandom.CreateStream("encoder-right"), c.sim.firmwareHz);
             _stall = new StallDetector(c.safety);
             _slip = new SlipDetector(c.safety, c.sim.firmwareHz);
             Battery = new BatteryModel(c.battery, initialStateOfCharge);
@@ -180,7 +180,9 @@ namespace DeskBuddy.Firmware
                 EncoderHeading = EncoderHeading,
                 EncoderDistance = EncoderDistance
             };
+            FillD3Inputs(ref inputs);
             var output = Veto.Evaluate(inputs, now);
+            LastSafety = output;
             if (linkLost) output.Flags |= SafetyFlags.LinkTimeout;
             if ((output.Flags & SafetyFlags.Stalled) != 0) { _stall.Reset(); _slip.Reset(); }
 

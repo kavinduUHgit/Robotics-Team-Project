@@ -46,5 +46,19 @@ namespace DeskBuddy.Core
         [Header("Events")]
         [Tooltip("The same veto reason is not re-published more often than this (s).")]
         public float eventRepeatInterval = 1.0f;
+
+        [Header("D3 (SafetyVeto v2)")]
+        [Tooltip("Distance of the forced forward after a rear cliff (m). 0 = D2 (a back edge only blocks reversing).")] public float forwardOnRearCliff = 0f;
+        [Tooltip("Reverse speed cap (m/s): the rear cliff sensors sit close behind the rear track contact, so reversing " +
+                 "must stop within a few mm. 0 = no separate cap (D2).")]
+        public float reverseSpeedCap = 0f;
+        [Tooltip("While reversing, stop on the first raw rear-cliff sample instead of waiting for the debounce.")]
+        public bool rearCliffRawWhileReversing = false;
+        [Tooltip("Speed cap while the ToF sees a drop-off ahead (m/s).")] public float dropOffSlowSpeed = 0.05f;
+        [Tooltip("Tilt beyond this = treat as picked up (deg). 0 = off.")] public float tiltLimitDeg = 0f;
+        [Tooltip("Battery warning below this voltage (V). 0 = off.")] public float batteryWarnVolts = 0f;
+        [Tooltip("SoC temperature limit (°C). 0 = off.")] public float socTempLimitC = 0f;
+        [Tooltip("Brain heartbeat older than this while it owns an action = brain lost (s).")] public float brainHeartbeatTimeout = 1.0f;
+        [Tooltip("Size of the safety event log kept for telemetry and the panel.")] public int eventLogSize = 32;
     }
 }

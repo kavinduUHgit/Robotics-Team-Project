@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SimConfig_D3
   m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Core.SimConfig
   physicsHz: 200
-  firmwareHz: 50
+  firmwareHz: 200
   detectorHz: 5
   demoModeOnStart: 0
   demoSecondsPerMinute: 1

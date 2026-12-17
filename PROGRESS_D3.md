@@ -8,7 +8,7 @@ DESKBUDDY history (phases 0–9 and the add-ons that followed) is in `PROGRESS.m
 | P0 | Audit, branch, scaffolding | done |
 | P1 | Robot swap + dock v2 | done |
 | P2 | Hardware simulation | done (untested items listed) |
-| P3 | Firmware + safety v2 + watchdog + UART codec | |
+| P3 | Firmware + safety v2 + watchdog + UART codec | done (compile-checked; tests pending) |
 | P4 | Motion + attention + docking v2 + primitives | |
 | P5 | Face + expressions + clips + Expression Studio | |
 | P6 | World updates + PBP v1 + Unity bridge + Offline mode | |
@@ -199,3 +199,38 @@ docking (blind, from several offsets); T5 with `odometryRadius`; PlayMode suite;
 **Known issue for P3:** reversing towards the desk edge can drop the robot: the rear cliff sensors sit only ~11 mm behind
 the rear track contact, and 2-of-3 at 50 Hz + braking at 0.15 m/s uses most of that. P3's SafetyVeto v2 caps reverse
 speed and reacts to the first rear-cliff reading while reversing.
+
+## P3: Firmware, SafetyVeto v2, watchdog, UART codec (done; compile-checked, test pass pending)
+
+Per the user's instruction (2026-12-17) every phase from here on is implemented with compile checks only; all
+Play runs and test suites happen together at the end. "Verify" lists collect what to check.
+
+- **200 Hz firmware** on D3 (`SimConfig.firmwareHz` 200, one tick per physics step). `WheelEncoder` keeps a 0.1 s
+  speed window at any rate. `MotorDriver` gains a jerk-limited ramp (`RobotConfig.jerkLimit`, D3 8 m/s³; D2 0 = as
+  before) on top of the 0.8 m/s² accel limit.
+- **SafetyVeto v2** (`Firmware/SafetyVeto.cs` + `SafetyVeto.Cliffs.cs`), priority order per spec 7.3: E-STOP (servos
+  hold) / battery cut-off → brain heartbeat lost while the brain owns motion (ramp to 0, `BrainLost`, bridge goes
+  Offline in P6) → cliffs → ToF drop-off (0.05 m/s + cliff check) → obstacle (ToF centre 4×2 zones / IR proximity) →
+  picked up / tilt > 25° (motors off, servos relaxed via `NeckFirmware`) → stall → battery < 6.6 V warn → SoC > 85 °C
+  warn → speed caps. Every intervention is a `SafetyEvent {rule, detail, time}` (event log + `EventRaised`).
+- **Cliffs v2:** front edge → brake, forced 30 mm reverse only if the rear is clear, forward locked until turned 60°.
+  Rear edge → brake, forced 30 mm forward only if the fronts are clear, reverse locked until turned 60°.
+- **Reversing off the desk (user report):** the rear cliff sensors sit at z −47 mm, only ~11 mm behind the rear track
+  contact, so debounce latency + braking from 0.15 m/s could carry the robot past the edge. Fixes: reverse speed cap
+  0.06 m/s (`reverseSpeedCap`), the first raw rear sample stops a reverse immediately (`rearCliffRawWhileReversing`,
+  hard brake), and the rear-cliff episode (forced forward + reverse lock). D2 keeps its behaviour (all new knobs
+  default off; `forwardOnRearCliff` 0 = a back edge only blocks reversing).
+- **D3 inputs** (`FirmwareLoop.D3.cs`): Tof8x8 + TofFloorModel (obstacle range joins the forward veto; bottom-row
+  drop-off), IR proximity ×2, IMU picked-up + tilt, thermal SoC °C, battery volts, brain heartbeat
+  (`BrainHeartbeat()`, `BrainOwnsMotion`). Installer wires them. Motion-stack watchdog = 3.5 brain ticks (0.35 s).
+- **UART:** `docs/firmware_protocol.md` (1 Mbaud, COBS + CRC-16/CCITT-FALSE, ids mirroring PBP); C#
+  `Firmware/Protocol/UartCodec.cs`, `UartFrameReader`, `UartMessages`, `TelemetryPacker`; Python
+  `Brain/src/percy/hal/uart_codec.py`; shared golden vectors `Protocol/uart_vectors.json` (8 vectors; the Python side
+  generated and round-tripped them).
+- Tests written (not run yet): `SafetyVetoV2Tests` (30 table cases + 7 sequence tests), `UartCodecTests`,
+  `Brain/tests/test_uart_codec.py`.
+
+**Verify at the end:** EditMode (old SafetyVeto table still passes with v2); quick T1 (hold W toward the edge from 20
+poses) and the same reversing toward the edge; picked-up relaxes the neck; 200 Hz motor PI still tracks (T5); D2 legacy.
+The old D2 ToF/gyro models still run on D3 for the forward-range path and the gyro heading (P4 replaces the heading
+with the ICM-42688 estimator).

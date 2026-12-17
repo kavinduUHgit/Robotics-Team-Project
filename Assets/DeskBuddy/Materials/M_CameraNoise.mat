@@ -30,7 +30,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _Amount: 0.025
-    - _Seed: 120
+    - _Seed: 494
     - _Vignette: 0.15
     m_Colors: []
   m_BuildTextureStacks: []

@@ -86,6 +86,8 @@ namespace DeskBuddy.Core
         [Header("Motion limits")]
         [Tooltip("Max change of each wheel's speed (m/s²). Emergency brakes ignore it.")]
         public float accelLimit = 0.6f;
+        [Tooltip("Jerk limit of the speed ramp (m/s³). 0 = acceleration steps (D2).")]
+        public float jerkLimit = 0f;
         [Tooltip("Largest turn rate the brain may ask for (rad/s).")] public float maxAngularSpeed = 3.0f;
 
         [Header("Speed caps (m/s), applied by the SafetyVeto")]

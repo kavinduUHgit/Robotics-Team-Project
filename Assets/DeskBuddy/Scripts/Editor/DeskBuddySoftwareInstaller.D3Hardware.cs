@@ -58,6 +58,13 @@ namespace DeskBuddy.EditorTools
             imu.cliffs = cliffs;
             imu.thermal = thermal;
 
+            // P3: the RP2040 firmware reads these for SafetyVeto v2.
+            fw.tof8x8 = tof;
+            fw.irLeft = proxL;
+            fw.irRight = proxR;
+            fw.imu = imu;
+            fw.thermal = thermal;
+
             var pads = Ensure<TouchPads>(robot);
             pads.hardware = hw;
             pads.zones = new[]

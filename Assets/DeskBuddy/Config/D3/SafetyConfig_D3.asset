@@ -17,12 +17,27 @@ MonoBehaviour:
   slowSpeed: 0.05
   reverseOnCliff: 0.03
   reverseSpeed: 0.05
-  forwardUnlockTurnDeg: 45
+  forwardUnlockTurnDeg: 60
   reverseTimeout: 1.5
   stallPwm: 0.4
   stallSpeedFraction: 0.1
   stallCurrentFraction: 0.25
   stallTime: 0.4
   stallHoldTime: 0.5
-  linkTimeout: 0.5
+  pathMargin: 0.01
+  addOnVetoIgnoreIrStrength: 0.3
+  slipWindow: 1
+  slipMinTravel: 0.04
+  slipSonarRatio: 0.3
+  slipMaxRange: 0.5
+  linkTimeout: 0.35
   eventRepeatInterval: 1
+  forwardOnRearCliff: 0.03
+  reverseSpeedCap: 0.06
+  rearCliffRawWhileReversing: 1
+  dropOffSlowSpeed: 0.05
+  tiltLimitDeg: 25
+  batteryWarnVolts: 6.6
+  socTempLimitC: 85
+  brainHeartbeatTimeout: 1
+  eventLogSize: 32

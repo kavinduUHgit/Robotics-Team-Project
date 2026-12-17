@@ -11,5 +11,11 @@ namespace DeskBuddy.Firmware
         public bool Brake;
         /// <summary>Which rules are active.</summary>
         public SafetyFlags Flags;
+        /// <summary>Servos must hold their pose (E-STOP).</summary>
+        public bool HoldServos;
+        /// <summary>Servos must go limp (picked up).</summary>
+        public bool RelaxServos;
+        /// <summary>The ToF saw a drop-off: the motion stack should creep and let the cliff sensors confirm.</summary>
+        public bool CliffCheckRequested;
     }
 }

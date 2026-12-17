@@ -17,6 +17,7 @@ namespace DeskBuddy.Firmware
         readonly RobotConfig _cfg;
         float _setLeft, _setRight;      // accel-limited wheel speed set-points (m/s)
         float _intLeft, _intRight;      // integral terms (PWM)
+        float _accLeft, _accRight;      // set-point acceleration (m/s²), jerk-limited
 
         /// <summary>Create a driver.</summary>
         public MotorDriver(RobotConfig cfg) => _cfg = cfg;
@@ -58,6 +59,7 @@ namespace DeskBuddy.Firmware
                 // Hard stop: the L298N shorts the motor windings (both inputs low) which brakes hard.
                 _setLeft = _setRight = 0f;
                 _intLeft = _intRight = 0f;
+                _accLeft = _accRight = 0f;
                 PwmLeft = PwmRight = 0f;
                 return;
             }
@@ -65,13 +67,29 @@ namespace DeskBuddy.Firmware
             Kinematics(request.Linear, request.Angular, _cfg.effectiveTrackWidth, out float wantLeft, out float wantRight);
 
             // Acceleration limit: wheels cannot change speed faster than accelLimit (avoids slip and tipping).
-            float maxStep = _cfg.accelLimit * dt;
-            _setLeft = Mathf.MoveTowards(_setLeft, wantLeft, maxStep);
-            _setRight = Mathf.MoveTowards(_setRight, wantRight, maxStep);
+            _setLeft = Ramp(_setLeft, wantLeft, ref _accLeft, dt);
+            _setRight = Ramp(_setRight, wantRight, ref _accRight, dt);
 
             float vMax = Mathf.Max(0.05f, _cfg.MaxWheelSpeed(batteryVolts));
             PwmLeft = WheelPwm(_setLeft, measuredLeft, vMax, dt, ref _intLeft);
             PwmRight = WheelPwm(_setRight, measuredRight, vMax, dt, ref _intRight);
+        }
+
+        /// <summary>
+        /// Acceleration-limited set-point ramp; with jerkLimit &gt; 0 the acceleration itself changes smoothly
+        /// (no step in force on start/stop, so the head does not nod). Never overshoots the target.
+        /// </summary>
+        float Ramp(float set, float want, ref float acc, float dt)
+        {
+            float maxStep = _cfg.accelLimit * dt;
+            if (_cfg.jerkLimit <= 0f) return Mathf.MoveTowards(set, want, maxStep);
+            float err = want - set;
+            // Accel that still lets us stop at the target: a = sqrt(2·j·|err|) braking profile, capped.
+            float wantAcc = Mathf.Sign(err) * Mathf.Min(_cfg.accelLimit, Mathf.Sqrt(2f * _cfg.jerkLimit * Mathf.Abs(err)));
+            acc = Mathf.MoveTowards(acc, wantAcc, _cfg.jerkLimit * dt);
+            float next = set + acc * dt;
+            if ((want - next) * err <= 0f) { acc = 0f; return want; }
+            return next;
         }
 
         float WheelPwm(float setPoint, float measured, float vMax, float dt, ref float integral)
@@ -104,6 +122,7 @@ namespace DeskBuddy.Firmware
         public void Reset()
         {
             _setLeft = _setRight = _intLeft = _intRight = 0f;
+            _accLeft = _accRight = 0f;
             PwmLeft = PwmRight = 0f;
         }
     }

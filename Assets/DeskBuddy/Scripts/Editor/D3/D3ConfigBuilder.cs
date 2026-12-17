@@ -157,6 +157,39 @@ namespace DeskBuddy.EditorTools
                 new Vector4(0.060f, 0f, 0.003f, 0.07f),         // back wall
             };
             EditorUtility.SetDirty(n);
+            ApplyFirmwareV2Values(c);
+        }
+
+        /// <summary>P3: RP2040 firmware at 200 Hz and the SafetyVeto v2 numbers (spec section 7).</summary>
+        public static void ApplyFirmwareV2Values(DeskBuddyConfig c)
+        {
+            c.sim.firmwareHz = 200f;
+            EditorUtility.SetDirty(c.sim);
+            var f = c.safety;
+            f.reverseOnCliff = 0.03f;
+            f.forwardOnRearCliff = 0.03f;
+            f.forwardUnlockTurnDeg = 60f;
+            // Rear cliffs sit ~11 mm behind the rear track contact: reversing slowly and stopping on the first raw
+            // sample keeps the stopping distance (latency + braking) well inside that.
+            f.reverseSpeedCap = 0.06f;
+            f.rearCliffRawWhileReversing = true;
+            f.dropOffSlowSpeed = 0.05f;
+            f.tiltLimitDeg = 25f;
+            f.batteryWarnVolts = 6.6f;
+            f.socTempLimitC = 85f;
+            f.brainHeartbeatTimeout = 1.0f;
+            f.stopDistance = 0.06f;
+            f.slowDistance = 0.12f;
+            f.slowSpeed = 0.05f;
+            f.stallPwm = 0.4f;
+            f.stallSpeedFraction = 0.10f;
+            f.stallTime = 0.4f;
+            // Motion-stack watchdog: 3 missed brain ticks.
+            f.linkTimeout = 3.5f / Mathf.Max(1f, c.behaviour.brainHz);
+            EditorUtility.SetDirty(f);
+            c.robot.speedDockFinal = 0.03f;
+            c.robot.jerkLimit = 8f;     // 0 → 0.8 m/s² in 0.1 s
+            EditorUtility.SetDirty(c.robot);
         }
 
         static void EnsureFolder()

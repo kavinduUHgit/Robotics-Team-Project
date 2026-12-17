@@ -11,22 +11,29 @@ namespace DeskBuddy.Firmware
     /// </summary>
     public class WheelEncoder
     {
-        const int SpeedWindow = 5;           // ticks of history for the speed estimate (5 × 20 ms = 0.1 s)
+        /// <summary>Length of the speed window (s): 5 × 20 ms at 50 Hz, 20 × 5 ms at 200 Hz.</summary>
+        public const float SpeedWindowSeconds = 0.1f;
 
         readonly RobotConfig _cfg;
         readonly System.Random _rng;
-        readonly long[] _tickHistory = new long[SpeedWindow + 1];
-        readonly float[] _dtHistory = new float[SpeedWindow + 1];
+        readonly long[] _tickHistory;
+        readonly float[] _dtHistory;
         int _historyIndex;
         bool _hasAngle;
         float _lastAngle;
         double _measuredAngle;
 
         /// <summary>Create an encoder with its own noise stream.</summary>
-        public WheelEncoder(RobotConfig cfg, System.Random rng)
+        /// <param name="cfg">Wheel numbers.</param>
+        /// <param name="rng">Noise stream.</param>
+        /// <param name="updateHz">How often <see cref="Update"/> is called (sets the speed window's length in samples).</param>
+        public WheelEncoder(RobotConfig cfg, System.Random rng, float updateHz = 50f)
         {
             _cfg = cfg;
             _rng = rng;
+            int window = Mathf.Max(2, Mathf.RoundToInt(SpeedWindowSeconds * updateHz));
+            _tickHistory = new long[window + 1];
+            _dtHistory = new float[window + 1];
         }
 
         /// <summary>Accumulated count (can go negative when reversing).</summary>
