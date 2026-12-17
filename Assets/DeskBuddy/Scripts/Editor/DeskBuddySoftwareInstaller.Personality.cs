@@ -21,7 +21,7 @@ namespace DeskBuddy.EditorTools
         static void InstallPersonality(DeskBuddyConfig cfg, GameObject systems, GameObject app, GameObject robot)
         {
             Renderer ledRenderer = null;
-            if (robot != null)
+            if (robot != null && !IsD3)   // D3: the RGB LED bar device shows the status (InstallSystemsD3)
             {
                 var led = robot.transform.Find("StatusLED");
                 if (led == null)
@@ -32,7 +32,6 @@ namespace DeskBuddy.EditorTools
                     go.transform.SetParent(robot.transform, false);
                     led = go.transform;
                 }
-                if (!IsD3)   // D3: the LED overlay sits on the RGB bar (InstallRobotD3)
                 {
                     var visual = robot.transform.Find("Visual");
                     float top = 0.07f;
@@ -55,7 +54,7 @@ namespace DeskBuddy.EditorTools
             expr.config = cfg;
             expr.brain = app.GetComponent<RobotBrain>();
             expr.led = ledRenderer;
-            expr.chirps = robot != null ? robot.GetComponent<ChirpSynth>() : null;
+            expr.chirps = robot != null ? robot.GetComponentInChildren<ChirpSynth>(true) : null;
             expr.voice = app.GetComponent<VoiceController>();
 
             var phone = GameObject.Find("Environment/Props/Phone");

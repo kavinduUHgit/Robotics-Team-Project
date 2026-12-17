@@ -15,10 +15,25 @@ namespace DeskBuddy.Behaviours
         const float BlindStartRadius = 0.06f;
         /// <summary>Steering gain on the bearing error (rad/s per rad).</summary>
         const float BlindSteerGain = 2.5f;
-        /// <summary>Overshoot allowed past the docked pose before calling it a miss (m).</summary>
-        const float BlindOvershoot = 0.02f;
+        /// <summary>
+        /// Overshoot allowed past the docked pose before calling it a miss (m). The sprocket slips while it climbs the
+        /// ramp, so odometry runs 2-3 cm ahead there; the back wall stops a real overshoot (→ stall) anyway.
+        /// </summary>
+        const float BlindOvershoot = 0.06f;
         /// <summary>Switch to the final docking speed this close to the docked pose (m): from the ramp's start.</summary>
         const float BlindFinalDistance = 0.12f;
+
+        /// <summary>
+        /// Shortest look-ahead for the lateral correction (m): the robot aims at a point this far down the dock axis,
+        /// so a sideways error (rails allow ±8 mm) becomes a gentle heading change, never a swerve.
+        /// </summary>
+        const float BlindLookAhead = 0.06f;
+
+        /// <summary>
+        /// Head tilt while docking (deg, − = down): the dock's tag is 45 mm up and the camera 115 mm, so a level head
+        /// loses it inside ~25 cm. P4's attention layer takes this over.
+        /// </summary>
+        const float DockLookTiltDeg = -15f;
 
         /// <summary>Extra time allowed for the run beyond length / final speed (s).</summary>
         const float BlindSlackTime = 6f;
@@ -35,6 +50,7 @@ namespace DeskBuddy.Behaviours
             var approach = bb.Config.nav.dockApproach;
             // _seekScanned = a trip to the approach point just finished: run in from here whatever the
             // estimate says (re-planning would loop); otherwise plan a trip first when far from it.
+            bb.LookRequest?.Invoke(0f, DockLookTiltDeg);   // keep the tag in view on the way in
             if (!_seekScanned && Vector2.Distance(bb.Pose.Position, approach) > BlindStartRadius)
             {
                 BeginSeek(bb, "no IR receiver: odometry trip to the approach point");
@@ -42,6 +58,7 @@ namespace DeskBuddy.Behaviours
             }
             _seekScanned = false;
             _blind = true;
+            bb.LookRequest?.Invoke(0f, DockLookTiltDeg);
             _blindLength = Vector2.Distance(bb.Pose.Position, bb.DockPose.Position);
             SetState(DockState.Approach, bb, $"no IR receiver: straight run of {_blindLength * 1000f:F0} mm on odometry");
         }
@@ -58,8 +75,12 @@ namespace DeskBuddy.Behaviours
                 return BeginBackoff(bb, $"no contact (estimate {remaining * 1000f:F0} mm to go)");
             if ((bb.Telemetry.Safety & SafetyFlags.Stalled) != 0)
                 return BeginBackoff(bb, "stalled on the run in");
-            // Aim at the docked pose while far; hold the dock heading for the last part (rails do the rest).
-            float target = remaining > BlindFinalDistance ? Mathf.Atan2(to.x, to.y) : dock.Heading;
+            // Aim at the docked pose while far; near it, follow the dock axis and steer out any sideways error
+            // (a marker fix late in the run often moves the estimate sideways).
+            float lateral = to.x * Mathf.Cos(dock.Heading) - to.y * Mathf.Sin(dock.Heading);
+            float target = remaining > BlindFinalDistance
+                ? Mathf.Atan2(to.x, to.y)
+                : dock.Heading + Mathf.Atan2(lateral, Mathf.Max(remaining, BlindLookAhead));
             float steer = Mathf.Clamp(Pose2D.WrapAngle(target - bb.Pose.Heading) * BlindSteerGain, -c.dockSteer, c.dockSteer);
             return remaining > BlindFinalDistance
                 ? new MotorRequest(c.dockApproachSpeed, steer, DriveMode.Careful)

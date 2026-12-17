@@ -26,6 +26,10 @@ MonoBehaviour:
   cliffThreshold: 0.02
   cliffFalsePositive: 0.005
   cliffDebounceSamples: 2
+  cliffDebounceWindow: 3
+  cliffMaxRange: 0.1
+  cliffRangeNoise: 0.001
+  cliffHz: 50
   irFanHalfAngle: 60
   irCentreBand: 3
   irNearField: 0.1

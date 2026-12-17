@@ -26,6 +26,13 @@ namespace DeskBuddy.Core
         [Tooltip("Consecutive cliff samples needed before the firmware believes it. " +
                  "3 samples at 50 Hz = 60 ms; makes a 1 % false positive need three in a row (1 in a million).")]
         public int cliffDebounceSamples = 3;
+        [Tooltip("Debounce window (samples): cliff when cliffDebounceSamples of the last N say so. " +
+                 "N = cliffDebounceSamples means consecutive (D2); D3's VL6180X uses 2 of 3.")]
+        public int cliffDebounceWindow = 3;
+        [Tooltip("Ranging cliff sensors (VL6180X): longest range reported (m). 0 = reflectance sensor that only sees up to cliffThreshold (D2).")]
+        public float cliffMaxRange = 0f;
+        [Tooltip("Ranging cliff sensors: range noise σ (m).")] public float cliffRangeNoise = 0f;
+        [Tooltip("Cliff sample rate (Hz); 0 = every firmware tick. D3's VL6180X runs at 50 Hz.")] public float cliffHz = 0f;
 
         [Header("IR dock beacon and receiver")]
         [Tooltip("Half-angle of each coded beam's fan from the dock's forward axis (deg).")] public float irFanHalfAngle = 60f;

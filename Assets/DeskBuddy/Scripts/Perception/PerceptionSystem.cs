@@ -32,6 +32,9 @@ namespace DeskBuddy.Perception
         /// <summary>Latest detections (for the overlay).</summary>
         public IReadOnlyList<Detection> Latest { get; private set; } = new Detection[0];
 
+        [Tooltip("Bind T to the detector toggle (D2). Off on D3, where T is 'avatar speaking'.")]
+        public bool bindToggleKey = true;
+
         /// <summary>Detections counted per detector name (for test T7: detections / frames).</summary>
         public readonly Dictionary<string, int> DetectionCounts = new Dictionary<string, int>();
 
@@ -42,7 +45,7 @@ namespace DeskBuddy.Perception
         {
             if (yolo != null) yolo.Load();
             _useYolo = startWithYolo;
-            if (keyboard != null) keyboard.Bind(Key.T, "switch detector (simulated / YOLO)", Toggle);
+            if (keyboard != null && bindToggleKey) keyboard.Bind(Key.T, "switch detector (simulated / YOLO)", Toggle);
             if (brain != null && brain.Ready) brain.DescribeView = Describe;
             EventBus.Publish(RobotEventType.System, "DETECTOR",
                 $"Object detector: {Current.DetectorName}" + (yolo != null && !yolo.Available ? $" (YOLO {yolo.Status})" : ""));

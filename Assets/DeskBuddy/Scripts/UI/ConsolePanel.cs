@@ -96,6 +96,7 @@ namespace DeskBuddy.UI
         /// <summary>Run a sentence as if typed (also used by the demo and tests).</summary>
         public Command Run(string text)
         {
+            if (ConsoleCommands.TryRun(text, out _)) return null;   // developer verbs (selftest, fault, ...)
             if (voice == null || voice.Interpreter == null) return null;
             var cmd = voice.Interpreter.Handle(text, CommandSource.Console);
             var intent = voice.Interpreter.LastIntent;

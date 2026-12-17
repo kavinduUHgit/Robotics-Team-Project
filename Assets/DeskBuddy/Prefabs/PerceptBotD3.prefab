@@ -638,7 +638,7 @@ Transform:
   m_GameObject: {fileID: 731246047746985694}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.011, y: 0.032, z: 0.0528}
+  m_LocalPosition: {x: -0.011, y: 0.032, z: 0.057799987}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1108,6 +1108,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2130540225188272924}
   - component: {fileID: 3019096264010036962}
+  - component: {fileID: 7324707862289442441}
   m_Layer: 6
   m_Name: IMU_ICM42688
   m_TagString: Untagged
@@ -1124,7 +1125,7 @@ Transform:
   m_GameObject: {fileID: 1160227304630788834}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.0339, y: 0.026, z: 0.0015}
+  m_LocalPosition: {x: -0.033900023, y: 0.026000023, z: 0.0014999956}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1143,6 +1144,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Sensors.GyroMPU6050
   config: {fileID: 11400000, guid: 653b0c62e663b44f1a3a9c47e04d45da, type: 2}
+--- !u!114 &7324707862289442441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1160227304630788834}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 285d841b6cbcf439f8c69410a60d0dba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Hardware.ImuIcm42688
+  hardware: {fileID: 11400000, guid: cd6734ab9ea5e4b209a063840742536a, type: 2}
+  deviceId: 
+  body: {fileID: 4644779136626303926}
+  cliffs:
+  - {fileID: 1361043323874932851}
+  - {fileID: 3107409330383423206}
+  - {fileID: 8265401406783511704}
+  - {fileID: 6753784092258520172}
+  thermal: {fileID: 5891574212141293271}
 --- !u!1 &1170844369698958108
 GameObject:
   m_ObjectHideFlags: 0
@@ -1169,7 +1191,7 @@ Transform:
   m_GameObject: {fileID: 1170844369698958108}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.02, y: 0.0054, z: 0.047}
+  m_LocalPosition: {x: 0.01999998, y: 0.005400002, z: 0.04699999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1189,6 +1211,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Sensors.CliffSensor
   config: {fileID: 11400000, guid: 653b0c62e663b44f1a3a9c47e04d45da, type: 2}
   label: front-right
+  deviceId: cliff_fr
 --- !u!1 &1422728360435522855
 GameObject:
   m_ObjectHideFlags: 0
@@ -1288,6 +1311,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5527243156391344707}
+  - component: {fileID: 7580731931143795261}
   m_Layer: 6
   m_Name: Lights
   m_TagString: Untagged
@@ -1321,6 +1345,33 @@ Transform:
   - {fileID: 1871917658586611777}
   m_Father: {fileID: 7157213463666861940}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7580731931143795261
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1775873328134656268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebcc9791f36b84f55b70b23e98646157, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Hardware.LedBar
+  hardware: {fileID: 11400000, guid: cd6734ab9ea5e4b209a063840742536a, type: 2}
+  deviceId: 
+  pixels:
+  - {fileID: 5493528172794377314}
+  - {fileID: 7775095507185551203}
+  - {fileID: 548378883920697538}
+  - {fileID: 1821655767802383910}
+  - {fileID: 3771835044123992203}
+  - {fileID: 8313964733539066935}
+  - {fileID: 5104882298597402994}
+  - {fileID: 3526266621600421194}
+  glow: {fileID: 2343855089424647988}
+  headlights:
+  - {fileID: 5845946897177458110}
+  - {fileID: 4804863728011110076}
 --- !u!1 &1806390151129582608
 GameObject:
   m_ObjectHideFlags: 0
@@ -1437,7 +1488,7 @@ Transform:
   m_GameObject: {fileID: 2001201058490982232}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -0.02, y: 0.0054, z: -0.047}
+  m_LocalPosition: {x: -0.01999998, y: 0.005400002, z: -0.04699999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1457,6 +1508,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Sensors.CliffSensor
   config: {fileID: 11400000, guid: 653b0c62e663b44f1a3a9c47e04d45da, type: 2}
   label: rear-left
+  deviceId: cliff_rl
 --- !u!1 &2119493156711721232
 GameObject:
   m_ObjectHideFlags: 0
@@ -1852,6 +1904,52 @@ Transform:
   - {fileID: 5998786324277713912}
   m_Father: {fileID: 7157213463666861940}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2308057695304851243
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1765676635664235964}
+  - component: {fileID: 1013863740445366429}
+  m_Layer: 6
+  m_Name: IR_VCNL4040_L
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1765676635664235964
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2308057695304851243}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.21643962, z: -0, w: 0.976296}
+  m_LocalPosition: {x: -0.018999994, y: 0.032000005, z: 0.051800013}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2691292239382396924}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1013863740445366429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2308057695304851243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc993f90c312648bea8387becb0d5192, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Hardware.IrProximity
+  hardware: {fileID: 11400000, guid: cd6734ab9ea5e4b209a063840742536a, type: 2}
+  deviceId: prox_l
 --- !u!1 &2347857557123305812
 GameObject:
   m_ObjectHideFlags: 0
@@ -2196,7 +2294,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 6
   m_Mass: 0.004
-  m_ParentAnchorPosition: {x: -0.05, y: 0.016, z: 0.012}
+  m_ParentAnchorPosition: {x: -0.050000012, y: 0.015999973, z: 0.0119999945}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0, w: 1}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -2695,7 +2793,7 @@ Transform:
   m_GameObject: {fileID: 3106394496063567400}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -0.02, y: 0.0054, z: 0.047}
+  m_LocalPosition: {x: -0.01999998, y: 0.005400002, z: 0.04699999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2715,6 +2813,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Sensors.CliffSensor
   config: {fileID: 11400000, guid: 653b0c62e663b44f1a3a9c47e04d45da, type: 2}
   label: front-left
+  deviceId: cliff_fl
 --- !u!1 &3187804806612327884
 GameObject:
   m_ObjectHideFlags: 0
@@ -2995,6 +3094,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2433505001862893599}
   - component: {fileID: 482047016458706531}
+  - component: {fileID: 7281275126282558334}
   m_Layer: 6
   m_Name: ToF_VL53L5CX
   m_TagString: Untagged
@@ -3011,7 +3111,7 @@ Transform:
   m_GameObject: {fileID: 3317023309574875240}
   serializedVersion: 2
   m_LocalRotation: {x: 0.043619387, y: -0, z: -0, w: 0.99904823}
-  m_LocalPosition: {x: 0, y: 0.032, z: 0.0518}
+  m_LocalPosition: {x: 0, y: 0.032000005, z: 0.051800013}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3030,6 +3130,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Sensors.TofVL53L5CX
   config: {fileID: 11400000, guid: 653b0c62e663b44f1a3a9c47e04d45da, type: 2}
+--- !u!114 &7281275126282558334
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3317023309574875240}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0cfa64ce4f86489e9acb13ace202091, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Hardware.Tof8x8
+  hardware: {fileID: 11400000, guid: cd6734ab9ea5e4b209a063840742536a, type: 2}
+  deviceId: tof
+  mode4x4: 0
+  ambientLux: 300
+  mountHeight: 0.032000005
 --- !u!1 &3547424137715263553
 GameObject:
   m_ObjectHideFlags: 0
@@ -3396,7 +3513,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 6
   m_Mass: 0.004
-  m_ParentAnchorPosition: {x: 0.05, y: 0.016, z: 0.012}
+  m_ParentAnchorPosition: {x: 0.050000012, y: 0.015999973, z: 0.0119999945}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0, w: 1}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -3936,6 +4053,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1449895524048374712}
+  - component: {fileID: 1378020736687863806}
+  - component: {fileID: 3008745709123480862}
+  - component: {fileID: 7222195041272947698}
   m_Layer: 6
   m_Name: Mount_Speaker
   m_TagString: Untagged
@@ -3958,6 +4078,131 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8845337296673598389}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &1378020736687863806
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4269270336521992025}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &3008745709123480862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4269270336521992025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d80c4371ffff44e6a0a2726119a101d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Hardware.SpeakerDevice
+  hardware: {fileID: 11400000, guid: cd6734ab9ea5e4b209a063840742536a, type: 2}
+  deviceId: 
+  release: 0.08
+--- !u!114 &7222195041272947698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4269270336521992025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1fef387439d9f4c89bf6f6c7e8543d16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Personality.ChirpSynth
+  config: {fileID: 11400000, guid: 653b0c62e663b44f1a3a9c47e04d45da, type: 2}
 --- !u!1 &4393046130996373353
 GameObject:
   m_ObjectHideFlags: 0
@@ -4451,7 +4696,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 6
   m_Mass: 0.004
-  m_ParentAnchorPosition: {x: -0.05, y: 0.016, z: -0.036}
+  m_ParentAnchorPosition: {x: -0.050000012, y: 0.015999973, z: -0.036}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0, w: 1}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -4878,6 +5123,7 @@ GameObject:
   - component: {fileID: 1392282661994593977}
   - component: {fileID: 4709325539194186998}
   - component: {fileID: 8577031173891550855}
+  - component: {fileID: 545650216282083452}
   m_Layer: 6
   m_Name: RobotCam
   m_TagString: Untagged
@@ -4995,6 +5241,24 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &545650216282083452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5168510863998487183}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b97c2c3c761f147bba23bbea80ddd775, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Hardware.RobotCamera
+  hardware: {fileID: 11400000, guid: cd6734ab9ea5e4b209a063840742536a, type: 2}
+  deviceId: 
+  cam: {fileID: 4709325539194186998}
+  stream: {fileID: 8400000, guid: 94d92427c58bb4cddbb2d57392c861b4, type: 2}
+  noise: {fileID: 2100000, guid: b7937f57d263a44cf9e1d35f4ca3f0fb, type: 2}
+  renderEveryFrame: 0
 --- !u!1 &5262226264131640012
 GameObject:
   m_ObjectHideFlags: 0
@@ -5783,7 +6047,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 6
   m_Mass: 0.004
-  m_ParentAnchorPosition: {x: -0.05, y: 0.016, z: 0.036}
+  m_ParentAnchorPosition: {x: -0.050000012, y: 0.015999973, z: 0.035999984}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0, w: 1}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -6236,7 +6500,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 6
   m_Mass: 0.004
-  m_ParentAnchorPosition: {x: -0.05, y: 0.016, z: -0.012}
+  m_ParentAnchorPosition: {x: -0.050000012, y: 0.015999973, z: -0.0119999945}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0, w: 1}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -6484,7 +6748,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 6
   m_Mass: 0.004
-  m_ParentAnchorPosition: {x: 0.05, y: 0.016, z: 0.036}
+  m_ParentAnchorPosition: {x: 0.050000012, y: 0.015999973, z: 0.035999984}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0, w: 1}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -7199,7 +7463,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 6
   m_Mass: 0.012
-  m_ParentAnchorPosition: {x: 0, y: 0.0627, z: 0.026}
+  m_ParentAnchorPosition: {x: 0, y: 0.06269997, z: 0.025999993}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
@@ -7298,7 +7562,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 6
   m_Mass: 0.004
-  m_ParentAnchorPosition: {x: 0.05, y: 0.016, z: -0.012}
+  m_ParentAnchorPosition: {x: 0.050000012, y: 0.015999973, z: -0.0119999945}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0, w: 1}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -7354,6 +7618,52 @@ ArticulationBody:
   m_Immovable: 0
   m_UseGravity: 1
   m_CollisionDetectionMode: 0
+--- !u!1 &6662712550099740460
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 330649912437667240}
+  - component: {fileID: 463058488146331867}
+  m_Layer: 6
+  m_Name: IR_VCNL4040_R
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &330649912437667240
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6662712550099740460}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.21643962, z: -0, w: 0.976296}
+  m_LocalPosition: {x: 0.018999994, y: 0.032000005, z: 0.051800013}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2691292239382396924}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &463058488146331867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6662712550099740460}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc993f90c312648bea8387becb0d5192, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Hardware.IrProximity
+  hardware: {fileID: 11400000, guid: cd6734ab9ea5e4b209a063840742536a, type: 2}
+  deviceId: prox_r
 --- !u!1 &6692443563449366900
 GameObject:
   m_ObjectHideFlags: 0
@@ -8253,6 +8563,8 @@ Transform:
   - {fileID: 2533310339719566389}
   - {fileID: 2433505001862893599}
   - {fileID: 2130540225188272924}
+  - {fileID: 1765676635664235964}
+  - {fileID: 330649912437667240}
   m_Father: {fileID: 7157213463666861940}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7831958845342394034
@@ -8286,6 +8598,54 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8845337296673598389}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7857636838059636787
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 711542128543026876}
+  - component: {fileID: 8379327539441099866}
+  m_Layer: 6
+  m_Name: Mics_INMP441
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &711542128543026876
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7857636838059636787}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.033500016, z: 0.011600006}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4045965537598269037}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8379327539441099866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7857636838059636787}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f06be7ca3e6f4a6290bcfc843ffd4e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Hardware.MicArray
+  hardware: {fileID: 11400000, guid: cd6734ab9ea5e4b209a063840742536a, type: 2}
+  deviceId: 
+  hz: 10
+  source: {fileID: 0}
 --- !u!1 &7880254114916216977
 GameObject:
   m_ObjectHideFlags: 0
@@ -8911,96 +9271,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &8294390688578712294
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4290009346469297328}
-  - component: {fileID: 4908678639709202128}
-  - component: {fileID: 6843158733138342414}
-  m_Layer: 6
-  m_Name: StatusLED
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &4290009346469297328
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8294390688578712294}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
-  m_LocalPosition: {x: 0, y: 0.039000005, z: 0.051900003}
-  m_LocalScale: {x: 0.03, y: 0.002, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7157213463666861940}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &4908678639709202128
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8294390688578712294}
-  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &6843158733138342414
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8294390688578712294}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 1
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &8323840230258224732
 GameObject:
   m_ObjectHideFlags: 0
@@ -9409,6 +9679,7 @@ Transform:
   - {fileID: 5775665368482392781}
   - {fileID: 7868225280376078109}
   - {fileID: 1487614866907719905}
+  - {fileID: 711542128543026876}
   m_Father: {fileID: 1740113747550205018}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!171741748 &7446429216300789360
@@ -9421,7 +9692,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 6
   m_Mass: 0.03
-  m_ParentAnchorPosition: {x: 0, y: 0.023499995, z: 0.009999994}
+  m_ParentAnchorPosition: {x: 0, y: 0.023499995, z: 0.009999983}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0, w: 1}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -9624,7 +9895,7 @@ Transform:
   m_GameObject: {fileID: 8798900543362469612}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.02, y: 0.0054, z: -0.047}
+  m_LocalPosition: {x: 0.01999998, y: 0.005400002, z: -0.04699999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9644,6 +9915,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Sensors.CliffSensor
   config: {fileID: 11400000, guid: 653b0c62e663b44f1a3a9c47e04d45da, type: 2}
   label: rear-right
+  deviceId: cliff_rr
 --- !u!1 &8843574424153076795
 GameObject:
   m_ObjectHideFlags: 0
@@ -9724,7 +9996,7 @@ Transform:
   m_GameObject: {fileID: 8849934641329348747}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.011, y: 0.032, z: 0.0528}
+  m_LocalPosition: {x: 0.011, y: 0.032, z: 0.057799987}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10063,6 +10335,10 @@ GameObject:
   - component: {fileID: 5757414087035666825}
   - component: {fileID: 6591526874344694549}
   - component: {fileID: 9104885596140525487}
+  - component: {fileID: 5891574212141293271}
+  - component: {fileID: 4219983311964240844}
+  - component: {fileID: 8260191150467079859}
+  - component: {fileID: 9034275402433060839}
   m_Layer: 6
   m_Name: PerceptBotD3
   m_TagString: Robot
@@ -10100,7 +10376,6 @@ Transform:
   - {fileID: 8845337296673598389}
   - {fileID: 2691292239382396924}
   - {fileID: 5527243156391344707}
-  - {fileID: 4290009346469297328}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!171741748 &4644779136626303926
@@ -10277,6 +10552,72 @@ MonoBehaviour:
   m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Firmware.NeckFirmware
   hardware: {fileID: 11400000, guid: cd6734ab9ea5e4b209a063840742536a, type: 2}
   servos: {fileID: 2300628141799814467}
+  firmware: {fileID: 6591526874344694549}
+--- !u!114 &5891574212141293271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9162434981405742963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6f682e27aa134e08be16715853e1c74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Hardware.ThermalDevice
+  hardware: {fileID: 11400000, guid: cd6734ab9ea5e4b209a063840742536a, type: 2}
+  deviceId: 
+--- !u!114 &4219983311964240844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9162434981405742963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb869462ee1b442c0be86cd01fe2155c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Hardware.TouchPads
+  hardware: {fileID: 11400000, guid: cd6734ab9ea5e4b209a063840742536a, type: 2}
+  deviceId: 
+  zones:
+  - {fileID: 4554496800664210718}
+  - {fileID: 5028367634786268302}
+  - {fileID: 3066945909748956168}
+  - {fileID: 3404852538619219856}
+  cameras: {fileID: 0}
+--- !u!114 &8260191150467079859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9162434981405742963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ef4a8c3425f1428f86600514bd4b4a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Hardware.PowerMonitor
+  hardware: {fileID: 11400000, guid: cd6734ab9ea5e4b209a063840742536a, type: 2}
+  deviceId: 
+  firmware: {fileID: 6591526874344694549}
+  hz: 10
+  noiseAmps: 0.0005
+--- !u!114 &9034275402433060839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9162434981405742963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 783fb9905447d4c9b832ab336433417a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Hardware.TrackDrive
+  hardware: {fileID: 11400000, guid: cd6734ab9ea5e4b209a063840742536a, type: 2}
+  deviceId: 
   firmware: {fileID: 6591526874344694549}
 --- !u!1 &9189361670674045882
 GameObject:
@@ -10470,7 +10811,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 6
   m_Mass: 0.004
-  m_ParentAnchorPosition: {x: 0.05, y: 0.016, z: -0.036}
+  m_ParentAnchorPosition: {x: 0.050000012, y: 0.015999973, z: -0.036}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0, w: 1}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0, w: 1}

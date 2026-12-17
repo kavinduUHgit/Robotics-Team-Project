@@ -9,7 +9,7 @@ namespace DeskBuddy.Hardware
     /// smoked glass. Until a face engine draws, it shows a test pattern.
     /// </summary>
     [DefaultExecutionOrder(50)]
-    public class OledDisplay : MonoBehaviour, IDevice
+    public class OledDisplay : MonoBehaviour, IFaultable
     {
         [Tooltip("D3 hardware numbers.")] public HardwareConfigD3 hardware;
         [Tooltip("FaceRT render texture (128×64 R8, point filter).")] public RenderTexture faceRT;
@@ -56,6 +56,23 @@ namespace DeskBuddy.Hardware
             _mpb = new MaterialPropertyBlock();
             if (testPatternUntilDrawn) { DrawTestPattern(); UploadAndBlit(); }
         }
+
+        /// <inheritdoc/>
+        public string[] FaultModes => new[] { "dead", "clear" };
+
+        /// <inheritdoc/>
+        public bool InjectFault(string mode)
+        {
+            if (mode == "dead") Health = DeviceHealth.Failed;
+            else if (mode == "clear") Health = DeviceHealth.Ok;
+            else return false;
+            SetBrightness(Brightness);
+            UploadAndBlit();
+            return true;
+        }
+
+        void OnEnable() => DeviceRegistry.Register(this);
+        void OnDisable() => DeviceRegistry.Unregister(this);
 
         void OnDestroy()
         {

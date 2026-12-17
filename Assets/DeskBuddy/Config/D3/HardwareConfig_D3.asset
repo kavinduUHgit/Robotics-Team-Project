@@ -109,7 +109,8 @@ MonoBehaviour:
     pickupTimeS: 0.2
     shakeReversals: 3
     shakeWindowS: 1
-    bumpJerk: 40
+    bumpJerk: 150
+    eventLpfHz: 15
     unsafeTiltDeg: 25
   touch:
     patMaxS: 0.3
@@ -147,7 +148,7 @@ MonoBehaviour:
     headlightAngle: 40
     headlightIntensity: 0.6
     glowRange: 0.05
-    glowIntensity: 0.1
+    glowIntensity: 0.004
     ledEmission: 4
   speaker:
     highPassHz: 300
@@ -167,6 +168,8 @@ MonoBehaviour:
     vCutoff: 6.4
   thermal:
     rthCPerW: 4
+    rthFanOffCPerW: 7
+    ambientC: 25
     tauS: 60
     fanStepsC:
     - 50

@@ -25,7 +25,7 @@ namespace DeskBuddy.Navigation
         }
 
         /// <summary>Create from the robot config.</summary>
-        public Odometry(RobotConfig cfg) : this(cfg.wheelRadius, cfg.encoderCPR, cfg.effectiveTrackWidth) { }
+        public Odometry(RobotConfig cfg) : this(cfg.OdometryRadius, cfg.encoderCPR, cfg.effectiveTrackWidth) { }
 
         /// <summary>Current pose estimate.</summary>
         public Pose2D Pose { get; private set; }

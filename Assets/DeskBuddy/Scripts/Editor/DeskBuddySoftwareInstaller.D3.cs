@@ -14,8 +14,6 @@ namespace DeskBuddy.EditorTools
     {
         /// <summary>Plate thickness of Dock_D3: a docked D3 stands on it (m).</summary>
         const float D3DockPlate = 0.004f;
-        /// <summary>Size of the D3 status-LED overlay on the RGB bar (m), until the LED driver (P2) owns the bar.</summary>
-        static readonly Vector3 D3StatusLedSize = new Vector3(0.030f, 0.002f, 1f);
 
         /// <summary>True when the open scene holds the D3 robot (DeskBuddy.unity); false in the D2 legacy scene.</summary>
         static bool IsD3 => FindRoot(D3RobotBuilder.RobotName) != null;
@@ -34,10 +32,10 @@ namespace DeskBuddy.EditorTools
             var root = robot.transform;
             var sensors = EnsureChild(robot, "Sensors");
 
-            var fl = InstallCliffAt(sensors, root, "CliffSensor_FL", "Mount_Cliff_FL", "front-left", cfg);
-            var fr = InstallCliffAt(sensors, root, "CliffSensor_FR", "Mount_Cliff_FR", "front-right", cfg);
-            var rl = InstallCliffAt(sensors, root, "CliffSensor_RL", "Mount_Cliff_RL", "rear-left", cfg);
-            var rr = InstallCliffAt(sensors, root, "CliffSensor_RR", "Mount_Cliff_RR", "rear-right", cfg);
+            var fl = InstallCliffAt(sensors, root, "CliffSensor_FL", "Mount_Cliff_FL", "front-left", "cliff_fl", cfg);
+            var fr = InstallCliffAt(sensors, root, "CliffSensor_FR", "Mount_Cliff_FR", "front-right", "cliff_fr", cfg);
+            var rl = InstallCliffAt(sensors, root, "CliffSensor_RL", "Mount_Cliff_RL", "rear-left", "cliff_rl", cfg);
+            var rr = InstallCliffAt(sensors, root, "CliffSensor_RR", "Mount_Cliff_RR", "rear-right", "cliff_rr", cfg);
             var tofGo = AtMount(EnsureChild(sensors, "ToF_VL53L5CX"), root, "Mount_ToF");
             var tof = Ensure<TofVL53L5CX>(tofGo); tof.config = cfg;
             var imuGo = AtMount(EnsureChild(sensors, "IMU_ICM42688"), root, "Mount_IMU");
@@ -65,7 +63,9 @@ namespace DeskBuddy.EditorTools
             neck.servos = robot.GetComponent<NeckServos>();
             neck.firmware = fw;
 
-            EnsureD3StatusLed(robot);
+            InstallHardwareD3(robot, hw, fw, new[] { fl, fr, rl, rr }, tofGo);
+            var oldLed = root.Find("StatusLED");   // the P1 overlay: the LED bar device owns the bar now
+            if (oldLed != null) Object.DestroyImmediate(oldLed.gameObject);
             DBGeo.SetLayerRecursive(robot, LayerMask.NameToLayer("Robot"));
             ApplyRobotPrefab(robot);
         }
@@ -81,31 +81,15 @@ namespace DeskBuddy.EditorTools
             { f.targetName = D3RobotBuilder.RobotName; EditorUtility.SetDirty(f); }
             foreach (var f in Object.FindObjectsByType<FallDetector>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             { f.robotName = D3RobotBuilder.RobotName; EditorUtility.SetDirty(f); }
+            InstallSystemsHardwareD3(app, robot);
         }
 
-        /// <summary>The status LED: an overlay on the RGB bar (the expression controller colours it).</summary>
-        static void EnsureD3StatusLed(GameObject robot)
-        {
-            var led = robot.transform.Find("StatusLED");
-            if (led == null)
-            {
-                var go = GameObject.CreatePrimitive(PrimitiveType.Quad);
-                go.name = "StatusLED";
-                Object.DestroyImmediate(go.GetComponent<Collider>());
-                go.transform.SetParent(robot.transform, false);
-                led = go.transform;
-            }
-            var bar = D3RobotBuilder.LocalBounds(robot.transform, "RGB_LED_Bar");
-            led.localPosition = new Vector3(0f, bar.center.y, bar.max.z + 0.0001f);
-            led.localRotation = Quaternion.Euler(0f, 180f, 0f);
-            led.localScale = D3StatusLedSize;
-        }
-
-        static CliffSensor InstallCliffAt(GameObject sensors, Transform root, string name, string mount, string label, DeskBuddyConfig cfg)
+        static CliffSensor InstallCliffAt(GameObject sensors, Transform root, string name, string mount, string label, string id, DeskBuddyConfig cfg)
         {
             var go = AtMount(EnsureChild(sensors, name), root, mount);
             var c = Ensure<CliffSensor>(go);
             c.label = label;
+            c.deviceId = id;
             c.config = cfg;
             return c;
         }

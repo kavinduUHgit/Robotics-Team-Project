@@ -36,7 +36,7 @@ namespace DeskBuddy.Firmware
         public float Speed { get; private set; }
 
         /// <summary>Distance per count (m).</summary>
-        public float MetresPerTick => 2f * Mathf.PI * _cfg.wheelRadius / _cfg.encoderCPR;
+        public float MetresPerTick => 2f * Mathf.PI * _cfg.OdometryRadius / _cfg.encoderCPR;
 
         /// <summary>Update from the wheel's true joint angle (rad).</summary>
         public void Update(float wheelAngle, float dt)

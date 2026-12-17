@@ -18,6 +18,12 @@ namespace DeskBuddy.Brain
         /// <summary>Link to the robot (send motor requests, read telemetry).</summary>
         public IRobotLink Link;
 
+        /// <summary>
+        /// Ask the neck to look at (pan, tilt) in degrees (+ = right, + = up); the neck firmware clamps and
+        /// rate-limits it. Null on robots without a neck (D2).
+        /// </summary>
+        public System.Action<float, float> LookRequest;
+
         /// <summary>Latest telemetry from the firmware.</summary>
         public Telemetry Telemetry;
 

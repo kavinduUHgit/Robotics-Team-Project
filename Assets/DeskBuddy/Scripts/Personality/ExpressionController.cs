@@ -16,6 +16,7 @@ namespace DeskBuddy.Personality
     {
         [Tooltip("The brain whose state is shown.")] public RobotBrain brain;
         [Tooltip("The LED's renderer (emissive material).")] public Renderer led;
+        [Tooltip("D3: the RGB LED bar device (used instead of the renderer when set).")] public DeskBuddy.Hardware.LedBar ledBar;
         [Tooltip("Chirps on the robot.")] public ChirpSynth chirps;
         [Tooltip("Voice pipeline (for the listening state).")] public VoiceController voice;
 
@@ -67,7 +68,7 @@ namespace DeskBuddy.Personality
 
         void Update()
         {
-            if (led == null || brain == null || !brain.Ready) return;
+            if ((led == null && ledBar == null) || brain == null || !brain.Ready) return;
             var bb = brain.BlackBoard;
             var p = Cfg.personality;
             float now = Time.unscaledTime;
@@ -92,6 +93,7 @@ namespace DeskBuddy.Personality
             else if (bb.Focusing) { c = p.ledSleeping; k = p.ledFocusDim; }
             else c = p.ledIdle;
             Colour = c * k;
+            if (ledBar != null) { ledBar.SetAll(c * k); return; }
             led.GetPropertyBlock(_block);
             _block.SetColor(EmissionId, c * (k * p.ledIntensity));
             _block.SetColor(BaseColorId, Color.Lerp(Color.black, c, k));

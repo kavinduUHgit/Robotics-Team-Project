@@ -68,9 +68,7 @@ MonoBehaviour:
   dockPose: {x: 0.56, y: 0.22}
   dockHeadingDeg: 0
   dockMarkers:
-  - {x: 0.056500018, y: 0, z: 180}
-  - {x: 0.08700001, y: -0.030499995, z: 270}
-  - {x: 0.08700001, y: 0.030499995, z: 90}
+  - {x: 0.056800008, y: 0, z: 180}
   markerRangeSigma: {x: 0.003, y: 0.015}
   markerBearingSigmaDeg: 0.6
   markerYawSigmaDeg: {x: 1.5, y: 4}

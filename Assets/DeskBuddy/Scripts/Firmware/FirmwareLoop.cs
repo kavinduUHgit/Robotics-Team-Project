@@ -53,6 +53,15 @@ namespace DeskBuddy.Firmware
         /// <summary>Heading integrated from the encoders (rad). Used by the veto's "turned away" rule.</summary>
         public float EncoderHeading { get; private set; }
 
+        /// <summary>Left motor model (TrackDrive device reads it).</summary>
+        public DcMotorModel MotorLeft => _motorLeft;
+        /// <summary>Right motor model.</summary>
+        public DcMotorModel MotorRight => _motorRight;
+        /// <summary>Left encoder.</summary>
+        public WheelEncoder EncoderLeft => _encLeft;
+        /// <summary>Right encoder.</summary>
+        public WheelEncoder EncoderRight => _encRight;
+
         /// <summary>Distance integrated from the encoders (m, signed).</summary>
         public float EncoderDistance { get; private set; }
 

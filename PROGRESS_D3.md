@@ -7,7 +7,7 @@ DESKBUDDY history (phases 0–9 and the add-ons that followed) is in `PROGRESS.m
 |---|---|---|
 | P0 | Audit, branch, scaffolding | done |
 | P1 | Robot swap + dock v2 | done |
-| P2 | Hardware simulation | |
+| P2 | Hardware simulation | done (untested items listed) |
 | P3 | Firmware + safety v2 + watchdog + UART codec | |
 | P4 | Motion + attention + docking v2 + primitives | |
 | P5 | Face + expressions + clips + Expression Studio | |
@@ -157,3 +157,45 @@ root's name (`PerceptBot_D3` → Config/D3, `PerceptBot` → Config).
 - Key map: `J` was dance; it is now pan-left (Appendix B), and dance moved to `Q`.
 - Known noise: Unity's AI Generators package logs `NoSubscription` errors (not project code). The FBX importer
   logged "inconsistent result" once while extracting materials.
+
+## P2: Hardware simulation (done; final test pass pending)
+
+**Devices (`Scripts/Hardware`, all `IDevice` + `DeviceRegistry`, faults via `IFaultable`):**
+`Tof8x8` (3×3 sub-rays/zone, σ = 3 mm + 1.5 %, status, 8×8@15 Hz / 4×4@60 Hz, bright light → 2.5 m) with
+`TofFloorModel` (expected flat-desk range per zone, obstacle δ < −15 mm, drop-off δ > +40 mm or no return in the bottom
+row); `CliffSensor` upgraded to a ranging VL6180X (50 Hz, 0.5 % single-sample glitches, 2-of-3 debounce; D2 unchanged:
+0 Hz = every tick, 3-of-3); `IrProximity` ×2 (counts = 4000·albedo·(0.02/d)², `World/SurfaceAlbedo` on the props);
+`ImuIcm42688` (accel from the mount's velocity derivative − g, gyro + noise + bias walk + 0.01 °/s/°C drift; events from
+`ImuEventDetector`: picked-up, shake, bump, tilt; events use a 15 Hz low-pass, bump > 150 g/s, measured: driving peaks
+50–75 g/s); `TouchPads` (mouse on the TouchZones; `TouchGestureClassifier` pat/double-tap/hold/stroke, 20 ms debounce);
+`MicArray` + `World/VoiceSourceSim` at the avatar's mouth (`T`), `DoaEstimator` θ and 180° − θ with confidences, σ 8°;
+`RobotCamera` (renders RT_RobotCam at 8 fps with `Hidden/DeskBuddy/CameraNoise`, 1640×1232 photos, shutter); OLED
+colour mode in the shader; `LedBar` (SetPixel/SetAll/SetBrightness/SetHeadlights, gamma 2.2); `SpeakerDevice` (3D
+AudioSource, 300 Hz–8 kHz, amplitude envelope; ChirpSynth moved onto it); `ThermalDevice` (`ThermalModel`, compute
+state → W, fan steps, throttle); `PowerMonitor` (INA219 quantisation); `TrackDrive` (motor/encoder readings).
+- Console: `selftest`, `devices`, `fault <id> <mode>` / `fault list` / `fault all clear`, `touch <pad> <gesture>`,
+  `power <state>` (`Core/ConsoleCommands`). Menu `DeskBuddy/D3/Hardware Self-Test`. Keys: X shutter, P photo (offline
+  photos → `Brain/data/photos/`, git-ignored), T avatar speaking (D2's T detector toggle is off on D3).
+- Installer: `DeskBuddySoftwareInstaller.D3Hardware.cs` (devices at the CAD mounts, prop albedo, voice source, LED bar →
+  ExpressionController). The P1 StatusLED overlay is gone.
+- Self-test in Play: 18/18 PASS. EditMode 228/228 (15 new `D3HardwareTests`).
+
+**Track drive (rewritten, see ADR note below).** Independent PhysX wheel links are not a belt: a stalled front wheel at
+the dock ramp got ¼ of the torque while free wheels spun at target speed and fooled the encoder (the P1 "mean link"
+encoder) — this is why docking failed at the end of P1. Now each side is a 1-DOF motor+belt state (rotor inertia
+reflected through the 150:1 gearbox, `trackBeltInertia` 2.25e-4 kg·m²), stepped implicitly with stiff velocity
+couplings (`trackBeltCoupling` 0.05 N·m·s/rad) to every link; the encoder reads the belt. Two intermediate attempts
+(rear-sprocket-only drive; slowest-link belt speed) were tried and dropped (driven wheel lifting; turning tripped the
+stall detector).
+
+**Other fixes:** `RobotConfig.odometryRadius` (calibrated rolling radius; D3 0.0151 m from 8 T5 trials — re-measure with
+the new belt model); D3 dock marker = the AprilTag quad (30 mm) instead of the D2 ArUco cube on a post, which a 115 mm
+camera loses inside 25 cm; `BlackBoard.LookRequest` + `Brain/NeckLink` (brain → neck firmware, clamped) and the blind
+dock run tilts the head −15° to keep the tag in view; blind docking steers out lateral error near the dock and allows
+6 cm of ramp slip; headlight spots moved 4 mm in front of the visor; LED glow light 0.004 (was blowing out the shell).
+
+**To verify in the final test pass (not run, per instruction):** turning + straight driving with the belt model;
+docking (blind, from several offsets); T5 with `odometryRadius`; PlayMode suite; D2 legacy scene.
+**Known issue for P3:** reversing towards the desk edge can drop the robot: the rear cliff sensors sit only ~11 mm behind
+the rear track contact, and 2-of-3 at 50 Hz + braking at 0.15 m/s uses most of that. P3's SafetyVeto v2 caps reverse
+speed and reacts to the first rear-cliff reading while reversing.

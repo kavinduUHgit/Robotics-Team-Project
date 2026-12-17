@@ -172,7 +172,8 @@ namespace DeskBuddy.Hardware
             [Tooltip("…for longer than this (s).")] public float pickupTimeS = 0.2f;
             [Tooltip("Shake: more than this many reversals…")] public int shakeReversals = 3;
             [Tooltip("…within this window (s).")] public float shakeWindowS = 1.0f;
-            [Tooltip("Bump: jerk above this (g/s).")] public float bumpJerk = 40f;
+            [Tooltip("Bump: jerk above this (g/s), on the low-passed acceleration. Normal driving peaks at 50-75 g/s (measured).")] public float bumpJerk = 150f;
+            [Tooltip("Low-pass corner of the acceleration the event detector uses (Hz): track vibration is not a bump.")] public float eventLpfHz = 15f;
             [Tooltip("Tilt above this = unsafe (deg).")] public float unsafeTiltDeg = 25f;
         }
 
@@ -235,7 +236,7 @@ namespace DeskBuddy.Hardware
             [Tooltip("Headlight cone (deg).")] public float headlightAngle = 40f;
             [Tooltip("Headlight intensity at full level.")] public float headlightIntensity = 0.6f;
             [Tooltip("Bar glow light range (m).")] public float glowRange = 0.05f;
-            [Tooltip("Bar glow light intensity at full brightness.")] public float glowIntensity = 0.1f;
+            [Tooltip("Bar glow light intensity at full brightness (the light sits ~1 cm from the shell: keep it tiny).")] public float glowIntensity = 0.004f;
             [Tooltip("Emission multiplier of a lit LED (HDR).")] public float ledEmission = 4f;
         }
 
@@ -269,7 +270,9 @@ namespace DeskBuddy.Hardware
         [Serializable]
         public class ThermalSection
         {
-            [Tooltip("Thermal resistance with the active cooler (°C/W).")] public float rthCPerW = 4.0f;
+            [Tooltip("Thermal resistance with the active cooler at full fan (°C/W).")] public float rthCPerW = 4.0f;
+            [Tooltip("Thermal resistance with the fan off (°C/W).")] public float rthFanOffCPerW = 7.0f;
+            [Tooltip("Room temperature (°C).")] public float ambientC = 25f;
             [Tooltip("Time constant (s).")] public float tauS = 60f;
             [Tooltip("Fan steps (°C).")] public float[] fanStepsC = { 50f, 60f, 67.5f, 75f };
             [Tooltip("Throttle above (°C).")] public float throttleC = 85f;

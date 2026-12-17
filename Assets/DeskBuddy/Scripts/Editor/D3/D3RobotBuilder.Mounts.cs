@@ -14,6 +14,8 @@ namespace DeskBuddy.EditorTools
         const float FaceGap = 0.00002f;
         /// <summary>Gap in front of the LED bar for the LED pixel quads (m).</summary>
         const float LedGap = 0.00005f;
+        /// <summary>Headlight spots start this far in front of the visor (m).</summary>
+        const float HeadlightAhead = 0.004f;
         /// <summary>Size of one WS2812B-2020 LED (m).</summary>
         const float LedSize = 0.002f;
 
@@ -114,10 +116,12 @@ namespace DeskBuddy.EditorTools
         {
             var l = hw.lights;
             var lights = DBGeo.Empty("Lights", root.transform, Vector3.zero).transform;
+            // The LEDs sit behind the visor; the light starts just outside it so it cannot flood the shell around it.
+            float front = LocalBounds(root.transform, "Sensor_Visor").max.z + HeadlightAhead;
             foreach (var side in new[] { "L", "R" })
             {
                 var src = FindDeep(root.transform, "Mount_Headlight_" + side);
-                var go = DBGeo.Empty("Headlight_" + side + "_Spot", lights, src.localPosition + Vector3.forward * 0.001f);
+                var go = DBGeo.Empty("Headlight_" + side + "_Spot", lights, new Vector3(src.localPosition.x, src.localPosition.y, front));
                 var spot = go.AddComponent<Light>();
                 spot.type = LightType.Spot;
                 spot.useColorTemperature = true;

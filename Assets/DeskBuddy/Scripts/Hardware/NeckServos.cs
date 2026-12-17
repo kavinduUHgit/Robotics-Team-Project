@@ -10,7 +10,7 @@ namespace DeskBuddy.Hardware
     /// them (servo targets never come from anywhere else, spec 5.4).
     /// </summary>
     [DefaultExecutionOrder(-90)]
-    public class NeckServos : MonoBehaviour, IDevice
+    public class NeckServos : MonoBehaviour, IFaultable
     {
         [Tooltip("D3 hardware numbers.")] public HardwareConfigD3 hardware;
         [Tooltip("Neck_Pan link (revolute, joint axis mapped to local Y).")] public ArticulationBody panJoint;
@@ -43,6 +43,20 @@ namespace DeskBuddy.Hardware
         /// a hobby servo cannot report them to the robot.
         /// </summary>
         public Vector2 TrueAnglesDeg => new Vector2(JointDeg(panJoint, 1f), JointDeg(tiltJoint, -1f));
+
+        /// <inheritdoc/>
+        public string[] FaultModes => new[] { "pan_stall", "clear" };
+
+        /// <inheritdoc/>
+        public bool InjectFault(string mode)
+        {
+            if (mode == "pan_stall" || mode == "stall") { PanFaultStalled = true; return true; }
+            if (mode == "clear") { PanFaultStalled = false; return true; }
+            return false;
+        }
+
+        void OnEnable() => DeviceRegistry.Register(this);
+        void OnDisable() => DeviceRegistry.Unregister(this);
 
         void Awake()
         {

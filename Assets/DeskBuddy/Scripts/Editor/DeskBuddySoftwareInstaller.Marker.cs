@@ -43,6 +43,7 @@ namespace DeskBuddy.EditorTools
                 var t = dock.transform.Find(old);
                 if (t != null) Object.DestroyImmediate(t.gameObject);
             }
+            if (IsD3) { InstallAprilTagMarkerD3(cfg, app, robot, dock); return; }
             var backWall = dock.transform.Find("BackWall");
             var wall = backWall != null ? backWall.GetComponent<Renderer>().bounds : new Bounds(dock.transform.position, Vector3.zero);
 

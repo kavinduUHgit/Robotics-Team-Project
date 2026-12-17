@@ -12,6 +12,17 @@ namespace DeskBuddy.Core
         [Header("Body")]
         [Tooltip("Total mass (kg).")] public float mass = 0.31f;
         [Tooltip("Wheel radius (m).")] public float wheelRadius = 0.032f;
+        [Tooltip("Tracks: motor rotor inertia reflected to the sprocket (kg·m²): N20 rotor ~1e-8 × 150² gear ratio².")]
+        public float trackBeltInertia = 2.25e-4f;
+        [Tooltip("Tracks: damping that ties every wheel link to the belt speed (N·m per rad/s). Stiff = rigid belt.")]
+        public float trackBeltCoupling = 0.05f;
+
+        [Tooltip("Calibrated rolling radius the odometry uses (m); 0 = wheelRadius. Tracks slip and the belt rides on " +
+                 "the lugs, so a straight-line calibration run gives a smaller effective radius (D3: 0.945 × 16 mm).")]
+        public float odometryRadius = 0f;
+
+        /// <summary>Radius the encoder → distance conversion uses (calibrated if set).</summary>
+        public float OdometryRadius => odometryRadius > 0f ? odometryRadius : wheelRadius;
         [Tooltip("Distance between the wheel centres (m), from the CAD.")] public float trackWidth = 0.084f;
         [Tooltip("Tyre width (m), from the CAD: the robot is trackWidth + tyreWidth wide at the wheels.")] public float tyreWidth = 0.025f;
         [Tooltip("Effective track width for kinematics and odometry (m), calibrated with a 360° spin test " +

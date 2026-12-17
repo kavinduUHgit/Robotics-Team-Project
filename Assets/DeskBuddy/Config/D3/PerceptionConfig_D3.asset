@@ -36,29 +36,42 @@ MonoBehaviour:
   - label: cup
     height: 0.095
     width: 0.08
+    depth: 0
+    standSize: 0
   - label: cell phone
     height: 0.008
     width: 0.145
     depth: 0.07
+    standSize: 0
   - label: keyboard
     height: 0.025
     width: 0.44
+    depth: 0
+    standSize: 0
   - label: mouse
     height: 0.037
     width: 0.07
     depth: 0.12
+    standSize: 0
   - label: laptop
     height: 0.02
     width: 0.31
+    depth: 0
+    standSize: 0
   - label: book
     height: 0.03
     width: 0.24
+    depth: 0
+    standSize: 0
   - label: potted plant
     height: 0.2
     width: 0.12
+    depth: 0
+    standSize: 0
   - label: tv
     height: 0.35
     width: 0.55
+    depth: 0
     standSize: 0.2
   flatObjectHeight: 0.05
   minGroundAngle: 2
@@ -71,6 +84,9 @@ MonoBehaviour:
   scanStep: 45
   scanPause: 0.8
   findExploreTime: 60
+  findTimeout: 120
+  findApproachAttempts: 3
+  findApproachTurnDeg: 60
   findConfidence: 0.5
   retargetDistance: 0.04
   retargetInterval: 1
@@ -78,7 +94,7 @@ MonoBehaviour:
   wiggleAngle: 15
   wiggleCount: 2
   faceUserHeading: 180
-  markerSize: 0.05
+  markerSize: 0.03
   markerHz: 5
   markerMinPixels: 14
   markerMaxViewAngle: 65

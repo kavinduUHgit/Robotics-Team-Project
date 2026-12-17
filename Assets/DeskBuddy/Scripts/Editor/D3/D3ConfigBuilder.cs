@@ -95,6 +95,7 @@ namespace DeskBuddy.EditorTools
             r.trackWidth = hw.body.trackSpacing;
             r.tyreWidth = hw.body.beltWidth;
             r.effectiveTrackWidth = 0.16f;            // skid-steer: measured in P1 (1.6 rad/s command, tracks at target, body 1.2 rad/s)
+            r.odometryRadius = 0.0151f;   // straight-line calibration: ground / encoder = 0.945 (P2, 8 T5 trials)
             r.cliffFrontForward = 0.047f;
             r.cliffFrontLateral = 0.020f;
             r.cliffBackForward = -0.047f;
@@ -138,6 +139,10 @@ namespace DeskBuddy.EditorTools
             s.cliffThreshold = hw.cliff.threshold;
             s.cliffFalsePositive = hw.cliff.falseReading;
             s.cliffDebounceSamples = hw.cliff.debounceNeeded;
+            s.cliffDebounceWindow = hw.cliff.debounceWindow;
+            s.cliffMaxRange = hw.cliff.maxRange;
+            s.cliffRangeNoise = hw.cliff.noise;
+            s.cliffHz = hw.cliff.hz;
             s.tofTiltDown = -hw.tof.pitchDeg;
             EditorUtility.SetDirty(s);
 

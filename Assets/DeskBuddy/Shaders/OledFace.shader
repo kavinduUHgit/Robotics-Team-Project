@@ -12,6 +12,7 @@ Shader "DeskBuddy/OledFace"
         _GridDim ("Pixel gap darkness", Range(0,1)) = 0.35
         _OffLevel ("Unlit pixel level", Range(0,0.1)) = 0.012
         _Resolution ("Pixels (x,y)", Vector) = (128, 64, 0, 0)
+        _ColourMode ("Colour panel (RGB instead of mono R)", Float) = 0
     }
     SubShader
     {
@@ -33,6 +34,7 @@ Shader "DeskBuddy/OledFace"
                 float _GridDim;
                 float _OffLevel;
                 float4 _Resolution;
+                float _ColourMode;
             CBUFFER_END
 
             struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; };
@@ -48,12 +50,14 @@ Shader "DeskBuddy/OledFace"
 
             half4 frag (Varyings i) : SV_Target
             {
-                float lit = SAMPLE_TEXTURE2D(_BaseMap, sampler_point_clamp, i.uv).r;
+                float4 tex = SAMPLE_TEXTURE2D(_BaseMap, sampler_point_clamp, i.uv);
                 // Pixel gaps: distance from the centre of the current pixel cell.
                 float2 cell = frac(i.uv * _Resolution.xy) - 0.5;
                 float gap = smoothstep(0.38, 0.5, max(abs(cell.x), abs(cell.y)));
-                float level = max(lit * _Brightness, _OffLevel) * (1.0 - gap * _GridDim);
-                return half4(_Tint.rgb * level * _Emission, 1);
+                float grid = 1.0 - gap * _GridDim;
+                // Colour option (320x240 IPS): the texture's RGB; mono OLED: R channel in the panel colour.
+                float3 rgb = _ColourMode > 0.5 ? max(tex.rgb * _Brightness, _OffLevel.xxx) : _Tint.rgb * max(tex.r * _Brightness, _OffLevel);
+                return half4(rgb * grid * _Emission, 1);
             }
             ENDHLSL
         }

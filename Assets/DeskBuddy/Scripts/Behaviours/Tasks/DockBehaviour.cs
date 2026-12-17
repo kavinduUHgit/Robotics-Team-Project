@@ -60,6 +60,7 @@ namespace DeskBuddy.Behaviours
         /// <inheritdoc/>
         public override void OnExit(BlackBoard bb)
         {
+            bb.LookRequest?.Invoke(0f, 0f);   // head back to level after docking (or giving up)
             base.OnExit(bb);
             bb.SuppressSafetyRecover = false;
         }

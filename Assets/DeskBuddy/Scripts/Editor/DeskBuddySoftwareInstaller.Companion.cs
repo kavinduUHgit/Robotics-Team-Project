@@ -38,7 +38,7 @@ namespace DeskBuddy.EditorTools
 
             if (robot != null)
             {
-                var chirps = Ensure<ChirpSynth>(robot);
+                var chirps = Ensure<ChirpSynth>(ChirpHost(robot));
                 chirps.config = cfg;
             }
         }
