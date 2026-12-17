@@ -67,6 +67,7 @@ namespace DeskBuddy.Behaviours
                     return MotorRequest.Stop;
                 }
                 if (active.Type != CommandType.Sleep) bb.Sleeping = false;
+                bb.Costs?.ClearDetours();   // stuck spots belong to the command that found them
                 SetTask(task, bb, true);
             }
 

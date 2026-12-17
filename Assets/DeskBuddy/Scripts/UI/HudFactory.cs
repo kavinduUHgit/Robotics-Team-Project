@@ -38,13 +38,56 @@ namespace DeskBuddy.UI
             return rt;
         }
 
-        /// <summary>A rounded-looking dark translucent panel.</summary>
-        public static Image Panel(RectTransform rt, Color colour)
+        /// <summary>A translucent panel with rounded corners (radius in canvas px; 0 = square).</summary>
+        public static Image Panel(RectTransform rt, Color colour, float radius = DefaultRadius)
         {
             var img = rt.gameObject.AddComponent<Image>();
             img.color = colour;
             img.raycastTarget = false;
+            Round(img, radius);
             return img;
+        }
+
+        // Panels' corner radius unless the caller gives one (HudConfig.cornerRadius matches it).
+        const float DefaultRadius = 10f;
+        // The rounded sprite's corner radius in texture pixels; images scale it to the radius asked for.
+        const int SpriteRadius = 32;
+        static Sprite s_round;
+
+        /// <summary>Give an image rounded corners (a 9-sliced sprite, so any size keeps round corners).</summary>
+        public static void Round(Image img, float radius)
+        {
+            if (radius <= 0f) return;
+            img.sprite = RoundSprite;
+            img.type = Image.Type.Sliced;
+            // The sprite's border is SpriteRadius px at 100 px/unit, the canvas' reference: scale it to the radius.
+            img.pixelsPerUnitMultiplier = SpriteRadius / radius;
+        }
+
+        // A white rounded square, anti-aliased, made once at run time (no texture asset to keep in step).
+        static Sprite RoundSprite
+        {
+            get
+            {
+                if (s_round != null) return s_round;
+                int size = SpriteRadius * 2 + 2;
+                var tex = new Texture2D(size, size, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                var px = new Color32[size * size];
+                float c = SpriteRadius;   // corner circle centre, from each edge
+                for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    float dx = Mathf.Max(0f, Mathf.Max(c - (x + 0.5f), (x + 0.5f) - (size - c)));
+                    float dy = Mathf.Max(0f, Mathf.Max(c - (y + 0.5f), (y + 0.5f) - (size - c)));
+                    float a = Mathf.Clamp01(SpriteRadius - Mathf.Sqrt(dx * dx + dy * dy) + 0.5f);
+                    px[x + y * size] = new Color32(255, 255, 255, (byte)(a * 255f));
+                }
+                tex.SetPixels32(px);
+                tex.Apply();
+                s_round = Sprite.Create(tex, new UnityEngine.Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f, 0,
+                    SpriteMeshType.FullRect, new Vector4(SpriteRadius, SpriteRadius, SpriteRadius, SpriteRadius));
+                return s_round;
+            }
         }
 
         /// <summary>A text label.</summary>
@@ -65,7 +108,7 @@ namespace DeskBuddy.UI
         /// <summary>A horizontal fill bar (background + fill image); set fill.fillAmount 0..1.</summary>
         public static Image Bar(RectTransform rt, Color background, Color fill)
         {
-            Panel(rt, background);
+            Panel(rt, background, rt.sizeDelta.y * 0.5f);   // pill-shaped track
             var f = Panel(Fill(Rect("Fill", rt, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero), 2f), fill);
             f.type = Image.Type.Filled;
             f.fillMethod = Image.FillMethod.Horizontal;

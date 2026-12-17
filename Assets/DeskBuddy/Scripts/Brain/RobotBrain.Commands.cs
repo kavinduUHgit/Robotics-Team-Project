@@ -20,7 +20,8 @@ namespace DeskBuddy.Brain
                     bb.StopHoldUntil = SimClock.Now + Cfg.behaviour.stopHoldTime;
                     break;
                 case CommandType.EStopToggle:
-                    bool latch = !robot.EStopLatched;
+                    // A value sets it (said: "emergency stop" / "all clear"); none toggles (Space, button).
+                    bool latch = c.HasValue ? c.Value > 0.5f : !robot.EStopLatched;
                     robot.SetEStop(latch);
                     if (latch) Router.CancelAll("E-STOP");
                     c.Detail = latch ? "E-STOP latched" : "E-STOP released";

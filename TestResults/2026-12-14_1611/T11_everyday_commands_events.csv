@@ -1,0 +1,391 @@
+trial,t_s,type,code,message
+1,0,Command,ACCEPTED,ComeHere (Test #1)
+1,0.0108,Behaviour,SWITCH,Idle → UserCommand: ComeHere: Undock: backing off the dock (15 cm to go)
+1,2.9108,Navigation,PATH,"GoTo: 0.58 m, 1 waypoints"
+1,4.3345,Personality,SEEN,"Saw a cell phone (0.83) at (0.24, -0.01) [ground plane]"
+1,4.3345,Personality,SEEN,"Saw a keyboard (0.85) at (0.14, -0.21) [ground plane]"
+1,4.5108,Navigation,REPLAN,"GoTo: 0.98 m, 7 waypoints (path blocked at (0.36, -0.02))"
+1,5.8108,Navigation,REPLAN,"GoTo: 0.85 m, 7 waypoints (path blocked at (0.42, -0.20))"
+1,6.4708,Veto,SONAR_BLOCK,Obstacle at 5.8 cm: forward blocked
+1,7.1108,Navigation,REPLAN,"GoTo: 1.12 m, 10 waypoints (path blocked at (0.37, -0.19))"
+1,7.8308,Veto,SONAR_BLOCK,Obstacle at 4.2 cm: forward blocked
+1,10.4108,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+1,10.4108,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off 4 cm, turning 120°, going round"
+1,11.2108,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+1,12.9308,Veto,FORWARD_UNLOCKED,Turned 45° away from the edge
+1,12.9308,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,14.0908,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,14.27,Personality,SEEN,"Saw a tv (0.54) at (0.17, 0.15) [ground plane]"
+1,15.2708,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,15.4772,Personality,SEEN,"Saw a cup (0.66) at (0.41, 0.22) [ground plane]"
+1,19.5108,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+1,27.7308,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+1,28.6908,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+1,28.7308,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (3° of 45°)
+1,29.7308,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+1,30.3108,Behaviour,RECOVERED,Recovered from CLIFF_BACK
+1,33.5508,Veto,FORWARD_UNLOCKED,Turned 46° away from the edge
+1,33.9708,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,34.0108,Navigation,RELOCALISED,Saw the dock marker 39 cm away: pose corrected by 46 mm / -1.0°
+1,38.4108,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+1,44.4108,Behaviour,RECOVERED,Recovered from STALLED
+1,44.5108,Navigation,PATH,"GoTo: 1.76 m, 9 waypoints"
+1,44.5108,Behaviour,SWITCH,SafetyRecover → UserCommand: ComeHere: ComeHere: coming to the front of the desk
+1,45.4308,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,45.5108,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off 4 cm, turning 90°, going round"
+1,52.3108,Behaviour,RECOVERED,Recovered from STALLED
+1,52.4108,Navigation,PATH,"GoTo: 0.84 m, 3 waypoints"
+1,52.4108,Behaviour,SWITCH,SafetyRecover → UserCommand: ComeHere: ComeHere: coming to the front of the desk
+1,54.6653,Personality,SEEN,"Saw a potted plant (0.47) at (-0.28, 0.26) [ground plane]"
+1,54.7508,Veto,SONAR_BLOCK,Obstacle at 0.8 cm: forward blocked
+1,57.198,Personality,SEEN,"Saw a book (0.57) at (-0.48, 0.25) [ground plane]"
+1,57.4643,Personality,SEEN,"Saw a laptop (0.59) at (-0.54, 0.26) [box size]"
+1,58.6308,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,58.7108,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off 4 cm, turning 120°, going round"
+1,59.8508,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,59.9108,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.08, 0.15)"
+1,61.0908,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,61.1108,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.08, 0.15)"
+1,62.3108,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,62.3108,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.08, 0.15)"
+1,64.0708,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,66.1308,Veto,SONAR_BLOCK,Obstacle at 1.6 cm: forward blocked
+1,67.1308,Veto,SONAR_BLOCK,Obstacle at 1.5 cm: forward blocked
+1,67.7108,Behaviour,RECOVERED,Recovered from STALLED
+1,72.9908,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,73.0108,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.12, 0.10)"
+1,74.3108,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+1,80.1108,Behaviour,RECOVERED,Recovered from STALLED
+1,80.2108,Navigation,PATH,"GoTo: 0.15 m, 1 waypoints"
+1,80.2108,Behaviour,SWITCH,SafetyRecover → UserCommand: ComeHere: ComeHere: coming to the front of the desk
+1,88.5108,Personality,CHIRP_HAPPY,Here I am!
+1,88.5108,Command,COMPLETED,"ComeHere (Test #1): here, facing you"
+2,0,Command,ACCEPTED,ComeHere (Test #2)
+2,0.0478,Behaviour,SWITCH,Idle → UserCommand: ComeHere: Undock: backing off the dock (15 cm to go)
+2,1.8078,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,4.2078,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,6.3078,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,9.7478,Navigation,PATH,"GoTo: 0.58 m, 1 waypoints"
+2,11.2478,Navigation,REPLAN,"GoTo: 1.11 m, 7 waypoints (path blocked at (0.37, -0.01))"
+2,12.4478,Navigation,REPLAN,"GoTo: 1.00 m, 7 waypoints (path blocked at (0.44, -0.16))"
+2,13.3478,Navigation,REPLAN,"GoTo: 0.48 m, 5 waypoints (path blocked at (0.38, -0.16))"
+2,14.4678,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,14.5478,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.33, -0.18)"
+2,14.5478,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off 4 cm, turning -120°, going round"
+2,21.1478,Behaviour,RECOVERED,Recovered from STALLED
+2,21.2478,Navigation,PATH,"GoTo: 0.50 m, 3 waypoints"
+2,21.2478,Behaviour,SWITCH,SafetyRecover → UserCommand: ComeHere: ComeHere: coming to the front of the desk
+2,22.6678,Veto,SONAR_BLOCK,Obstacle at 3.0 cm: forward blocked
+2,22.6878,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,22.7478,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.45, -0.18)"
+2,22.7478,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off 4 cm, turning 90°, going round"
+2,26.8478,Personality,USER_AWAY,You've gone away
+2,30.7478,Behaviour,RECOVERED,Recovered from STALLED
+2,30.8478,Navigation,PATH,"GoTo: 0.80 m, 4 waypoints"
+2,30.8478,Behaviour,SWITCH,SafetyRecover → UserCommand: ComeHere: ComeHere: coming to the front of the desk
+2,31.8478,Navigation,REPLAN,"GoTo: 0.57 m, 3 waypoints (path blocked at (0.32, 0.13))"
+2,33.6264,Personality,SEEN,"Saw a mouse (0.80) at (0.43, -0.22) [ground plane]"
+2,34.4078,Veto,SONAR_BLOCK,Obstacle at 5.9 cm: forward blocked
+2,35.4078,Veto,SONAR_BLOCK,Obstacle at 5.7 cm: forward blocked
+2,35.5478,Behaviour,SWITCH,"UserCommand → SafetyRecover: SONAR_BLOCK: backing off 4 cm, turning -90°, going round"
+2,41.5478,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+2,41.6478,Navigation,PATH,"GoTo: 1.49 m, 8 waypoints"
+2,41.6478,Behaviour,SWITCH,SafetyRecover → UserCommand: ComeHere: ComeHere: coming to the front of the desk
+2,43.2478,Navigation,REPLAN,"GoTo: 1.39 m, 6 waypoints (path blocked at (0.68, -0.28))"
+2,45.2078,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+2,45.2478,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off 4 cm, turning 150°, going round"
+2,46.0878,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+2,47.6078,Veto,FORWARD_UNLOCKED,Turned 45° away from the edge
+2,47.8278,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,49.4478,Navigation,RELOCALISED,Saw the dock marker 49 cm away: pose corrected by 38 mm / 0.9°
+2,49.7478,Navigation,RELOCALISED,Saw the dock marker 48 cm away: pose corrected by 20 mm / 0.1°
+2,53.1478,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+2,60.9478,Behaviour,RECOVERED,Recovered from STALLED
+2,61.0478,Navigation,PATH,"GoTo: 1.49 m, 8 waypoints"
+2,61.0478,Behaviour,SWITCH,SafetyRecover → UserCommand: ComeHere: ComeHere: coming to the front of the desk
+2,62.2678,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+2,62.3478,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off 4 cm, turning 120°, going round"
+2,63.1878,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+2,64.4678,Veto,FORWARD_UNLOCKED,Turned 46° away from the edge
+2,66.9678,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,68.3078,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,68.3478,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.60, -0.26)"
+2,69.3478,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,69.3478,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.60, -0.26)"
+2,70.3878,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,70.4478,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.60, -0.26)"
+2,71.4278,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,71.4478,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.60, -0.26)"
+2,71.4478,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+2,71.5678,Veto,CLIFF_BACK,Edge behind: reversing blocked
+2,72.5678,Veto,CLIFF_BACK,Edge behind: reversing blocked
+2,73.9278,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,75.0678,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,76.2278,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,77.3878,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,78.6278,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,78.6478,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.65, -0.25)"
+2,79.8478,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,79.8478,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.65, -0.25)"
+2,81.0678,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,81.1478,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.65, -0.25)"
+2,81.3478,Behaviour,RECOVERED,Recovered from STALLED
+2,81.4678,Veto,CLIFF_BACK,Edge behind: reversing blocked
+2,81.8478,Personality,MOOD,Mood: Happy → Lonely
+2,82.4678,Veto,CLIFF_BACK,Edge behind: reversing blocked
+2,83.8278,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,84.9878,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,86.1478,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,87.3078,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,88.5278,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,88.5478,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.65, -0.25)"
+2,89.7478,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,89.7478,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.65, -0.25)"
+2,90.1184,Command,CANCELLED,ComeHere (Test #2): trial done
+3,0,Command,ACCEPTED,ComeHere (Test #3)
+3,0.0436,Behaviour,SWITCH,Idle → UserCommand: ComeHere: Undock: backing off the dock (15 cm to go)
+3,2.9436,Navigation,PATH,"GoTo: 0.58 m, 1 waypoints"
+3,4.5436,Navigation,REPLAN,"GoTo: 0.71 m, 4 waypoints (path blocked at (0.37, -0.01))"
+3,5.7436,Navigation,REPLAN,"GoTo: 0.52 m, 3 waypoints (path blocked at (0.43, -0.18))"
+3,6.5436,Navigation,REPLAN,"GoTo: 0.50 m, 5 waypoints (path blocked at (0.38, -0.16))"
+3,7.5636,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,7.6436,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.34, -0.18)"
+3,7.6436,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off 4 cm, turning 120°, going round"
+3,10.1236,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,11.5036,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,14.6036,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,14.6436,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.38, 0.02)"
+3,16.1436,Behaviour,RECOVERED,Recovered from STALLED
+3,18.1436,Navigation,RELOCALISED,Saw the dock marker 30 cm away: pose corrected by 23 mm / 1.0°
+3,21.5436,Behaviour,RECOVERED,Recovered from STALLED
+3,21.6436,Navigation,PATH,"GoTo: 0.55 m, 3 waypoints"
+3,21.6436,Behaviour,SWITCH,SafetyRecover → UserCommand: ComeHere: ComeHere: coming to the front of the desk
+3,23.8436,Navigation,REPLAN,"GoTo: 0.50 m, 3 waypoints (path blocked at (0.38, -0.14))"
+3,25.6236,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,25.6436,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.23, -0.17)"
+3,25.6436,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off 4 cm, turning -146°, going round"
+3,26.6636,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,26.7436,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.34, -0.20)"
+3,27.7036,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,27.7436,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.34, -0.20)"
+3,28.7436,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,28.7436,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.34, -0.20)"
+3,33.1036,Veto,SONAR_BLOCK,Obstacle at 5.8 cm: forward blocked
+3,34.1036,Veto,SONAR_BLOCK,Obstacle at 5.3 cm: forward blocked
+3,34.6436,Behaviour,RECOVERED,Recovered from STALLED
+3,37.5436,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,38.7036,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,38.8436,Navigation,RELOCALISED,Saw the dock marker 47 cm away: pose corrected by 32 mm / -1.0°
+3,39.9036,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,41.9636,Veto,SONAR_BLOCK,Obstacle at 5.0 cm: forward blocked
+3,42.9636,Veto,SONAR_BLOCK,Obstacle at 4.9 cm: forward blocked
+3,43.5436,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+3,44.9636,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,45.0436,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.25, -0.20)"
+3,46.6636,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,46.7436,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.25, -0.20)"
+3,48.3836,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,48.4436,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.25, -0.20)"
+3,50.1036,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,50.1436,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.25, -0.20)"
+3,52.2436,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,55.1636,Veto,SONAR_BLOCK,Obstacle at 0.7 cm: forward blocked
+3,56.1636,Veto,SONAR_BLOCK,Obstacle at 0.7 cm: forward blocked
+3,56.7436,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+3,59.4236,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,61.1436,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,65.5236,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,65.5436,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.22, -0.03)"
+3,65.9036,Veto,SONAR_BLOCK,Obstacle at 1.6 cm: forward blocked
+3,67.1236,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,67.1436,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.22, -0.03)"
+3,68.1436,Veto,SONAR_BLOCK,Obstacle at 1.5 cm: forward blocked
+3,68.8636,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,68.9436,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.22, -0.03)"
+3,69.0436,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+3,72.2236,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,75.5636,Veto,SONAR_BLOCK,Obstacle at 1.2 cm: forward blocked
+3,76.5636,Veto,SONAR_BLOCK,Obstacle at 1.2 cm: forward blocked
+3,77.1435,Behaviour,RECOVERED,Recovered from STALLED
+3,78.3236,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,78.3436,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.29, -0.08)"
+3,83.9036,Veto,SONAR_BLOCK,Obstacle at 1.6 cm: forward blocked
+3,84.9036,Veto,SONAR_BLOCK,Obstacle at 1.3 cm: forward blocked
+3,85.4436,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+3,88.3436,Navigation,RELOCALISED,Saw the dock marker 44 cm away: pose corrected by 22 mm / -0.4°
+3,88.6236,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,88.9436,Navigation,RELOCALISED,Saw the dock marker 42 cm away: pose corrected by 23 mm / -0.6°
+3,89.7836,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,90.0209,Command,CANCELLED,ComeHere (Test #3): trial done
+4,0,Command,ACCEPTED,ComeHere (Test #4)
+4,0.063,Behaviour,SWITCH,Idle → UserCommand: ComeHere: Undock: backing off the dock (15 cm to go)
+4,3.063,Navigation,PATH,"GoTo: 0.58 m, 1 waypoints"
+4,4.7631,Navigation,REPLAN,"GoTo: 0.70 m, 4 waypoints (path blocked at (0.36, -0.01))"
+4,6.1631,Navigation,REPLAN,"GoTo: 0.55 m, 3 waypoints (path blocked at (0.43, -0.17))"
+4,6.863,Veto,SONAR_BLOCK,Obstacle at 5.9 cm: forward blocked
+4,6.963,Navigation,REPLAN,"GoTo: 0.49 m, 3 waypoints (path blocked at (0.38, -0.17))"
+4,8.303,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,8.363,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.32, -0.19)"
+4,8.363,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off 4 cm, turning -90°, going round"
+4,13.183,Veto,SONAR_BLOCK,Obstacle at 4.2 cm: forward blocked
+4,14.183,Veto,SONAR_BLOCK,Obstacle at 4.2 cm: forward blocked
+4,14.763,Behaviour,RECOVERED,Recovered from STALLED
+4,15.183,Veto,SONAR_BLOCK,Obstacle at 4.3 cm: forward blocked
+4,16.183,Veto,SONAR_BLOCK,Obstacle at 4.1 cm: forward blocked
+4,17.263,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,23.463,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+4,29.963,Behaviour,RECOVERED,Recovered from STALLED
+4,30.0631,Navigation,PATH,"GoTo: 0.50 m, 3 waypoints"
+4,30.0631,Behaviour,SWITCH,SafetyRecover → UserCommand: ComeHere: ComeHere: coming to the front of the desk
+4,31.0631,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,31.0631,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off 4 cm, turning 150°, going round"
+4,33.0031,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,33.0631,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.49, -0.21)"
+4,34.823,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,34.863,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.49, -0.21)"
+4,36.663,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,36.663,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.49, -0.21)"
+4,37.823,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,38.963,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,40.103,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,41.643,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,41.663,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.49, -0.21)"
+4,42.863,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,42.863,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.49, -0.21)"
+4,44.083,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,44.163,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.49, -0.21)"
+4,45.303,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,45.363,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.49, -0.21)"
+4,45.363,Behaviour,RECOVERED,Recovered from STALLED
+4,48.523,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,50.3431,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,51.963,Navigation,RELOCALISED,Saw the dock marker 33 cm away: pose corrected by 26 mm / 0.3°
+4,59.663,Behaviour,RECOVERED,Recovered from STALLED
+4,62.263,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,62.263,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.45, -0.11)"
+4,67.363,Behaviour,RECOVERED,Recovered from STALLED
+4,73.063,Behaviour,RECOVERED,Recovered from STALLED
+4,73.163,Navigation,PATH,"GoTo: 0.61 m, 3 waypoints"
+4,73.163,Behaviour,SWITCH,SafetyRecover → UserCommand: ComeHere: ComeHere: coming to the front of the desk
+4,75.063,Navigation,REPLAN,"GoTo: 0.59 m, 3 waypoints (path blocked at (0.44, -0.06))"
+4,75.763,Navigation,REPLAN,"GoTo: 0.50 m, 7 waypoints (path blocked at (0.38, -0.12))"
+4,77.843,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,77.863,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.19, -0.18)"
+4,77.863,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off 4 cm, turning -121°, going round"
+4,79.743,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,79.763,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.34, -0.16)"
+4,81.543,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,81.563,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.34, -0.16)"
+4,83.323,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,83.363,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.34, -0.16)"
+4,84.483,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,90.039,Command,CANCELLED,ComeHere (Test #4): trial done
+5,0,Command,ACCEPTED,ComeHere (Test #5)
+5,0.0262,Behaviour,SWITCH,Idle → UserCommand: ComeHere: Undock: backing off the dock (15 cm to go)
+5,3.0262,Navigation,PATH,"GoTo: 0.59 m, 1 waypoints"
+5,5.1262,Navigation,REPLAN,"GoTo: 0.52 m, 4 waypoints (path blocked at (0.32, -0.03))"
+5,5.7262,Veto,SONAR_BLOCK,Obstacle at 5.9 cm: forward blocked
+5,8.8662,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,8.9262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.08, -0.07)"
+5,8.9262,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off 4 cm, turning 90°, going round"
+5,10.0462,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,10.1262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.16, 0.05)"
+5,11.7062,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,11.7262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.16, 0.06)"
+5,13.4462,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,13.5262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.16, 0.06)"
+5,14.6062,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,15.7662,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,16.9262,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,18.1462,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,18.2262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.08, -0.05)"
+5,19.2462,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,19.3262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.07, -0.06)"
+5,20.3062,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,20.3262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.07, -0.06)"
+5,20.5262,Behaviour,RECOVERED,Recovered from STALLED
+5,21.6062,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,21.6262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.16, 0.05)"
+5,23.2062,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,23.2262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.17, 0.05)"
+5,24.9662,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,25.0262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.17, 0.06)"
+5,26.2062,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,27.3662,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,28.5262,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,29.6862,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,30.9262,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,30.9262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.08, -0.05)"
+5,32.0862,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,32.1262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.08, -0.06)"
+5,33.2062,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,33.2262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.08, -0.06)"
+5,33.4262,Behaviour,RECOVERED,Recovered from STALLED
+5,34.4862,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,34.5262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.15, 0.05)"
+5,36.0262,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,36.0262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.16, 0.06)"
+5,37.8262,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,37.8262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.16, 0.06)"
+5,39.0062,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,40.1662,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,41.3262,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,42.4862,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,45.5262,Behaviour,RECOVERED,Recovered from STALLED
+5,46.4062,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,46.4262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.13, -0.01)"
+5,47.6462,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,47.7262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.13, -0.01)"
+5,48.8862,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,48.9262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.13, -0.01)"
+5,50.1262,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,50.1262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.13, -0.01)"
+5,51.2862,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,52.4462,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,53.6062,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,55.5462,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,55.6262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.14, -0.14)"
+5,57.4862,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,57.5262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.14, -0.14)"
+5,59.4062,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,59.4262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.14, -0.14)"
+5,59.8262,Behaviour,RECOVERED,Recovered from STALLED
+5,60.6862,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,60.7262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.13, -0.01)"
+5,61.9662,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,62.0262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.13, -0.01)"
+5,63.2262,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,63.2262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.13, -0.01)"
+5,64.4862,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,64.5262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.13, -0.01)"
+5,65.6462,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,66.8062,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,67.9662,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,69.9462,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,70.0262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.14, -0.15)"
+5,71.8862,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,71.9262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.14, -0.15)"
+5,73.8062,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,73.8262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.14, -0.15)"
+5,74.2262,Behaviour,RECOVERED,Recovered from STALLED
+5,75.0862,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,75.1262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.13, -0.01)"
+5,76.3262,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,76.3262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.13, -0.01)"
+5,77.5662,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,77.6262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.13, -0.01)"
+5,78.7862,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,78.8262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.13, -0.01)"
+5,79.9462,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,81.1062,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,82.2662,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,84.2062,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,84.2262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.14, -0.15)"
+5,86.1462,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,86.2262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.14, -0.15)"
+5,88.0662,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,88.1262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.14, -0.15)"
+5,88.5262,Behaviour,RECOVERED,Recovered from STALLED
+5,89.3862,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,89.4262,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.13, -0.01)"
+5,90.0188,Command,CANCELLED,ComeHere (Test #5): trial done

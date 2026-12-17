@@ -51,6 +51,12 @@ namespace DeskBuddy.Brain
         /// <summary>Set by a behaviour (e.g. the final dock approach) to stop SafetyRecover interrupting it.</summary>
         public bool SuppressSafetyRecover;
 
+        /// <summary>
+        /// Last time a planned trip (GoTo) was driving. SafetyRecover then only backs off and hands
+        /// back: the trip replans round the spot itself.
+        /// </summary>
+        public float PlannedDriveTime = float.NegativeInfinity;
+
         /// <summary>The robot is asleep (no fidgets, LED breathing).</summary>
         public bool Sleeping;
 

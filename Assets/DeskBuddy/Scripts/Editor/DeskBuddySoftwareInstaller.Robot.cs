@@ -17,6 +17,16 @@ namespace DeskBuddy.EditorTools
         static readonly Vector3 ChargePadsPos = new Vector3(0f, 0.004f, 0.030f);     // pogo-pin pads under the chassis
         static readonly Quaternion FacingDown = Quaternion.Euler(90f, 0f, 0f);
 
+        /// <summary>Robots built before the wide rear skid: give theirs the same dome (see the scene builder).</summary>
+        static void WidenRearSkid(GameObject robot)
+        {
+            var skid = robot.transform.Find("Skid_Back");
+            var ball = skid != null ? skid.GetComponent<SphereCollider>() : null;
+            if (ball == null) return;
+            ball.radius = DeskBuddySceneBuilder.RearSkidRadius;
+            ball.center = DeskBuddySceneBuilder.RearSkidCentre;
+        }
+
         /// <summary>On-board software on the PerceptBot prefab instance, then applied to the prefab asset.</summary>
         static void InstallRobot(DeskBuddyConfig cfg)
         {
@@ -50,6 +60,10 @@ namespace DeskBuddy.EditorTools
             fw.cliffBack = cliffB;
             fw.irReceiver = ir;
             fw.chargePads = pads;
+            InstallAddOns(cfg, robot, fw);
+            WidenRearSkid(robot);
+            foreach (var name in new[] { "Wheel_L", "Wheel_R" })
+                robot.transform.Find(name).GetComponent<ArticulationBody>().jointFriction = DeskBuddySceneBuilder.WheelJointFriction;
 
             RemoveByName(robot, "DiffDriveTest");     // replaced by ManualDriveSource (Phase 1)
             RemoveByName(robot, "PhysicsSmokeTest");

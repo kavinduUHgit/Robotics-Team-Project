@@ -1,0 +1,155 @@
+trial,t_s,type,code,message
+1,0.114,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+1,0.679,Veto,CLIFF_FRONT,Edge detected (both sensor): emergency stop
+1,1.319,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+1,1.319,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+1,2.339,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+2,0.0913,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+2,1.4363,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+2,2.0963,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+2,2.0963,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (1° of 45°)
+2,3.1163,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (1° of 45°)
+3,0.1196,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+3,0.8446,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+3,1.5046,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+3,1.5046,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+3,2.5246,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+4,0.0994,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+4,1.3844,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+4,2.0244,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+4,2.0244,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+4,3.0444,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+5,0.1048,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+5,1.5898,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+5,2.2698,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+5,2.2698,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+5,3.2898,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (1° of 45°)
+6,0.0721,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+6,0.8571,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+6,1.4971,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+6,1.4971,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+6,2.5171,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+7,0.0778,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+7,0.7628,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+7,1.4028,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+7,1.4028,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+7,2.4228,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+8,0.1331,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+8,1.7781,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+8,2.4181,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+8,2.4181,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+8,3.4181,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+9,0.1042,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+9,0.6492,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+9,1.2892,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+9,1.2892,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+9,2.2892,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+10,0.0681,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+10,0.8731,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+10,1.5331,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+10,1.5331,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+10,2.5331,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+11,0.0682,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+11,1.4132,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+11,2.0732,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+11,2.0732,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (1° of 45°)
+11,3.0732,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (1° of 45°)
+12,0.2072,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+12,0.7122,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+12,1.3722,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+12,1.3722,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+12,2.3922,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+13,0.1089,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+13,1.4139,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+13,2.0539,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+13,2.0539,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+13,3.0539,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+14,0.201,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+14,1.966,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+14,2.606,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+14,2.606,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+14,3.606,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+15,0.0712,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+15,1.8762,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+15,2.4962,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+15,2.4962,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+15,3.4962,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+16,0.1418,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+16,0.6268,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+16,1.2668,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+16,1.2668,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+16,2.2668,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+17,0.061,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+17,1.906,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+17,2.546,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+17,2.546,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+17,3.546,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+18,0.0701,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+18,0.5751,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+18,1.1951,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+18,1.1951,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+18,2.1951,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+19,0.1362,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+19,1.5212,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+19,2.1612,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+19,2.1612,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+19,3.1612,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+20,0.0751,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+20,0.8001,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+20,1.4401,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+20,1.4401,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+20,2.4401,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+21,0.139,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+21,0.824,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+21,1.464,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+21,1.464,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+21,2.464,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+22,0.0709,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+22,1.8359,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+22,2.4759,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+22,2.4759,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+22,3.4959,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+23,0.1036,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+23,0.8086,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+23,1.4686,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+23,1.4686,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+23,2.4686,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+24,0.035,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+24,1.74,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+24,1.835,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.69, 0.13)"
+24,2.9,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+24,2.935,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.69, 0.14)"
+24,3.94,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+24,4.035,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.69, 0.14)"
+24,4.98,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+24,5.035,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.69, 0.14)"
+25,0.0421,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+25,0.5871,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+25,1.2271,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+25,1.2271,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+25,2.2271,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+26,0.1001,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+26,1.9251,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+26,2.5851,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+26,2.5851,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (1° of 45°)
+26,3.5851,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (1° of 45°)
+27,0.1246,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+27,2.0096,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+27,2.6496,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+27,2.6496,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+27,3.6496,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+28,0.0704,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+28,1.9554,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+28,2.5954,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+28,2.5954,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+28,3.5954,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (1° of 45°)
+29,0.0658,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+29,1.3108,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+29,1.9508,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+29,1.9508,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (1° of 45°)
+29,2.9508,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (1° of 45°)
+30,0.0739,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+30,1.4189,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+30,2.0589,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+30,2.0589,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+30,3.0589,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (1° of 45°)

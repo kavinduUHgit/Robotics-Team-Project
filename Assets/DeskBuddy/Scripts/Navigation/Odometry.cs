@@ -15,6 +15,7 @@ namespace DeskBuddy.Navigation
         readonly float _track;
         long _lastLeft, _lastRight;
         bool _hasTicks;
+        float _lastGyro = float.NaN;
 
         /// <summary>Create from wheel geometry.</summary>
         public Odometry(float wheelRadius, int encoderCpr, float trackWidth)
@@ -41,13 +42,18 @@ namespace DeskBuddy.Navigation
         /// <summary>Distance moved in the last update (m, signed).</summary>
         public float LastStep { get; private set; }
 
-        /// <summary>Integrate new cumulative encoder counts.</summary>
-        public void Update(long ticksLeft, long ticksRight)
+        /// <summary>
+        /// Integrate new cumulative encoder counts. With a gyro heading (not NaN) the turn comes
+        /// from the gyro: wheel slip against an obstacle fools the encoders (a wheel spins, the robot
+        /// doesn't turn) but not the gyro. Distance always comes from the wheels.
+        /// </summary>
+        public void Update(long ticksLeft, long ticksRight, float gyroHeading = float.NaN)
         {
             if (!_hasTicks)
             {
                 _lastLeft = ticksLeft;
                 _lastRight = ticksRight;
+                _lastGyro = gyroHeading;
                 _hasTicks = true;
                 return;
             }
@@ -55,17 +61,21 @@ namespace DeskBuddy.Navigation
             float dr = (ticksRight - _lastRight) * _metresPerTick;
             _lastLeft = ticksLeft;
             _lastRight = ticksRight;
-            Integrate(dl, dr);
+            float? turn = null;
+            if (!float.IsNaN(gyroHeading) && !float.IsNaN(_lastGyro)) turn = Pose2D.WrapAngle(gyroHeading - _lastGyro);
+            _lastGyro = gyroHeading;
+            Integrate(dl, dr, turn);
         }
 
         /// <summary>
         /// Integrate one step of wheel travel (m). Uses the mid-point heading, which is exact for
-        /// a constant-curvature arc to second order.
+        /// a constant-curvature arc to second order. <paramref name="turn"/> (rad) replaces the
+        /// encoder turn when a gyro measured it.
         /// </summary>
-        public void Integrate(float dl, float dr)
+        public void Integrate(float dl, float dr, float? turn = null)
         {
             float ds = 0.5f * (dl + dr);
-            float dTheta = (dl - dr) / _track;      // left wheel further = turned right = heading up
+            float dTheta = turn ?? (dl - dr) / _track;      // left wheel further = turned right = heading up
             var p = Pose;
             float mid = p.Heading + 0.5f * dTheta;
             Pose = new Pose2D(p.X + ds * Mathf.Sin(mid), p.Z + ds * Mathf.Cos(mid), p.Heading + dTheta);

@@ -1,0 +1,1241 @@
+trial,t_s,type,code,message
+1,0,Command,ACCEPTED,Dock (Test #13)
+1,0.0496,Dock,DOCK_SEARCH,full 360° scan
+1,0.0496,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+1,5.9495,Dock,DOCK_FACEBEACON,beam found (strength 0.14)
+1,7.7495,Dock,DOCK_ALIGN,only RIGHT code: crossing to the left
+1,11.5496,Dock,DOCK_SEARCH,local sweep
+1,15.3496,Dock,DOCK_FACEBEACON,beam found (strength 0.17)
+1,17.1495,Dock,DOCK_ALIGN,only RIGHT code: crossing to the left
+1,20.8496,Dock,DOCK_SEARCH,local sweep
+1,24.7495,Dock,DOCK_FACEBEACON,beam found (strength 0.18)
+1,26.4495,Dock,DOCK_ALIGN,only LEFT code: crossing to the right
+1,30.1495,Dock,DOCK_SEARCH,local sweep
+1,33.8495,Dock,DOCK_FACEBEACON,beam found (strength 0.21)
+1,35.4495,Dock,DOCK_ALIGN,only RIGHT code: crossing to the left
+1,39.2495,Dock,DOCK_SEARCH,local sweep
+1,42.8495,Dock,DOCK_FACEBEACON,beam found (strength 0.26)
+1,44.6495,Dock,DOCK_ALIGN,only RIGHT code: crossing to the left
+1,48.2495,Dock,DOCK_SEARCH,local sweep
+1,52.2495,Dock,DOCK_FACEBEACON,beam found (strength 0.30)
+1,54.2495,Dock,DOCK_APPROACH,in the centre band
+1,57.9145,Battery,CHARGING,Charge current flowing
+1,57.9495,Navigation,RELOCALISED,On the dock: odometry reset (it was 37 mm / -3.1° off)
+1,57.9495,Personality,MOOD,Mood: Lonely → Charging
+1,57.9495,Dock,DOCK_CONTACT,Contact
+1,58.3495,Memory,MEMORY_SAVED,Memory saved (docked)
+1,58.3495,Dock,DOCKED,"Docked after 58.3 s, 0 retries"
+1,58.4495,Command,COMPLETED,Dock (Test #13): command waiting: stopped charging at 60%
+1,58.5494,Behaviour,SWITCH,UserCommand → Idle: resting on the dock
+2,0,Command,ACCEPTED,Dock (Test #14)
+2,0.0291,Dock,DOCK_SEARCH,full 360° scan
+2,0.0291,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+2,6.6291,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+2,6.7291,Navigation,PATH,"GoTo: 0.82 m, 3 waypoints"
+2,11.0291,Navigation,REPLAN,"GoTo: 0.94 m, 6 waypoints (path blocked at (0.33, 0.17))"
+2,11.5141,Veto,SONAR_BLOCK,Obstacle at 3.0 cm: forward blocked
+2,11.7291,Navigation,REPLAN,"GoTo: 0.35 m, 6 waypoints (path blocked at (0.33, 0.24))"
+2,11.8291,Navigation,REPLAN,"GoTo: 0.35 m, 6 waypoints (path blocked at (0.33, 0.11))"
+2,11.9291,Navigation,REPLAN,"GoTo: 0.35 m, 6 waypoints (path blocked at (0.33, 0.11))"
+2,12.0291,Navigation,REPLAN,"GoTo: 0.35 m, 6 waypoints (path blocked at (0.33, 0.11))"
+2,12.1291,Navigation,REPLAN,"GoTo: 0.35 m, 6 waypoints (path blocked at (0.33, 0.11))"
+2,12.2291,Navigation,REPLAN,"GoTo: 0.35 m, 6 waypoints (path blocked at (0.33, 0.11))"
+2,12.3291,Navigation,REPLAN,"GoTo: 0.35 m, 6 waypoints (path blocked at (0.33, 0.11))"
+2,12.4291,Navigation,REPLAN,"GoTo: 0.35 m, 6 waypoints (path blocked at (0.33, 0.11))"
+2,12.5291,Navigation,REPLAN,"GoTo: 0.35 m, 6 waypoints (path blocked at (0.33, 0.11))"
+2,12.6291,Navigation,REPLAN,"GoTo: 0.35 m, 6 waypoints (path blocked at (0.33, 0.11))"
+2,12.7291,Navigation,REPLAN,"GoTo: 0.35 m, 6 waypoints (path blocked at (0.33, 0.11))"
+2,12.8291,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+2,13.4741,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,13.5291,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.31, 0.23)"
+2,13.5291,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -93°, going round"
+2,19.0291,Behaviour,RECOVERED,Recovered from STALLED
+2,19.1291,Dock,DOCK_SEARCH,full 360° scan
+2,19.1291,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+2,22.194,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,22.2291,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -138°, going round"
+2,28.4291,Behaviour,RECOVERED,Recovered from STALLED
+2,28.5291,Dock,DOCK_SEARCH,full 360° scan
+2,28.5291,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+2,35.5291,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+2,35.629,Navigation,PATH,"GoTo: 0.93 m, 4 waypoints"
+2,37.329,Navigation,REPLAN,"GoTo: 1.06 m, 5 waypoints (path blocked at (0.05, -0.14))"
+2,38.2291,Navigation,REPLAN,"GoTo: 0.67 m, 6 waypoints (path blocked at (-0.01, -0.16))"
+2,38.329,Navigation,REPLAN,"GoTo: 0.67 m, 6 waypoints (path blocked at (0.10, -0.14))"
+2,38.429,Navigation,REPLAN,"GoTo: 0.67 m, 6 waypoints (path blocked at (0.10, -0.14))"
+2,38.5291,Navigation,REPLAN,"GoTo: 0.67 m, 6 waypoints (path blocked at (0.10, -0.14))"
+2,38.629,Navigation,REPLAN,"GoTo: 0.67 m, 6 waypoints (path blocked at (0.10, -0.14))"
+2,38.7291,Navigation,REPLAN,"GoTo: 0.67 m, 6 waypoints (path blocked at (0.10, -0.14))"
+2,38.829,Navigation,REPLAN,"GoTo: 0.67 m, 6 waypoints (path blocked at (0.10, -0.14))"
+2,38.929,Navigation,REPLAN,"GoTo: 0.67 m, 6 waypoints (path blocked at (0.10, -0.14))"
+2,39.0291,Navigation,REPLAN,"GoTo: 0.67 m, 6 waypoints (path blocked at (0.10, -0.14))"
+2,39.129,Navigation,REPLAN,"GoTo: 0.67 m, 6 waypoints (path blocked at (0.10, -0.14))"
+2,39.2291,Navigation,REPLAN,"GoTo: 0.67 m, 6 waypoints (path blocked at (0.10, -0.14))"
+2,39.329,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+2,43.854,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,43.929,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -103°, going round"
+2,48.354,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,51.729,Behaviour,RECOVERED,Recovered from STALLED
+2,57.329,Behaviour,RECOVERED,Recovered from STALLED
+2,57.429,Dock,DOCK_SEARCH,full 360° scan
+2,57.429,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+2,61.029,Dock,DOCK_FACEBEACON,beam found (strength 0.05)
+2,63.029,Dock,DOCK_HOMEIN,weak beam (0.05): planning round a known obstacle towards it
+2,63.129,Navigation,PATH,"GoTo: 1.02 m, 12 waypoints"
+2,64.129,Navigation,REPLAN,"GoTo: 0.99 m, 9 waypoints (path blocked at (0.14, -0.16))"
+2,65.129,Navigation,REPLAN,"GoTo: 1.84 m, 14 waypoints (path blocked at (0.21, -0.30))"
+2,65.229,Navigation,REPLAN,"GoTo: 1.85 m, 14 waypoints (path blocked at (0.07, -0.15))"
+2,65.329,Navigation,REPLAN,"GoTo: 1.85 m, 14 waypoints (path blocked at (0.07, -0.15))"
+2,65.429,Navigation,REPLAN,"GoTo: 1.85 m, 14 waypoints (path blocked at (0.08, -0.15))"
+2,65.529,Navigation,REPLAN,"GoTo: 1.85 m, 14 waypoints (path blocked at (0.08, -0.15))"
+2,65.629,Navigation,REPLAN,"GoTo: 1.85 m, 14 waypoints (path blocked at (0.08, -0.15))"
+2,65.729,Navigation,REPLAN,"GoTo: 1.85 m, 14 waypoints (path blocked at (0.08, -0.15))"
+2,65.829,Navigation,REPLAN,"GoTo: 1.85 m, 14 waypoints (path blocked at (0.08, -0.15))"
+2,65.929,Navigation,REPLAN,"GoTo: 1.85 m, 14 waypoints (path blocked at (0.08, -0.15))"
+2,66.029,Navigation,REPLAN,"GoTo: 1.85 m, 14 waypoints (path blocked at (0.08, -0.15))"
+2,66.129,Navigation,REPLAN,"GoTo: 1.85 m, 14 waypoints (path blocked at (0.08, -0.15))"
+2,68.629,Dock,DOCK_SEARCH,local sweep
+2,69.554,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,69.629,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning 113°, going round"
+2,70.674,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,70.729,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.18, -0.31)"
+2,71.834,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,71.929,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.18, -0.31)"
+2,72.994,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,73.029,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.18, -0.31)"
+2,77.334,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,80.974,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,82.334,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,82.429,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.18, -0.40)"
+2,83.754,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,83.829,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.17, -0.41)"
+2,84.794,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,84.829,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.17, -0.41)"
+2,85.834,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,85.929,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.17, -0.41)"
+2,85.929,Behaviour,RECOVERED,Recovered from STALLED
+2,91.429,Behaviour,RECOVERED,Recovered from STALLED
+2,91.529,Dock,DOCK_SEARCH,full 360° scan
+2,91.529,Dock,DOCK_SEARCH,local sweep
+2,91.529,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+2,94.429,Dock,DOCK_FACEBEACON,beam found (strength 0.16)
+2,97.129,Dock,DOCK_ALIGN,only LEFT code: crossing to the right
+2,101.129,Dock,DOCK_SEARCH,local sweep
+2,104.5289,Dock,DOCK_FACEBEACON,beam found (strength 0.17)
+2,106.629,Dock,DOCK_APPROACH,in the centre band
+2,110.934,Veto,SONAR_BLOCK,Obstacle at 3.9 cm: forward blocked
+2,111.054,Battery,CHARGING,Charge current flowing
+2,111.1289,Navigation,RELOCALISED,On the dock: odometry reset (it was 393 mm / 44.8° off)
+2,111.1289,Personality,MOOD,Mood: Lonely → Charging
+2,111.1289,Dock,DOCK_CONTACT,Contact
+2,111.429,Memory,MEMORY_SAVED,Memory saved (docked)
+2,111.429,Dock,DOCKED,"Docked after 19.9 s, 0 retries"
+2,111.5289,Command,COMPLETED,Dock (Test #14): command waiting: stopped charging at 59%
+2,111.6289,Behaviour,SWITCH,UserCommand → Idle: resting on the dock
+3,0,Command,ACCEPTED,Dock (Test #15)
+3,0.0389,Dock,DOCK_SEARCH,full 360° scan
+3,0.0389,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+3,6.6389,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+3,6.739,Navigation,PATH,"GoTo: 1.37 m, 7 waypoints"
+3,10.239,Navigation,REPLAN,"GoTo: 1.08 m, 6 waypoints (path blocked at (0.21, 0.27))"
+3,11.184,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+3,11.239,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning 127°, going round"
+3,11.8239,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+3,13.064,Veto,FORWARD_UNLOCKED,Turned 45° away from the edge
+3,17.239,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+3,17.3389,Dock,DOCK_SEARCH,full 360° scan
+3,17.3389,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+3,20.5239,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,20.5389,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -139°, going round"
+3,22.1439,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,22.239,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.30, 0.26)"
+3,24.0039,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,24.0389,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.30, 0.26)"
+3,25.9639,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,26.0389,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.30, 0.26)"
+3,28.6439,Veto,SONAR_BLOCK,Obstacle at 2.0 cm: forward blocked
+3,29.6439,Veto,SONAR_BLOCK,Obstacle at 2.0 cm: forward blocked
+3,30.2389,Behaviour,RECOVERED,Recovered from STALLED
+3,35.5389,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+3,35.6389,Dock,DOCK_SEARCH,full 360° scan
+3,35.6389,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+3,42.3389,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+3,42.4389,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+3,48.4389,Dock,DOCK_SEARCH,full 360° scan
+3,55.4389,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+3,55.5389,Navigation,PATH,"GoTo: 0.43 m, 4 waypoints"
+3,56.2439,Veto,SONAR_BLOCK,Obstacle at 5.7 cm: forward blocked
+3,56.8389,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+3,62.8389,Dock,DOCK_SEARCH,full 360° scan
+3,69.6389,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+3,69.7388,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+3,75.7388,Dock,DOCK_SEARCH,full 360° scan
+3,82.2388,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+3,82.3389,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+3,88.4388,Dock,DOCK_SEARCH,full 360° scan
+3,95.1389,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+3,95.2388,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+3,101.2388,Dock,DOCK_SEARCH,full 360° scan
+3,107.9388,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+3,108.0388,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+3,114.0388,Dock,DOCK_SEARCH,full 360° scan
+3,120.5534,Command,CANCELLED,Dock (Test #15): trial done
+4,0,Command,ACCEPTED,Dock (Test #16)
+4,0.0533,Dock,DOCK_SEARCH,full 360° scan
+4,0.0533,Dock,DOCK_SEARCH,full 360° scan
+4,0.0533,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+4,6.6533,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+4,6.7533,Navigation,PATH,"GoTo: 2.06 m, 10 waypoints"
+4,10.3533,Navigation,REPLAN,"GoTo: 1.74 m, 9 waypoints (path blocked at (-0.28, -0.16))"
+4,12.3783,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,12.4534,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.26, -0.30)"
+4,12.4534,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -110°, going round"
+4,17.9534,Behaviour,RECOVERED,Recovered from STALLED
+4,18.0533,Dock,DOCK_SEARCH,full 360° scan
+4,18.0533,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+4,24.6533,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+4,24.7533,Navigation,PATH,"GoTo: 1.77 m, 8 waypoints"
+4,24.8533,Navigation,REPLAN,"GoTo: 1.77 m, 8 waypoints (path blocked at (-0.36, -0.28))"
+4,24.9534,Navigation,REPLAN,"GoTo: 1.77 m, 8 waypoints (path blocked at (-0.36, -0.28))"
+4,25.0533,Navigation,REPLAN,"GoTo: 1.77 m, 8 waypoints (path blocked at (-0.36, -0.28))"
+4,25.1533,Navigation,REPLAN,"GoTo: 1.77 m, 8 waypoints (path blocked at (-0.36, -0.28))"
+4,25.2533,Navigation,REPLAN,"GoTo: 1.77 m, 8 waypoints (path blocked at (-0.36, -0.28))"
+4,25.3533,Navigation,REPLAN,"GoTo: 1.77 m, 8 waypoints (path blocked at (-0.36, -0.28))"
+4,25.4534,Navigation,REPLAN,"GoTo: 1.77 m, 8 waypoints (path blocked at (-0.36, -0.28))"
+4,25.5533,Navigation,REPLAN,"GoTo: 1.77 m, 8 waypoints (path blocked at (-0.36, -0.28))"
+4,25.6533,Navigation,REPLAN,"GoTo: 1.77 m, 8 waypoints (path blocked at (-0.36, -0.28))"
+4,25.7533,Navigation,REPLAN,"GoTo: 1.77 m, 8 waypoints (path blocked at (-0.36, -0.28))"
+4,25.8533,Navigation,REPLAN,"GoTo: 1.77 m, 8 waypoints (path blocked at (-0.36, -0.28))"
+4,25.9534,Navigation,REPLAN,"GoTo: 1.77 m, 8 waypoints (path blocked at (-0.36, -0.28))"
+4,26.0533,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+4,30.9583,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,31.0533,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.40, -0.10)"
+4,31.0533,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning 119°, going round"
+4,36.5533,Behaviour,RECOVERED,Recovered from STALLED
+4,36.6533,Dock,DOCK_SEARCH,full 360° scan
+4,36.6533,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+4,43.2533,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+4,43.3533,Navigation,PATH,"GoTo: 1.95 m, 9 waypoints"
+4,46.8783,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+4,46.9533,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning 108°, going round"
+4,47.5383,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+4,48.7783,Veto,FORWARD_UNLOCKED,Turned 45° away from the edge
+4,52.0532,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+4,52.1533,Dock,DOCK_SEARCH,full 360° scan
+4,52.1533,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+4,54.9583,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,55.0532,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -131°, going round"
+4,60.4983,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+4,61.1582,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+4,61.2583,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+4,62.2583,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (3° of 45°)
+4,62.8533,Behaviour,RECOVERED,Recovered from STALLED
+4,64.7782,Veto,FORWARD_UNLOCKED,Turned 45° away from the edge
+4,68.1532,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+4,68.2533,Dock,DOCK_SEARCH,full 360° scan
+4,68.2533,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+4,73.3583,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,73.4533,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -101°, going round"
+4,76.2982,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,77.3383,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,78.3783,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,79.4382,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,81.7532,Behaviour,RECOVERED,Recovered from STALLED
+4,87.8533,Behaviour,RECOVERED,Recovered from STALLED
+4,87.9533,Dock,DOCK_SEARCH,full 360° scan
+4,87.9533,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+4,90.7183,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,90.7532,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -135°, going round"
+4,94.3182,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,99.4533,Behaviour,RECOVERED,Recovered from STALLED
+4,105.1532,Behaviour,RECOVERED,Recovered from STALLED
+4,105.2532,Dock,DOCK_SEARCH,full 360° scan
+4,105.2532,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+4,107.5382,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,107.5532,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -95°, going round"
+4,112.8182,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,112.8531,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.48, -0.05)"
+4,114.9531,Behaviour,RECOVERED,Recovered from STALLED
+4,120.5532,Behaviour,RECOVERED,Recovered from STALLED
+4,120.6532,Dock,DOCK_SEARCH,full 360° scan
+4,120.6532,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+4,120.6597,Command,CANCELLED,Dock (Test #16): trial done
+5,0,Command,ACCEPTED,Dock (Test #17)
+5,0.0399,Dock,DOCK_SEARCH,full 360° scan
+5,0.0399,Dock,DOCK_SEARCH,full 360° scan
+5,0.0399,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+5,6.6399,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+5,6.7399,Navigation,PATH,"GoTo: 1.96 m, 10 waypoints"
+5,9.1249,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,9.1399,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.33, -0.25)"
+5,9.1399,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -114°, going round"
+5,14.8398,Behaviour,RECOVERED,Recovered from STALLED
+5,14.9398,Dock,DOCK_SEARCH,full 360° scan
+5,14.9398,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+5,21.5398,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+5,21.6399,Navigation,PATH,"GoTo: 1.51 m, 12 waypoints"
+5,21.7399,Navigation,REPLAN,"GoTo: 1.51 m, 12 waypoints (path blocked at (-0.19, -0.25))"
+5,21.8398,Navigation,REPLAN,"GoTo: 1.51 m, 12 waypoints (path blocked at (-0.19, -0.25))"
+5,21.9398,Navigation,REPLAN,"GoTo: 1.51 m, 12 waypoints (path blocked at (-0.19, -0.25))"
+5,22.0398,Navigation,REPLAN,"GoTo: 1.51 m, 12 waypoints (path blocked at (-0.19, -0.25))"
+5,22.1399,Navigation,REPLAN,"GoTo: 1.51 m, 12 waypoints (path blocked at (-0.19, -0.25))"
+5,22.2399,Navigation,REPLAN,"GoTo: 1.51 m, 12 waypoints (path blocked at (-0.19, -0.25))"
+5,22.3398,Navigation,REPLAN,"GoTo: 1.51 m, 12 waypoints (path blocked at (-0.19, -0.25))"
+5,22.4398,Navigation,REPLAN,"GoTo: 1.51 m, 12 waypoints (path blocked at (-0.19, -0.25))"
+5,22.5398,Navigation,REPLAN,"GoTo: 1.51 m, 12 waypoints (path blocked at (-0.19, -0.25))"
+5,22.6399,Navigation,REPLAN,"GoTo: 1.51 m, 12 waypoints (path blocked at (-0.19, -0.25))"
+5,22.7399,Navigation,REPLAN,"GoTo: 1.51 m, 12 waypoints (path blocked at (-0.19, -0.25))"
+5,22.8398,Navigation,REPLAN,"GoTo: 1.51 m, 12 waypoints (path blocked at (-0.19, -0.25))"
+5,22.9398,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+5,28.9398,Dock,DOCK_SEARCH,full 360° scan
+5,35.7399,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+5,35.8398,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+5,41.7399,Dock,DOCK_SEARCH,local sweep
+5,45.1398,Dock,DOCK_FACEBEACON,beam found (strength 0.02)
+5,46.7398,Dock,DOCK_HOMEIN,weak beam (0.02): planning round a known obstacle towards it
+5,46.8398,Navigation,PATH,"GoTo: 0.14 m, 1 waypoints"
+5,47.1398,Navigation,REPLAN,"GoTo: 0.11 m, 1 waypoints (path blocked at (0.01, -0.45))"
+5,48.1398,Dock,DOCK_SEARCH,local sweep
+5,50.6398,Dock,DOCK_FACEBEACON,beam found (strength 0.04)
+5,52.3398,Dock,DOCK_HOMEIN,weak beam (0.04): planning round a known obstacle towards it
+5,55.4448,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,55.5398,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.18, -0.54)"
+5,55.5398,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning 105°, going round"
+5,60.1448,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,60.2398,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.04, -0.52)"
+5,61.2048,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,61.2398,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.04, -0.52)"
+5,62.2448,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,62.3397,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.04, -0.52)"
+5,63.2848,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,63.3397,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.03, -0.52)"
+5,63.3397,Behaviour,RECOVERED,Recovered from STALLED
+5,64.4048,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,64.4398,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.03, -0.51)"
+5,65.4847,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,65.5398,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.03, -0.51)"
+5,66.5648,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,66.6398,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.03, -0.51)"
+5,67.7848,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,71.3397,Behaviour,RECOVERED,Recovered from STALLED
+5,72.4647,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,72.5398,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.10, -0.48)"
+5,73.9048,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,73.9398,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.10, -0.48)"
+5,75.3648,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,75.4398,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.10, -0.48)"
+5,76.8048,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,76.8397,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.10, -0.48)"
+5,77.8447,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,82.0398,Behaviour,RECOVERED,Recovered from STALLED
+5,88.4397,Behaviour,RECOVERED,Recovered from STALLED
+5,88.5398,Dock,DOCK_SEARCH,full 360° scan
+5,88.5398,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+5,92.6398,Dock,DOCK_FACEBEACON,beam found (strength 0.03)
+5,94.4397,Dock,DOCK_HOMEIN,weak beam (0.03): planning round a known obstacle towards it
+5,94.5398,Navigation,PATH,"GoTo: 0.07 m, 2 waypoints"
+5,95.4397,Dock,DOCK_SEARCH,local sweep
+5,97.9397,Dock,DOCK_FACEBEACON,beam found (strength 0.04)
+5,99.6398,Dock,DOCK_HOMEIN,weak beam (0.04): planning round a known obstacle towards it
+5,99.7398,Navigation,PATH,"GoTo: 0.60 m, 6 waypoints"
+5,101.0397,Navigation,REPLAN,"GoTo: 0.73 m, 5 waypoints (path blocked at (-0.14, -0.48))"
+5,102.4847,Veto,SONAR_BLOCK,Obstacle at 3.3 cm: forward blocked
+5,102.6398,Navigation,REPLAN,"GoTo: 0.63 m, 5 waypoints (path blocked at (-0.20, -0.42))"
+5,102.6847,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,102.7397,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.16, -0.36)"
+5,102.7397,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning 129°, going round"
+5,108.6398,Behaviour,RECOVERED,Recovered from STALLED
+5,108.7397,Dock,DOCK_SEARCH,full 360° scan
+5,108.7397,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+5,111.1398,Dock,DOCK_FACEBEACON,beam found (strength 0.03)
+5,113.0397,Dock,DOCK_HOMEIN,weak beam (0.03): planning round a known obstacle towards it
+5,115.6396,Dock,DOCK_SEARCH,local sweep
+5,119.8397,Dock,DOCK_FACEBEACON,beam found (strength 0.07)
+5,120.5715,Command,CANCELLED,Dock (Test #17): trial done
+6,0,Command,ACCEPTED,Dock (Test #18)
+6,0.0109,Dock,DOCK_SEARCH,full 360° scan
+6,0.0109,Dock,DOCK_SEARCH,full 360° scan
+6,0.0109,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+6,6.2108,Dock,DOCK_FACEBEACON,beam found (strength 0.03)
+6,8.3109,Dock,DOCK_HOMEIN,weak beam (0.03): planning round a known obstacle towards it
+6,8.4109,Navigation,PATH,"GoTo: 0.17 m, 6 waypoints"
+6,9.8108,Dock,DOCK_SEARCH,local sweep
+6,13.5109,Dock,DOCK_FACEBEACON,beam found (strength 0.05)
+6,14.9109,Dock,DOCK_HOMEIN,weak beam (0.05): planning round a known obstacle towards it
+6,15.0109,Navigation,PATH,"GoTo: 0.15 m, 1 waypoints"
+6,16.6108,Dock,DOCK_SEARCH,local sweep
+6,22.4109,Dock,DOCK_FACEBEACON,beam found (strength 0.06)
+6,25.3108,Dock,DOCK_HOMEIN,weak beam (0.06): planning round a known obstacle towards it
+6,25.4109,Navigation,PATH,"GoTo: 0.32 m, 11 waypoints"
+6,29.2158,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,29.3108,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.13, -0.04)"
+6,29.3108,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -126°, going round"
+6,36.0109,Behaviour,RECOVERED,Recovered from STALLED
+6,36.1108,Dock,DOCK_SEARCH,full 360° scan
+6,36.1108,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+6,38.1108,Dock,DOCK_FACEBEACON,beam found (strength 0.06)
+6,40.0109,Dock,DOCK_HOMEIN,weak beam (0.06): planning round a known obstacle towards it
+6,40.1108,Navigation,PATH,"GoTo: 0.15 m, 1 waypoints"
+6,40.2108,Navigation,REPLAN,"GoTo: 0.15 m, 1 waypoints (path blocked at (0.32, -0.11))"
+6,40.3108,Navigation,REPLAN,"GoTo: 0.15 m, 1 waypoints (path blocked at (0.32, -0.11))"
+6,40.4108,Navigation,REPLAN,"GoTo: 0.15 m, 1 waypoints (path blocked at (0.32, -0.11))"
+6,40.5109,Navigation,REPLAN,"GoTo: 0.15 m, 1 waypoints (path blocked at (0.32, -0.11))"
+6,40.6108,Navigation,REPLAN,"GoTo: 0.15 m, 1 waypoints (path blocked at (0.32, -0.11))"
+6,40.7108,Navigation,REPLAN,"GoTo: 0.15 m, 1 waypoints (path blocked at (0.32, -0.11))"
+6,40.8108,Navigation,REPLAN,"GoTo: 0.15 m, 1 waypoints (path blocked at (0.32, -0.11))"
+6,40.9108,Navigation,REPLAN,"GoTo: 0.15 m, 1 waypoints (path blocked at (0.32, -0.11))"
+6,41.0109,Navigation,REPLAN,"GoTo: 0.15 m, 1 waypoints (path blocked at (0.32, -0.11))"
+6,41.1108,Navigation,REPLAN,"GoTo: 0.15 m, 1 waypoints (path blocked at (0.32, -0.11))"
+6,41.2108,Navigation,REPLAN,"GoTo: 0.15 m, 1 waypoints (path blocked at (0.32, -0.11))"
+6,41.3108,Navigation,REPLAN,"GoTo: 0.15 m, 1 waypoints (path blocked at (0.32, -0.11))"
+6,42.5758,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,42.6108,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.31, -0.08)"
+6,42.6108,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -107°, going round"
+6,45.4758,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,48.0158,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,48.1108,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.30, 0.05)"
+6,49.0558,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,49.1108,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.30, 0.05)"
+6,50.0958,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,50.1108,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.31, 0.06)"
+6,51.1357,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,51.2108,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.31, 0.06)"
+6,51.2108,Behaviour,RECOVERED,Recovered from STALLED
+6,55.6357,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,59.0107,Behaviour,RECOVERED,Recovered from STALLED
+6,64.2108,Behaviour,RECOVERED,Recovered from STALLED
+6,64.3108,Dock,DOCK_SEARCH,full 360° scan
+6,64.3108,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+6,66.9558,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,67.0107,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -120°, going round"
+6,70.8958,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,72.6958,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,76.2108,Behaviour,RECOVERED,Recovered from STALLED
+6,79.3357,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,80.9558,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,82.5957,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,84.2157,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,85.5957,Veto,SONAR_BLOCK,Obstacle at 5.4 cm: forward blocked
+6,86.5957,Veto,SONAR_BLOCK,Obstacle at 5.1 cm: forward blocked
+6,86.8108,Behaviour,RECOVERED,Recovered from STALLED
+6,89.5558,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,90.5957,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,91.6357,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,92.6758,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,94.1558,Veto,SONAR_BLOCK,Obstacle at 5.1 cm: forward blocked
+6,95.1558,Veto,SONAR_BLOCK,Obstacle at 4.8 cm: forward blocked
+6,95.4108,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+6,99.0757,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,101.9757,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,105.6157,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,109.2557,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,111.5107,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+6,115.8757,Veto,SONAR_BLOCK,Obstacle at 5.4 cm: forward blocked
+6,116.8757,Veto,SONAR_BLOCK,Obstacle at 4.8 cm: forward blocked
+6,117.5107,Behaviour,RECOVERED,Recovered from STALLED
+6,117.8757,Veto,SONAR_BLOCK,Obstacle at 4.5 cm: forward blocked
+6,118.8757,Veto,SONAR_BLOCK,Obstacle at 4.5 cm: forward blocked
+6,120.6094,Command,CANCELLED,Dock (Test #18): trial done
+7,0,Command,ACCEPTED,Dock (Test #19)
+7,0.0483,Dock,DOCK_SEARCH,full 360° scan
+7,0.0483,Dock,DOCK_SEARCH,full 360° scan
+7,0.0483,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+7,5.5483,Dock,DOCK_FACEBEACON,beam found (strength 0.03)
+7,7.2483,Dock,DOCK_HOMEIN,weak beam (0.03): planning round a known obstacle towards it
+7,7.3483,Navigation,PATH,"GoTo: 0.17 m, 7 waypoints"
+7,7.4482,Navigation,REPLAN,"GoTo: 0.17 m, 7 waypoints (path blocked at (0.04, 0.04))"
+7,7.5483,Navigation,REPLAN,"GoTo: 0.17 m, 7 waypoints (path blocked at (0.04, 0.04))"
+7,7.6483,Navigation,REPLAN,"GoTo: 0.17 m, 7 waypoints (path blocked at (0.04, 0.04))"
+7,7.7483,Navigation,REPLAN,"GoTo: 0.17 m, 7 waypoints (path blocked at (0.04, 0.04))"
+7,7.8483,Navigation,REPLAN,"GoTo: 0.17 m, 7 waypoints (path blocked at (0.04, 0.04))"
+7,7.9482,Navigation,REPLAN,"GoTo: 0.17 m, 7 waypoints (path blocked at (0.04, 0.04))"
+7,8.0483,Navigation,REPLAN,"GoTo: 0.17 m, 7 waypoints (path blocked at (0.04, 0.04))"
+7,8.1483,Navigation,REPLAN,"GoTo: 0.17 m, 7 waypoints (path blocked at (0.04, 0.04))"
+7,8.2483,Navigation,REPLAN,"GoTo: 0.17 m, 7 waypoints (path blocked at (0.04, 0.04))"
+7,8.3483,Navigation,REPLAN,"GoTo: 0.17 m, 7 waypoints (path blocked at (0.04, 0.04))"
+7,8.4482,Navigation,REPLAN,"GoTo: 0.17 m, 7 waypoints (path blocked at (0.04, 0.04))"
+7,8.5483,Navigation,REPLAN,"GoTo: 0.17 m, 7 waypoints (path blocked at (0.04, 0.04))"
+7,11.1483,Dock,DOCK_SEARCH,local sweep
+7,15.3483,Dock,DOCK_FACEBEACON,beam found (strength 0.04)
+7,17.0482,Dock,DOCK_HOMEIN,weak beam (0.04): planning round a known obstacle towards it
+7,17.1483,Navigation,PATH,"GoTo: 0.10 m, 4 waypoints"
+7,18.1483,Dock,DOCK_SEARCH,local sweep
+7,23.4482,Dock,DOCK_FACEBEACON,beam found (strength 0.05)
+7,25.6483,Dock,DOCK_HOMEIN,weak beam (0.05): planning round a known obstacle towards it
+7,25.7483,Navigation,PATH,"GoTo: 0.14 m, 2 waypoints"
+7,27.6482,Dock,DOCK_SEARCH,local sweep
+7,33.0482,Dock,DOCK_FACEBEACON,beam found (strength 0.06)
+7,35.2483,Dock,DOCK_HOMEIN,weak beam (0.06): planning round a known obstacle towards it
+7,35.3483,Navigation,PATH,"GoTo: 0.12 m, 1 waypoints"
+7,36.6482,Dock,DOCK_SEARCH,local sweep
+7,41.7483,Dock,DOCK_FACEBEACON,beam found (strength 0.06)
+7,43.8483,Dock,DOCK_HOMEIN,weak beam (0.06): planning round a known obstacle towards it
+7,46.6482,Dock,DOCK_SEARCH,local sweep
+7,51.8483,Dock,DOCK_FACEBEACON,beam found (strength 0.05)
+7,54.0482,Dock,DOCK_HOMEIN,weak beam (0.05): planning round a known obstacle towards it
+7,54.1482,Navigation,PATH,"GoTo: 0.15 m, 3 waypoints"
+7,55.6482,Dock,DOCK_SEARCH,local sweep
+7,60.8481,Dock,DOCK_FACEBEACON,beam found (strength 0.06)
+7,63.1482,Dock,DOCK_HOMEIN,weak beam (0.06): planning round a known obstacle towards it
+7,63.2482,Navigation,PATH,"GoTo: 0.48 m, 8 waypoints"
+7,68.3481,Dock,DOCK_SEARCH,local sweep
+7,74.0482,Dock,DOCK_FACEBEACON,beam found (strength 0.06)
+7,76.4482,Dock,DOCK_HOMEIN,weak beam (0.06): planning round a known obstacle towards it
+7,76.5482,Navigation,PATH,"GoTo: 0.17 m, 2 waypoints"
+7,78.1482,Dock,DOCK_SEARCH,local sweep
+7,83.4481,Dock,DOCK_FACEBEACON,beam found (strength 0.05)
+7,85.9481,Dock,DOCK_HOMEIN,weak beam (0.05): planning round a known obstacle towards it
+7,86.0482,Navigation,PATH,"GoTo: 0.18 m, 2 waypoints"
+7,87.7482,Dock,DOCK_SEARCH,local sweep
+7,92.9481,Dock,DOCK_FACEBEACON,beam found (strength 0.05)
+7,95.1482,Dock,DOCK_HOMEIN,weak beam (0.05): driving towards it
+7,97.8481,Dock,DOCK_SEARCH,local sweep
+7,103.3481,Dock,DOCK_FACEBEACON,beam found (strength 0.06)
+7,105.6482,Dock,DOCK_HOMEIN,weak beam (0.06): planning round a known obstacle towards it
+7,105.7482,Navigation,PATH,"GoTo: 0.16 m, 7 waypoints"
+7,105.8481,Navigation,REPLAN,"GoTo: 0.16 m, 7 waypoints (path blocked at (0.51, 0.51))"
+7,105.9481,Navigation,REPLAN,"GoTo: 0.16 m, 7 waypoints (path blocked at (0.51, 0.51))"
+7,106.0481,Navigation,REPLAN,"GoTo: 0.16 m, 7 waypoints (path blocked at (0.51, 0.51))"
+7,106.1482,Navigation,REPLAN,"GoTo: 0.16 m, 7 waypoints (path blocked at (0.51, 0.51))"
+7,106.2482,Navigation,REPLAN,"GoTo: 0.16 m, 7 waypoints (path blocked at (0.51, 0.51))"
+7,106.3481,Navigation,REPLAN,"GoTo: 0.16 m, 7 waypoints (path blocked at (0.51, 0.51))"
+7,106.4481,Navigation,REPLAN,"GoTo: 0.16 m, 7 waypoints (path blocked at (0.51, 0.51))"
+7,106.5481,Navigation,REPLAN,"GoTo: 0.16 m, 7 waypoints (path blocked at (0.51, 0.51))"
+7,106.6482,Navigation,REPLAN,"GoTo: 0.16 m, 7 waypoints (path blocked at (0.51, 0.51))"
+7,106.7482,Navigation,REPLAN,"GoTo: 0.16 m, 7 waypoints (path blocked at (0.51, 0.51))"
+7,106.8481,Navigation,REPLAN,"GoTo: 0.16 m, 7 waypoints (path blocked at (0.51, 0.51))"
+7,106.9481,Navigation,REPLAN,"GoTo: 0.16 m, 7 waypoints (path blocked at (0.51, 0.51))"
+7,109.7482,Dock,DOCK_SEARCH,local sweep
+7,115.1481,Dock,DOCK_FACEBEACON,beam found (strength 0.05)
+7,117.2482,Dock,DOCK_HOMEIN,weak beam (0.05): planning round a known obstacle towards it
+7,117.3481,Navigation,PATH,"GoTo: 0.20 m, 3 waypoints"
+7,119.3481,Dock,DOCK_SEARCH,local sweep
+7,120.1481,Dock,DOCK_FAILED,gave up after 120 s
+7,120.1481,Command,FAILED,Dock (Test #19): Dock failed: gave up after 120 s
+7,120.2482,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+8,0,Command,ACCEPTED,Dock (Test #20)
+8,0.0234,Dock,DOCK_SEARCH,full 360° scan
+8,0.0234,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+8,6.6234,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+8,6.7234,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+8,12.7234,Dock,DOCK_SEARCH,full 360° scan
+8,19.4235,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+8,19.5234,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+8,21.7684,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,21.8234,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -120°, going round"
+8,25.2684,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,26.5084,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,31.9233,Behaviour,RECOVERED,Recovered from STALLED
+8,34.0084,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,35.0483,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,36.0884,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,37.1284,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,38.7684,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+8,39.4484,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+8,39.5283,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (1° of 45°)
+8,40.5283,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+8,40.8234,Behaviour,RECOVERED,Recovered from STALLED
+8,42.7684,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,43.8084,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,44.7684,Veto,FORWARD_UNLOCKED,Turned 46° away from the edge
+8,50.3234,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+8,55.8234,Behaviour,RECOVERED,Recovered from STALLED
+8,55.9233,Dock,DOCK_SEARCH,full 360° scan
+8,55.9233,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+8,62.5233,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+8,62.6233,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+8,68.6233,Dock,DOCK_SEARCH,full 360° scan
+8,75.3234,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+8,75.4233,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+8,81.4233,Dock,DOCK_SEARCH,full 360° scan
+8,83.7084,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,83.7233,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -101°, going round"
+8,91.4683,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,91.5233,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.07, 0.20)"
+8,94.0483,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,94.1233,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.07, 0.20)"
+8,96.6283,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,96.7233,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.07, 0.20)"
+8,99.2083,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,99.2233,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.07, 0.20)"
+8,99.2233,Behaviour,RECOVERED,Recovered from STALLED
+8,102.2483,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,103.2883,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,104.3282,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,105.3683,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,107.0483,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,107.1233,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.01, 0.08)"
+8,108.1882,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,108.2233,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.01, 0.08)"
+8,109.3282,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,109.4233,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.01, 0.08)"
+8,109.6233,Behaviour,RECOVERED,Recovered from STALLED
+8,116.9232,Behaviour,RECOVERED,Recovered from STALLED
+8,117.0233,Dock,DOCK_SEARCH,full 360° scan
+8,117.0233,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+8,120.2283,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,120.3232,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -121°, going round"
+8,120.5244,Command,CANCELLED,Dock (Test #20): trial done
+9,0,Command,ACCEPTED,Dock (Test #21)
+9,0.0649,Dock,DOCK_SEARCH,full 360° scan
+9,0.0649,Dock,DOCK_SEARCH,full 360° scan
+9,0.0649,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+9,6.665,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+9,6.765,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+9,12.765,Dock,DOCK_SEARCH,full 360° scan
+9,19.5649,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+9,19.6649,Navigation,PATH,"GoTo: 3.01 m, 11 waypoints"
+9,20.71,Veto,SONAR_BLOCK,Obstacle at 4.8 cm: forward blocked
+9,22.2899,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,22.365,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.55, 0.12)"
+9,22.365,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning 115°, going round"
+9,28.2649,Behaviour,RECOVERED,Recovered from STALLED
+9,28.365,Dock,DOCK_SEARCH,full 360° scan
+9,28.365,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+9,30.57,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,30.6649,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -143°, going round"
+9,33.45,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,33.465,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.48, 0.11)"
+9,36.11,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,36.1649,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.49, 0.11)"
+9,38.8099,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,38.865,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.49, 0.11)"
+9,39.85,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,41.6299,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,42.6699,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,43.9899,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,44.0649,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.41, 0.18)"
+9,45.0299,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,45.0649,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.41, 0.18)"
+9,46.07,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,46.1649,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.41, 0.18)"
+9,46.5649,Behaviour,RECOVERED,Recovered from STALLED
+9,51.8649,Behaviour,RECOVERED,Recovered from STALLED
+9,51.965,Dock,DOCK_SEARCH,full 360° scan
+9,51.965,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+9,58.5649,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+9,58.6649,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+9,64.6649,Dock,DOCK_SEARCH,full 360° scan
+9,71.3649,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+9,71.4648,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+9,77.4648,Dock,DOCK_SEARCH,full 360° scan
+9,83.8649,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+9,83.9648,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+9,87.2299,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,87.2649,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.60, 0.06)"
+9,87.2649,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -106°, going round"
+9,92.8649,Behaviour,RECOVERED,Recovered from STALLED
+9,92.9648,Dock,DOCK_SEARCH,full 360° scan
+9,92.9648,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+9,99.5648,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+9,99.6648,Navigation,PATH,"GoTo: 2.42 m, 12 waypoints"
+9,99.7649,Navigation,REPLAN,"GoTo: 2.42 m, 12 waypoints (path blocked at (-0.56, -0.04))"
+9,99.8649,Navigation,REPLAN,"GoTo: 2.42 m, 12 waypoints (path blocked at (-0.56, -0.04))"
+9,99.9648,Navigation,REPLAN,"GoTo: 2.42 m, 12 waypoints (path blocked at (-0.56, -0.04))"
+9,100.0648,Navigation,REPLAN,"GoTo: 2.42 m, 12 waypoints (path blocked at (-0.56, -0.04))"
+9,100.1648,Navigation,REPLAN,"GoTo: 2.42 m, 12 waypoints (path blocked at (-0.56, -0.04))"
+9,100.2649,Navigation,REPLAN,"GoTo: 2.42 m, 12 waypoints (path blocked at (-0.56, -0.04))"
+9,100.3649,Navigation,REPLAN,"GoTo: 2.42 m, 12 waypoints (path blocked at (-0.56, -0.04))"
+9,100.4648,Navigation,REPLAN,"GoTo: 2.42 m, 12 waypoints (path blocked at (-0.56, -0.04))"
+9,100.5648,Navigation,REPLAN,"GoTo: 2.42 m, 12 waypoints (path blocked at (-0.56, -0.04))"
+9,100.6648,Navigation,REPLAN,"GoTo: 2.42 m, 12 waypoints (path blocked at (-0.56, -0.04))"
+9,100.7649,Navigation,REPLAN,"GoTo: 2.42 m, 12 waypoints (path blocked at (-0.56, -0.04))"
+9,100.8649,Navigation,REPLAN,"GoTo: 2.42 m, 12 waypoints (path blocked at (-0.56, -0.04))"
+9,100.9648,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+9,103.9498,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,103.9648,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.60, 0.00)"
+9,103.9648,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning 111°, going round"
+9,109.6648,Behaviour,RECOVERED,Recovered from STALLED
+9,109.7649,Dock,DOCK_SEARCH,full 360° scan
+9,109.7649,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+9,116.3649,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+9,116.4648,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+9,120.6124,Command,CANCELLED,Dock (Test #21): trial done
+10,0,Command,ACCEPTED,Dock (Test #22)
+10,0.0966,Dock,DOCK_SEARCH,full 360° scan
+10,0.0966,Dock,DOCK_SEARCH,full 360° scan
+10,0.0966,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+10,6.6965,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+10,6.7965,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+10,12.7965,Dock,DOCK_SEARCH,full 360° scan
+10,19.4966,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+10,19.5966,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+10,25.5966,Dock,DOCK_SEARCH,full 360° scan
+10,32.3965,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+10,32.4965,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+10,38.4965,Dock,DOCK_SEARCH,full 360° scan
+10,45.2965,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+10,45.3965,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+10,51.3965,Dock,DOCK_SEARCH,full 360° scan
+10,58.0964,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+10,58.1965,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+10,64.2965,Dock,DOCK_SEARCH,full 360° scan
+10,70.6964,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+10,70.7965,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+10,76.8965,Dock,DOCK_SEARCH,full 360° scan
+10,83.6964,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+10,83.7964,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+10,89.7964,Dock,DOCK_SEARCH,full 360° scan
+10,96.4965,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+10,96.5964,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+10,102.5964,Dock,DOCK_SEARCH,full 360° scan
+10,109.2964,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+10,109.3964,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+10,115.3964,Dock,DOCK_SEARCH,full 360° scan
+10,120.1964,Dock,DOCK_FAILED,gave up after 120 s
+10,120.1964,Command,FAILED,Dock (Test #22): Dock failed: gave up after 120 s
+10,120.2964,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+11,0,Command,ACCEPTED,Dock (Test #23)
+11,0.0024,Dock,DOCK_SEARCH,full 360° scan
+11,0.0024,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+11,6.6024,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+11,6.7025,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+11,10.4025,Dock,DOCK_SEARCH,local sweep
+11,15.7024,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+11,15.8025,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+11,17.0674,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+11,17.1024,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -130°, going round"
+11,24.0024,Behaviour,RECOVERED,Recovered from STALLED
+11,24.1024,Dock,DOCK_SEARCH,full 360° scan
+11,24.1024,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+11,31.0024,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+11,31.1024,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+11,31.6024,Dock,DOCK_SEARCH,local sweep
+11,33.5275,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+11,33.6024,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning 115°, going round"
+11,39.6024,Behaviour,RECOVERED,Recovered from STALLED
+11,39.7024,Dock,DOCK_SEARCH,full 360° scan
+11,39.7024,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+11,42.2874,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+11,42.3024,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -128°, going round"
+11,49.0024,Behaviour,RECOVERED,Recovered from STALLED
+11,49.1024,Dock,DOCK_SEARCH,full 360° scan
+11,49.1024,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+11,50.7474,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+11,50.8024,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -95°, going round"
+11,56.2024,Behaviour,RECOVERED,Recovered from STALLED
+11,56.3024,Dock,DOCK_SEARCH,full 360° scan
+11,56.3024,Dock,DOCK_SEARCH,local sweep
+11,56.3024,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+11,57.3474,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+11,57.4023,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -122°, going round"
+11,63.1024,Behaviour,RECOVERED,Recovered from STALLED
+11,63.2024,Dock,DOCK_SEARCH,full 360° scan
+11,63.2024,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+11,69.9023,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+11,70.0023,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+11,76.0023,Dock,DOCK_SEARCH,full 360° scan
+11,82.8024,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+11,82.9023,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+11,88.9023,Dock,DOCK_SEARCH,full 360° scan
+11,92.2073,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+11,92.3024,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -94°, going round"
+11,94.1674,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+11,94.2023,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.22, -0.18)"
+11,99.3024,Behaviour,RECOVERED,Recovered from STALLED
+11,102.0073,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+11,102.1023,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.17, -0.15)"
+11,104.2273,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+11,104.3024,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.17, -0.15)"
+11,106.4274,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+11,106.5023,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.17, -0.15)"
+11,108.6273,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+11,108.7023,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.17, -0.15)"
+11,112.6023,Behaviour,RECOVERED,Recovered from STALLED
+11,114.5472,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+11,115.5873,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+11,116.6273,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+11,117.6672,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+11,120.0472,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+11,120.1023,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.33, -0.36)"
+11,120.5798,Command,CANCELLED,Dock (Test #23): trial done
+12,0,Command,ACCEPTED,Dock (Test #24)
+12,0.0212,Dock,DOCK_SEARCH,full 360° scan
+12,0.0212,Dock,DOCK_SEARCH,full 360° scan
+12,0.0212,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+12,6.6212,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+12,6.7212,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+12,12.7212,Dock,DOCK_SEARCH,full 360° scan
+12,19.5212,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+12,19.6212,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+12,25.6212,Dock,DOCK_SEARCH,full 360° scan
+12,31.1461,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+12,31.2211,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -118°, going round"
+12,37.5211,Behaviour,RECOVERED,Recovered from STALLED
+12,37.6212,Dock,DOCK_SEARCH,full 360° scan
+12,37.6212,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+12,40.066,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+12,40.1212,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -93°, going round"
+12,44.6661,Veto,SONAR_BLOCK,Obstacle at 4.2 cm: forward blocked
+12,45.6661,Veto,SONAR_BLOCK,Obstacle at 3.0 cm: forward blocked
+12,46.2211,Behaviour,RECOVERED,Recovered from STALLED
+12,46.6661,Veto,SONAR_BLOCK,Obstacle at 3.6 cm: forward blocked
+12,47.6661,Veto,SONAR_BLOCK,Obstacle at 3.6 cm: forward blocked
+12,48.9262,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+12,53.8212,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+12,58.1261,Veto,SONAR_BLOCK,Obstacle at 5.1 cm: forward blocked
+12,59.1261,Veto,SONAR_BLOCK,Obstacle at 4.8 cm: forward blocked
+12,59.7211,Behaviour,RECOVERED,Recovered from STALLED
+12,60.1261,Veto,SONAR_BLOCK,Obstacle at 5.4 cm: forward blocked
+12,61.1261,Veto,SONAR_BLOCK,Obstacle at 5.4 cm: forward blocked
+12,65.6212,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+12,68.1061,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+12,71.5211,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+12,75.6061,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+12,75.6212,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.22, 0.34)"
+12,76.6661,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+12,76.7211,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.22, 0.34)"
+12,77.7262,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+12,77.8212,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.22, 0.34)"
+12,78.806,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+12,78.8212,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.22, 0.34)"
+12,78.8212,Behaviour,RECOVERED,Recovered from STALLED
+12,84.5211,Behaviour,RECOVERED,Recovered from STALLED
+12,84.621,Dock,DOCK_SEARCH,full 360° scan
+12,84.621,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+12,91.2211,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+12,91.3212,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+12,97.3212,Dock,DOCK_SEARCH,full 360° scan
+12,104.0211,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+12,104.121,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+12,110.121,Dock,DOCK_SEARCH,full 360° scan
+12,116.621,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+12,116.7211,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+12,120.1461,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+12,120.2211,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.47, 0.39)"
+12,120.2211,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -144°, going round"
+12,120.6559,Command,CANCELLED,Dock (Test #24): trial done
+13,0,Command,ACCEPTED,Dock (Test #25)
+13,0.0623,Dock,DOCK_SEARCH,full 360° scan
+13,0.0623,Dock,DOCK_SEARCH,full 360° scan
+13,0.0623,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+13,6.6624,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+13,6.7622,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+13,12.7622,Dock,DOCK_SEARCH,full 360° scan
+13,19.1624,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+13,19.2622,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+13,25.2622,Dock,DOCK_SEARCH,full 360° scan
+13,31.9624,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+13,32.0623,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+13,38.0623,Dock,DOCK_SEARCH,full 360° scan
+13,44.7622,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+13,44.8623,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+13,50.8623,Dock,DOCK_SEARCH,full 360° scan
+13,57.5623,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+13,57.6624,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+13,60.1624,Dock,DOCK_SEARCH,local sweep
+13,63.1624,Dock,DOCK_FACEBEACON,beam found (strength 0.03)
+13,64.5623,Dock,DOCK_HOMEIN,weak beam (0.03): planning round a known obstacle towards it
+13,67.1621,Dock,DOCK_SEARCH,local sweep
+13,70.6621,Dock,DOCK_FACEBEACON,beam found (strength 0.05)
+13,72.2622,Dock,DOCK_HOMEIN,weak beam (0.05): planning round a known obstacle towards it
+13,72.3623,Navigation,PATH,"GoTo: 0.11 m, 4 waypoints"
+13,73.6621,Dock,DOCK_SEARCH,local sweep
+13,78.4622,Dock,DOCK_FACEBEACON,beam found (strength 0.05)
+13,80.3623,Dock,DOCK_HOMEIN,weak beam (0.05): planning round a known obstacle towards it
+13,80.4622,Navigation,PATH,"GoTo: 0.05 m, 2 waypoints"
+13,81.2622,Dock,DOCK_SEARCH,local sweep
+13,86.1621,Dock,DOCK_FACEBEACON,beam found (strength 0.06)
+13,88.0623,Dock,DOCK_HOMEIN,weak beam (0.06): planning round a known obstacle towards it
+13,88.1621,Navigation,PATH,"GoTo: 0.17 m, 2 waypoints"
+13,89.7622,Dock,DOCK_SEARCH,local sweep
+13,94.7622,Dock,DOCK_FACEBEACON,beam found (strength 0.06)
+13,96.8623,Dock,DOCK_HOMEIN,weak beam (0.06): planning round a known obstacle towards it
+13,96.9622,Navigation,PATH,"GoTo: 0.07 m, 2 waypoints"
+13,97.8623,Dock,DOCK_SEARCH,local sweep
+13,102.6621,Dock,DOCK_FACEBEACON,beam found (strength 0.06)
+13,104.7622,Dock,DOCK_HOMEIN,weak beam (0.06): planning round a known obstacle towards it
+13,104.8621,Navigation,PATH,"GoTo: 0.09 m, 3 waypoints"
+13,105.8621,Dock,DOCK_SEARCH,local sweep
+13,110.6621,Dock,DOCK_FACEBEACON,beam found (strength 0.06)
+13,112.7622,Dock,DOCK_HOMEIN,weak beam (0.06): planning round a known obstacle towards it
+13,112.8621,Navigation,PATH,"GoTo: 0.05 m, 1 waypoints"
+13,113.5623,Dock,DOCK_SEARCH,local sweep
+13,118.4622,Dock,DOCK_FACEBEACON,beam found (strength 0.05)
+13,120.1621,Dock,DOCK_FAILED,gave up after 120 s
+13,120.1621,Command,FAILED,Dock (Test #25): Dock failed: gave up after 120 s
+13,120.2622,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+14,0,Command,ACCEPTED,Dock (Test #26)
+14,0.0364,Dock,DOCK_SEARCH,full 360° scan
+14,0.0364,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+14,6.6365,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+14,6.7363,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+14,12.7363,Dock,DOCK_SEARCH,full 360° scan
+14,19.4363,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+14,19.5364,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+14,25.5364,Dock,DOCK_SEARCH,full 360° scan
+14,32.2363,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+14,32.3364,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+14,38.3364,Dock,DOCK_SEARCH,full 360° scan
+14,45.0364,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+14,45.1362,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+14,51.1362,Dock,DOCK_SEARCH,full 360° scan
+14,57.9363,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+14,58.0364,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+14,64.0364,Dock,DOCK_SEARCH,full 360° scan
+14,70.7363,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+14,70.8362,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+14,75.5364,Dock,DOCK_SEARCH,local sweep
+14,78.7363,Dock,DOCK_FACEBEACON,beam found (strength 0.02)
+14,80.4363,Dock,DOCK_HOMEIN,weak beam (0.02): planning round a known obstacle towards it
+14,80.5364,Navigation,PATH,"GoTo: 0.12 m, 1 waypoints"
+14,81.6362,Dock,DOCK_SEARCH,local sweep
+14,84.4363,Dock,DOCK_FACEBEACON,beam found (strength 0.04)
+14,85.9363,Dock,DOCK_HOMEIN,weak beam (0.04): planning round a known obstacle towards it
+14,86.0361,Navigation,PATH,"GoTo: 0.01 m, 1 waypoints"
+14,86.0361,Dock,DOCK_SEARCH,local sweep
+14,89.5361,Dock,DOCK_FACEBEACON,beam found (strength 0.04)
+14,91.1362,Dock,DOCK_HOMEIN,weak beam (0.04): planning round a known obstacle towards it
+14,91.2363,Navigation,PATH,"GoTo: 0.00 m, 0 waypoints"
+14,91.2363,Dock,DOCK_SEARCH,local sweep
+14,95.4363,Dock,DOCK_FACEBEACON,beam found (strength 0.04)
+14,97.1362,Dock,DOCK_HOMEIN,weak beam (0.04): planning round a known obstacle towards it
+14,99.8362,Dock,DOCK_SEARCH,local sweep
+14,105.3362,Dock,DOCK_FACEBEACON,beam found (strength 0.09)
+14,106.7363,Dock,DOCK_SEARCH,full 360° scan
+14,107.6362,Dock,DOCK_FACEBEACON,beam found (strength 0.07)
+14,109.4363,Dock,DOCK_HOMEIN,weak beam (0.07): planning round a known obstacle towards it
+14,111.9363,Dock,DOCK_SEARCH,local sweep
+14,112.5413,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+14,112.6362,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning 98°, going round"
+14,115.5413,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+14,115.6362,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.25, -0.04)"
+14,120.5476,Command,CANCELLED,Dock (Test #26): trial done
+15,0,Command,ACCEPTED,Dock (Test #27)
+15,0.0151,Dock,DOCK_SEARCH,full 360° scan
+15,0.0151,Dock,DOCK_SEARCH,full 360° scan
+15,0.0151,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+15,6.615,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+15,6.7151,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+15,12.7151,Dock,DOCK_SEARCH,full 360° scan
+15,19.7151,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+15,19.8149,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+15,25.8149,Dock,DOCK_SEARCH,full 360° scan
+15,32.2151,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+15,32.3149,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+15,38.3149,Dock,DOCK_SEARCH,full 360° scan
+15,44.7151,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+15,44.8149,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+15,50.8149,Dock,DOCK_SEARCH,full 360° scan
+15,57.3149,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+15,57.415,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+15,63.415,Dock,DOCK_SEARCH,full 360° scan
+15,70.115,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+15,70.2148,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+15,76.2148,Dock,DOCK_SEARCH,full 360° scan
+15,82.915,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+15,83.0149,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+15,89.0149,Dock,DOCK_SEARCH,full 360° scan
+15,95.7148,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+15,95.8149,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+15,100.52,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+15,100.615,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -106°, going round"
+15,108.5149,Behaviour,RECOVERED,Recovered from STALLED
+15,108.615,Dock,DOCK_SEARCH,full 360° scan
+15,108.615,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+15,115.5149,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+15,115.615,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+15,120.592,Command,CANCELLED,Dock (Test #27): trial done
+16,0,Command,ACCEPTED,Dock (Test #28)
+16,0.0879,Dock,DOCK_SEARCH,full 360° scan
+16,0.0879,Dock,DOCK_SEARCH,full 360° scan
+16,0.0879,Dock,DOCK_SEARCH,local sweep
+16,0.0879,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+16,4.188,Dock,DOCK_FACEBEACON,beam found (strength 0.03)
+16,6.0879,Dock,DOCK_HOMEIN,weak beam (0.03): planning round a known obstacle towards it
+16,6.188,Navigation,PATH,"GoTo: 0.04 m, 1 waypoints"
+16,6.9878,Dock,DOCK_SEARCH,local sweep
+16,9.3879,Dock,DOCK_FACEBEACON,beam found (strength 0.03)
+16,10.8879,Dock,DOCK_HOMEIN,weak beam (0.03): planning round a known obstacle towards it
+16,13.5879,Dock,DOCK_SEARCH,local sweep
+16,17.8879,Dock,DOCK_FACEBEACON,beam found (strength 0.05)
+16,19.3879,Dock,DOCK_HOMEIN,weak beam (0.05): planning round a known obstacle towards it
+16,20.9128,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+16,20.9878,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.31, -0.05)"
+16,20.9878,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -98°, going round"
+16,27.4878,Behaviour,RECOVERED,Recovered from STALLED
+16,27.5879,Dock,DOCK_SEARCH,full 360° scan
+16,27.5879,Dock,DOCK_SEARCH,local sweep
+16,27.5879,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+16,31.2878,Dock,DOCK_FACEBEACON,beam found (strength 0.05)
+16,32.7878,Dock,DOCK_HOMEIN,weak beam (0.05): planning round a known obstacle towards it
+16,32.8879,Navigation,PATH,"GoTo: 0.18 m, 7 waypoints"
+16,34.5879,Dock,DOCK_SEARCH,local sweep
+16,40.0879,Dock,DOCK_FACEBEACON,beam found (strength 0.06)
+16,42.2878,Dock,DOCK_HOMEIN,weak beam (0.06): planning round a known obstacle towards it
+16,42.3879,Navigation,PATH,"GoTo: 0.08 m, 1 waypoints"
+16,43.3879,Dock,DOCK_SEARCH,local sweep
+16,48.6877,Dock,DOCK_FACEBEACON,beam found (strength 0.06)
+16,51.7878,Dock,DOCK_HOMEIN,weak beam (0.06): planning round a known obstacle towards it
+16,51.8877,Navigation,PATH,"GoTo: 0.27 m, 10 waypoints"
+16,51.9878,Navigation,REPLAN,"GoTo: 0.27 m, 10 waypoints (path blocked at (0.01, 0.27))"
+16,52.0879,Navigation,REPLAN,"GoTo: 0.27 m, 10 waypoints (path blocked at (0.01, 0.27))"
+16,52.1877,Navigation,REPLAN,"GoTo: 0.27 m, 10 waypoints (path blocked at (0.01, 0.27))"
+16,52.2878,Navigation,REPLAN,"GoTo: 0.27 m, 10 waypoints (path blocked at (0.01, 0.27))"
+16,52.3877,Navigation,REPLAN,"GoTo: 0.27 m, 10 waypoints (path blocked at (0.01, 0.27))"
+16,52.4878,Navigation,REPLAN,"GoTo: 0.27 m, 10 waypoints (path blocked at (0.01, 0.27))"
+16,52.5879,Navigation,REPLAN,"GoTo: 0.27 m, 10 waypoints (path blocked at (0.01, 0.27))"
+16,52.6877,Navigation,REPLAN,"GoTo: 0.27 m, 10 waypoints (path blocked at (0.01, 0.27))"
+16,52.7878,Navigation,REPLAN,"GoTo: 0.27 m, 10 waypoints (path blocked at (0.01, 0.27))"
+16,52.8877,Navigation,REPLAN,"GoTo: 0.27 m, 10 waypoints (path blocked at (0.01, 0.27))"
+16,52.9878,Navigation,REPLAN,"GoTo: 0.27 m, 10 waypoints (path blocked at (0.01, 0.27))"
+16,53.0879,Navigation,REPLAN,"GoTo: 0.27 m, 10 waypoints (path blocked at (0.01, 0.27))"
+16,55.8877,Dock,DOCK_SEARCH,local sweep
+16,61.3877,Dock,DOCK_FACEBEACON,beam found (strength 0.06)
+16,63.5879,Dock,DOCK_HOMEIN,weak beam (0.06): planning round a known obstacle towards it
+16,63.6877,Navigation,PATH,"GoTo: 0.17 m, 3 waypoints"
+16,65.1877,Dock,DOCK_SEARCH,local sweep
+16,70.5879,Dock,DOCK_FACEBEACON,beam found (strength 0.06)
+16,72.7878,Dock,DOCK_HOMEIN,weak beam (0.06): planning round a known obstacle towards it
+16,72.8877,Navigation,PATH,"GoTo: 0.13 m, 2 waypoints"
+16,74.4878,Dock,DOCK_SEARCH,local sweep
+16,79.5879,Dock,DOCK_FACEBEACON,beam found (strength 0.06)
+16,81.7878,Dock,DOCK_HOMEIN,weak beam (0.06): planning round a known obstacle towards it
+16,84.5877,Dock,DOCK_SEARCH,local sweep
+16,89.7878,Dock,DOCK_FACEBEACON,beam found (strength 0.05)
+16,91.9878,Dock,DOCK_HOMEIN,weak beam (0.05): planning round a known obstacle towards it
+16,94.7878,Dock,DOCK_SEARCH,local sweep
+16,99.8877,Dock,DOCK_FACEBEACON,beam found (strength 0.06)
+16,102.1877,Dock,DOCK_HOMEIN,weak beam (0.06): planning round a known obstacle towards it
+16,104.9878,Dock,DOCK_SEARCH,local sweep
+16,110.0876,Dock,DOCK_FACEBEACON,beam found (strength 0.06)
+16,112.1877,Dock,DOCK_HOMEIN,weak beam (0.06): planning round a known obstacle towards it
+16,112.2878,Navigation,PATH,"GoTo: 0.22 m, 4 waypoints"
+16,114.1877,Dock,DOCK_SEARCH,local sweep
+16,119.4878,Dock,DOCK_FACEBEACON,beam found (strength 0.05)
+16,120.5754,Command,CANCELLED,Dock (Test #28): trial done
+17,0,Command,ACCEPTED,Dock (Test #29)
+17,0.0745,Dock,DOCK_SEARCH,full 360° scan
+17,0.0745,Dock,DOCK_SEARCH,full 360° scan
+17,0.0745,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+17,6.6743,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+17,6.7744,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+17,12.7744,Dock,DOCK_SEARCH,full 360° scan
+17,19.2744,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+17,19.3743,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+17,25.3743,Dock,DOCK_SEARCH,full 360° scan
+17,32.3743,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+17,32.4744,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+17,38.4744,Dock,DOCK_SEARCH,full 360° scan
+17,45.1743,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+17,45.2744,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+17,51.2744,Dock,DOCK_SEARCH,full 360° scan
+17,58.0742,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+17,58.1743,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+17,64.1743,Dock,DOCK_SEARCH,full 360° scan
+17,71.0742,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+17,71.1743,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+17,77.1743,Dock,DOCK_SEARCH,full 360° scan
+17,83.8743,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+17,83.9744,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+17,89.9744,Dock,DOCK_SEARCH,full 360° scan
+17,96.6743,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+17,96.7742,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+17,102.7742,Dock,DOCK_SEARCH,full 360° scan
+17,109.4741,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+17,109.5742,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+17,110.8743,Dock,DOCK_SEARCH,local sweep
+17,114.3743,Dock,DOCK_FACEBEACON,beam found (strength 0.01)
+17,115.6743,Dock,DOCK_HOMEIN,weak beam (0.01): planning round a known obstacle towards it
+17,115.7742,Navigation,PATH,"GoTo: 0.08 m, 1 waypoints"
+17,116.5742,Dock,DOCK_SEARCH,local sweep
+17,119.0742,Dock,DOCK_FACEBEACON,beam found (strength 0.04)
+17,120.1743,Dock,DOCK_FAILED,gave up after 120 s
+17,120.1743,Command,FAILED,Dock (Test #29): Dock failed: gave up after 120 s
+17,120.2742,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+18,0,Command,ACCEPTED,Dock (Test #30)
+18,0.0525,Dock,DOCK_SEARCH,full 360° scan
+18,0.0525,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+18,6.6526,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+18,6.7527,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+18,12.7527,Dock,DOCK_SEARCH,full 360° scan
+18,16.9375,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,16.9526,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -122°, going round"
+18,23.3525,Behaviour,RECOVERED,Recovered from STALLED
+18,23.4526,Dock,DOCK_SEARCH,full 360° scan
+18,23.4526,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+18,29.8176,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,29.8525,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -108°, going round"
+18,31.0176,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,31.0525,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.06, 0.25)"
+18,32.1775,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,32.2524,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.06, 0.25)"
+18,33.3377,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,33.3525,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.06, 0.25)"
+18,34.8975,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,35.9375,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,36.9775,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,38.0974,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,38.1526,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.17, 0.20)"
+18,39.1775,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,39.2524,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.17, 0.20)"
+18,40.2576,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,40.3525,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.17, 0.20)"
+18,41.3374,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,41.3525,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.17, 0.20)"
+18,41.3525,Behaviour,RECOVERED,Recovered from STALLED
+18,45.4575,Veto,SONAR_BLOCK,Obstacle at 3.9 cm: forward blocked
+18,46.4575,Veto,SONAR_BLOCK,Obstacle at 3.6 cm: forward blocked
+18,47.0525,Behaviour,RECOVERED,Recovered from STALLED
+18,47.4575,Veto,SONAR_BLOCK,Obstacle at 4.2 cm: forward blocked
+18,48.4575,Veto,SONAR_BLOCK,Obstacle at 3.3 cm: forward blocked
+18,53.5525,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+18,56.4175,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,57.4575,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,58.4976,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,59.5376,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,60.6174,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+18,61.2976,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+18,61.3574,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (1° of 45°)
+18,62.3574,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+18,62.6526,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+18,63.7175,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,63.7524,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.13, 0.20)"
+18,65.0974,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,65.1526,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.13, 0.20)"
+18,66.4775,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,66.5525,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.14, 0.20)"
+18,69.4175,Veto,FORWARD_UNLOCKED,Turned 45° away from the edge
+18,72.8525,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+18,77.6526,Behaviour,RECOVERED,Recovered from STALLED
+18,77.7524,Dock,DOCK_SEARCH,full 360° scan
+18,77.7524,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+18,84.3525,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+18,84.4524,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+18,90.4524,Dock,DOCK_SEARCH,full 360° scan
+18,92.6523,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_BACK: backing off, turning -138°, going round"
+18,92.6575,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,92.7524,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.66, 0.49)"
+18,99.2524,Behaviour,RECOVERED,Recovered from CLIFF_BACK
+18,99.9775,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+18,100.6575,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+18,100.7573,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (1° of 45°)
+18,101.7573,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (1° of 45°)
+18,103.0974,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,104.1375,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,105.1775,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,106.2175,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,106.3574,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (15° of 45°)
+18,107.3574,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (15° of 45°)
+18,107.9524,Behaviour,RECOVERED,Recovered from STALLED
+18,111.7573,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+18,112.3975,Veto,FORWARD_UNLOCKED,Turned 45° away from the edge
+18,116.2524,Behaviour,RECOVERED,Recovered from STALLED
+18,120.656,Command,CANCELLED,Dock (Test #30): trial done
+19,0,Command,ACCEPTED,Dock (Test #31)
+19,0.073,Dock,DOCK_SEARCH,full 360° scan
+19,0.073,Dock,DOCK_SEARCH,full 360° scan
+19,0.073,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+19,6.6729,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+19,6.7729,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+19,12.773,Dock,DOCK_SEARCH,full 360° scan
+19,19.4729,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+19,19.573,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+19,24.8728,Dock,DOCK_SEARCH,local sweep
+19,27.9729,Dock,DOCK_FACEBEACON,beam found (strength 0.02)
+19,29.4729,Dock,DOCK_HOMEIN,weak beam (0.02): planning round a known obstacle towards it
+19,29.573,Navigation,PATH,"GoTo: 0.11 m, 1 waypoints"
+19,30.5728,Dock,DOCK_SEARCH,local sweep
+19,33.273,Dock,DOCK_FACEBEACON,beam found (strength 0.03)
+19,34.9729,Dock,DOCK_HOMEIN,weak beam (0.03): planning round a known obstacle towards it
+19,35.0728,Navigation,PATH,"GoTo: 0.09 m, 2 waypoints"
+19,36.0728,Dock,DOCK_SEARCH,local sweep
+19,40.4729,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+19,40.5728,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+19,40.8728,Dock,DOCK_SEARCH,local sweep
+19,44.3728,Dock,DOCK_FACEBEACON,beam found (strength 0.03)
+19,45.773,Dock,DOCK_HOMEIN,weak beam (0.03): planning round a known obstacle towards it
+19,48.5728,Dock,DOCK_SEARCH,local sweep
+19,51.658,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+19,51.6729,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning 142°, going round"
+19,58.1729,Behaviour,RECOVERED,Recovered from STALLED
+19,58.273,Dock,DOCK_SEARCH,full 360° scan
+19,58.273,Dock,DOCK_SEARCH,local sweep
+19,58.273,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+19,63.3728,Dock,DOCK_FACEBEACON,beam found (strength 0.06)
+19,65.8728,Dock,DOCK_HOMEIN,weak beam (0.06): planning round a known obstacle towards it
+19,68.7727,Dock,DOCK_SEARCH,local sweep
+19,74.5728,Dock,DOCK_FACEBEACON,beam found (strength 0.06)
+19,76.8728,Dock,DOCK_HOMEIN,weak beam (0.06): planning round a known obstacle towards it
+19,79.6729,Dock,DOCK_SEARCH,local sweep
+19,85.0728,Dock,DOCK_FACEBEACON,beam found (strength 0.06)
+19,87.1729,Dock,DOCK_HOMEIN,weak beam (0.06): planning round a known obstacle towards it
+19,87.2727,Navigation,PATH,"GoTo: 0.14 m, 1 waypoints"
+19,88.6729,Dock,DOCK_SEARCH,local sweep
+19,94.2727,Dock,DOCK_FACEBEACON,beam found (strength 0.05)
+19,96.3728,Dock,DOCK_HOMEIN,weak beam (0.05): planning round a known obstacle towards it
+19,96.4729,Navigation,PATH,"GoTo: 0.17 m, 2 waypoints"
+19,98.0728,Dock,DOCK_SEARCH,local sweep
+19,103.3728,Dock,DOCK_FACEBEACON,beam found (strength 0.06)
+19,105.5728,Dock,DOCK_HOMEIN,weak beam (0.06): planning round a known obstacle towards it
+19,108.3728,Dock,DOCK_SEARCH,local sweep
+19,114.2727,Dock,DOCK_FACEBEACON,beam found (strength 0.05)
+19,116.5728,Dock,DOCK_HOMEIN,weak beam (0.05): planning round a known obstacle towards it
+19,119.3728,Dock,DOCK_SEARCH,local sweep
+19,120.5374,Command,CANCELLED,Dock (Test #31): trial done
+20,0,Command,ACCEPTED,Dock (Test #32)
+20,0.033,Dock,DOCK_SEARCH,full 360° scan
+20,0.033,Dock,DOCK_SEARCH,full 360° scan
+20,0.033,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+20,6.6328,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+20,6.7329,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+20,12.7329,Dock,DOCK_SEARCH,full 360° scan
+20,19.2329,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+20,19.3328,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+20,24.2178,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+20,24.2329,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning 117°, going round"
+20,24.8579,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+20,26.3179,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+20,27.1179,Veto,FORWARD_UNLOCKED,Turned 45° away from the edge
+20,27.3579,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+20,28.398,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+20,32.7329,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+20,37.1179,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+20,37.8779,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+20,37.9377,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+20,38.9377,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+20,39.4329,Behaviour,RECOVERED,Recovered from STALLED
+20,41.658,Veto,FORWARD_UNLOCKED,Turned 46° away from the edge
+20,45.2329,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+20,45.3328,Dock,DOCK_SEARCH,full 360° scan
+20,45.3328,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+20,51.9329,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+20,52.0327,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+20,57.5579,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+20,57.6328,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.24, 0.29)"
+20,57.6328,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -129°, going round"
+20,63.8328,Behaviour,RECOVERED,Recovered from STALLED
+20,63.9329,Dock,DOCK_SEARCH,full 360° scan
+20,63.9329,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+20,67.4177,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+20,67.4329,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -112°, going round"
+20,73.6328,Behaviour,RECOVERED,Recovered from STALLED
+20,73.7329,Dock,DOCK_SEARCH,full 360° scan
+20,73.7329,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+20,80.3328,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+20,80.4329,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+20,84.4377,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+20,84.5327,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning 101°, going round"
+20,85.0979,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+20,86.3777,Veto,FORWARD_UNLOCKED,Turned 45° away from the edge
+20,86.5579,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+20,91.3328,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+20,92.3977,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+20,92.4329,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.26, 0.13)"
+20,93.7178,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+20,93.7327,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.26, 0.13)"
+20,95.0378,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+20,95.1328,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.26, 0.13)"
+20,96.3577,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+20,96.4329,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.26, 0.13)"
+20,100.3328,Behaviour,RECOVERED,Recovered from STALLED
+20,105.8328,Behaviour,RECOVERED,Recovered from STALLED
+20,105.9329,Dock,DOCK_SEARCH,full 360° scan
+20,105.9329,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+20,109.6377,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+20,109.7327,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -130°, going round"
+20,115.8977,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+20,115.9329,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.09, 0.37)"
+20,118.4377,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+20,118.7327,Behaviour,RECOVERED,Recovered from STALLED
+20,120.6289,Command,CANCELLED,Dock (Test #32): trial done

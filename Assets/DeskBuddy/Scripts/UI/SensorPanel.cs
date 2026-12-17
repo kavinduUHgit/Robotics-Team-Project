@@ -17,7 +17,7 @@ namespace DeskBuddy.UI
 
         Image _sonarRaw, _sonarFiltered, _battery;
         Image _cliffL, _cliffR, _cliffB, _irL, _irR, _irNear;
-        Text _sonarText, _irText, _encText, _batText;
+        Text _sonarText, _irText, _addOnText, _encText, _batText;
         float _next;
 
         void Awake()
@@ -49,6 +49,7 @@ namespace DeskBuddy.UI
             _irR = Dot(irRow, 1, "R");
             _irNear = Dot(irRow, 2, "near");
             _irText = Row(rt, ref y, line);
+            _addOnText = Row(rt, ref y, line);
 
             _encText = Row(rt, ref y, line);
             _batText = Row(rt, ref y, line);
@@ -76,13 +77,46 @@ namespace DeskBuddy.UI
             Light(_irL, t.Ir.SeesLeft, hud.levelColour);
             Light(_irR, t.Ir.SeesRight, hud.levelColour);
             Light(_irNear, t.Ir.SeesNear, hud.levelColour);
-            _irText.text = $"<color={dim}>beam strength</color>  {t.Ir.Strength:0.00}";
+            var bb = brain.BlackBoard;
+            bool marker = bb.Time - bb.LastFixTime < 1f;
+            string fix = marker ? $"<color={HudFactory.Hex(hud.successColour)}>marker {bb.LastFixRange * 100f:0} cm</color>"
+                                : $"<color={dim}>marker –</color>";
+            _irText.text = $"<color={dim}>beam</color> {t.Ir.Strength:0.00}  {fix}  <color={dim}>pose ±{bb.PoseSigma * 1000f:0} mm</color>";
+            _addOnText.text = AddOnLine(t, dim);
             _encText.text = $"<color={dim}>wheels</color>  L {t.WheelSpeedLeft * 100f:+0.0;-0.0} R {t.WheelSpeedRight * 100f:+0.0;-0.0} cm/s";
             string charging = t.Charging ? $"  <color={HudFactory.Hex(hud.successColour)}><b>⚡ charging</b></color>" : "";
             _batText.text = $"<color={dim}>battery</color>  {t.BatteryVoltage:0.00} V  {t.BatteryPercent:0}%  {t.BatteryCurrent * 1000f:0} mA{charging}";
             SetFill(_battery, t.BatteryPercent / 100f);
             _battery.color = t.BatteryPercent < Cfg.battery.criticalPercent ? hud.vetoColour
                 : t.BatteryPercent < Cfg.battery.lowPercent ? hud.alertColour : hud.batteryColour;
+        }
+
+        /// <summary>LiDAR returns and nearest return ahead, ToF low objects / drop-offs, gyro heading.</summary>
+        string AddOnLine(Telemetry t, string dim)
+        {
+            var sb = new System.Text.StringBuilder();
+            if (t.Lidar?.Ranges != null)
+            {
+                int hits = 0;
+                float ahead = float.PositiveInfinity;
+                for (int i = 0; i < t.Lidar.Ranges.Length; i++)
+                {
+                    float r = t.Lidar.Ranges[i];
+                    if (r <= 0f) continue;
+                    hits++;
+                    float a = t.Lidar.AngleOf(i);
+                    if (Mathf.Cos(a) > 0.9f) ahead = Mathf.Min(ahead, r);   // within ±25° of straight ahead
+                }
+                string near = float.IsPositiveInfinity(ahead) ? "–" : $"{ahead * 100f:0} cm";
+                sb.Append($"<color={dim}>lidar</color> {hits}/{t.Lidar.Ranges.Length} ahead {near}  ");
+            }
+            if (t.Tof != null)
+            {
+                string col = t.Tof.LowObjects.Length > 0 || t.Tof.DropOffs.Length > 0 ? HudFactory.Hex(Cfg.hud.alertColour) : dim;
+                sb.Append($"<color={dim}>tof</color> <color={col}>low {t.Tof.LowObjects.Length} edge {t.Tof.DropOffs.Length}</color>  ");
+            }
+            if (!float.IsNaN(t.GyroHeading)) sb.Append($"<color={dim}>gyro</color> {Pose2D.WrapAngle(t.GyroHeading) * Mathf.Rad2Deg:0}°");
+            return sb.Length > 0 ? sb.ToString() : $"<color={dim}>add-on sensors off</color>";
         }
 
         static void SetFill(Image bar, float v) => bar.fillAmount = Mathf.Clamp01(v);
@@ -131,16 +165,16 @@ namespace DeskBuddy.UI
         {
             var rt = HudFactory.Rect("Mark", bar, new Vector2(Mathf.Clamp01(at), 0.5f), new Vector2(0.5f, 0.5f),
                 Vector2.zero, new Vector2(2f, bar.sizeDelta.y + 6f));
-            HudFactory.Panel(rt, colour);
+            HudFactory.Panel(rt, colour, 0f);
         }
 
-        // Round-ish indicator with a caption, in slot i of a label row.
+        // Round indicator with a caption, in slot i of a label row.
         Image Dot(RectTransform row, int i, string caption)
         {
             var hud = Cfg.hud;
             float x = hud.sensorDotStart + i * hud.sensorDotSpacing;
             var rt = HudFactory.Rect(caption, row, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(x, 0f), new Vector2(hud.sensorDotSize, hud.sensorDotSize));
-            var img = HudFactory.Panel(rt, hud.sensorOffColour);
+            var img = HudFactory.Panel(rt, hud.sensorOffColour, hud.sensorDotSize * 0.5f);   // a round lamp
             var capRt = HudFactory.Rect("Caption", row, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(x + hud.sensorDotSize + 4f, 0f), new Vector2(60f, hud.fontSize * 1.3f));
             var cap = HudFactory.Label(capRt, hud, hud.fontSize - 2, TextAnchor.MiddleLeft, hud.dimTextColour);
             cap.text = caption;

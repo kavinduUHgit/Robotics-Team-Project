@@ -47,8 +47,12 @@ namespace DeskBuddy.Behaviours
         {
             base.OnEnter(bb);
             Retries = 0;
+            _seekScanned = false;
             _lastSignal = _lastStrong = float.NegativeInfinity;
+            _peakStrength = 0f;
             if (bb.OnDock) SetState(DockState.Contact, bb);
+            // Pose trusted (e.g. resuming after a bump, marker seen moments ago): no need to look round first.
+            else if (ShouldPlanTrip(bb)) BeginSeek(bb, $"pose known to ±{bb.PoseSigma * 1000f:F0} mm: planning a route to the approach point");
             else BeginScan(bb, true);
         }
 

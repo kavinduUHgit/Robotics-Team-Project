@@ -11,6 +11,11 @@ namespace DeskBuddy.Firmware
     ///   (b) its winding current is high (the tyre is slipping against the obstacle; a rubber
     ///       tyre on wood can spin before the motor stalls, so (a) alone would miss it).
     /// The condition must hold for 0.4 s, which ignores normal acceleration.
+    /// Turning on the spot (wheels driven in opposite directions) only (a) counts: the tyres scrub
+    /// sideways across the desk, which loads both motors past the current limit while the robot is
+    /// still turning (seen in testing: 40 % current, heading going round, nothing touching but the
+    /// desk), and each such false stall cost a back-off-and-detour. A spin that something really
+    /// blocks stops the wheels, which (a) sees.
     /// Pure C#, so it can be unit tested.
     /// </summary>
     public class StallDetector
@@ -35,21 +40,22 @@ namespace DeskBuddy.Firmware
         /// <param name="dt">Tick length (s).</param>
         public bool Update(Vector2 pwm, Vector2 speed, Vector2 currentFraction, float maxWheelSpeed, float dt)
         {
-            bool condition = WheelStalled(pwm.x, speed.x, currentFraction.x, maxWheelSpeed) ||
-                             WheelStalled(pwm.y, speed.y, currentFraction.y, maxWheelSpeed);
+            bool spinning = pwm.x * pwm.y < 0f;
+            bool condition = WheelStalled(pwm.x, speed.x, currentFraction.x, maxWheelSpeed, !spinning) ||
+                             WheelStalled(pwm.y, speed.y, currentFraction.y, maxWheelSpeed, !spinning);
             _timer = condition ? _timer + dt : 0f;
             bool was = IsStalled;
             IsStalled = _timer >= _cfg.stallTime;
             return IsStalled && !was;
         }
 
-        bool WheelStalled(float pwm, float speed, float currentFraction, float maxWheelSpeed)
+        bool WheelStalled(float pwm, float speed, float currentFraction, float maxWheelSpeed, bool useCurrent)
         {
             if (Mathf.Abs(pwm) <= _cfg.stallPwm) return false;
             float expected = Mathf.Abs(pwm) * maxWheelSpeed;
             bool tooSlow = Mathf.Abs(speed) < _cfg.stallSpeedFraction * expected ||
                            Mathf.Sign(speed) != Mathf.Sign(pwm) && Mathf.Abs(speed) > 0.01f;
-            bool overCurrent = currentFraction > _cfg.stallCurrentFraction;
+            bool overCurrent = useCurrent && currentFraction > _cfg.stallCurrentFraction;
             return tooSlow || overCurrent;
         }
 

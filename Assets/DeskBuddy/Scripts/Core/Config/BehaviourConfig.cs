@@ -54,11 +54,24 @@ namespace DeskBuddy.Core
         public float recoverTurnMaxDeg = 150f;
         [Tooltip("After turning away, drive this far to get round the hazard before resuming (m).")]
         public float recoverDetour = 0.08f;
+        [Tooltip("A hazard within this long (s) of a planned trip driving: only back off, then the trip replans round it. " +
+                 "The blind turn-and-drive-round bumped into the next thing, which started another recovery: the robot " +
+                 "spent most of a minute recovering and its planner never got a turn.")]
+        public float recoverPlannedWindow = 0.5f;
         [Tooltip("A new hazard within this time of the last counts as 'still stuck': try the other directions (s).")]
         public float recoverRepeatWindow = 8f;
+        [Tooltip("After this many recoveries in a row at the same spot, back off further (stuck in a gap).")]
+        public int recoverEscalateAfter = 2;
+        [Tooltip("Back-off multiplier once escalated.")] public float recoverEscalateBackoff = 2.5f;
+        [Tooltip("Turn angles tried (deg, smallest first) when choosing a way out that the map says is clear.")]
+        public float[] recoverTurnCandidates = { 90f, 120f, 150f, 180f, 60f };
 
         [Header("Dock")]
         [Tooltip("Rotation speed while scanning for the beacon (rad/s).")] public float dockSearchSpeed = 1.0f;
+        [Tooltip("Below this position uncertainty (m, 1σ) the pose is trusted enough to plan a trip straight to the dock.")]
+        public float dockFixMaxSigma = 0.05f;
+        [Tooltip("Further than this (m) from the approach point, a fixed pose plans a trip there instead of chasing a weak beam.")]
+        public float dockTripMinDistance = 0.1f;
         [Tooltip("Speed while crossing towards the centre band (m/s).")] public float dockAlignSpeed = 0.06f;
         [Tooltip("Angle to turn away from the beacon to cross into the centre band (deg).")] public float dockAlignTurnDeg = 55f;
         [Tooltip("Approach speed before the near field (m/s).")] public float dockApproachSpeed = 0.07f;
@@ -96,10 +109,17 @@ namespace DeskBuddy.Core
         public float batteryHysteresis = 5f;
         [Tooltip("Reverse this far to leave the dock (m): far enough that turning on the spot clears the ramp and rails.")]
         public float undockDistance = 0.15f;
+        [Tooltip("Tries at reversing off the dock. Coming off the ramp the front skid can snag in the crease where the ramp " +
+                 "meets the base plate (about 1 undock in 3 stalled): each retry rolls forward a little and reverses again at " +
+                 "full drive power, instead of handing the snag to the general back-off-and-turn recovery.")]
+        public int undockAttempts = 5;
+        [Tooltip("Roll forward this far before retrying the undock (m), to free the skid from the crease.")]
+        public float undockNudge = 0.01f;
 
         [Header("Go to / come here")]
         [Tooltip("Arrive within this distance (m).")] public float gotoTolerance = 0.03f;
-        [Tooltip("Give up a trip after this long (s).")] public float gotoTimeout = 45f;
+        [Tooltip("Give up a trip after this long (s), safety stops included (a trip resumes after one rather than " +
+                 "starting its clock again). Two progress checks fit inside it.")] public float gotoTimeout = 60f;
 
         [Header("Dance")]
         [Tooltip("Turn rate of a dance wiggle (rad/s).")] public float danceTurnRate = 2.5f;

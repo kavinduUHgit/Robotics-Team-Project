@@ -67,7 +67,9 @@ namespace DeskBuddy.Brain
             switch (c.Type)
             {
                 case CommandType.PresenceToggle:
-                    bb.Presence.Toggle(bb.Time);
+                    // A value sets it (said: "I'm back" / "I'm leaving"); none toggles (U key, button).
+                    if (c.HasValue) bb.Presence.Set(c.Value > 0.5f, bb.Time);
+                    else bb.Presence.Toggle(bb.Time);
                     c.Detail = bb.Presence.Present ? "user present" : "user away";
                     break;
                 case CommandType.PhoneNotify:

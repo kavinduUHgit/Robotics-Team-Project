@@ -1,0 +1,42 @@
+trial,t_s,type,code,message
+1,0,Command,ACCEPTED,Spin 360 (Test #33)
+1,0.0779,Dock,DOCK_SEARCH,full 360° scan
+1,0.0779,Behaviour,SWITCH,Idle → UserCommand: Spin: turning 360°
+1,4.0779,Command,COMPLETED,Spin 360 (Test #33): turned 359.8° of 360° (error -0.2°)
+1,4.178,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+2,0,Command,ACCEPTED,Spin 360 (Test #34)
+2,0.0105,Behaviour,SWITCH,Idle → UserCommand: Spin: turning 360°
+2,4.0105,Command,COMPLETED,Spin 360 (Test #34): turned 360.2° of 360° (error +0.2°)
+2,4.1106,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+3,0,Command,ACCEPTED,Spin 360 (Test #35)
+3,0.033,Behaviour,SWITCH,Idle → UserCommand: Spin: turning 360°
+3,4.033,Command,COMPLETED,Spin 360 (Test #35): turned 358.7° of 360° (error -1.3°)
+3,4.1331,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+4,0,Command,ACCEPTED,Spin 360 (Test #36)
+4,0.0317,Behaviour,SWITCH,Idle → UserCommand: Spin: turning 360°
+4,3.9316,Command,COMPLETED,Spin 360 (Test #36): turned 359.8° of 360° (error -0.2°)
+4,4.0317,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+5,0,Command,ACCEPTED,Spin 360 (Test #37)
+5,0.084,Behaviour,SWITCH,Idle → UserCommand: Spin: turning 360°
+5,4.084,Command,COMPLETED,Spin 360 (Test #37): turned 360.2° of 360° (error +0.2°)
+5,4.1841,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+6,0,Command,ACCEPTED,Spin 360 (Test #38)
+6,0.0808,Behaviour,SWITCH,Idle → UserCommand: Spin: turning 360°
+6,3.9807,Command,COMPLETED,Spin 360 (Test #38): turned 360.2° of 360° (error +0.2°)
+6,4.0808,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+7,0,Command,ACCEPTED,Spin 360 (Test #39)
+7,0.011,Behaviour,SWITCH,Idle → UserCommand: Spin: turning 360°
+7,3.9111,Command,COMPLETED,Spin 360 (Test #39): turned 360.2° of 360° (error +0.2°)
+7,4.011,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+8,0,Command,ACCEPTED,Spin 360 (Test #40)
+8,0.0203,Behaviour,SWITCH,Idle → UserCommand: Spin: turning 360°
+8,3.9204,Command,COMPLETED,Spin 360 (Test #40): turned 363.9° of 360° (error +3.9°)
+8,4.0203,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+9,0,Command,ACCEPTED,Spin 360 (Test #41)
+9,0.0464,Behaviour,SWITCH,Idle → UserCommand: Spin: turning 360°
+9,4.0464,Command,COMPLETED,Spin 360 (Test #41): turned 361.7° of 360° (error +1.7°)
+9,4.1465,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+10,0,Command,ACCEPTED,Spin 360 (Test #42)
+10,0.0144,Behaviour,SWITCH,Idle → UserCommand: Spin: turning 360°
+10,3.8145,Command,COMPLETED,Spin 360 (Test #42): turned 358.3° of 360° (error -1.7°)
+10,3.9146,Behaviour,SWITCH,UserCommand → Idle: nothing to do

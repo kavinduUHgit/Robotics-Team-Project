@@ -26,9 +26,12 @@ MonoBehaviour:
   deskMin: {x: -0.7, y: -0.35}
   deskMax: {x: 0.7, y: 0.35}
   robotRadius: 0.06
+  inscribedRadius: 0.046
+  tightCost: 15
   edgeMargin: 0.05
   clearanceMargin: 0.04
   clearanceCost: 4
+  bumpCost: 30
   unknownCost: 3
   seenFreeCost: 1.5
   maxExpansions: 40000
@@ -38,6 +41,7 @@ MonoBehaviour:
   headingKd: 0.15
   goalTolerance: 0.02
   turnInPlaceAngle: 50
+  turnClearRadius: 0.072
   replanAfterStuck: 2.5
   replanLookahead: 0.15
   maxReplans: 12
@@ -46,9 +50,27 @@ MonoBehaviour:
   minDriveSpeed: 0.03
   approachSlowGain: 1.2
   maxTurnRate: 2
-  frontSpot: {x: 0, y: -0.12}
+  frontSpot: {x: 0, y: 0}
   frontHeadingDeg: 180
   centre: {x: 0, y: 0}
   dockApproach: {x: 0.56, y: 0.05}
   dockPose: {x: 0.56, y: 0.195}
   dockHeadingDeg: 0
+  dockMarkers:
+  - {x: 0.07249999, y: 0, z: 180}
+  - {x: 0.102999985, y: -0.030499995, z: 270}
+  - {x: 0.102999985, y: 0.030499995, z: 90}
+  markerRangeSigma: {x: 0.003, y: 0.015}
+  markerBearingSigmaDeg: 0.6
+  markerYawSigmaDeg: {x: 1.5, y: 4}
+  odometryDriftPerMetre: {x: 0.06, y: 5}
+  odometryDriftPerStall: {x: 0.02, y: 8}
+  gyroDriftPerMinuteDeg: 2
+  lidarMapStride: 2
+  lidarMaxFreeRange: 1.2
+  dockClearRadius: 0.13
+  dockFootprint:
+  - {x: 0.001, y: 0.0715, z: 0.052, w: 0.0185}
+  - {x: 0.001, y: -0.0715, z: 0.052, w: 0.0185}
+  - {x: 0.079, y: 0, z: 0.006, w: 0.07}
+  relocaliseReportDistance: 0.02

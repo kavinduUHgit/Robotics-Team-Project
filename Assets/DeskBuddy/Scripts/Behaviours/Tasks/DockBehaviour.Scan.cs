@@ -12,7 +12,7 @@ namespace DeskBuddy.Behaviours
     public partial class DockBehaviour
     {
         bool _scanPreTurn, _scanFull;
-        float _scanStartTurn, _scanWidth, _peakStrength;
+        float _scanStartTurn, _scanWidth, _peakStrength, _scanBegan;
         int _belowPeak;
         // (odometry turn, IR strength) samples of this scan; strength 0 = no code heard
         readonly List<Vector2> _scanSamples = new List<Vector2>();
@@ -30,6 +30,7 @@ namespace DeskBuddy.Behaviours
             _scanPreTurn = !full;
             if (_scanPreTurn) StartChild(SpinBehaviour.By(-half, "SweepStart", DriveMode.Careful), bb);
             _scanStartTurn = bb.Odometry.TotalTurn;
+            _scanBegan = bb.Time;
             SetState(DockState.Search, bb, full ? "full 360° scan" : "local sweep");
         }
 
@@ -60,7 +61,10 @@ namespace DeskBuddy.Behaviours
             float turned = bb.Odometry.TotalTurn - _scanStartTurn;
             if (_belowPeak >= 2 || turned >= _scanWidth)
             {
-                if (_peakStrength > 0f)
+                if (ShouldPlanTrip(bb))
+                    BeginSeek(bb, $"pose known to ±{bb.PoseSigma * 1000f:F0} mm" +
+                                  (bb.LastFixTime >= _scanBegan ? " (dock marker seen)" : "") + ": planning a route to the approach point");
+                else if (_peakStrength > 0f)
                 {
                     StartChild(SpinBehaviour.By((BeamBearingTurn(c.dockPeakDropFraction) - bb.Odometry.TotalTurn) * Mathf.Rad2Deg,
                         "FaceBeacon", DriveMode.Careful), bb);

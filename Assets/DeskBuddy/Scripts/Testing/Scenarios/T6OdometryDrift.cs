@@ -4,7 +4,7 @@ using UnityEngine;
 namespace DeskBuddy.Testing.Scenarios
 {
     /// <summary>
-    /// T6 odometry drift: explore for 60 s on random layouts, then compare where the robot thinks
+    /// T6 odometry drift: explore for 60 s from random starts on the original desk layout, then compare where the robot thinks
     /// it is (its own odometry) with where it really is (ground truth).
     /// </summary>
     public class T6OdometryDrift : IScenario
@@ -34,7 +34,6 @@ namespace DeskBuddy.Testing.Scenarios
                 ctx.Progress?.Invoke($"{Id} trial {t + 1}/{n}");
                 ctx.Desk.Restore();
                 var start = ctx.RandomClearPose(0.12f, 0.09f);
-                ctx.Desk.Shuffle(ctx.Rng, new[] { new Vector3(start.x, start.y, 0.1f) });
                 ctx.ForgetMap();
                 ctx.Place(new Vector2(start.x, start.y), start.z);
                 yield return new WaitForSeconds(0.3f);

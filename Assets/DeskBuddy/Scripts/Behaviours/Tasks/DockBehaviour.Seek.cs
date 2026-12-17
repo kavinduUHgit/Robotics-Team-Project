@@ -22,29 +22,45 @@ namespace DeskBuddy.Behaviours
 
         // ---------------------------------------------------------------- SEEK
 
-        void BeginSeek(BlackBoard bb)
+        void BeginSeek(BlackBoard bb, string why = null)
         {
-            var c = bb.Config.behaviour;
             var target = bb.Config.nav.dockApproach;
             _seekExploring = false;
             // A planned trip: goes round bumps and edges already on the map (like the flat phone).
             StartChild(_factory.MakeTrip(bb, target, bb.DockPose.Heading), bb);
-            SetState(DockState.Seek, bb, $"no beam: heading for the remembered dock approach ({target.x:F2}, {target.y:F2})");
+            SetState(DockState.Seek, bb, why ?? $"no beam: heading for the remembered dock approach ({target.x:F2}, {target.y:F2})");
         }
 
-        void BeginSeekExplore(BlackBoard bb)
+        /// <summary>
+        /// The pose is trusted (fixed from the dock marker, or not driven far since) and the robot is
+        /// away from the approach point: drive the planned route there, whatever the beam says. The
+        /// robot knows where it is (A) and where the dock is (B); stepping along a beam and
+        /// re-scanning every few centimetres is slow, and props block and reflect the beam. The beam
+        /// is for the last 15 cm only, from the approach point. Not right after arriving there.
+        /// </summary>
+        bool ShouldPlanTrip(BlackBoard bb)
+        {
+            var c = bb.Config.behaviour;
+            return bb.PoseFixed && !_seekScanned &&
+                   UnityEngine.Vector2.Distance(bb.Pose.Position, bb.Config.nav.dockApproach) > c.dockTripMinDistance;
+        }
+
+        void BeginSeekExplore(BlackBoard bb, string why = null)
         {
             _seekExploring = true;
             _seekScanned = false;
             StartChild(new ExploreBehaviour(bb.Config.behaviour.dockSeekRescanInterval)
                 { PickWanderHeading = _factory.PickWanderHeading }, bb);
-            SetState(DockState.Seek, bb, "no beam where the dock should be: exploring");
+            SetState(DockState.Seek, bb, (why ?? "no beam where the dock should be") + ": exploring");
         }
 
         MotorRequest TickSeek(BlackBoard bb, float dt, IrReading ir)
         {
-            // Any beam on the way: home on it (IR beats odometry, which drifts).
-            if (ir.SeesLeft || ir.SeesRight)
+            // A beam on the way: home on it when the pose isn't trusted (IR beats drifting odometry).
+            // With a trusted pose, keep to the planned route: it ends at the approach point, where
+            // the beam takes over for the last straight bit.
+            bool beam = ir.SeesLeft || ir.SeesRight;
+            if (beam && (_seekExploring || !bb.PoseFixed))
             {
                 StopChild(bb);
                 _seekScanned = false;
@@ -63,7 +79,7 @@ namespace DeskBuddy.Behaviours
                 _seekScanned = true;      // at the remembered spot, facing the dock: look around
                 BeginScan(bb, false);
             }
-            else BeginSeekExplore(bb);    // couldn't get there: wander and look again
+            else BeginSeekExplore(bb, $"couldn't get to the approach point ({Child.Reason})");   // wander and look again
             return MotorRequest.Stop;
         }
 
@@ -76,7 +92,7 @@ namespace DeskBuddy.Behaviours
             // Straight along the beam if the map says that's clear; otherwise a planned trip to the
             // same point, so a remembered obstacle (the flat phone) is driven round, not into.
             var goal = bb.RobotToMap(c.dockHomeInStep, 0f);
-            _homeTrip = bb.Costs != null && !bb.Costs.LineClear(bb.Pose.Position, goal);
+            _homeTrip = bb.Costs != null && !bb.Costs.LineSafe(bb.Pose.Position, goal);
             if (_homeTrip) StartChild(_factory.MakeTrip(bb, goal, null), bb);
             SetState(DockState.HomeIn, bb, $"weak beam ({_peakStrength:F2}): " +
                 (_homeTrip ? "planning round a known obstacle towards it" : "driving towards it"));

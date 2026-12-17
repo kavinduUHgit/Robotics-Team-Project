@@ -14,6 +14,8 @@ namespace DeskBuddy.Commands
         /// <summary>The scripted Demo Director.</summary>
         Demo,
         /// <summary>Automated tests.</summary>
-        Test
+        Test,
+        /// <summary>A button on the on-screen control panel.</summary>
+        Panel
     }
 }

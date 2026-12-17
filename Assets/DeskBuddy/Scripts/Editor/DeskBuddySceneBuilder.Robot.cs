@@ -49,8 +49,26 @@ namespace DeskBuddy.EditorTools
         /// <summary>Tyre crown: edge radius is this much smaller than the centre radius (m).</summary>
         const float TyreCrown = 0.0025f;
 
-        /// <summary>Rear skid ball centre height (r 4 mm): 2 mm clearance under a level robot.</summary>
+        /// <summary>Rear skid mount height (2 mm clearance under a level robot, with the dome below).</summary>
         const float SkidCentreY = 0.006f;
+
+        /// <summary>
+        /// Rear skid: a wide printed dome (8 mm radius of curvature), centred this far above its mount
+        /// so its lowest point keeps the 2 mm clearance. The robot rests on it, so it meets every low
+        /// edge first: a 4 mm nub jammed on a 3 mm mouse-pad edge (the contact was almost level, a wall
+        /// to it), while this dome meets the same edge at ~40° and rides up. Collider only, no mesh.
+        /// (The front skid stays a 4 mm nub: a dome there held the nose up on the dock, off the contacts.)
+        /// </summary>
+        internal const float RearSkidRadius = 0.008f;
+
+        /// <summary>
+        /// Wheel joint friction: none. PhysX makes joint friction proportional to the load on the joint,
+        /// so Unity's default (0.05) acted like a 1.75 m bearing: the wheels needed ~36 % PWM to start,
+        /// and a tyre pressed against a 3 mm mouse-pad edge locked solid (encoder 0 at 70 % PWM) because
+        /// the push raised the load and so the friction. The gearbox's real friction is in DcMotorModel.
+        /// </summary>
+        internal const float WheelJointFriction = 0f;
+        internal static readonly Vector3 RearSkidCentre = new Vector3(0f, RearSkidRadius - 0.004f, 0f);
 
         /// <summary>
         /// Front skid ball centre height: 6 mm clearance. The centre of mass is behind the axle, so the robot
@@ -184,6 +202,7 @@ namespace DeskBuddy.EditorTools
                 ab.twistLock = ArticulationDofLock.FreeMotion;
                 ab.linearDamping = 0.05f;
                 ab.angularDamping = 0.05f;
+                ab.jointFriction = WheelJointFriction;
                 var d = ab.xDrive;
                 d.driveType = ArticulationDriveType.Force;
                 d.stiffness = 0f;
@@ -205,7 +224,7 @@ namespace DeskBuddy.EditorTools
             var skidF = DBGeo.Empty("Skid_Front", root.transform, new Vector3(0f, FrontSkidCentreY, 0.044f));
             DBGeo.Sphere(skidF, Vector3.zero, 0.004f, PM("PM_Skid"));
             var skidB = DBGeo.Empty("Skid_Back", root.transform, new Vector3(0f, SkidCentreY, -0.044f));
-            DBGeo.Sphere(skidB, Vector3.zero, 0.004f, PM("PM_Skid"));
+            DBGeo.Sphere(skidB, RearSkidCentre, RearSkidRadius, PM("PM_Skid"));
 
             // body collider: chassis + front plate, starting 8 mm above the ground (only wheels + skids touch)
             var bodyCol = DBGeo.Empty("BodyCollider", root.transform, Vector3.zero);

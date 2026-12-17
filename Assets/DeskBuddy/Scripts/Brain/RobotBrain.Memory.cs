@@ -24,6 +24,9 @@ namespace DeskBuddy.Brain
             bb.Map = new OccupancyGrid(cfg.nav);
             bb.Costs = new CostMap(bb.Map, cfg.nav);
             bb.Planner = new AStarPlanner(bb.Costs, cfg.nav);
+            // The robot's own dock, from its drawing: the rails are too low for the LiDAR to map.
+            if (cfg.nav.dockFootprint != null)
+                foreach (var box in cfg.nav.dockFootprint) bb.Costs.AddFixedKeepOut(bb.DockPose, box);
             _mapBuilder = new MapBuilder();
 
             bb.Memory = new RobotMemory(RobotMemory.DefaultPath, cfg.personality.robotName);

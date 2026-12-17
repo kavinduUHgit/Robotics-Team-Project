@@ -16,7 +16,7 @@ namespace DeskBuddy.Testing
         public int Collisions { get; private set; }
         /// <summary>Of those, episodes that started on a prop taller than <see cref="LowHeight"/> (one the sonar can see).</summary>
         public int TallCollisions { get; private set; }
-        /// <summary>Props below this height (m) are under the sonar beam (keyboard, phone, eraser).</summary>
+        /// <summary>Props below this height (m) are under the sonar beam (keyboard, phone, mouse pad).</summary>
         public float LowHeight = 0.03f;
         /// <summary>Sim time of the first contact since the reset, or NaN.</summary>
         public float FirstContactTime { get; private set; } = float.NaN;

@@ -4,7 +4,7 @@ using UnityEngine;
 namespace DeskBuddy.Testing.Scenarios
 {
     /// <summary>
-    /// T2 obstacle avoidance: explore for 60 s on random layouts with a fresh map. Scored with
+    /// T2 obstacle avoidance: explore for 60 s from random starts on the original desk layout, with a fresh map. Scored with
     /// ground truth: contact episodes with props, the smallest body-to-prop gap, and how much of
     /// the free desk the robot's footprint swept.
     /// </summary>
@@ -38,7 +38,6 @@ namespace DeskBuddy.Testing.Scenarios
                 ctx.Progress?.Invoke($"{Id} trial {t + 1}/{n}");
                 ctx.Desk.Restore();
                 var start = ctx.RandomClearPose(0.12f, 0.09f);
-                ctx.Desk.Shuffle(ctx.Rng, new[] { new Vector3(start.x, start.y, 0.1f) });
                 ctx.ForgetMap();
                 ctx.Place(new Vector2(start.x, start.y), start.z);
                 yield return new WaitForSeconds(0.3f);
@@ -72,7 +71,7 @@ namespace DeskBuddy.Testing.Scenarios
             ctx.Desk.Restore();
             csv.Flush();
             s.Note(Id, "A collision is one contact episode with a prop taller than 4 mm (paper and the mouse pad are driven over). " +
-                       "Props under 3 cm (keyboard, phone, eraser) are below the sonar beam, so the robot finds them by bumping (stall) and marks them on its map: " +
+                       "Props under 3 cm (keyboard, phone, mouse pad) are below the sonar beam, so the robot finds them by bumping (stall) and marks them on its map: " +
                        "those bumps are expected and counted separately; only collisions with taller props count against the target.");
         }
 

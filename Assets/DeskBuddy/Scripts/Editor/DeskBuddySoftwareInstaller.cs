@@ -27,6 +27,13 @@ namespace DeskBuddy.EditorTools
         [MenuItem("DeskBuddy/Install Robot Software", priority = 20)]
         public static void InstallMenu()
         {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                // Play mode moves the robot and changes its mass: measuring then would write wrong
+                // mountings into the configs, and nothing in the scene would be kept anyway.
+                Debug.LogError("[DeskBuddy] Stop Play mode before installing the robot software.");
+                return;
+            }
             if (SceneManager.GetActiveScene().path != DeskBuddySceneBuilder.ScenePath)
             {
                 Debug.LogError("[DeskBuddy] Open " + DeskBuddySceneBuilder.ScenePath + " first.");
@@ -44,6 +51,7 @@ namespace DeskBuddy.EditorTools
             var cfg = EnsureConfigs();
             InstallRobot(cfg);
             InstallSystems(cfg);
+            DeskBuddySceneUpgrades.Apply();
             EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
         }
 

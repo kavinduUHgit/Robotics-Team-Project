@@ -34,8 +34,24 @@ namespace DeskBuddy.Navigation
             _cfg = cfg;
         }
 
-        /// <summary>Plan from start to goal (world, m). Returns waypoints (start excluded, goal last) or null.</summary>
+        /// <summary>
+        /// Plan from start to goal (world, m). Returns waypoints (start excluded, goal last) or null.
+        /// If edges remembered from an earlier session leave no route, plan once more with them as
+        /// "avoid if you can": they may be wrong, and the cliff sensors still guard the real edge.
+        /// </summary>
         public List<Vector2> Plan(Vector2 start, Vector2 goal)
+        {
+            var path = PlanOnce(start, goal);
+            if (path != null || _map.FallbackMode) return path;
+            string why = LastResult;
+            _map.FallbackMode = true;
+            try { path = PlanOnce(start, goal); }
+            finally { _map.FallbackMode = false; }
+            LastResult = path != null ? "ok (through remembered edges or low objects: no other way)" : why;
+            return path;
+        }
+
+        List<Vector2> PlanOnce(Vector2 start, Vector2 goal)
         {
             var grid = _map.Grid;
             int n = grid.Width * grid.Height;

@@ -54,7 +54,7 @@ namespace DeskBuddy.Commands
             var best = ranked[0];
             result.Type = best.phrase.Type;
             result.Value = best.value;
-            result.Target = best.target;
+            result.Target = best.phrase.Target ?? best.target;
             result.Confidence = best.score;
             // Explore durations are in seconds; "explore for 2 minutes" means 120.
             if (result.Type == CommandType.Explore && result.Value > 0f && tokens.Any(t => t.StartsWith("min")))
@@ -65,7 +65,7 @@ namespace DeskBuddy.Commands
         }
 
         static string Example(IntentPhrases.Phrase p) =>
-            p.Text.Replace("#", p.Type == CommandType.Focus ? "25" : p.Type == CommandType.Move ? "10 cm" : "90")
+            p.Text.Replace("#", p.Type == CommandType.Focus ? "25" : p.Type == CommandType.Move ? "10 cm" : p.Type == CommandType.App ? "2" : "90")
                   .Replace("@o", "phone").Replace("@p", "centre");
 
         static float Score(IntentPhrases.Phrase p, List<string> input, out float value, out string target)

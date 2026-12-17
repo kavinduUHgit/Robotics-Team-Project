@@ -74,7 +74,7 @@ namespace DeskBuddy.Behaviours
                     }
                     // A desk edge or a bumped obstacle already on the map just ahead: turn away now
                     // rather than meet it again (the cliff sensors would stop us, but that is the last resort).
-                    if (bb.Costs != null && !bb.Costs.LineClear(bb.Pose.Position,
+                    if (bb.Costs != null && !bb.Costs.LineSafe(bb.Pose.Position,
                             bb.RobotToMap(bb.Config.nav.robotRadius + bb.Config.nav.edgeMargin, 0f)) && _mapTurnReady)
                     {
                         _mapTurnReady = false;
@@ -85,7 +85,7 @@ namespace DeskBuddy.Behaviours
                         SetPhase(Phase.Turn, bb);
                         return MotorRequest.Stop;
                     }
-                    if (bb.Costs != null && bb.Costs.LineClear(bb.Pose.Position, bb.RobotToMap(bb.Config.nav.robotRadius, 0f)))
+                    if (bb.Costs != null && bb.Costs.LineSafe(bb.Pose.Position, bb.RobotToMap(bb.Config.nav.robotRadius, 0f)))
                         _mapTurnReady = true;
                     if (bb.Time >= _nextWander)
                     {

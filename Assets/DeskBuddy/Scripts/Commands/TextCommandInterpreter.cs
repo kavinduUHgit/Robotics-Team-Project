@@ -16,6 +16,12 @@ namespace DeskBuddy.Commands
         /// <summary>Raised after every sentence: (text, intent, command or null if not understood).</summary>
         public event Action<string, Intent, Command> Interpreted;
 
+        /// <summary>
+        /// An app-level action was asked for (camera, HUD, demo...): the action's name and its
+        /// number (NaN if none). The control centre carries these out; the robot never sees them.
+        /// </summary>
+        public static event Action<string, float> AppRequested;
+
         /// <summary>The most recent intent (for the HUD).</summary>
         public Intent LastIntent { get; private set; }
 
@@ -38,6 +44,11 @@ namespace DeskBuddy.Commands
                 string tips = intent.Suggestions.Length > 0 ? " Try: \"" + string.Join("\" or \"", intent.Suggestions) + "\"" : "";
                 EventBus.Publish(RobotEventType.Command, "NOT_UNDERSTOOD", $"\"{text}\" ({intent.Confidence:0.00}){tips}");
                 Toasts.Show("Sorry, I didn't catch that." + tips, ToastKind.Refused);
+            }
+            else if (intent.Type == CommandType.App)
+            {
+                EventBus.Publish(RobotEventType.Command, source == CommandSource.Voice ? "HEARD" : "TYPED", $"\"{text}\" → {intent}");
+                AppRequested?.Invoke(intent.Target, intent.Value);
             }
             else if (_brain != null && _brain.Ready)
             {

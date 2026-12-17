@@ -35,12 +35,13 @@ namespace DeskBuddy.UI
             HudFactory.Panel(root, hud.panelColour);
 
             float line = hud.fontSize * 1.3f;
+            float width = rt.sizeDelta.x > 0f ? rt.sizeDelta.x : hud.consoleWidth;   // the layout may give it less room
             var hist = HudFactory.Rect("History", root, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(hud.padding, -hud.padding),
-                new Vector2(hud.consoleWidth - 2f * hud.padding, hud.consoleLines * line));
+                new Vector2(width - 2f * hud.padding, hud.consoleLines * line));
             _historyText = HudFactory.Label(hist, hud, hud.fontSize, TextAnchor.LowerLeft, hud.dimTextColour);
 
             var fieldRt = HudFactory.Rect("Input", root, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(hud.padding, hud.padding),
-                new Vector2(hud.consoleWidth - 2f * hud.padding, line + 8f));
+                new Vector2(width - 2f * hud.padding, line + 8f));
             var fieldBg = HudFactory.Panel(fieldRt, new Color(1f, 1f, 1f, 0.08f));
             fieldBg.raycastTarget = true;
             var text = HudFactory.Label(HudFactory.Fill(HudFactory.Rect("Text", fieldRt, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero), 4f),

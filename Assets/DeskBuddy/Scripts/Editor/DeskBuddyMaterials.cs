@@ -88,6 +88,7 @@ namespace DeskBuddy.EditorTools
             Lit("M_Dock_Accent", "#FF7A1A", 0f, 0.35f);
             Lit("M_Copper_Contacts", "#B87333", 1f, 0.7f);
             Emissive(Lit("M_IR_Window", "#200008", 0f, 0.9f), HexC("#FF1030"), 0.3f);
+            Lit("M_Lidar_Visor", "#15181D", 0.1f, 0.93f);   // smoked IR-pass window of the LiDAR turret
             Emissive(Lit("M_LED_Green", "#29FF6A", 0f, 0.8f), HexC("#29FF6A"), 2.0f);
 
             // ---------------- Robot

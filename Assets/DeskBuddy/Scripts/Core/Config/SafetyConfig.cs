@@ -27,6 +27,17 @@ namespace DeskBuddy.Core
         public float stallCurrentFraction = 0.25f;
         [Tooltip("How long the condition must last (s).")] public float stallTime = 0.4f;
         [Tooltip("Motors stay off this long after a stall (s).")] public float stallHoldTime = 0.5f;
+        [Tooltip("Add-on sensors feed the forward veto with obstacles inside the robot's width plus this margin (m).")]
+        public float pathMargin = 0.01f;
+        [Tooltip("...unless the dock beam is this strong: then what is ahead is the dock's ramp and rails.")]
+        public float addOnVetoIgnoreIrStrength = 0.3f;
+        [Tooltip("Slip check: window (s). Wheels turning while the sonar distance doesn't change = high-centred or slipping.")]
+        public float slipWindow = 1.0f;
+        [Tooltip("Slip check: the wheels must have rolled at least this far in the window (m).")] public float slipMinTravel = 0.04f;
+        [Tooltip("Slip check: flagged when the sonar distance changed by less than this fraction of the wheel travel.")]
+        public float slipSonarRatio = 0.3f;
+        [Tooltip("Slip check: only with a steady echo nearer than this (m); further away the echo is too noisy.")]
+        public float slipMaxRange = 0.5f;
 
         [Header("Link watchdog")]
         [Tooltip("Stop if no motor request arrives from the brain for this long (s), e.g. Bluetooth dropped.")]

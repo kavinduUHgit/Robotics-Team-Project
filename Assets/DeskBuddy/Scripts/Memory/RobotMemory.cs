@@ -68,7 +68,16 @@ namespace DeskBuddy.Memory
                 if (string.IsNullOrEmpty(Data.stats.firstMet)) Data.stats.firstMet = Now();
                 if (Data.objects == null) Data.objects = new System.Collections.Generic.List<RememberedObject>();
                 bool mapOk = grid != null && grid.FromData(Data.grid);
-                detail = $"loaded ({Data.objects.Count} objects, {(mapOk ? "map restored" : "no map")})";
+                // Obstacles are only trusted in the session they were seen in; edges are remembered,
+                // but can be crossed or erased (see OccupancyGrid.StartNewSession).
+                bool legacy = Data.mapFormat < MemoryData.TrustedEdgesFormat;
+                var n = mapOk ? grid.StartNewSession(legacy) : Vector2Int.zero;
+                if (Data.mapFormat < MemoryData.CurrentMapFormat)
+                    Data.objects.RemoveAll(o => System.Array.IndexOf(MemoryData.OnAStand, o.name) >= 0);
+                Data.mapFormat = MemoryData.CurrentMapFormat;
+                detail = $"loaded ({Data.objects.Count} objects, " + (!mapOk ? "no map" : legacy
+                    ? $"older map: kept free space, dropped {n.x} obstacle and {n.y} edge cells to re-learn"
+                    : $"map restored: {n.y} edge cells remembered, {n.x} obstacle cells to be seen again") + ")";
                 return true;
             }
             catch (Exception e)
@@ -136,7 +145,8 @@ namespace DeskBuddy.Memory
         MemoryData Fresh() => new MemoryData
         {
             robotName = _defaultName,
-            stats = new MemoryStats { firstMet = Now() }
+            stats = new MemoryStats { firstMet = Now() },
+            mapFormat = MemoryData.CurrentMapFormat
         };
 
         static string Now() => DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture);

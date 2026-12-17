@@ -31,7 +31,7 @@ namespace DeskBuddy.UI
             _text.horizontalOverflow = HorizontalWrapMode.Wrap;
             _text.verticalOverflow = VerticalWrapMode.Overflow;
             var ledRt = HudFactory.Rect("LED", rt, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-hud.padding, -hud.padding), new Vector2(hud.ledSwatchSize, hud.ledSwatchSize));
-            _led = HudFactory.Panel(ledRt, Color.cyan);
+            _led = HudFactory.Panel(ledRt, Color.cyan, hud.ledSwatchSize * 0.5f);   // round, like the real LED
         }
 
         void Update()

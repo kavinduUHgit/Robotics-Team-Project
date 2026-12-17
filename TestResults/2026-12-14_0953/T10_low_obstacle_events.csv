@@ -1,0 +1,167 @@
+trial,t_s,type,code,message
+1,0,Command,ACCEPTED,Move 0.25 (Test #78)
+1,0.0967,Behaviour,SWITCH,Idle → UserCommand: Move: moving 25.0 cm
+1,0.4863,Veto,SONAR_BLOCK,Obstacle at 5.4 cm: forward blocked
+1,1.4863,Veto,SONAR_BLOCK,Obstacle at 4.5 cm: forward blocked
+1,1.5967,Behaviour,SWITCH,"UserCommand → SafetyRecover: SONAR_BLOCK: backing off, turning 139°, going round"
+1,6.9966,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+1,7.0967,Command,FAILED,Move 0.25 (Test #78): interrupted
+1,7.0967,Behaviour,SWITCH,SafetyRecover → UserCommand: Move: moving 25.0 cm
+1,7.1963,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+2,0,Command,ACCEPTED,Move 0.25 (Test #79)
+2,0.0117,Behaviour,SWITCH,Idle → UserCommand: Move: moving 25.0 cm
+2,0.022,Veto,SONAR_BLOCK,Obstacle at 5.4 cm: forward blocked
+2,1.022,Veto,SONAR_BLOCK,Obstacle at 5.1 cm: forward blocked
+2,1.2119,Behaviour,SWITCH,"UserCommand → SafetyRecover: SONAR_BLOCK: backing off, turning 108°, going round"
+2,6.2119,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+2,6.312,Command,FAILED,Move 0.25 (Test #79): interrupted
+2,6.312,Behaviour,SWITCH,SafetyRecover → UserCommand: Move: moving 25.0 cm
+3,0,Command,ACCEPTED,Move 0.25 (Test #80)
+3,0.0674,Behaviour,SWITCH,Idle → UserCommand: Move: moving 25.0 cm
+3,0.4175,Veto,SONAR_BLOCK,Obstacle at 5.4 cm: forward blocked
+3,1.4175,Veto,SONAR_BLOCK,Obstacle at 5.4 cm: forward blocked
+3,1.5674,Behaviour,SWITCH,"UserCommand → SafetyRecover: SONAR_BLOCK: backing off, turning 113°, going round"
+3,6.9673,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+3,7.0674,Command,FAILED,Move 0.25 (Test #80): interrupted
+3,7.0674,Behaviour,SWITCH,SafetyRecover → UserCommand: Move: moving 25.0 cm
+4,0,Command,ACCEPTED,Move 0.25 (Test #81)
+4,0.0386,Behaviour,SWITCH,Idle → UserCommand: Move: moving 25.0 cm
+4,0.0483,Veto,SONAR_BLOCK,Obstacle at 5.1 cm: forward blocked
+4,1.0483,Veto,SONAR_BLOCK,Obstacle at 5.4 cm: forward blocked
+4,1.2383,Behaviour,SWITCH,"UserCommand → SafetyRecover: SONAR_BLOCK: backing off, turning -141°, going round"
+4,7.2383,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+4,7.3384,Command,FAILED,Move 0.25 (Test #81): interrupted
+4,7.3384,Behaviour,SWITCH,SafetyRecover → UserCommand: Move: moving 25.0 cm
+5,0,Command,ACCEPTED,Move 0.25 (Test #82)
+5,0.0376,Behaviour,SWITCH,Idle → UserCommand: Move: moving 25.0 cm
+5,0.3276,Veto,SONAR_BLOCK,Obstacle at 5.1 cm: forward blocked
+5,1.3276,Veto,SONAR_BLOCK,Obstacle at 5.1 cm: forward blocked
+5,1.4375,Behaviour,SWITCH,"UserCommand → SafetyRecover: SONAR_BLOCK: backing off, turning 144°, going round"
+5,6.8379,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+5,6.9375,Command,FAILED,Move 0.25 (Test #82): interrupted
+5,6.9375,Behaviour,SWITCH,SafetyRecover → UserCommand: Move: moving 25.0 cm
+6,0,Command,ACCEPTED,Move 0.25 (Test #83)
+6,0.0747,Behaviour,SWITCH,Idle → UserCommand: Move: moving 25.0 cm
+6,0.4648,Veto,SONAR_BLOCK,Obstacle at 5.7 cm: forward blocked
+6,1.4648,Veto,SONAR_BLOCK,Obstacle at 4.8 cm: forward blocked
+6,1.875,Behaviour,SWITCH,"UserCommand → SafetyRecover: SONAR_BLOCK: backing off, turning 140°, going round"
+6,7.2749,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+6,7.375,Command,FAILED,Move 0.25 (Test #83): interrupted
+6,7.375,Behaviour,SWITCH,SafetyRecover → UserCommand: Move: moving 25.0 cm
+7,0,Command,ACCEPTED,Move 0.25 (Test #84)
+7,0.0718,Behaviour,SWITCH,Idle → UserCommand: Move: moving 25.0 cm
+7,0.5415,Veto,SONAR_BLOCK,Obstacle at 5.7 cm: forward blocked
+7,1.5415,Veto,SONAR_BLOCK,Obstacle at 5.4 cm: forward blocked
+7,1.6719,Behaviour,SWITCH,"UserCommand → SafetyRecover: SONAR_BLOCK: backing off, turning -128°, going round"
+7,7.0718,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+7,7.1719,Command,FAILED,Move 0.25 (Test #84): interrupted
+7,7.1719,Behaviour,SWITCH,SafetyRecover → UserCommand: Move: moving 25.0 cm
+8,0,Command,ACCEPTED,Move 0.25 (Test #85)
+8,0.0093,Behaviour,SWITCH,Idle → UserCommand: Move: moving 25.0 cm
+8,0.499,Veto,SONAR_BLOCK,Obstacle at 5.7 cm: forward blocked
+8,1.499,Veto,SONAR_BLOCK,Obstacle at 5.1 cm: forward blocked
+8,1.6089,Behaviour,SWITCH,"UserCommand → SafetyRecover: SONAR_BLOCK: backing off, turning -145°, going round"
+8,7.209,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+8,7.3091,Command,FAILED,Move 0.25 (Test #85): interrupted
+8,7.3091,Behaviour,SWITCH,SafetyRecover → UserCommand: Move: moving 25.0 cm
+9,0,Command,ACCEPTED,Move 0.25 (Test #86)
+9,0.0718,Behaviour,SWITCH,Idle → UserCommand: Move: moving 25.0 cm
+9,0.502,Veto,SONAR_BLOCK,Obstacle at 5.7 cm: forward blocked
+9,1.502,Veto,SONAR_BLOCK,Obstacle at 4.8 cm: forward blocked
+9,1.6719,Behaviour,SWITCH,"UserCommand → SafetyRecover: SONAR_BLOCK: backing off, turning 96°, going round"
+9,6.772,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+9,6.8716,Command,FAILED,Move 0.25 (Test #86): interrupted
+9,6.8716,Behaviour,SWITCH,SafetyRecover → UserCommand: Move: moving 25.0 cm
+10,0,Command,ACCEPTED,Move 0.25 (Test #87)
+10,0.0396,Behaviour,SWITCH,Idle → UserCommand: Move: moving 25.0 cm
+10,0.1099,Veto,SONAR_BLOCK,Obstacle at 5.7 cm: forward blocked
+10,1.1099,Veto,SONAR_BLOCK,Obstacle at 4.5 cm: forward blocked
+10,1.8398,Command,FAILED,Move 0.25 (Test #87): blocked by the safety veto after 1.0 cm
+1,0,Command,ACCEPTED,Move 0.25 (Test #88)
+1,0.0786,Behaviour,SWITCH,Idle → UserCommand: Move: moving 25.0 cm
+1,2.1084,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,2.1787,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.45, -0.18)"
+1,2.1787,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -122°, going round"
+1,7.8784,Behaviour,RECOVERED,Recovered from STALLED
+1,7.9785,Command,FAILED,Move 0.25 (Test #88): interrupted
+1,7.9785,Behaviour,SWITCH,SafetyRecover → UserCommand: Move: moving 25.0 cm
+2,0,Command,ACCEPTED,Move 0.25 (Test #89)
+2,0.0796,Behaviour,SWITCH,Idle → UserCommand: Move: moving 25.0 cm
+2,1.7896,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,1.8794,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.44, -0.15)"
+2,1.8794,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning 95°, going round"
+2,8.3896,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,8.4795,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.56, -0.02)"
+2,10.9697,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,10.9795,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.56, -0.02)"
+2,12.0327,Command,CANCELLED,Move 0.25 (Test #89): trial done
+3,0,Command,ACCEPTED,Move 0.25 (Test #90)
+3,0.0151,Behaviour,SWITCH,Idle → UserCommand: Move: moving 25.0 cm
+3,3.7153,Command,COMPLETED,Move 0.25 (Test #90): moved 25.0 of 25.0 cm (error +0 mm)
+4,0,Command,ACCEPTED,Move 0.25 (Test #91)
+4,0.0464,Behaviour,SWITCH,Idle → UserCommand: Move: moving 25.0 cm
+4,1.3364,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,1.3462,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.44, -0.14)"
+4,1.3462,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -144°, going round"
+4,7.1465,Behaviour,RECOVERED,Recovered from STALLED
+4,7.2461,Command,FAILED,Move 0.25 (Test #91): interrupted
+4,7.2461,Behaviour,SWITCH,SafetyRecover → UserCommand: Move: moving 25.0 cm
+5,0,Command,ACCEPTED,Move 0.25 (Test #92)
+5,0.0024,Behaviour,SWITCH,Idle → UserCommand: Move: moving 25.0 cm
+5,4.3022,Command,COMPLETED,Move 0.25 (Test #92): moved 25.0 of 25.0 cm (error +0 mm)
+6,0,Command,ACCEPTED,Move 0.25 (Test #93)
+6,0.0137,Behaviour,SWITCH,Idle → UserCommand: Move: moving 25.0 cm
+6,1.9839,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,2.0137,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.45, -0.17)"
+6,2.0137,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning 135°, going round"
+6,7.8838,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,7.9136,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.54, 0.02)"
+6,9.5039,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,9.5137,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.54, 0.02)"
+6,11.1235,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,11.2139,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.54, 0.02)"
+6,12,Command,CANCELLED,Move 0.25 (Test #93): trial done
+7,0,Command,ACCEPTED,Move 0.25 (Test #94)
+7,0.0513,Behaviour,SWITCH,Idle → UserCommand: Move: moving 25.0 cm
+7,1.6216,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+7,1.6514,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.44, -0.14)"
+7,1.6514,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -143°, going round"
+7,2.8613,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+7,2.9512,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.44, -0.14)"
+7,4.1016,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+7,4.1514,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.44, -0.14)"
+7,5.3413,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+7,5.3516,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.44, -0.14)"
+7,6.5015,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+7,7.6611,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+7,8.8213,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+7,10.0615,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+7,10.1514,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.44, -0.14)"
+7,11.3013,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+7,11.3516,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.44, -0.14)"
+7,12.0659,Command,CANCELLED,Move 0.25 (Test #94): trial done
+8,0,Command,ACCEPTED,Move 0.25 (Test #95)
+8,0.0703,Behaviour,SWITCH,Idle → UserCommand: Move: moving 25.0 cm
+8,2.1006,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,2.1704,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.44, -0.17)"
+8,2.1704,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning 147°, going round"
+8,3.3403,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,3.3706,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.44, -0.18)"
+8,4.6006,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,4.6704,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.44, -0.18)"
+8,5.8403,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,5.8706,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.44, -0.18)"
+8,7.9805,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,9.1602,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,10.4805,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,12.0493,Command,CANCELLED,Move 0.25 (Test #95): trial done
+9,0,Command,ACCEPTED,Move 0.25 (Test #96)
+9,0.0186,Behaviour,SWITCH,Idle → UserCommand: Move: moving 25.0 cm
+9,3.9888,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,4.0186,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.45, -0.26)"
+9,4.0186,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning 101°, going round"
+9,8.8687,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,12.0283,Command,CANCELLED,Move 0.25 (Test #96): trial done
+10,0,Command,ACCEPTED,Move 0.25 (Test #97)
+10,0.0884,Behaviour,SWITCH,Idle → UserCommand: Move: moving 25.0 cm
+10,4.1885,Command,COMPLETED,Move 0.25 (Test #97): moved 24.8 of 25.0 cm (error -2 mm)

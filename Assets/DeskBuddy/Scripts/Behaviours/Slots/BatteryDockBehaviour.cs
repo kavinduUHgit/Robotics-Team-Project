@@ -49,6 +49,15 @@ namespace DeskBuddy.Behaviours
             Reason = why;
         }
 
+        /// <summary>
+        /// Drop a dock trip in progress (after a pick-up). <see cref="WantsControl"/> latches again
+        /// straight away if the battery is still below the threshold.
+        /// </summary>
+        public void Reset(BlackBoard bb)
+        {
+            if (_latched) Unlatch(bb, "picked up: re-checking the battery");
+        }
+
         void Unlatch(BlackBoard bb, string why)
         {
             _latched = false;

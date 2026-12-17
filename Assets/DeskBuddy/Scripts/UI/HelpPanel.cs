@@ -14,6 +14,7 @@ namespace DeskBuddy.UI
     public class HelpPanel : ConfiguredBehaviour
     {
         [Tooltip("Hotkeys to list.")] public KeyboardCommandSource keyboard;
+        [Tooltip("The control panel's actions (listed by tab, with their key and what to say).")] public ControlActions actions;
 
         GameObject _root;
         Text _text;
@@ -59,6 +60,22 @@ namespace DeskBuddy.UI
             string dim = HudFactory.Hex(hud.dimTextColour);
             var sb = new StringBuilder();
             sb.Append($"<size={hud.titleFontSize}><b>DeskBuddy controls</b></size>   <color={dim}>(? to close)</color>\n\n");
+            if (actions != null)
+            {
+                // Same list as the control panel: button, key, and the words that do it.
+                foreach (var group in ControlActions.Groups)
+                {
+                    sb.Append($"<color={HudFactory.Hex(hud.accentColour)}><b>{group.ToUpperInvariant()}</b></color>   <color={dim}>");
+                    var items = new System.Collections.Generic.List<string>();
+                    foreach (var a in actions.All)
+                        if (a.Group == group) items.Add($"</color>{a.Label}{(string.IsNullOrEmpty(a.Key) ? "" : $" [{a.Key}]")}<color={dim}> “{a.Say}”");
+                    sb.Append(string.Join("  ·  ", items)).Append("</color>\n\n");
+                }
+                sb.Append($"<color={accent}>WASD / arrows</color>  manual drive (the safety veto still applies)    ");
+                sb.Append($"<color={accent}>Space</color>  E-STOP    <color={accent}>V</color>  hold to talk\n");
+                sb.Append($"<color={dim}>Anything above can be said (hold V) or typed in the console (`). Add \"override\" to get through during focus.</color>");
+                return sb.ToString();
+            }
             sb.Append($"<color={accent}>WASD / arrows</color>  manual drive (the safety veto still applies)\n");
             if (keyboard != null)
                 foreach (var b in keyboard.Bindings)

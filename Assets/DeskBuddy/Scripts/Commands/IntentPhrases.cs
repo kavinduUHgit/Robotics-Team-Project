@@ -20,10 +20,16 @@ namespace DeskBuddy.Commands
             public float Default;
             /// <summary>Multiplies the number (−1 for "back" and "left").</summary>
             public float Sign;
+            /// <summary>Fixed target (app actions: which one), or null.</summary>
+            public string Target;
         }
 
         static Phrase P(CommandType t, string text, float def = float.NaN, float sign = 1f) =>
             new Phrase { Type = t, Text = text, Default = def, Sign = sign };
+
+        // An app-level action (camera, HUD, demo...): see AppActionIds.
+        static Phrase A(string action, string text, float value = float.NaN) =>
+            new Phrase { Type = CommandType.App, Text = text, Default = value, Sign = 1f, Target = action };
 
         /// <summary>Words ignored when they are not part of a phrase ("please", "the"...).</summary>
         public static readonly HashSet<string> Fillers = new HashSet<string>
@@ -129,6 +135,32 @@ namespace DeskBuddy.Commands
             P(CommandType.Confirm, "confirm"), P(CommandType.Confirm, "yes"), P(CommandType.Confirm, "yes do it"),
 
             P(CommandType.Name, "whats your name"), P(CommandType.Name, "who are you"),
+
+            // Said, the E-STOP and presence set a state (saying "emergency stop" twice must not release it).
+            P(CommandType.EStopToggle, "emergency stop", 1f), P(CommandType.EStopToggle, "e stop", 1f),
+            P(CommandType.EStopToggle, "release emergency stop", 0f), P(CommandType.EStopToggle, "release the brake", 0f),
+            P(CommandType.EStopToggle, "all clear", 0f),
+            P(CommandType.PresenceToggle, "im back", 1f), P(CommandType.PresenceToggle, "im here", 1f),
+            P(CommandType.PresenceToggle, "im leaving", 0f), P(CommandType.PresenceToggle, "be right back", 0f),
+            P(CommandType.PresenceToggle, "im going away", 0f),
+            P(CommandType.PhoneNotify, "simulate a notification"), P(CommandType.PhoneNotify, "phone notification"),
+            P(CommandType.PhoneNotify, "my phone is ringing"),
+
+            // App: everything on the control panel can be said too.
+            A(AppActionIds.Demo, "start the demo"), A(AppActionIds.Demo, "run the demo"), A(AppActionIds.Demo, "show me a demo"),
+            A(AppActionIds.DemoStop, "stop the demo"), A(AppActionIds.DemoStop, "end the demo"),
+            A(AppActionIds.Tests, "run the tests"), A(AppActionIds.Tests, "run all tests"), A(AppActionIds.Tests, "test yourself"),
+            A(AppActionIds.Help, "show help"), A(AppActionIds.Help, "help"), A(AppActionIds.Help, "what can i say"),
+            A(AppActionIds.Help, "what can you do"),
+            A(AppActionIds.HudHide, "hide the panels"), A(AppActionIds.HudHide, "hide the hud"),
+            A(AppActionIds.HudShow, "show the panels"), A(AppActionIds.HudShow, "show the hud"),
+            A(AppActionIds.Console, "open the console"), A(AppActionIds.Console, "show the console"),
+            A(AppActionIds.Camera, "camera #"), A(AppActionIds.Camera, "view #"),
+            A(AppActionIds.Camera, "person view", 1f), A(AppActionIds.Camera, "top down view", 2f), A(AppActionIds.Camera, "top view", 2f),
+            A(AppActionIds.Camera, "follow view", 3f), A(AppActionIds.Camera, "robot view", 4f), A(AppActionIds.Camera, "your view", 4f),
+            A(AppActionIds.Camera, "robot cam view", 4f),
+            A(AppActionIds.CameraNext, "switch camera"), A(AppActionIds.CameraNext, "next camera"),
+            A(AppActionIds.Detector, "switch detector"), A(AppActionIds.Detector, "use yolo"),
         };
     }
 }

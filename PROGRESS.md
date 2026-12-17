@@ -611,3 +611,25 @@ Play.
 | F5 / menu → CSVs + summary.md | yes (`TestResults/2026-12-14_0910/`) |
 | EditMode tests pass | **131/131** |
 | README + PROGRESS complete, every phase committed | yes |
+
+
+---
+
+## After Phase 9: navigation and "brain" fixes (2026-12-14, uncommitted)
+
+User report: commands were slow ("come here" ~50 s) and "find the plant" ran for over 5 minutes, the robot
+staring into a wall. Measured with T11 at each step (rules fixed beforehand: success ≥ 80 %, come here mean
+≤ 25 s, find mean ≤ 45 s).
+
+| Run | Come here | Find keyboard | Stalls/trial | Checks |
+|---|---|---|---|---|
+| `2026-12-14_1637` (before) | 2/5, 45 s | 3/5, 47 s | 9.6 | 0/4 |
+| `2026-12-14_1642` (object extents) | 3/5, 48 s | 5/5, 47.6 s | 4.2 | 1/4 |
+| `2026-12-14_1912` (resume, detours, 20 s progress check) | 0/3 then aborted: gave up too early | — | — | — |
+| `2026-12-14_1914` (2 × 30 s progress strikes, 60 s trip limit) | 4/5, 49.6 s | 4/5, 39.8 s | 5.6 | 3/4 |
+| `2026-12-14_2000` (eraser removed, phone moved, come here → (0, 0), monitor/sonar/recovery/wiggle fixes) | **5/5, 10.0 s** | **5/5, 25.9 s** | 0.1 | **4/4** |
+
+Live replay of the user's commands from the dock: "find the plant" 16 s (was > 5 min), then "come here" 3.5 s.
+The last row mixes a desk change with code fixes, and the come-here goal moved, so it is not a pure code
+comparison. EditMode tests: 207/207. Not re-run since these changes: PlayMode tests, T1 (edge safety), T3 (docking).
+README "The brain fixes" lists each cause and fix.

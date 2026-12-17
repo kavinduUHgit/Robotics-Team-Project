@@ -13,6 +13,7 @@ namespace DeskBuddy.Core
         [Tooltip("Total mass (kg).")] public float mass = 0.31f;
         [Tooltip("Wheel radius (m).")] public float wheelRadius = 0.032f;
         [Tooltip("Distance between the wheel centres (m), from the CAD.")] public float trackWidth = 0.084f;
+        [Tooltip("Tyre width (m), from the CAD: the robot is trackWidth + tyreWidth wide at the wheels.")] public float tyreWidth = 0.025f;
         [Tooltip("Effective track width for kinematics and odometry (m), calibrated with a 360° spin test " +
                  "(UMBmark style). Slightly wider than the geometric value because the rubber tyres scrub when pivoting.")]
         public float effectiveTrackWidth = 0.086f;
@@ -32,6 +33,20 @@ namespace DeskBuddy.Core
         [Tooltip("Robot camera: distance ahead of the robot centre (m).")] public float cameraForward = 0.053f;
         [Tooltip("Robot camera: lens height above the desk (m), from the CAD model. The camera looks level.")] public float cameraHeight = 0.062f;
         [Tooltip("Camera pitch above level (deg): the robot sits nose-up on its skids. Calibrated once, like a real camera.")] public float cameraPitchUpDeg = 2f;
+
+        [Header("Add-on sensors (switch all off for the original robot)")]
+        [Tooltip("360° LiDAR on top (LDROBOT LD06).")] public bool hasLidar = true;
+        [Tooltip("Front multizone ToF tilted down (ST VL53L5CX).")] public bool hasTof = true;
+        [Tooltip("Gyro for heading (MPU-6050).")] public bool hasGyro = true;
+        [Tooltip("Add-on masses (kg): LD06 42 g, VL53L5CX and MPU-6050 breakouts ~2 g each. Added to the body at start.")]
+        public Vector3 addOnMass = new Vector3(0.042f, 0.002f, 0.002f);
+        [Tooltip("LiDAR scan centre above the desk (m), measured by the installer: on a plate across the top brackets.")]
+        public float lidarHeight = 0.094f;
+        [Tooltip("LiDAR centre ahead of the robot centre (m): over the centre of mass (so the robot still sits on its back skid), and with the turret 1 mm clear of the status LED behind it.")] public float lidarForward = 0.0075f;
+        [Tooltip("ToF sensor ahead of the robot centre (m), measured by the installer: under the sonar, on the front plate.")] public float tofForward = 0.061f;
+        [Tooltip("ToF lens height above the desk (m).")] public float tofHeight = 0.018f;
+        [Tooltip("Body pitch at rest on a flat desk (deg, nose up): it sits on its skids. Measured once, like the camera's.")]
+        public float restPitchUpDeg = 1.5f;
 
         [Header("Encoders")]
         [Tooltip("Encoder counts per wheel revolution.")] public int encoderCPR = 360;

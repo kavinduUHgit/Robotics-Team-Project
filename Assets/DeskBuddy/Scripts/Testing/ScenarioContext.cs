@@ -152,10 +152,41 @@ namespace DeskBuddy.Testing
             ab.angularVelocity = Vector3.zero;
             Firmware.ResetAfterTeleport();
             Brain.SetPoseEstimate(new Pose2D(pos.x, pos.y, headingDeg * Mathf.Deg2Rad));
+            Firmware.ForceBatteryPercent(100f);   // before the reset, so no low-battery trip re-latches
             Brain.ResetAfterPickUp();
             BB.Sleeping = false;
             BB.Napping = false;
         }
+
+        /// <summary>
+        /// Put the robot on its dock (test set-up, ground truth): docked pose, just above the base
+        /// plate, then wait for it to settle and the charge contacts to close.
+        /// </summary>
+        public IEnumerator PlaceOnDock(float settleTimeout = 2f)
+        {
+            var nav = Cfg.nav;
+            Place(nav.dockPose, nav.dockHeadingDeg);
+            var ab = Firmware.GetComponent<ArticulationBody>();
+            float top = float.NegativeInfinity, lowest = float.PositiveInfinity;
+            var from = new Vector3(nav.dockPose.x, RestY + 0.2f, nav.dockPose.y);
+            foreach (var hit in Physics.RaycastAll(from, Vector3.down, 0.4f, ~0, QueryTriggerInteraction.Ignore))
+                if (!hit.collider.transform.IsChildOf(Firmware.transform)) top = Mathf.Max(top, hit.point.y);
+            foreach (var c in Firmware.GetComponentsInChildren<Collider>())
+                if (!c.isTrigger) lowest = Mathf.Min(lowest, c.bounds.min.y);
+            if (!float.IsInfinity(top) && !float.IsInfinity(lowest))
+            {
+                float rootAboveFeet = Firmware.transform.position.y - lowest;
+                ab.TeleportRoot(new Vector3(nav.dockPose.x, top + rootAboveFeet + DockDropHeight, nav.dockPose.y),
+                    Quaternion.Euler(0f, nav.dockHeadingDeg, 0f));
+                ab.linearVelocity = Vector3.zero;
+                ab.angularVelocity = Vector3.zero;
+            }
+            yield return WaitUntil(() => BB.OnDock, settleTimeout);
+            yield return new WaitForSeconds(DockSettleTime);
+        }
+
+        const float DockDropHeight = 0.002f;   // m above the plate, so the robot settles onto it rather than into it
+        const float DockSettleTime = 0.5f;     // s on the contacts before a trial starts (the brain re-localises)
 
         /// <summary>Send a command as the test source.</summary>
         public Command Submit(CommandType type, float value = float.NaN, string target = null) =>

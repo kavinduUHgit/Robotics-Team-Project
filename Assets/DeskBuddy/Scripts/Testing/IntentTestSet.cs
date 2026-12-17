@@ -63,6 +63,21 @@ namespace DeskBuddy.Testing
             C("what's your name", CommandType.Name),
             C("override dance", CommandType.Dance), C("please could you spin around", CommandType.Spin, 360f),
             C("banana telephone sandwich", CommandType.Unknown), C("", CommandType.Unknown),
+
+            // The control panel's words (hover text): each button can be said.
+            C("emergency stop", CommandType.EStopToggle, 1f), C("all clear", CommandType.EStopToggle, 0f),
+            C("release emergency stop", CommandType.EStopToggle, 0f), C("stop", CommandType.Stop),
+            C("I'm leaving", CommandType.PresenceToggle, 0f), C("I'm back", CommandType.PresenceToggle, 1f),
+            C("phone notification", CommandType.PhoneNotify), C("find my mouse", CommandType.Find, float.NaN, "mouse"),
+            C("start the demo", CommandType.App, float.NaN, AppActionIds.Demo), C("stop the demo", CommandType.App, float.NaN, AppActionIds.DemoStop),
+            C("run the tests", CommandType.App, float.NaN, AppActionIds.Tests), C("what can I say", CommandType.App, float.NaN, AppActionIds.Help),
+            C("hide the panels", CommandType.App, float.NaN, AppActionIds.HudHide), C("show the panels", CommandType.App, float.NaN, AppActionIds.HudShow),
+            C("open the console", CommandType.App, float.NaN, AppActionIds.Console), C("camera three", CommandType.App, 3f, AppActionIds.Camera),
+            C("camera 2", CommandType.App, 2f, AppActionIds.Camera), C("next camera", CommandType.App, float.NaN, AppActionIds.CameraNext),
+            C("switch detector", CommandType.App, float.NaN, AppActionIds.Detector),
+            C("person view", CommandType.App, 1f, AppActionIds.Camera), C("robot view", CommandType.App, 4f, AppActionIds.Camera),
+            C("top-down view", CommandType.App, 2f, AppActionIds.Camera),
+            C("stop listening", CommandType.Privacy), C("forward 10 cm", CommandType.Move, 0.1f), C("back up", CommandType.Move, -0.05f),
         };
     }
 }

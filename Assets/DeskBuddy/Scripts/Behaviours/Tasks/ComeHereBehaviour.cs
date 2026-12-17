@@ -28,6 +28,9 @@ namespace DeskBuddy.Behaviours
             Reason = "coming to the front of the desk";
         }
 
+        /// <summary>Carry on with the same trip (it replans from here, avoiding where it got stuck).</summary>
+        public override void OnResume(BlackBoard bb) => ResumeHere(bb);
+
         /// <inheritdoc/>
         public override MotorRequest Tick(BlackBoard bb, float dt)
         {

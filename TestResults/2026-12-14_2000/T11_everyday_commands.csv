@@ -1,0 +1,11 @@
+task,trial,success,seconds,end_distance_mm,stalls,cliff_stops,replans,result
+come here,1,1,10.4349,12.1102,0,0,0,"Completed: here, facing you"
+come here,2,1,9.7571,15.9704,0,0,0,"Completed: here, facing you"
+come here,3,1,10.7958,17.0889,0,0,0,"Completed: here, facing you"
+come here,4,1,9.6674,18.872,0,0,0,"Completed: here, facing you"
+come here,5,1,9.5622,19.039,0,0,0,"Completed: here, facing you"
+find keyboard,1,1,37.6175,222.8885,1,0,0,Completed: found the keyboard
+find keyboard,2,1,21.9978,295.757,0,0,0,Completed: found the keyboard
+find keyboard,3,1,25.9491,291.0234,0,0,0,Completed: found the keyboard
+find keyboard,4,1,22.3899,317.0592,0,0,0,Completed: found the keyboard
+find keyboard,5,1,21.7326,320.2836,0,0,0,Completed: found the keyboard

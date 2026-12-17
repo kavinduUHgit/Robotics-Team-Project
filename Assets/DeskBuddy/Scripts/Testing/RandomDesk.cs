@@ -5,7 +5,7 @@ using UnityEngine;
 namespace DeskBuddy.Testing
 {
     /// <summary>
-    /// Test set-up: shuffles the movable props (mug, phone, books + laptop, paper ball, eraser,
+    /// Test set-up: shuffles the movable props (mug, phone, books + laptop, paper ball,
     /// pen cup, plant) to random valid places on the desk from a seeded stream, and puts them back.
     /// This is the experimenter moving things, so it uses real transforms (allowed: test harness,
     /// never read by the robot). "Valid" = on the desk with a margin, clear of the fixed props
@@ -15,7 +15,7 @@ namespace DeskBuddy.Testing
     public class RandomDesk
     {
         /// <summary>Movable props, by scene name. The laptop rides on the books.</summary>
-        public static readonly string[] Movable = { "BookStack", "Plant", "Phone", "CoffeeMug", "PenCup", "Eraser", "PaperBall" };
+        public static readonly string[] Movable = { "BookStack", "Plant", "Phone", "CoffeeMug", "PenCup", "PaperBall" };
 
         const string Rider = "Laptop", RiderBase = "BookStack";
         static readonly string[] Ignored = { "PaperSheet_A4", "Cable_USB-C" };   // flat or decorative: driven over

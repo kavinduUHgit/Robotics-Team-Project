@@ -13,7 +13,7 @@ namespace DeskBuddy.Firmware
     /// link (IRobotLink): the brain sends MotorRequests here and reads Telemetry.
     /// </summary>
     [DefaultExecutionOrder(-100)]
-    public class FirmwareLoop : ConfiguredBehaviour, IRobotLink
+    public partial class FirmwareLoop : ConfiguredBehaviour, IRobotLink
     {
         [Header("Wheels")]
         public ArticulationBody wheelLeft;
@@ -60,6 +60,7 @@ namespace DeskBuddy.Firmware
         DcMotorModel _motorLeft, _motorRight;
         WheelEncoder _encLeft, _encRight;
         StallDetector _stall;
+        SlipDetector _slip;
         LowPassFilter _voltage, _current;
         System.Random _adcNoise;
         ISensor[] _sensors;
@@ -78,12 +79,14 @@ namespace DeskBuddy.Firmware
             _encLeft = new WheelEncoder(c.robot, SimRandom.CreateStream("encoder-left"));
             _encRight = new WheelEncoder(c.robot, SimRandom.CreateStream("encoder-right"));
             _stall = new StallDetector(c.safety);
+            _slip = new SlipDetector(c.safety, c.sim.firmwareHz);
             Battery = new BatteryModel(c.battery, initialStateOfCharge);
             Veto = new SafetyVeto(c.safety, c.robot, (code, msg) => EventBus.Publish(RobotEventType.Veto, code, msg));
             _voltage = new LowPassFilter(0.5f);
             _current = new LowPassFilter(0.5f);
             _adcNoise = SimRandom.CreateStream("battery-adc");
-            _sensors = new ISensor[] { sonar, cliffLeft, cliffRight, cliffBack, irReceiver };
+            _sensors = new ISensor[] { sonar, cliffLeft, cliffRight, cliffBack, irReceiver, lidar, tof, gyro };
+            InitAddOns();
         }
 
         // ------------------------------------------------------------------ IRobotLink
@@ -116,7 +119,8 @@ namespace DeskBuddy.Firmware
             float now = SimClock.Now;
             TickCount++;
 
-            foreach (var s in _sensors) s?.Sample(now, dt);
+            foreach (var s in _sensors) if (s as UnityEngine.Object != null) s.Sample(now, dt);   // unity null-check: add-ons may be absent
+            UpdateAddOns(dt);
             UpdateEncoders(dt);
             bool onContacts = UpdatePower(dt);
 
@@ -125,19 +129,24 @@ namespace DeskBuddy.Firmware
             bool stallOnset = _stall.Update(new Vector2(_driver.PwmLeft, _driver.PwmRight),
                 new Vector2(_encLeft.Speed, _encRight.Speed),
                 new Vector2(_motorLeft.CurrentFraction, _motorRight.CurrentFraction), c.robot.MaxWheelSpeed(vBatt), dt);
+            // Wheels rolled but the sonar range didn't change: high-centred or pushing something light.
+            if (sonar != null && _slip.Update(EncoderDistance, sonar.FilteredDistance, sonar.HasEcho)) stallOnset = true;
 
             // Link watchdog: no fresh command from the brain → stop (lost Bluetooth must not mean runaway).
             bool linkLost = now - _lastRequestTime > c.safety.linkTimeout;
             var request = linkLost ? MotorRequest.Stop : _request;
 
+            float forward = sonar != null ? sonar.FilteredDistance : c.sensors.sonarMaxRange;
+            bool forwardEcho = sonar != null && sonar.HasEcho;
+            ForwardRange(ref forward, ref forwardEcho);
             var inputs = new SafetyInputs
             {
                 Request = request,
                 CliffLeft = cliffLeft != null && cliffLeft.Cliff,
                 CliffRight = cliffRight != null && cliffRight.Cliff,
                 CliffBack = cliffBack != null && cliffBack.Cliff,
-                SonarDistance = sonar != null ? sonar.FilteredDistance : c.sensors.sonarMaxRange,
-                SonarEcho = sonar != null && sonar.HasEcho,
+                SonarDistance = forward,
+                SonarEcho = forwardEcho,
                 BatteryShutdown = Battery.IsShutdown,
                 StallDetected = stallOnset,
                 EncoderHeading = EncoderHeading,
@@ -145,7 +154,7 @@ namespace DeskBuddy.Firmware
             };
             var output = Veto.Evaluate(inputs, now);
             if (linkLost) output.Flags |= SafetyFlags.LinkTimeout;
-            if ((output.Flags & SafetyFlags.Stalled) != 0) _stall.Reset();
+            if ((output.Flags & SafetyFlags.Stalled) != 0) { _stall.Reset(); _slip.Reset(); }
 
             _driver.Update(output.Applied, output.Brake, vBatt, _encLeft.Speed, _encRight.Speed, dt);
             // Hold position when there is nothing to do (L298N "fast motor stop"), else drive.
@@ -177,7 +186,7 @@ namespace DeskBuddy.Firmware
         {
             var b = Cfg.battery;
             var dock = chargePads != null ? DockStation.FindTouching(chargePads.position) : null;
-            float load = b.idleCurrent + _motorLeft.BatteryCurrent + _motorRight.BatteryCurrent;
+            float load = b.idleCurrent + AddOnCurrent + _motorLeft.BatteryCurrent + _motorRight.BatteryCurrent;
             bool wasCharging = Battery.IsCharging;
             Battery.Step(load, dock != null, dt, SimClock.BatteryMultiplier);
 
@@ -222,7 +231,11 @@ namespace DeskBuddy.Firmware
                 OnDockContacts = onContacts,
                 Safety = output.Flags,
                 Requested = requested,
-                Applied = output.Applied
+                Applied = output.Applied,
+                Lidar = Cfg.robot.hasLidar && lidar != null ? lidar.Latest : null,
+                Tof = Cfg.robot.hasTof && tof != null ? tof.Latest : null,
+                GyroHeading = GyroHeading,
+                TiltDeg = TiltDeg
             };
         }
 
@@ -234,6 +247,8 @@ namespace DeskBuddy.Firmware
         {
             _driver.Reset();
             _stall.Reset();
+            _slip.Reset();
+            ResetAddOns();
             Veto.ResetState();
             _request = MotorRequest.Stop;
         }

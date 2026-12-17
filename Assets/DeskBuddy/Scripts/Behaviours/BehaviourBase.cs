@@ -37,6 +37,9 @@ namespace DeskBuddy.Behaviours
         /// <summary>Child behaviour currently being run, or null.</summary>
         protected IBehaviour Child { get; private set; }
 
+        // The child that was running when this behaviour was interrupted (OnExit), kept for ResumeHere.
+        IBehaviour _interruptedChild;
+
         /// <summary>True while a child is running.</summary>
         protected bool ChildRunning => Child != null && Child.Status == BehaviourStatus.Running;
 
@@ -52,13 +55,18 @@ namespace DeskBuddy.Behaviours
             Status = BehaviourStatus.Running;
             StartTime = bb.Time;
             Child = null;
+            _interruptedChild = null;
         }
 
         /// <inheritdoc/>
         public abstract MotorRequest Tick(BlackBoard bb, float dt);
 
         /// <inheritdoc/>
-        public virtual void OnExit(BlackBoard bb) => StopChild(bb);
+        public virtual void OnExit(BlackBoard bb)
+        {
+            _interruptedChild = ChildRunning ? Child : null;
+            StopChild(bb);
+        }
 
         /// <summary>
         /// Called instead of OnEnter when a higher-priority behaviour interrupted this one and
@@ -86,6 +94,7 @@ namespace DeskBuddy.Behaviours
         protected void StartChild(IBehaviour child, BlackBoard bb)
         {
             StopChild(bb);
+            _interruptedChild = null;
             Child = child;
             child.OnEnter(bb);
         }
@@ -98,6 +107,23 @@ namespace DeskBuddy.Behaviours
             var r = Child.Tick(bb, dt);
             if (Child.Status != BehaviourStatus.Running) Child.OnExit(bb);
             return r;
+        }
+
+        /// <summary>
+        /// For <see cref="OnResume"/> overrides: carry on where this behaviour was (same step, same
+        /// clock) and let the running child resume too, instead of starting the whole task again.
+        /// Restarting is what made a task loop for minutes: every safety stop began it afresh, with
+        /// fresh time limits that never ran out.
+        /// </summary>
+        protected void ResumeHere(BlackBoard bb)
+        {
+            Status = BehaviourStatus.Running;
+            if (Child == null && _interruptedChild != null && _interruptedChild.Status == BehaviourStatus.Running)
+                Child = _interruptedChild;
+            _interruptedChild = null;
+            if (!ChildRunning) return;
+            if (Child is BehaviourBase b) b.OnResume(bb);
+            else Child.OnEnter(bb);
         }
 
         /// <summary>Stop and forget the child.</summary>

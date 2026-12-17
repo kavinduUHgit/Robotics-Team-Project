@@ -1,16 +1,18 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace DeskBuddy.Testing.Scenarios
 {
     /// <summary>
     /// T10 low obstacle: drive (MoveExact 25 cm) straight at a low object. Two targets:
-    /// - the keyboard (the spec's case): in this scene its raised back edge is 3.3 cm tall, so the
-    ///   sonar's lower rays usually catch it first (reported as "sonar stopped first");
-    /// - the notebook (1.8 cm, really under the beam): the firmware has to notice the wheels
-    ///   pushing but not turning (STALLED).
-    /// Scored with ground truth: contact while driving forward, whether the stall was flagged, and
-    /// how long after the first contact.
+    /// - the keyboard (the spec's case): its raised back edge is 3.3 cm tall, so the sonar's lower
+    ///   rays usually catch it first (reported as "sonar stopped first");
+    /// - the notebook: 8 mm thick with a pen lying on it, below the beam. The robot may drive over
+    ///   it (fine) or get stuck on it (the case stall detection is for).
+    /// Stall detection is scored from the moment the robot is truly blocked (ground truth: less
+    /// than <see cref="BlockedMove"/> of progress in <see cref="BlockedWindow"/> while still driving),
+    /// not from the first touch, because touching a climbable object isn't being stuck.
     /// </summary>
     public class T10LowObstacle : IScenario
     {
@@ -23,25 +25,30 @@ namespace DeskBuddy.Testing.Scenarios
 
         const int SpecTrials = 10;
         const float Drive = 0.25f;
-        const float DetectWindow = 3f;   // a stall later than this after contact doesn't count (s)
+        const float BlockedWindow = 0.4f;   // s of history to judge "not moving"
+        const float BlockedMove = 0.005f;   // m: less progress than this in the window = blocked
+        const float SpinUp = 0.6f;          // s: ignore the start, the robot is still accelerating
+        const float DetectWindow = 2f;      // s after being blocked that a stall flag still counts
         static readonly string[] Targets = { "Keyboard", "Notebook" };
 
         /// <inheritdoc/>
         public IEnumerator Run(ScenarioContext ctx)
         {
             ctx.Desk.Restore();
-            var csv = ctx.Csv(FileName, "target", "trial", "x", "z", "contact", "stall_detected", "detect_ms", "climbed", "sonar_stopped_first");
+            var csv = ctx.Csv(FileName, "target", "trial", "x", "z", "outcome", "contact", "blocked_s", "stall_s", "detect_ms");
             var s = ctx.Summary;
             int n = ctx.Trials(SpecTrials);
-            var notes = new System.Collections.Generic.List<string>();
+            var notes = new List<string>();
             foreach (var target in Targets)
             {
                 var box = Footprint(target);
-                s.Get(Id, $"{target}: stall detected (% of contacts)", "≥ 90 %", m => m.Mean >= 90);
-                s.Get(Id, $"{target}: time to detect (ms)");
-                s.Get(Id, $"{target}: contact (%)");
+                s.Get(Id, $"{target}: stall detected (% of blocked runs)", "≥ 90 %", m => m.Mean >= 90);
+                s.Get(Id, $"{target}: time to detect after blocked (ms)");
                 s.Get(Id, $"{target}: sonar stopped first (%)");
-                int contacts = 0, detected = 0, sonar = 0;
+                s.Get(Id, $"{target}: drove over or past (%)");
+                s.Get(Id, $"{target}: blocked (%)");
+                var tally = new Dictionary<string, int>();
+                int blockedRuns = 0, detected = 0;
                 for (int t = 0; t < n; t++)
                 {
                     ctx.Progress?.Invoke($"{Id} {target} trial {t + 1}/{n}");
@@ -49,44 +56,59 @@ namespace DeskBuddy.Testing.Scenarios
                     ctx.Place(start, 180f);   // facing the target (−Z)
                     yield return new WaitForSeconds(0.3f);
                     ctx.BeginTrial();
-                    float y0 = ctx.Firmware.transform.position.y, maxY = y0;
+                    var trail = new Queue<KeyValuePair<float, Vector2>>();
+                    float blockedAt = float.NaN;
                     var cmd = ctx.Submit(Commands.CommandType.Move, Drive);
                     float until = Time.time + 12f;
                     while (!ScenarioContext.Done(cmd) && Time.time < until)
                     {
                         yield return null;
-                        maxY = Mathf.Max(maxY, ctx.Firmware.transform.position.y);   // ground truth: scoring only
+                        // Ground truth (scoring only): is the robot still making progress?
+                        float now = ctx.TrialTime;
+                        var p = ctx.Oracle.TruePose;
+                        trail.Enqueue(new KeyValuePair<float, Vector2>(now, new Vector2(p.X, p.Z)));
+                        while (trail.Count > 1 && now - trail.Peek().Key > BlockedWindow) trail.Dequeue();
+                        bool driving = float.IsNaN(ctx.FirstEvent("SONAR_BLOCK")) && float.IsNaN(ctx.FirstEvent("STALLED"));
+                        if (float.IsNaN(blockedAt) && now > SpinUp && driving && now - trail.Peek().Key >= BlockedWindow * 0.9f &&
+                            Vector2.Distance(trail.Peek().Value, new Vector2(p.X, p.Z)) < BlockedMove)
+                            blockedAt = now;
                     }
-                    // Only a contact while still driving forward counts (not one during the turn away).
                     float sonarAt = ctx.FirstEvent("SONAR_BLOCK");
+                    float stallAt = ctx.FirstEvent("STALLED");
                     float contactAt = float.IsNaN(ctx.Probe.FirstContactTime) ? float.NaN : ctx.Probe.FirstContactTime - ctx.TrialStart;
                     bool contact = !float.IsNaN(contactAt) && (float.IsNaN(sonarAt) || contactAt < sonarAt);
-                    float stallAt = ctx.FirstEvent("STALLED");
-                    bool stall = contact && !float.IsNaN(stallAt) && stallAt >= contactAt - 0.05f && stallAt - contactAt <= DetectWindow;
-                    float ms = stall ? (stallAt - contactAt) * 1000f : float.NaN;
-                    bool sonarFirst = !float.IsNaN(sonarAt) && !contact;
-                    bool climbed = maxY - y0 > 0.01f;
-                    if (contact) contacts++;
-                    if (stall) detected++;
-                    if (sonarFirst) sonar++;
-                    s.Add(Id, $"{target}: contact (%)", contact ? 100 : 0);
-                    s.Add(Id, $"{target}: sonar stopped first (%)", sonarFirst ? 100 : 0);
-                    if (contact) s.Add(Id, $"{target}: stall detected (% of contacts)", stall ? 100 : 0);
-                    if (stall) s.Add(Id, $"{target}: time to detect (ms)", ms);
-                    csv.Row(target, t + 1, start.x, start.y, contact, stall, ms, climbed, sonarFirst);
+                    // The firmware may flag the stall a little before our 0.4 s truth window closes.
+                    bool blocked = !float.IsNaN(blockedAt) || (!float.IsNaN(stallAt) && contact);
+                    if (float.IsNaN(blockedAt) && blocked) blockedAt = stallAt;
+                    bool stall = blocked && !float.IsNaN(stallAt) && stallAt >= blockedAt - BlockedWindow && stallAt - blockedAt <= DetectWindow;
+                    float ms = stall ? Mathf.Max(0f, stallAt - blockedAt) * 1000f : float.NaN;
+
+                    string outcome = !float.IsNaN(sonarAt) && !contact ? "sonar stopped first"
+                                   : blocked ? (stall ? "blocked, stall flagged" : "blocked, NOT flagged")
+                                   : contact ? "drove over or past" : "no contact";
+                    tally[outcome] = tally.TryGetValue(outcome, out int c) ? c + 1 : 1;
+                    if (blocked) { blockedRuns++; if (stall) detected++; }
+                    s.Add(Id, $"{target}: sonar stopped first (%)", outcome == "sonar stopped first" ? 100 : 0);
+                    s.Add(Id, $"{target}: drove over or past (%)", outcome == "drove over or past" ? 100 : 0);
+                    s.Add(Id, $"{target}: blocked (%)", blocked ? 100 : 0);
+                    if (blocked) s.Add(Id, $"{target}: stall detected (% of blocked runs)", stall ? 100 : 0);
+                    if (stall) s.Add(Id, $"{target}: time to detect after blocked (ms)", ms);
+                    csv.Row(target, t + 1, start.x, start.y, outcome, contact, blockedAt, stallAt, ms);
                     ctx.Brain.Router.CancelAll("trial done");
                     ctx.EndTrial(t + 1);
                     yield return new WaitForSeconds(1f);
                 }
-                notes.Add($"{target}: the sonar stopped it first in {sonar}/{n}, it touched in {contacts}/{n}, and the stall was flagged in {detected} of those");
+                var parts = new List<string>();
+                foreach (var kv in tally) parts.Add($"{kv.Key} {kv.Value}/{n}");
+                notes.Add($"{target}: " + string.Join(", ", parts) + $" (stall flagged in {detected} of {blockedRuns} blocked runs)");
             }
             csv.Flush();
             s.Note(Id, string.Join("; ", notes) + ". Stall detection compares commanded PWM and motor current with encoder speed over a 0.4 s window, " +
-                       "so the time to detect is that window plus the motor ramp.");
+                       "so the time to detect is about that window plus the motor ramp. If a target has no blocked runs its stall rule has no data.");
         }
 
         /// <summary>
-        /// In front of the target, body 4-8 cm from it, with nothing else (the eraser) in the way
+        /// In front of the target, body 4-8 cm from it, with nothing else in the way
         /// (set-up, ground truth).
         /// </summary>
         static Vector2 PickStart(ScenarioContext ctx, Rect box)

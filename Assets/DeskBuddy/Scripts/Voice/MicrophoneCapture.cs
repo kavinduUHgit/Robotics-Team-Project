@@ -29,6 +29,16 @@ namespace DeskBuddy.Voice
         /// <summary>True if the machine has a microphone.</summary>
         public bool HasMicrophone => Microphone.devices.Length > 0;
 
+        /// <summary>The device in use ("system default" when none is configured).</summary>
+        public string DeviceName => string.IsNullOrEmpty(_device) ? "system default" : _device;
+
+        /// <summary>
+        /// True if the last recording was exactly zero: no real microphone is that quiet (there is
+        /// always some hiss), so the operating system is withholding the audio. On macOS that means
+        /// Unity hasn't been allowed the microphone in Privacy &amp; Security.
+        /// </summary>
+        public bool LastWasDigitalSilence { get; private set; }
+
         /// <summary>Raised when a recording ends: 16 kHz mono samples and their RMS.</summary>
         public event Action<float[], float> Captured;
 
@@ -37,9 +47,15 @@ namespace DeskBuddy.Voice
         {
             if (Recording) return true;
             if (!HasMicrophone) return false;
-            _device = Microphone.devices[0];
+            // The configured device if it is plugged in, else the system default (null): the first in
+            // the list can be a phone or a meeting app's virtual device.
+            _device = null;
+            string wanted = Cfg.voice.microphoneDevice;
+            if (!string.IsNullOrEmpty(wanted))
+                foreach (var d in Microphone.devices)
+                    if (d.IndexOf(wanted, StringComparison.OrdinalIgnoreCase) >= 0) { _device = d; break; }
             int want = Cfg.voice.sampleRate;
-            Microphone.GetDeviceCaps(_device, out int minFreq, out int maxFreq);
+            Microphone.GetDeviceCaps(_device ?? Microphone.devices[0], out int minFreq, out int maxFreq);
             // 0/0 means "any rate"; otherwise record at the nearest supported rate and resample.
             _rate = minFreq == 0 && maxFreq == 0 ? want : Mathf.Clamp(want, minFreq, maxFreq);
             _clip = Microphone.Start(_device, false, Mathf.CeilToInt(Cfg.voice.maxRecordSeconds), _rate);
@@ -66,7 +82,10 @@ namespace DeskBuddy.Voice
             }
             Destroy(_clip);
             _clip = null;
-            if (samples != null) Captured?.Invoke(samples, Rms(samples, 0, samples.Length));
+            if (samples == null) return;
+            LastWasDigitalSilence = true;
+            foreach (var v in samples) if (v != 0f) { LastWasDigitalSilence = false; break; }
+            Captured?.Invoke(samples, Rms(samples, 0, samples.Length));
         }
 
         void Update()

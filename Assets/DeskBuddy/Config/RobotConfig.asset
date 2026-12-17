@@ -15,6 +15,7 @@ MonoBehaviour:
   mass: 0.31
   wheelRadius: 0.032
   trackWidth: 0.084
+  tyreWidth: 0.025
   effectiveTrackWidth: 0.086
   irReceiverForward: 0.05
   sonarForward: 0.057
@@ -28,6 +29,15 @@ MonoBehaviour:
   cameraForward: 0.053
   cameraHeight: 0.062
   cameraPitchUpDeg: 2
+  hasLidar: 1
+  hasTof: 1
+  hasGyro: 1
+  addOnMass: {x: 0.042, y: 0.002, z: 0.002}
+  lidarHeight: 0.08749996
+  lidarForward: 0.0075
+  tofForward: 0.06
+  tofHeight: 0.017999977
+  restPitchUpDeg: 1.5
   encoderCPR: 360
   encoderSlipNoise: 0.01
   maxWheelRPM: 100

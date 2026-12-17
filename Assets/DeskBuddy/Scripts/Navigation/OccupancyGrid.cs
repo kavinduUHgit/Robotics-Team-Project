@@ -16,7 +16,14 @@ namespace DeskBuddy.Navigation
         /// <summary>Log-odds are stored in memory as sbyte = round(L × this).</summary>
         public const float LogOddsScale = 16f;
 
-        const byte FlagEdge = 1, FlagBump = 2, FlagVisited = 4;
+        // FlagSeenEdge: a desk edge the ToF inferred (no desk where there should be). Unlike a cliff
+        // sensor's edge it is an inference from a tilted view, so a later clear view can take it back.
+        // FlagOldEdge: an edge from an earlier session that no sensor has seen again yet. It counts as
+        // an edge, but its pose may have been off, so it can be planned through as a last resort and a
+        // clear view of desk there erases it.
+        // FlagBumpAgain: bumped here a second time this session, so something really is there.
+        const byte FlagEdge = 1, FlagBump = 2, FlagVisited = 4, FlagLow = 8, FlagSeenEdge = 16, FlagOldEdge = 32,
+                   FlagBumpAgain = 64;
 
         readonly NavConfig _cfg;
         readonly float[] _logOdds;
@@ -60,10 +67,36 @@ namespace DeskBuddy.Navigation
         {
             if (!InBounds(ix, iz)) return CellState.Unknown;
             int i = ix + iz * Width;
-            if ((_flags[i] & FlagEdge) != 0) return CellState.Edge;
-            if ((_flags[i] & FlagBump) != 0 || _logOdds[i] > _cfg.occupiedThreshold) return CellState.Occupied;
+            if ((_flags[i] & (FlagEdge | FlagSeenEdge | FlagOldEdge)) != 0) return CellState.Edge;
+            if ((_flags[i] & (FlagBump | FlagLow)) != 0 || _logOdds[i] > _cfg.occupiedThreshold) return CellState.Occupied;
             if ((_flags[i] & FlagVisited) != 0 || _logOdds[i] < -_cfg.occupiedThreshold) return CellState.Free;
             return CellState.Unknown;
+        }
+
+        /// <summary>An edge only remembered from an earlier session: no sensor has seen it this session.</summary>
+        public bool IsRememberedEdge(int ix, int iz)
+        {
+            if (!InBounds(ix, iz)) return false;
+            byte f = _flags[ix + iz * Width];
+            return (f & FlagOldEdge) != 0 && (f & (FlagEdge | FlagSeenEdge)) == 0;
+        }
+
+        /// <summary>
+        /// A low obstacle the robot has good evidence for: the ToF saw it, or it bumped into the same
+        /// spot twice. Planned round like any obstacle, while a single bump mark is only dear.
+        /// </summary>
+        public bool IsConfirmedLow(int ix, int iz)
+        {
+            if (!InBounds(ix, iz)) return false;
+            return (_flags[ix + iz * Width] & (FlagLow | FlagBumpAgain)) != 0;
+        }
+
+        /// <summary>Occupied only because of a bump mark (the sonar hasn't confirmed anything there).</summary>
+        public bool IsBumpOnly(int ix, int iz)
+        {
+            if (!InBounds(ix, iz)) return false;
+            int i = ix + iz * Width;
+            return (_flags[i] & (FlagBump | FlagLow)) != 0 && _logOdds[i] <= _cfg.occupiedThreshold;
         }
 
         /// <summary>True if the robot has driven over this cell.</summary>
@@ -110,11 +143,78 @@ namespace DeskBuddy.Navigation
             }
         }
 
+        /// <summary>
+        /// One narrow beam (LiDAR): cells along it become more free up to the return (or
+        /// <paramref name="maxFree"/>), the return cell more occupied. No return: no update, because
+        /// a dark or shiny surface also gives none, and "free" through it would be a lie.
+        /// <paramref name="markHit"/> false: free space only (a return the caller knows is not an obstacle).
+        /// </summary>
+        public void UpdateBeam(Vector2 origin, float angle, float range, float maxFree, bool markHit = true)
+        {
+            if (range <= 0f) return;
+            var dir = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle));
+            var hitCell = ToCell(origin + dir * range);
+            float freeTo = Mathf.Min(range, maxFree), step = CellSize * 0.5f;
+            int last = -1;
+            for (float d = 0f; d < freeTo; d += step)
+            {
+                var c = ToCell(origin + dir * d);
+                if (!InBounds(c.x, c.y)) return;
+                int i = c.x + c.y * Width;
+                if (i == last || c == hitCell) continue;
+                last = i;
+                AddLogOdds(i, _cfg.logOddsFree);
+            }
+            if (markHit && range <= maxFree && InBounds(hitCell.x, hitCell.y))
+                AddLogOdds(hitCell.x + hitCell.y * Width, _cfg.logOddsOccupied);
+        }
+
+        /// <summary>The ToF saw a low object here (too low for the LiDAR and sonar): avoid, like a bump mark.</summary>
+        public void MarkLow(Vector2 p) => SetFlag(p, 0f, FlagLow);
+
+        /// <summary>
+        /// The ToF saw bare desk here: a low-object mark, a ToF desk-edge mark or an edge remembered
+        /// from an earlier session at this cell was wrong (or the thing moved). This session's
+        /// cliff-sensor edges stay: those were felt, not inferred.
+        /// </summary>
+        public void ClearSeenDesk(Vector2 p)
+        {
+            var c = ToCell(p);
+            if (!InBounds(c.x, c.y)) return;
+            int i = c.x + c.y * Width;
+            const byte inferred = FlagLow | FlagSeenEdge | FlagOldEdge;
+            if ((_flags[i] & inferred) == 0) return;
+            _flags[i] &= unchecked((byte)~inferred);
+            Version++;
+        }
+
+        /// <summary>
+        /// The ToF saw the desk end here: an edge mark that a later clear view can undo. Never on a
+        /// cell the robot has driven over: it stood there, so there is desk there, whatever a tipped
+        /// sensor says. (Single false edges in the middle of the desk, each walling off a 22 cm circle,
+        /// were what left the planner with "no path" after a few trips.)
+        /// </summary>
+        public void MarkSeenEdge(Vector2 p)
+        {
+            var c = ToCell(p);
+            if (Visited(c.x, c.y)) return;
+            SetFlag(p, 0f, FlagSeenEdge);
+        }
+
         /// <summary>A cliff sensor saw no desk at this point: mark a desk edge (permanent until forgotten).</summary>
         public void MarkEdge(Vector2 p) => SetFlag(p, 0f, FlagEdge);
 
         /// <summary>The robot bumped into something the sonar can't see: mark it as an obstacle.</summary>
-        public void MarkBump(Vector2 p, float radius) => SetFlag(p, radius, FlagBump);
+        public void MarkBump(Vector2 p, float radius)
+        {
+            ForDisc(p, radius, i =>
+            {
+                byte add = (_flags[i] & FlagBump) != 0 ? FlagBumpAgain : FlagBump;
+                if ((_flags[i] & add) != 0) return;
+                _flags[i] |= add;
+                Version++;
+            });
+        }
 
         /// <summary>The robot is standing here: the cells under it are free and visited.</summary>
         public void MarkVisited(Vector2 p, float radius)
@@ -124,6 +224,21 @@ namespace DeskBuddy.Navigation
                 _flags[i] |= FlagVisited;
                 if (_logOdds[i] > 0f) { _logOdds[i] = 0f; Version++; }
             });
+            // The robot's centre just rolled over these cells, so nothing blocks them: wipe bump
+            // marks there (a mark from a drifted pose, or a prop that has since been moved). Only
+            // cells right under the centre, never the bumper zone where a new mark has just gone.
+            var c = ToCell(p);
+            for (int dz = -1; dz <= 1; dz++)
+            for (int dx = -1; dx <= 1; dx++)
+            {
+                int ix = c.x + dx, iz = c.y + dz;
+                if (!InBounds(ix, iz) || Vector2.Distance(CellCentre(ix, iz), p) > CellSize) continue;
+                int i = ix + iz * Width;
+                const byte wrong = FlagBump | FlagBumpAgain | FlagLow | FlagSeenEdge | FlagOldEdge;
+                if ((_flags[i] & wrong) == 0) continue;
+                _flags[i] &= unchecked((byte)~wrong);
+                Version++;
+            }
         }
 
         /// <summary>Tests only (assumeDeskBoundsKnown): put the desk outline in as edges.</summary>
@@ -139,6 +254,38 @@ namespace DeskBuddy.Navigation
                 MarkEdge(new Vector2(min.x - CellSize * 0.5f, z));
                 MarkEdge(new Vector2(max.x + CellSize * 0.5f, z));
             }
+        }
+
+        /// <summary>
+        /// Start a new session from a saved map. Obstacles (sonar, LiDAR, bump and low-object
+        /// marks) are dropped: things on a desk get moved between sessions, and the LiDAR sees real
+        /// ones again in its first scan. So are the ToF's inferred edges: it sees a real edge again
+        /// from 20 cm away, and its false ones (a pitch error at the wrong moment) were walling off
+        /// the middle of the desk session after session. Edges the cliff sensors felt stay, as
+        /// "remembered" edges: still edges (the
+        /// LiDAR can't see where the desk ends, so without them the planner would route off it), but
+        /// a clear ToF view of desk there erases one, and when they leave no route the planner may
+        /// cross them (see <see cref="CostMap.FallbackMode"/>), because each was placed with
+        /// the pose estimate of its moment and one from a drifted pose would otherwise wall the robot
+        /// in for good. <paramref name="dropEdges"/>: drop the edges too (a map saved by an older
+        /// version, whose edges were recorded with since-fixed bugs). Free space and visited stay.
+        /// Returns (obstacle cells dropped, edge cells remembered or dropped).
+        /// </summary>
+        public Vector2Int StartNewSession(bool dropEdges = false)
+        {
+            int dropped = 0, edges = 0;
+            const byte obstacle = FlagBump | FlagBumpAgain | FlagLow | FlagSeenEdge, edge = FlagEdge | FlagOldEdge;
+            for (int i = 0; i < _flags.Length; i++)
+            {
+                if ((_flags[i] & obstacle) != 0 || _logOdds[i] > 0f) dropped++;
+                bool wasEdge = (_flags[i] & edge) != 0;
+                if (wasEdge) edges++;
+                _flags[i] &= unchecked((byte)~(obstacle | edge));
+                if (wasEdge && !dropEdges) _flags[i] |= FlagOldEdge;
+                if (_logOdds[i] > 0f) _logOdds[i] = 0f;
+            }
+            Version++;
+            return new Vector2Int(dropped, edges);
         }
 
         /// <summary>Forget everything (all cells back to unknown).</summary>
@@ -214,7 +361,9 @@ namespace DeskBuddy.Navigation
             {
                 int ix = c.x + dx, iz = c.y + dz;
                 if (!InBounds(ix, iz)) continue;
-                if (Vector2.Distance(CellCentre(ix, iz), p) > radius + CellSize * 0.5f) continue;
+                // The cell holding p always counts: with a small radius, p near a cell corner is
+                // further than half a cell from every centre, and the mark would be lost.
+                if ((dx != 0 || dz != 0) && Vector2.Distance(CellCentre(ix, iz), p) > radius + CellSize * 0.5f) continue;
                 act(ix + iz * Width);
             }
         }

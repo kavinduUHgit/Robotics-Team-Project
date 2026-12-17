@@ -1,0 +1,11 @@
+task,trial,success,seconds,end_distance_mm,stalls,cliff_stops,replans,result
+come here,1,0,90.0099,330.6528,29,2,4,Active: 
+come here,2,0,90.023,26.5215,4,0,3,Active: 
+come here,3,0,90.0155,405.107,21,0,4,Active: 
+come here,4,0,41.0893,448.87,0,1,2,"Failed: ComeHere failed: couldn't get to the front: no path to (0.00, -0.12): no path"
+come here,5,1,25.9005,23.4621,0,0,1,"Completed: here, facing you"
+find keyboard,1,0,13.9279,566.6264,5,0,0,Failed: Undock failed: stuck 10 cm off the dock after 5 tries
+find keyboard,2,0,90.0806,338.1767,23,0,0,Active: 
+find keyboard,3,1,38.0665,262.3453,0,0,0,Completed: found the keyboard
+find keyboard,4,0,90.0363,324.2725,14,0,2,Active: 
+find keyboard,5,1,40.7263,332.4936,0,0,0,Completed: found the keyboard

@@ -44,7 +44,7 @@ namespace DeskBuddy.Testing
         public static IScenario[] AllScenarios() => new IScenario[]
         {
             new T1EdgeSafety(), new T2ObstacleAvoidance(), new T3Docking(), new T4Spin(), new T5MoveExact(),
-            new T6OdometryDrift(), new T7FindPhone(), new T8SonarBench(), new T9IntentAccuracy(), new T10LowObstacle(),
+            new T6OdometryDrift(), new T7FindPhone(), new T8SonarBench(), new T9IntentAccuracy(), new T10LowObstacle(), new T11EverydayCommands(),
         };
 
         Coroutine _run;

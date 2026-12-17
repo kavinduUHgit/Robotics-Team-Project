@@ -10,6 +10,8 @@ namespace DeskBuddy.Core
         [Tooltip("Sample rate Whisper expects (Hz).")] public int sampleRate = 16000;
         [Tooltip("Longest push-to-talk recording (s).")] public float maxRecordSeconds = 6f;
         [Tooltip("Recordings quieter than this RMS are ignored as silence.")] public float silenceRms = 0.005f;
+        [Tooltip("Microphone to use: part of its name (e.g. \"MacBook\"), or empty for the system default input.")]
+        public string microphoneDevice = "";
 
         [Header("Intent parser")]
         [Tooltip("Below this confidence the robot says it didn't catch that.")] [Range(0f, 1f)]

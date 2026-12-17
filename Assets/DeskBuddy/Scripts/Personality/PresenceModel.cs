@@ -49,6 +49,9 @@ namespace DeskBuddy.Personality
             if (Present && now - _lastInput > _autoAwayAfter) SetPresent(false, now);
         }
 
+        /// <summary>Set present or away (no change if it already is).</summary>
+        public void Set(bool present, float now) => SetPresent(present, now);
+
         void SetPresent(bool present, float now)
         {
             if (present == Present) return;

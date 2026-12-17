@@ -1,0 +1,76 @@
+trial,t_s,type,code,message
+1,0,Command,ACCEPTED,ComeHere (Test #3)
+1,0.003,Behaviour,SWITCH,Idle → UserCommand: ComeHere: Undock: backing off the dock (15 cm to go)
+1,3.003,Navigation,PATH,"GoTo: 0.56 m, 1 waypoints"
+1,9.703,Personality,CHIRP_HAPPY,Here I am!
+1,9.703,Command,COMPLETED,"ComeHere (Test #3): here, facing you"
+1,9.803,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+2,0,Command,ACCEPTED,ComeHere (Test #4)
+2,0.0936,Behaviour,SWITCH,Idle → UserCommand: ComeHere: Undock: backing off the dock (15 cm to go)
+2,3.0936,Navigation,PATH,"GoTo: 0.56 m, 1 waypoints"
+2,9.6936,Personality,CHIRP_HAPPY,Here I am!
+2,9.6936,Command,COMPLETED,"ComeHere (Test #4): here, facing you"
+3,0,Command,ACCEPTED,ComeHere (Test #5)
+3,0.0561,Behaviour,SWITCH,Idle → UserCommand: ComeHere: Undock: backing off the dock (15 cm to go)
+3,3.0561,Navigation,PATH,"GoTo: 0.56 m, 1 waypoints"
+3,10.7561,Personality,CHIRP_HAPPY,Here I am!
+3,10.7561,Command,COMPLETED,"ComeHere (Test #5): here, facing you"
+4,0,Command,ACCEPTED,ComeHere (Test #6)
+4,0.0604,Behaviour,SWITCH,Idle → UserCommand: ComeHere: Undock: backing off the dock (15 cm to go)
+4,3.0604,Navigation,PATH,"GoTo: 0.57 m, 1 waypoints"
+4,9.6604,Personality,CHIRP_HAPPY,Here I am!
+4,9.6604,Command,COMPLETED,"ComeHere (Test #6): here, facing you"
+5,0,Command,ACCEPTED,ComeHere (Test #7)
+5,0.0284,Behaviour,SWITCH,Idle → UserCommand: ComeHere: Undock: backing off the dock (15 cm to go)
+5,2.9284,Navigation,PATH,"GoTo: 0.56 m, 1 waypoints"
+5,9.5284,Personality,CHIRP_HAPPY,Here I am!
+5,9.5284,Command,COMPLETED,"ComeHere (Test #7): here, facing you"
+1,0,Command,ACCEPTED,Find keyboard (Test #8)
+1,0.0601,Behaviour,SWITCH,Idle → UserCommand: Find: Undock: backing off the dock (15 cm to go)
+1,15.6601,Behaviour,FIND_SEEN,I can see the keyboard (0.61): going over
+1,15.6601,Navigation,PATH,"GoTo: 0.30 m, 1 waypoints"
+1,15.9601,Navigation,PATH,"GoTo: 0.40 m, 2 waypoints"
+1,17.0601,Navigation,PATH,"GoTo: 0.23 m, 2 waypoints"
+1,22.1801,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,22.2601,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off 4 cm, turning 90°, going round"
+1,29.3601,Behaviour,RECOVERED,Recovered from STALLED
+1,29.4601,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: Find: turning to face you
+1,35.1601,Personality,CHIRP_HAPPY,Dance!
+1,37.5601,Personality,FOUND,Found your keyboard!
+1,37.5601,Command,COMPLETED,Find keyboard (Test #8): found the keyboard
+2,0,Command,ACCEPTED,Find keyboard (Test #9)
+2,0.0764,Behaviour,SWITCH,Idle → UserCommand: Find: Undock: backing off the dock (15 cm to go)
+2,14.2764,Behaviour,FIND_SEEN,I can see the keyboard (0.75): going over
+2,14.2764,Navigation,PATH,"GoTo: 0.36 m, 1 waypoints"
+2,15.3765,Navigation,PATH,"GoTo: 0.24 m, 1 waypoints"
+2,15.9765,Personality,USER_AWAY,You've gone away
+2,19.5765,Personality,CHIRP_HAPPY,Dance!
+2,21.9764,Personality,FOUND,Found your keyboard!
+2,21.9764,Command,COMPLETED,Find keyboard (Test #9): found the keyboard
+3,0,Command,ACCEPTED,Find keyboard (Test #10)
+3,0.0469,Behaviour,SWITCH,Idle → UserCommand: Find: Undock: backing off the dock (15 cm to go)
+3,13.7469,Behaviour,FIND_SEEN,I can see the keyboard (0.60): going over
+3,13.7469,Navigation,PATH,"GoTo: 0.35 m, 1 waypoints"
+3,13.9469,Navigation,PATH,"GoTo: 0.37 m, 1 waypoints"
+3,14.9469,Navigation,PATH,"GoTo: 0.23 m, 1 waypoints"
+3,23.5469,Personality,CHIRP_HAPPY,Dance!
+3,25.9469,Personality,FOUND,Found your keyboard!
+3,25.9469,Command,COMPLETED,Find keyboard (Test #10): found the keyboard
+4,0,Command,ACCEPTED,Find keyboard (Test #11)
+4,0.0786,Behaviour,SWITCH,Idle → UserCommand: Find: Undock: backing off the dock (15 cm to go)
+4,14.7786,Behaviour,FIND_SEEN,I can see the keyboard (0.53): going over
+4,14.7786,Navigation,PATH,"GoTo: 0.29 m, 1 waypoints"
+4,14.9786,Navigation,PATH,"GoTo: 0.35 m, 1 waypoints"
+4,15.9786,Navigation,PATH,"GoTo: 0.22 m, 1 waypoints"
+4,19.9786,Personality,CHIRP_HAPPY,Dance!
+4,22.3786,Personality,FOUND,Found your keyboard!
+4,22.3786,Command,COMPLETED,Find keyboard (Test #11): found the keyboard
+5,0,Command,ACCEPTED,Find keyboard (Test #12)
+5,0.0261,Behaviour,SWITCH,Idle → UserCommand: Find: Undock: backing off the dock (15 cm to go)
+5,14.0261,Behaviour,FIND_SEEN,I can see the keyboard (0.62): going over
+5,14.0261,Navigation,PATH,"GoTo: 0.32 m, 1 waypoints"
+5,14.226,Navigation,PATH,"GoTo: 0.37 m, 1 waypoints"
+5,15.226,Navigation,PATH,"GoTo: 0.21 m, 1 waypoints"
+5,19.3261,Personality,CHIRP_HAPPY,Dance!
+5,21.726,Personality,FOUND,Found your keyboard!
+5,21.726,Command,COMPLETED,Find keyboard (Test #12): found the keyboard

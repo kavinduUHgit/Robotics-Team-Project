@@ -70,5 +70,24 @@ namespace DeskBuddy.Core
         [Header("Toasts")]
         [Tooltip("How long a toast stays (s, real time).")] public float toastSeconds = 3.5f;
         [Tooltip("Toast background.")] public Color toastColour = new Color(0.12f, 0.14f, 0.2f, 0.9f);
+
+        [Header("Theme")]
+        [Tooltip("Accent: the robot's orange, for the selected tab, switched-on buttons and titles.")] public Color accentColour = new Color(1f, 0.478f, 0.102f, 1f);
+        [Tooltip("Panel corner radius (px).")] public float cornerRadius = 10f;
+        [Tooltip("Section titles (small caps above a panel's content).")] public int sectionTitleSize = 13;
+
+        [Header("Control panel")]
+        [Tooltip("Control panel size (px), bottom-left.")] public Vector2 controlSize = new Vector2(560f, 300f);
+        [Tooltip("Command buttons per row.")] public int buttonColumns = 3;
+        [Tooltip("Button height (px).")] public float buttonHeight = 40f;
+        [Tooltip("Gap between buttons (px).")] public float buttonSpacing = 8f;
+        [Tooltip("Tab strip height (px).")] public float tabHeight = 32f;
+        [Tooltip("Header height (px): title, mic, E-STOP.")] public float controlHeaderHeight = 52f;
+        [Tooltip("Button face.")] public Color buttonColour = new Color(1f, 1f, 1f, 0.07f);
+        [Tooltip("Button face under the pointer.")] public Color buttonHoverColour = new Color(1f, 1f, 1f, 0.14f);
+        [Tooltip("Button face while pressed.")] public Color buttonPressedColour = new Color(1f, 1f, 1f, 0.24f);
+        [Tooltip("Key hint chip.")] public Color keyChipColour = new Color(1f, 1f, 1f, 0.10f);
+        [Tooltip("E-STOP button.")] public Color estopColour = new Color(0.84f, 0.15f, 0.24f, 1f);
+        [Tooltip("Width of the E-STOP and talk buttons (px).")] public float headerButtonWidth = 112f;
     }
 }

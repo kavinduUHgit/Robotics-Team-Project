@@ -1,0 +1,31 @@
+trial,t_s,type,code,message
+1,0.0333,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+1,1.3583,Veto,CLIFF_FRONT,Edge detected (both sensor): emergency stop
+1,2.0983,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+1,2.0983,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+1,3.1183,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+2,0.1193,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+2,2.2843,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+2,3.0643,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+2,3.0643,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+2,4.0843,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+3,0.0385,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+3,1.8435,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+3,2.5235,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+3,2.5235,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+3,3.5435,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+4,0.0368,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+4,2.1418,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+4,2.9218,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+4,2.9218,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+4,3.9418,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+5,0.0388,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+5,2.5238,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+5,3.1838,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+5,3.1838,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+5,4.1838,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+6,0.0738,Behaviour,SWITCH,Idle → UserCommand: manual drive (WASD)
+6,2.0388,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+6,2.7188,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+6,2.7188,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+6,3.7388,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)

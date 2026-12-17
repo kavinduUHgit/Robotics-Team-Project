@@ -84,7 +84,7 @@ namespace DeskBuddy.UI
             e.anchorMax = max;
             e.sizeDelta = size;
             e.anchoredPosition = Vector2.zero;
-            HudFactory.Panel(e, Color.white);
+            HudFactory.Panel(e, Color.white, 0f);   // thin box edges: square
         }
     }
 }

@@ -62,7 +62,9 @@ namespace DeskBuddy.Tests
         {
             var n = SmallNav();
             var m = Map(n);
-            for (float z = -0.3f; z <= 0.3f; z += 0.02f) m.grid.MarkBump(new Vector2(0.05f, z), 0.01f);
+            // A real wall (learnt edges). Bump marks alone are deliberately passable at a high cost:
+            // see LocalisationTests.BumpMark_IsAvoidedButNeverAWall.
+            for (float z = -0.3f; z <= 0.3f; z += 0.01f) m.grid.MarkEdge(new Vector2(0.05f, z));
             Assert.That(m.planner.Plan(new Vector2(-0.15f, 0f), new Vector2(0.15f, 0f)), Is.Null);
         }
 

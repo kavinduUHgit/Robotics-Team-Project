@@ -24,6 +24,24 @@ namespace DeskBuddy.Brain
         /// <summary>The path being followed right now (start first), or null. For the minimap.</summary>
         public IReadOnlyList<Vector2> CurrentPath;
 
+        /// <summary>A dock-marker sighting waiting to be fused (set by the marker detector, consumed each tick).</summary>
+        public MarkerSighting? PendingMarker;
+
+        /// <summary>When the pose was last corrected from the dock marker (s).</summary>
+        public float LastFixTime = float.NegativeInfinity;
+
+        /// <summary>Range of the last marker sighting that was fused (m).</summary>
+        public float LastFixRange;
+
+        /// <summary>Current position uncertainty of the pose estimate (m, 1σ).</summary>
+        public float PoseSigma;
+
+        /// <summary>
+        /// True if the pose estimate is certain enough to plan a trip straight to the dock: just fixed
+        /// from the marker, or not driven far (or bumped much) since the last fix or the dock.
+        /// </summary>
+        public bool PoseFixed => PoseSigma < Config.behaviour.dockFixMaxSigma;
+
         /// <summary>A point in the robot frame (forward, right; m) converted to the map frame with the pose estimate.</summary>
         public Vector2 RobotToMap(float forward, float right)
         {

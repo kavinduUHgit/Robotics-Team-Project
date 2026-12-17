@@ -107,7 +107,7 @@ namespace DeskBuddy.Behaviours
         public IBehaviour WithUndock(BlackBoard bb, IBehaviour task)
         {
             if (!bb.OnDock) return task;
-            var undock = new MoveExactBehaviour(-bb.Config.behaviour.undockDistance, DriveMode.Careful, "Undock");
+            var undock = new UndockBehaviour();
             return new SequenceBehaviour(task.Name, undock, task);
         }
     }

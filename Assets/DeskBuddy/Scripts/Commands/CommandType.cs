@@ -58,6 +58,11 @@ namespace DeskBuddy.Commands
         /// <summary>Toggle user present/away (U key).</summary>
         PresenceToggle,
         /// <summary>A companion routine run by the robot itself (Target names it: focus-rest, break, greet, attention, phone, nap).</summary>
-        Routine
+        Routine,
+        /// <summary>
+        /// Something for the app, not the robot (camera, HUD, help, demo, test run, detector):
+        /// Command.Target names it. Handled by the control centre; never reaches the brain.
+        /// </summary>
+        App
     }
 }

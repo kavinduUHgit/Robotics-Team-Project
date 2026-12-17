@@ -16,6 +16,10 @@ namespace DeskBuddy.Navigation
 
         readonly List<Vector2> _pts = new List<Vector2>();
         readonly List<float> _arc = new List<float>();     // arc length at each point
+        // Costly cells the planner routed through on purpose: soft marks (bump / low object) when
+        // there was no cheaper way, and blocked cells next to the start when the robot has to
+        // escape from beside something. Driving through them is the plan, not a reason to replan.
+        readonly HashSet<int> _plannedThrough = new HashSet<int>();
         int _segment;
         float _integral, _lastError, _bestProgress, _lastProgressTime;
         bool _hasLastError;
@@ -60,8 +64,8 @@ namespace DeskBuddy.Navigation
         /// <summary>True if path progress hasn't improved for <see cref="NavConfig.replanAfterStuck"/>.</summary>
         public bool Stuck(float time, NavConfig nav) => time - _lastProgressTime > nav.replanAfterStuck;
 
-        /// <summary>Motor request for this tick.</summary>
-        public MotorRequest Tick(Pose2D pose, float maxSpeed, NavConfig nav, float dt, float time, DriveMode mode)
+        /// <summary>Motor request for this tick. <paramref name="map"/> (optional) is checked before turning on the spot.</summary>
+        public MotorRequest Tick(Pose2D pose, float maxSpeed, NavConfig nav, float dt, float time, DriveMode mode, CostMap map = null)
         {
             if (_pts.Count < 2) return MotorRequest.Stop;
             UpdateProgress(pose.Position);
@@ -76,14 +80,49 @@ namespace DeskBuddy.Navigation
             _integral = Mathf.Clamp(_integral + err * dt, -1f, 1f);
             float w = Mathf.Clamp(nav.headingKp * err + nav.headingKi * _integral + nav.headingKd * deriv,
                 -nav.maxTurnRate, nav.maxTurnRate);
-            if (Mathf.Abs(err) * Mathf.Rad2Deg > nav.turnInPlaceAngle) return new MotorRequest(0f, w, mode);
+            if (Mathf.Abs(err) * Mathf.Rad2Deg > nav.turnInPlaceAngle) return TurnOnTheSpot(pose, w, nav, mode, map);
 
             float distGoal = Vector2.Distance(pose.Position, Goal);
             float speed = Mathf.Min(maxSpeed, nav.minDriveSpeed + distGoal * nav.approachSlowGain) * Mathf.Cos(err);
             return new MotorRequest(Mathf.Max(0f, speed), w, mode);
         }
 
-        /// <summary>The first path point (after the robot) whose cell is blocked, if any, within <paramref name="ahead"/> metres.</summary>
+        // Turning on the spot swings the corners out to turnClearRadius. With something on the map inside
+        // that circle (the robot has just squeezed past it), first ease straight away from it, so a
+        // corner doesn't catch it. Something both ahead and behind: nowhere better to go, turn here.
+        static MotorRequest TurnOnTheSpot(Pose2D pose, float w, NavConfig nav, DriveMode mode, CostMap map)
+        {
+            if (map == null || !map.NearestHazard(pose.Position, nav.turnClearRadius, out var hazard))
+                return new MotorRequest(0f, w, mode);
+            float ahead = Vector2.Dot(hazard - pose.Position, pose.Forward);
+            float away = ahead >= 0f ? -1f : 1f;
+            var probe = pose.Position + pose.Forward * (away * nav.turnClearRadius);
+            if (map.NearestHazard(probe, nav.turnClearRadius * 0.5f, out _)) return new MotorRequest(0f, w, mode);
+            return new MotorRequest(away * nav.minDriveSpeed, 0f, mode);
+        }
+
+        /// <summary>Remember which costly cells the new path crosses (call right after <see cref="SetPath"/>).</summary>
+        public void NotePlannedCosts(CostMap map)
+        {
+            _plannedThrough.Clear();
+            if (map == null) return;
+            for (float s = 0f; s <= Length; s += map.Grid.CellSize * 0.5f)
+            {
+                var p = PointAt(s);
+                if (map.IsAvoided(p)) _plannedThrough.Add(CellIndex(map, p));
+            }
+        }
+
+        static int CellIndex(CostMap map, Vector2 p)
+        {
+            var c = map.Grid.ToCell(p);
+            return c.x + c.y * map.Grid.Width;
+        }
+
+        /// <summary>
+        /// The first path point (after the robot), within <paramref name="ahead"/> metres, whose cell
+        /// has become a wall or a bump / low-object mark since the path was planned, if any.
+        /// </summary>
         public bool BlockedAhead(CostMap map, float ahead, out Vector2 where, float skip = 0f)
         {
             // Cells within `skip` of the robot are ignored: if it is standing inside an inflated
@@ -92,7 +131,8 @@ namespace DeskBuddy.Navigation
             for (float s = from; s <= Mathf.Min(Length, Progress + ahead); s += map.Grid.CellSize)
             {
                 var p = PointAt(s);
-                if (map.IsBlocked(p)) { where = p; return true; }
+                if (map.IsAvoided(p) && !_plannedThrough.Contains(CellIndex(map, p)))
+                { where = p; return true; }   // something new on the path
             }
             where = default;
             return false;

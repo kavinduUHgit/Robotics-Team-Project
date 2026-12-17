@@ -1,0 +1,348 @@
+trial,t_s,type,code,message
+1,0,Command,ACCEPTED,Dock (Test #1)
+1,0.099,Dock,DOCK_SEEK,pose known to ±3 mm: planning a route to the approach point
+1,0.099,Navigation,PATH,"GoTo: 0.56 m, 1 waypoints"
+1,0.099,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEEK: pose known to ±3 mm: planning a route to the approach point
+1,1.6504,Personality,SEEN,"Saw a cell phone (0.90) at (0.36, -0.04) [ground plane]"
+1,1.799,Navigation,REPLAN,"GoTo: 0.46 m, 3 waypoints (path blocked at (0.24, 0.07))"
+1,2.099,Navigation,RELOCALISED,Saw the dock marker 39 cm away: pose corrected by 29 mm / -0.6°
+1,2.799,Dock,DOCK_SEARCH,local sweep
+1,6.499,Dock,DOCK_FACEBEACON,beam found (strength 0.14)
+1,8.099,Dock,DOCK_ALIGN,only LEFT code: crossing to the right
+1,9.3041,Personality,SEEN,"Saw a mouse (0.70) at (0.43, -0.21) [ground plane]"
+1,12.099,Dock,DOCK_SEARCH,local sweep
+1,12.744,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,12.799,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off 4 cm, turning -90°, going round"
+1,13.924,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,13.999,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.23, 0.07)"
+1,17.904,Veto,SONAR_BLOCK,Obstacle at 1.1 cm: forward blocked
+1,18.924,Veto,SONAR_BLOCK,Obstacle at 1.1 cm: forward blocked
+1,19.499,Behaviour,RECOVERED,Recovered from STALLED
+1,19.944,Veto,SONAR_BLOCK,Obstacle at 1.1 cm: forward blocked
+1,20.964,Veto,SONAR_BLOCK,Obstacle at 1.1 cm: forward blocked
+1,25.499,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+1,28.9649,Personality,SEEN,"Saw a keyboard (0.76) at (0.08, -0.20) [ground plane]"
+1,29.504,Veto,SONAR_BLOCK,Obstacle at 1.5 cm: forward blocked
+1,30.524,Veto,SONAR_BLOCK,Obstacle at 1.4 cm: forward blocked
+1,31.099,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+1,31.524,Veto,SONAR_BLOCK,Obstacle at 1.4 cm: forward blocked
+1,32.544,Veto,SONAR_BLOCK,Obstacle at 1.5 cm: forward blocked
+1,37.099,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+1,40.364,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,41.404,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,44.224,Veto,SONAR_BLOCK,Obstacle at 6.0 cm: forward blocked
+1,45.244,Veto,SONAR_BLOCK,Obstacle at 5.0 cm: forward blocked
+1,45.799,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+1,48.564,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,48.599,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.24, 0.03)"
+1,51.2039,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,51.2989,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.24, 0.03)"
+1,53.8439,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,53.8989,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.24, 0.03)"
+1,56.4839,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,56.4989,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.24, 0.03)"
+1,62.9989,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+1,66.4039,Veto,SONAR_BLOCK,Obstacle at 0.1 cm: forward blocked
+1,67.4039,Veto,SONAR_BLOCK,Obstacle at 0.5 cm: forward blocked
+1,67.9989,Behaviour,RECOVERED,Recovered from STALLED
+1,68.4039,Veto,SONAR_BLOCK,Obstacle at 1.0 cm: forward blocked
+1,69.4039,Veto,SONAR_BLOCK,Obstacle at 0.9 cm: forward blocked
+1,71.9639,Veto,SONAR_BLOCK,Obstacle at 5.9 cm: forward blocked
+1,72.9639,Veto,SONAR_BLOCK,Obstacle at 5.2 cm: forward blocked
+1,73.4989,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+1,77.9039,Veto,SONAR_BLOCK,Obstacle at 2.1 cm: forward blocked
+1,78.9039,Veto,SONAR_BLOCK,Obstacle at 2.0 cm: forward blocked
+1,79.4989,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+1,79.9039,Veto,SONAR_BLOCK,Obstacle at 1.9 cm: forward blocked
+1,80.9239,Veto,SONAR_BLOCK,Obstacle at 1.8 cm: forward blocked
+1,85.0989,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+1,91.1989,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+1,91.2989,Dock,DOCK_SEEK,pose known to ±9 mm: planning a route to the approach point
+1,91.2989,Navigation,PATH,"GoTo: 1.80 m, 10 waypoints"
+1,91.2989,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEEK: pose known to ±9 mm: planning a route to the approach point
+1,92.4325,Personality,SEEN,"Saw a book (0.70) at (-0.37, -0.12) [ground plane]"
+1,92.8989,Navigation,REPLAN,"GoTo: 2.03 m, 11 waypoints (path blocked at (0.01, -0.01))"
+1,94.1642,Personality,SEEN,"Saw a tv (0.75) at (-0.36, 0.29) [ground plane]"
+1,94.1642,Personality,SEEN,"Saw a laptop (0.73) at (-0.54, 0.26) [box size]"
+1,94.1642,Personality,SEEN,"Saw a potted plant (0.55) at (-0.32, 0.28) [ground plane]"
+1,97.2989,Navigation,REPLAN,"GoTo: 1.99 m, 13 waypoints (path blocked at (-0.27, -0.25))"
+1,97.6239,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,97.6989,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.28, -0.20)"
+1,97.6989,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off 4 cm, turning 90°, going round"
+1,102.0439,Veto,SONAR_BLOCK,Obstacle at 6.0 cm: forward blocked
+1,103.0639,Veto,SONAR_BLOCK,Obstacle at 5.5 cm: forward blocked
+1,103.5989,Behaviour,RECOVERED,Recovered from STALLED
+1,104.0639,Veto,SONAR_BLOCK,Obstacle at 5.5 cm: forward blocked
+1,105.0639,Veto,SONAR_BLOCK,Obstacle at 5.6 cm: forward blocked
+1,107.2039,Veto,SONAR_BLOCK,Obstacle at 4.5 cm: forward blocked
+1,108.2039,Veto,SONAR_BLOCK,Obstacle at 4.7 cm: forward blocked
+1,108.7989,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+1,111.5839,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,112.6238,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,113.6638,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,114.7038,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,116.6838,Veto,SONAR_BLOCK,Obstacle at 5.8 cm: forward blocked
+1,117.6838,Veto,SONAR_BLOCK,Obstacle at 5.7 cm: forward blocked
+1,117.8988,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+1,118.5988,Personality,USER_AWAY,You've gone away
+1,119.9638,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,120.563,Command,CANCELLED,Dock (Test #1): trial done
+2,0,Command,ACCEPTED,Dock (Test #2)
+2,0.0044,Dock,DOCK_SEEK,pose known to ±3 mm: planning a route to the approach point
+2,0.0044,Dock,DOCK_SEEK,pose known to ±3 mm: planning a route to the approach point
+2,0.0044,Navigation,PATH,"GoTo: 1.27 m, 10 waypoints"
+2,0.0044,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEEK: pose known to ±3 mm: planning a route to the approach point
+2,0.0094,Veto,SONAR_BLOCK,Obstacle at 3.3 cm: forward blocked
+2,1.0094,Veto,SONAR_BLOCK,Obstacle at 3.8 cm: forward blocked
+2,1.2044,Behaviour,SWITCH,"UserCommand → SafetyRecover: SONAR_BLOCK: backing off 4 cm, turning 97°, going round"
+2,2.0094,Veto,SONAR_BLOCK,Obstacle at 4.3 cm: forward blocked
+2,5.4694,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,5.5044,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.05, -0.21)"
+2,6.8044,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+2,8.1894,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,8.2044,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.03, -0.03)"
+2,10.8044,Navigation,RELOCALISED,Saw the dock marker 62 cm away: pose corrected by 1111 mm / 16.1°
+2,11.0666,Personality,SEEN,"Saw a cup (0.77) at (0.57, 0.22) [ground plane]"
+2,11.1044,Navigation,RELOCALISED,Saw the dock marker 61 cm away: pose corrected by 69 mm / 13.2°
+2,11.4044,Navigation,RELOCALISED,Saw the dock marker 61 cm away: pose corrected by 62 mm / 11.3°
+2,11.6044,Navigation,RELOCALISED,Saw the dock marker 61 cm away: pose corrected by 60 mm / 9.2°
+2,11.7094,Veto,SONAR_BLOCK,Obstacle at 2.8 cm: forward blocked
+2,11.9044,Navigation,RELOCALISED,Saw the dock marker 61 cm away: pose corrected by 53 mm / 8.1°
+2,12.1044,Navigation,RELOCALISED,Saw the dock marker 61 cm away: pose corrected by 49 mm / 7.0°
+2,12.3044,Navigation,RELOCALISED,Saw the dock marker 61 cm away: pose corrected by 49 mm / 5.9°
+2,12.5044,Navigation,RELOCALISED,Saw the dock marker 59 cm away: pose corrected by 51 mm / 5.1°
+2,12.8044,Navigation,RELOCALISED,Saw the dock marker 58 cm away: pose corrected by 55 mm / 4.9°
+2,13.1044,Navigation,RELOCALISED,Saw the dock marker 57 cm away: pose corrected by 65 mm / 4.4°
+2,13.4044,Navigation,RELOCALISED,Saw the dock marker 55 cm away: pose corrected by 58 mm / 4.4°
+2,13.6044,Navigation,RELOCALISED,Saw the dock marker 56 cm away: pose corrected by 48 mm / 3.6°
+2,13.9044,Navigation,RELOCALISED,Saw the dock marker 54 cm away: pose corrected by 40 mm / 3.7°
+2,14.2044,Navigation,RELOCALISED,Saw the dock marker 54 cm away: pose corrected by 35 mm / 3.3°
+2,14.3044,Behaviour,RECOVERED,Recovered from STALLED
+2,14.4044,Navigation,RELOCALISED,Saw the dock marker 53 cm away: pose corrected by 30 mm / 2.9°
+2,14.7044,Navigation,RELOCALISED,Saw the dock marker 55 cm away: pose corrected by 35 mm / 2.6°
+2,15.0044,Navigation,RELOCALISED,Saw the dock marker 57 cm away: pose corrected by 36 mm / 2.3°
+2,15.2044,Navigation,RELOCALISED,Saw the dock marker 59 cm away: pose corrected by 32 mm / 1.9°
+2,15.5044,Navigation,RELOCALISED,Saw the dock marker 60 cm away: pose corrected by 32 mm / 1.9°
+2,15.7044,Navigation,RELOCALISED,Saw the dock marker 61 cm away: pose corrected by 24 mm / 1.9°
+2,15.9044,Navigation,RELOCALISED,Saw the dock marker 60 cm away: pose corrected by 20 mm / 1.5°
+2,16.3094,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,16.4044,Navigation,RELOCALISED,Saw the dock marker 59 cm away: pose corrected by 96 mm / 1.6°
+2,16.4044,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.43, -0.39)"
+2,16.7044,Navigation,RELOCALISED,Saw the dock marker 59 cm away: pose corrected by 21 mm / 1.3°
+2,17.4694,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,17.5044,Navigation,RELOCALISED,Saw the dock marker 61 cm away: pose corrected by 32 mm / 1.2°
+2,17.5044,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.35, -0.39)"
+2,18.5094,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,18.6044,Navigation,RELOCALISED,Saw the dock marker 62 cm away: pose corrected by 32 mm / 0.9°
+2,18.6044,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.28, -0.37)"
+2,19.5494,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,19.6044,Navigation,RELOCALISED,Saw the dock marker 60 cm away: pose corrected by 35 mm / 0.8°
+2,19.6044,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.23, -0.34)"
+2,23.9894,Veto,SONAR_BLOCK,Obstacle at 6.0 cm: forward blocked
+2,24.0094,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,24.1044,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.34, -0.28)"
+2,24.9894,Veto,SONAR_BLOCK,Obstacle at 5.9 cm: forward blocked
+2,25.9894,Veto,SONAR_BLOCK,Obstacle at 5.3 cm: forward blocked
+2,26.2044,Behaviour,RECOVERED,Recovered from STALLED
+2,32.0694,Veto,SONAR_BLOCK,Obstacle at 5.9 cm: forward blocked
+2,33.0694,Veto,SONAR_BLOCK,Obstacle at 5.4 cm: forward blocked
+2,33.6044,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+2,34.0694,Veto,SONAR_BLOCK,Obstacle at 5.2 cm: forward blocked
+2,35.0694,Veto,SONAR_BLOCK,Obstacle at 5.3 cm: forward blocked
+2,35.9694,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,37.0094,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,41.2294,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,41.3044,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.29, -0.30)"
+2,42.8294,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,42.9044,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.29, -0.30)"
+2,44.4094,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,44.5044,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.29, -0.30)"
+2,45.9694,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,46.0044,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.29, -0.30)"
+2,46.0044,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+2,51.9044,Behaviour,RECOVERED,Recovered from STALLED
+2,52.0044,Dock,DOCK_SEARCH,full 360° scan
+2,52.0044,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+2,52.7044,Personality,MOOD,Mood: Happy → Lonely
+2,52.9044,Navigation,RELOCALISED,Saw the dock marker 61 cm away: pose corrected by 59 mm / 3.3°
+2,54.5043,Dock,DOCK_SEEK,pose known to ±8 mm (dock marker seen): planning a route to the approach point
+2,54.6044,Navigation,PATH,"GoTo: 1.48 m, 8 waypoints"
+2,57.0293,Veto,SONAR_BLOCK,Obstacle at 5.9 cm: forward blocked
+2,57.8043,Navigation,REPLAN,"GoTo: 2.03 m, 9 waypoints (path blocked at (0.32, -0.28))"
+2,58.3893,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,58.4043,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off 4 cm, turning -120°, going round"
+2,61.8043,Navigation,RELOCALISED,Saw the dock marker 55 cm away: pose corrected by 75 mm / 0.7°
+2,64.9043,Behaviour,RECOVERED,Recovered from STALLED
+2,65.0043,Dock,DOCK_SEEK,pose known to ±7 mm: planning a route to the approach point
+2,65.0043,Navigation,PATH,"GoTo: 2.08 m, 10 waypoints"
+2,65.0043,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEEK: pose known to ±7 mm: planning a route to the approach point
+2,65.1043,Navigation,REPLAN,"GoTo: 2.10 m, 10 waypoints (path blocked at (0.08, -0.18))"
+2,66.9043,Navigation,REPLAN,"GoTo: 2.06 m, 10 waypoints (path blocked at (0.08, -0.22))"
+2,67.0043,Navigation,REPLAN,"GoTo: 2.06 m, 10 waypoints (path blocked at (0.06, -0.24))"
+2,67.1043,Navigation,REPLAN,"GoTo: 2.06 m, 10 waypoints (path blocked at (0.06, -0.24))"
+2,67.2043,Navigation,REPLAN,"GoTo: 2.03 m, 9 waypoints (path blocked at (0.06, -0.24))"
+2,67.3043,Navigation,REPLAN,"GoTo: 2.03 m, 9 waypoints (path blocked at (0.06, -0.22))"
+2,67.4043,Navigation,REPLAN,"GoTo: 2.03 m, 9 waypoints (path blocked at (0.06, -0.22))"
+2,67.5043,Navigation,REPLAN,"GoTo: 2.03 m, 9 waypoints (path blocked at (0.06, -0.22))"
+2,67.6043,Navigation,REPLAN,"GoTo: 2.03 m, 9 waypoints (path blocked at (0.06, -0.22))"
+2,67.7043,Navigation,REPLAN,"GoTo: 2.03 m, 9 waypoints (path blocked at (0.06, -0.22))"
+2,67.8043,Navigation,REPLAN,"GoTo: 2.03 m, 9 waypoints (path blocked at (0.06, -0.22))"
+2,67.9043,Navigation,REPLAN,"GoTo: 2.03 m, 9 waypoints (path blocked at (0.06, -0.22))"
+2,68.0043,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+2,74.1043,Dock,DOCK_SEARCH,full 360° scan
+2,77.5043,Dock,DOCK_SEEK,pose known to ±5 mm (dock marker seen): planning a route to the approach point
+2,77.6043,Navigation,PATH,"GoTo: 2.03 m, 9 waypoints"
+2,77.7043,Navigation,REPLAN,"GoTo: 2.03 m, 9 waypoints (path blocked at (0.06, -0.22))"
+2,77.8043,Navigation,REPLAN,"GoTo: 2.03 m, 9 waypoints (path blocked at (0.06, -0.22))"
+2,77.9043,Navigation,REPLAN,"GoTo: 2.02 m, 9 waypoints (path blocked at (0.06, -0.22))"
+2,78.0043,Navigation,REPLAN,"GoTo: 2.02 m, 9 waypoints (path blocked at (0.06, -0.22))"
+2,78.1043,Navigation,REPLAN,"GoTo: 2.01 m, 10 waypoints (path blocked at (0.06, -0.22))"
+2,78.2043,Navigation,REPLAN,"GoTo: 2.01 m, 10 waypoints (path blocked at (0.06, -0.22))"
+2,78.3043,Navigation,REPLAN,"GoTo: 2.01 m, 10 waypoints (path blocked at (0.06, -0.22))"
+2,78.4043,Navigation,REPLAN,"GoTo: 2.01 m, 10 waypoints (path blocked at (0.06, -0.22))"
+2,78.5043,Navigation,REPLAN,"GoTo: 2.01 m, 10 waypoints (path blocked at (0.06, -0.22))"
+2,78.6043,Navigation,REPLAN,"GoTo: 2.01 m, 10 waypoints (path blocked at (0.06, -0.22))"
+2,78.7043,Navigation,REPLAN,"GoTo: 2.01 m, 10 waypoints (path blocked at (0.06, -0.22))"
+2,78.8043,Navigation,REPLAN,"GoTo: 2.01 m, 10 waypoints (path blocked at (0.06, -0.22))"
+2,78.9043,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+2,79.0043,Dock,DOCK_SEARCH,local sweep
+2,82.1043,Dock,DOCK_SEEK,pose known to ±4 mm (dock marker seen): planning a route to the approach point
+2,82.2043,Navigation,PATH,"GoTo: 2.02 m, 10 waypoints"
+2,83.0093,Veto,SONAR_BLOCK,Obstacle at 5.4 cm: forward blocked
+2,84.0093,Veto,SONAR_BLOCK,Obstacle at 5.4 cm: forward blocked
+2,84.2043,Behaviour,SWITCH,"UserCommand → SafetyRecover: SONAR_BLOCK: backing off 4 cm, turning -144°, going round"
+2,88.0093,Veto,SONAR_BLOCK,Obstacle at 1.6 cm: forward blocked
+2,89.0093,Veto,SONAR_BLOCK,Obstacle at 1.5 cm: forward blocked
+2,89.6043,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+2,90.0093,Veto,SONAR_BLOCK,Obstacle at 1.5 cm: forward blocked
+2,91.0093,Veto,SONAR_BLOCK,Obstacle at 1.6 cm: forward blocked
+2,97.4493,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,103.2493,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,107.1093,Veto,SONAR_BLOCK,Obstacle at 6.0 cm: forward blocked
+2,108.1093,Veto,SONAR_BLOCK,Obstacle at 5.1 cm: forward blocked
+2,108.7043,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+2,111.7693,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,114.1093,Veto,SONAR_BLOCK,Obstacle at 1.9 cm: forward blocked
+2,115.1093,Veto,SONAR_BLOCK,Obstacle at 1.5 cm: forward blocked
+2,115.7043,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+2,116.1093,Veto,SONAR_BLOCK,Obstacle at 1.5 cm: forward blocked
+2,117.1093,Veto,SONAR_BLOCK,Obstacle at 1.5 cm: forward blocked
+2,118.6292,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,120.6611,Command,CANCELLED,Dock (Test #2): trial done
+3,0,Command,ACCEPTED,Dock (Test #3)
+3,0.0179,Dock,DOCK_SEEK,pose known to ±3 mm: planning a route to the approach point
+3,0.0179,Dock,DOCK_SEEK,pose known to ±3 mm: planning a route to the approach point
+3,0.0179,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+3,0.0179,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEEK: pose known to ±3 mm: planning a route to the approach point
+3,5.9179,Dock,DOCK_SEARCH,local sweep
+3,8.7179,Dock,DOCK_SEEK,pose known to ±3 mm (dock marker seen): planning a route to the approach point
+3,8.8179,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+3,8.9179,Dock,DOCK_SEARCH,local sweep
+3,12.3179,Dock,DOCK_SEEK,pose known to ±3 mm (dock marker seen): planning a route to the approach point
+3,12.4179,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+3,12.5179,Dock,DOCK_SEARCH,local sweep
+3,15.7179,Dock,DOCK_FACEBEACON,beam found (strength 0.12)
+3,17.6179,Dock,DOCK_ALIGN,only LEFT code: crossing to the right
+3,23.1179,Dock,DOCK_SEARCH,local sweep
+3,26.2179,Dock,DOCK_FACEBEACON,beam found (strength 0.14)
+3,28.0179,Dock,DOCK_ALIGN,only LEFT code: crossing to the right
+3,32.4179,Dock,DOCK_SEARCH,local sweep
+3,35.7179,Dock,DOCK_FACEBEACON,beam found (strength 0.17)
+3,37.4179,Dock,DOCK_ALIGN,only LEFT code: crossing to the right
+3,41.2179,Dock,DOCK_SEARCH,local sweep
+3,45.1179,Dock,DOCK_FACEBEACON,beam found (strength 0.23)
+3,47.1179,Dock,DOCK_APPROACH,in the centre band
+3,51.1029,Battery,CHARGING,Charge current flowing
+3,51.1178,Navigation,RELOCALISED,On the dock: odometry reset (it was 14 mm / -1.6° off)
+3,51.1178,Personality,MOOD,Mood: Lonely → Charging
+3,51.1178,Dock,DOCK_CONTACT,Contact
+3,51.4179,Memory,MEMORY_SAVED,Memory saved (docked)
+3,51.4179,Dock,DOCKED,"Docked after 51.4 s, 0 retries"
+3,51.5179,Command,COMPLETED,Dock (Test #3): command waiting: stopped charging at 59%
+3,51.6178,Behaviour,SWITCH,UserCommand → Idle: resting on the dock
+4,0,Command,ACCEPTED,Dock (Test #4)
+4,0.087,Dock,DOCK_SEEK,pose known to ±3 mm: planning a route to the approach point
+4,0.087,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+4,0.087,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEEK: pose known to ±3 mm: planning a route to the approach point
+4,2.787,Dock,DOCK_SEARCH,local sweep
+4,6.987,Dock,DOCK_FACEBEACON,beam found (strength 0.18)
+4,8.687,Dock,DOCK_ALIGN,only LEFT code: crossing to the right
+4,12.287,Dock,DOCK_SEARCH,local sweep
+4,15.8869,Dock,DOCK_FACEBEACON,beam found (strength 0.20)
+4,18.4869,Dock,DOCK_ALIGN,only LEFT code: crossing to the right
+4,23.5869,Dock,DOCK_SEARCH,local sweep
+4,26.7869,Dock,DOCK_FACEBEACON,beam found (strength 0.27)
+4,29.1869,Dock,DOCK_ALIGN,only LEFT code: crossing to the right
+4,35.1869,Dock,DOCK_SEARCH,local sweep
+4,38.4869,Dock,DOCK_FACEBEACON,beam found (strength 0.42)
+4,40.5869,Dock,DOCK_ALIGN,only LEFT code: crossing to the right
+4,44.3869,Dock,DOCK_SEARCH,local sweep
+4,46.9869,Dock,DOCK_FACEBEACON,beam found (strength 0.54)
+4,48.9869,Dock,DOCK_APPROACH,in the centre band
+4,51.9519,Battery,CHARGING,Charge current flowing
+4,51.9869,Navigation,RELOCALISED,On the dock: odometry reset (it was 13 mm / 3.8° off)
+4,51.9869,Personality,MOOD,Mood: Lonely → Charging
+4,51.9869,Dock,DOCK_CONTACT,Contact
+4,52.3869,Memory,MEMORY_SAVED,Memory saved (docked)
+4,52.3869,Dock,DOCKED,"Docked after 52.3 s, 0 retries"
+4,52.4869,Command,COMPLETED,Dock (Test #4): command waiting: stopped charging at 60%
+4,52.5869,Behaviour,SWITCH,UserCommand → Idle: resting on the dock
+5,0,Command,ACCEPTED,Dock (Test #5)
+5,0.0603,Dock,DOCK_SEEK,pose known to ±3 mm: planning a route to the approach point
+5,0.0603,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+5,0.0603,Behaviour,SWITCH,Idle → UserCommand: DockAndCharge: Dock: SEEK: pose known to ±3 mm: planning a route to the approach point
+5,6.1603,Dock,DOCK_SEARCH,full 360° scan
+5,13.0603,Dock,DOCK_SEEK,pose known to ±6 mm: planning a route to the approach point
+5,13.1603,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+5,16.3653,Veto,SONAR_BLOCK,Obstacle at 2.2 cm: forward blocked
+5,17.3653,Veto,SONAR_BLOCK,Obstacle at 2.1 cm: forward blocked
+5,18.3653,Veto,SONAR_BLOCK,Obstacle at 1.8 cm: forward blocked
+5,18.4603,Behaviour,SWITCH,"UserCommand → SafetyRecover: SONAR_BLOCK: backing off 4 cm, turning -60°, going round"
+5,21.9853,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,24.2053,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,26.4052,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,28.6053,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,29.4853,Veto,SONAR_BLOCK,Obstacle at 3.7 cm: forward blocked
+5,30.4853,Veto,SONAR_BLOCK,Obstacle at 2.1 cm: forward blocked
+5,30.7603,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+5,33.4652,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,33.5602,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.52, 0.03)"
+5,36.0252,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,36.0602,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.52, 0.04)"
+5,38.4252,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,38.4602,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.52, 0.04)"
+5,40.8852,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,40.9602,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.52, 0.04)"
+5,44.0452,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+5,44.5653,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+5,44.6652,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (3° of 45°)
+5,45.6652,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (3° of 45°)
+5,46.0602,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+5,48.1052,Veto,FORWARD_UNLOCKED,Turned 45° away from the edge
+5,51.4602,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+5,51.5602,Dock,DOCK_SEARCH,full 360° scan
+5,51.5602,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+5,58.1602,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+5,58.2602,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+5,61.0852,Veto,SONAR_BLOCK,Obstacle at 5.9 cm: forward blocked
+5,62.0852,Veto,SONAR_BLOCK,Obstacle at 4.9 cm: forward blocked
+5,62.2602,Behaviour,SWITCH,"UserCommand → SafetyRecover: SONAR_BLOCK: backing off 4 cm, turning -90°, going round"
+5,67.7602,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+5,67.8602,Dock,DOCK_SEARCH,full 360° scan
+5,67.8602,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+5,74.5602,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+5,74.6602,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+5,80.6602,Dock,DOCK_SEARCH,full 360° scan
+5,87.5602,Dock,DOCK_SEEK,"no beam: heading for the remembered dock approach (0.56, 0.05)"
+5,87.6602,Dock,DOCK_SEEK,no beam where the dock should be: exploring
+5,89.2602,Navigation,RELOCALISED,Saw the dock marker 59 cm away: pose corrected by 81 mm / -3.2°
+5,89.5602,Navigation,RELOCALISED,Saw the dock marker 61 cm away: pose corrected by 29 mm / -2.0°
+5,90.4452,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+5,90.4602,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off 4 cm, turning 180°, going round"
+5,107.6651,Veto,SONAR_BLOCK,Obstacle at 1.9 cm: forward blocked
+5,108.7651,Veto,SONAR_BLOCK,Obstacle at 1.6 cm: forward blocked
+5,109.7651,Veto,SONAR_BLOCK,Obstacle at 1.6 cm: forward blocked
+5,110.4601,Behaviour,RECOVERED,Recovered from STALLED
+5,110.5602,Dock,DOCK_SEARCH,full 360° scan
+5,110.5602,Behaviour,SWITCH,SafetyRecover → UserCommand: DockAndCharge: Dock: SEARCH: full 360° scan
+5,120.735,Command,CANCELLED,Dock (Test #5): trial done

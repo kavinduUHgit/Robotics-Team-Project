@@ -32,11 +32,11 @@ namespace DeskBuddy.EditorTools
             public static readonly Vector3 Lamp      = new Vector3(-0.62f, 0.00f,  0f);
             public static readonly Vector3 Plant     = new Vector3(-0.315f, 0.285f, 0f);  // brief: (-0.25,0.26) -> clustered beside the laptop/books
             public static readonly Vector3 Notebook  = new Vector3(-0.47f, -0.22f, 12f); // brief: (-0.25,-0.18) overlapped the keyboard
-            public static readonly Vector3 Phone     = new Vector3( 0.23f, 0.00f,  0f);  // brief: (0.28,-0.22) overlapped the keyboard
+            public static readonly Vector3 Phone     = new Vector3(-0.30f, -0.255f, 90f); // brief: (0.28,-0.22) overlapped the keyboard; (0.23,0) lay
+                                                                                          // across every route out of the dock -> front-left, between keyboard and notebook
             public static readonly Vector3 PenCup    = new Vector3( 0.29f, 0.27f,  0f);  // brief: (0.25,0.27) -> 0.15 m from the monitor base
             public static readonly Vector3 Paper     = new Vector3( 0.00f, 0.06f, -8f);  // brief: (0.10,-0.25) was under the keyboard
             public static readonly Vector3 PaperBall = new Vector3(-0.30f, -0.02f, 0f);
-            public static readonly Vector3 Eraser    = new Vector3( 0.12f, -0.10f, 20f);
             public static readonly Vector3 Dock      = new Vector3( 0.56f, 0.22f, 180f); // facing -Z
         }
 
@@ -213,7 +213,7 @@ namespace DeskBuddy.EditorTools
                 BuildMonitor(props), BuildKeyboard(props), BuildMouseSet(props), BuildMug(props),
                 BuildBooks(props), BuildLaptop(props), BuildLamp(props), BuildPlant(props),
                 BuildNotebook(props), BuildPhone(props), BuildPenCup(props), BuildPaper(props),
-                BuildPaperBall(props), BuildEraser(props), BuildCable(props)
+                BuildPaperBall(props), BuildCable(props)
             };
             return list;
         }
@@ -297,7 +297,8 @@ namespace DeskBuddy.EditorTools
             var g = PropRoot("MouseAndPad", parent, PropLayout.MousePad);
             var pad = DBGeo.Part("MousePad", g.transform, DBGeo.RoundedSlab(0.25f, 0.003f, 0.21f, 0.012f), M("M_Mousepad_Fabric"),
                 new Vector3(0f, 0.0015f, 0f));
-            DBGeo.Box(pad, Vector3.zero, new Vector3(0.25f, 0.003f, 0.21f), PM("PM_Plastic"));
+            DBGeo.Box(pad, Vector3.zero, DeskBuddySceneUpgrades.MousePadSize, PM("PM_Plastic"));
+            DeskBuddySceneUpgrades.BevelMousePad(pad);   // a soft pad's edge, not a 3 mm wall
             var mouse = DBGeo.Empty("Mouse", g.transform, new Vector3(0.01f, 0.003f, 0.01f), new Vector3(0f, -6f, 0f));
             // rounded shell: squashed sphere, only the top dome shows above the pad (0.04 m tall)
             DBGeo.Part("Shell", mouse.transform, DBGeo.Primitive(PrimitiveType.Sphere), M("M_Plastic_Black_Matte"), Vector3.zero,
@@ -544,23 +545,6 @@ namespace DeskBuddy.EditorTools
             rb.mass = 0.005f;
             rb.linearDamping = 0.4f;
             rb.angularDamping = 0.6f;
-            rb.interpolation = RigidbodyInterpolation.Interpolate;
-            rb.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
-            return g;
-        }
-
-        static GameObject BuildEraser(Transform parent)
-        {
-            var g = PropRoot("Eraser", parent, PropLayout.Eraser);
-            var s = new Vector3(0.05f, 0.012f, 0.02f);
-            DBGeo.Part("Rubber", g.transform, DBGeo.BevelBox(s, 0.002f), M("M_Plastic_White_Gloss"), new Vector3(0f, s.y / 2f, 0f));
-            DBGeo.Part("Sleeve", g.transform, DBGeo.BevelBox(new Vector3(0.03f, s.y + 0.0006f, s.z + 0.0006f), 0.0005f), M("M_Book_1"),
-                new Vector3(0.006f, s.y / 2f, 0f));
-            DBGeo.Box(g, new Vector3(0f, s.y / 2f, 0f), s, PM("PM_Plastic"));
-            var rb = g.AddComponent<Rigidbody>();
-            rb.mass = 0.02f;
-            rb.linearDamping = 0.1f;
-            rb.angularDamping = 0.3f;
             rb.interpolation = RigidbodyInterpolation.Interpolate;
             rb.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
             return g;

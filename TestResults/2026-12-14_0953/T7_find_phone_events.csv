@@ -1,0 +1,380 @@
+trial,t_s,type,code,message
+1,0,Command,ACCEPTED,Find cell phone (Test #58)
+1,0.0183,Behaviour,SWITCH,Idle → UserCommand: Find: looking around for the phone
+1,20.7183,Behaviour,FIND_SEEN,I can see the phone (0.57): going over
+1,20.7183,Navigation,PATH,"GoTo: 0.14 m, 1 waypoints"
+1,21.5181,Navigation,REPLAN,"GoTo: 0.11 m, 2 waypoints (path blocked at (0.25, 0.08))"
+1,22.2432,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,22.3181,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.22, 0.06)"
+1,22.3181,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -114°, going round"
+1,27.9182,Behaviour,RECOVERED,Recovered from STALLED
+1,28.0181,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+1,33.5181,Behaviour,FIND_SEEN,the phone is right here: turning to face you
+1,41.3181,Personality,FOUND,Found your phone!
+1,41.3181,Command,COMPLETED,Find cell phone (Test #58): found the phone
+2,0,Command,ACCEPTED,Find cell phone (Test #59)
+2,0.0969,Behaviour,SWITCH,Idle → UserCommand: Find: looking around for the phone
+2,39.8018,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+2,39.8967,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning -150°, going round"
+2,40.4617,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+2,41.6018,Veto,FORWARD_UNLOCKED,Turned 45° away from the edge
+2,45.1968,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+2,45.2966,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+2,68.5818,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+2,68.5967,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning 108°, going round"
+2,69.2417,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+2,70.5017,Veto,FORWARD_UNLOCKED,Turned 46° away from the edge
+2,73.6968,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+2,73.7966,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+2,90.0012,Command,CANCELLED,Find cell phone (Test #59): trial done
+3,0,Command,ACCEPTED,Find cell phone (Test #60)
+3,0.0757,Behaviour,SWITCH,Idle → UserCommand: Find: looking around for the phone
+3,27.0256,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+3,27.0757,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning -111°, going round"
+3,27.6856,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+3,29.2056,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,30.3655,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,31.5256,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,32.6856,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,32.8855,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (19° of 45°)
+3,33.8855,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (18° of 45°)
+3,34.4756,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+3,34.8855,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (18° of 45°)
+3,35.8855,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (18° of 45°)
+3,36.9456,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,38.1055,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,39.2656,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,40.4055,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,40.5857,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (25° of 45°)
+3,41.5857,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (26° of 45°)
+3,42.1755,Behaviour,RECOVERED,Recovered from STALLED
+3,44.8257,Veto,FORWARD_UNLOCKED,Turned 45° away from the edge
+3,48.0757,Behaviour,RECOVERED,Recovered from STALLED
+3,48.1755,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+3,54.7056,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,54.7756,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -100°, going round"
+3,60.7656,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,60.7756,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.03, 0.32)"
+3,63.1055,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,63.1755,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.03, 0.32)"
+3,65.4656,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,65.4756,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.03, 0.32)"
+3,68.0056,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,68.0754,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.03, 0.32)"
+3,68.0754,Behaviour,RECOVERED,Recovered from STALLED
+3,73.6755,Behaviour,RECOVERED,Recovered from STALLED
+3,73.7756,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+3,76.3855,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,76.4756,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -102°, going round"
+3,77.6255,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,77.6755,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.06, 0.26)"
+3,86.0754,Behaviour,RECOVERED,Recovered from STALLED
+3,86.9456,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,86.9756,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.05, 0.17)"
+3,88.6055,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,88.6755,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.06, 0.17)"
+3,90.053,Command,CANCELLED,Find cell phone (Test #60): trial done
+4,0,Command,ACCEPTED,Find cell phone (Test #61)
+4,0.072,Behaviour,SWITCH,Idle → UserCommand: Find: looking around for the phone
+4,20.1218,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+4,20.1719,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning -138°, going round"
+4,20.782,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+4,22.062,Veto,FORWARD_UNLOCKED,Turned 45° away from the edge
+4,25.4719,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+4,25.572,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+4,55.4219,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,55.4719,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.33, -0.25)"
+4,55.4719,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -95°, going round"
+4,61.4719,Behaviour,RECOVERED,Recovered from STALLED
+4,61.5718,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+4,90.044,Command,CANCELLED,Find cell phone (Test #61): trial done
+5,0,Command,ACCEPTED,Find cell phone (Test #62)
+5,0.0266,Behaviour,SWITCH,Idle → UserCommand: Find: looking around for the phone
+5,2.4265,Behaviour,FIND_SEEN,the phone is right here: turning to face you
+5,11.6265,Personality,FOUND,Found your phone!
+5,11.6265,Command,COMPLETED,Find cell phone (Test #62): found the phone
+6,0,Command,ACCEPTED,Find cell phone (Test #63)
+6,0.0544,Behaviour,SWITCH,Idle → UserCommand: Find: looking around for the phone
+6,77.0544,Command,FAILED,Find cell phone (Test #63): couldn't find the phone after exploring
+6,77.1545,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+7,0,Command,ACCEPTED,Find cell phone (Test #64)
+7,0.0623,Behaviour,SWITCH,Idle → UserCommand: Find: looking around for the phone
+7,27.6323,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+7,27.6621,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.52, -0.27)"
+7,27.6621,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning 114°, going round"
+7,32.1123,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+7,34.8523,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+7,38.1521,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+7,38.1621,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.60, -0.08)"
+7,39.8123,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+7,39.8623,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.60, -0.08)"
+7,42.3723,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+7,42.4622,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.61, -0.08)"
+7,45.0322,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+7,45.0623,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.61, -0.08)"
+7,45.0623,Behaviour,RECOVERED,Recovered from STALLED
+7,50.0723,Veto,SONAR_BLOCK,Obstacle at 3.6 cm: forward blocked
+7,51.0723,Veto,SONAR_BLOCK,Obstacle at 4.2 cm: forward blocked
+7,51.6621,Behaviour,RECOVERED,Recovered from STALLED
+7,52.0723,Veto,SONAR_BLOCK,Obstacle at 3.9 cm: forward blocked
+7,53.0723,Veto,SONAR_BLOCK,Obstacle at 3.9 cm: forward blocked
+7,55.6721,Veto,SONAR_BLOCK,Obstacle at 3.6 cm: forward blocked
+7,56.6721,Veto,SONAR_BLOCK,Obstacle at 3.9 cm: forward blocked
+7,57.2622,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+7,61.2722,Veto,SONAR_BLOCK,Obstacle at 3.9 cm: forward blocked
+7,62.2722,Veto,SONAR_BLOCK,Obstacle at 3.9 cm: forward blocked
+7,62.8621,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+7,63.2722,Veto,SONAR_BLOCK,Obstacle at 3.6 cm: forward blocked
+7,64.2722,Veto,SONAR_BLOCK,Obstacle at 3.6 cm: forward blocked
+7,66.5723,Veto,SONAR_BLOCK,Obstacle at 3.6 cm: forward blocked
+7,67.5723,Veto,SONAR_BLOCK,Obstacle at 3.9 cm: forward blocked
+7,68.1621,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+7,72.5723,Veto,SONAR_BLOCK,Obstacle at 3.6 cm: forward blocked
+7,73.5723,Veto,SONAR_BLOCK,Obstacle at 3.6 cm: forward blocked
+7,74.1621,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+7,74.5723,Veto,SONAR_BLOCK,Obstacle at 3.9 cm: forward blocked
+7,75.5723,Veto,SONAR_BLOCK,Obstacle at 4.2 cm: forward blocked
+7,78.1721,Veto,SONAR_BLOCK,Obstacle at 3.6 cm: forward blocked
+7,79.1721,Veto,SONAR_BLOCK,Obstacle at 3.6 cm: forward blocked
+7,79.7622,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+7,84.4722,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+7,88.2522,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+7,90.0557,Command,CANCELLED,Find cell phone (Test #64): trial done
+8,0,Command,ACCEPTED,Find cell phone (Test #65)
+8,0.0779,Behaviour,SWITCH,Idle → UserCommand: Find: glimpsed the phone: turning to look
+8,0.5779,Behaviour,FIND_SEEN,the phone is right here: turning to face you
+8,9.4778,Personality,FOUND,Found your phone!
+8,9.4778,Command,COMPLETED,Find cell phone (Test #65): found the phone
+8,9.5779,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+9,0,Command,ACCEPTED,Find cell phone (Test #66)
+9,0.0669,Behaviour,SWITCH,Idle → UserCommand: Find: looking around for the phone
+9,29.0569,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+9,29.0669,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning -134°, going round"
+9,29.697,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+9,30.897,Veto,FORWARD_UNLOCKED,Turned 46° away from the edge
+9,34.167,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+9,34.2669,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+9,77.0969,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+9,77.1668,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning 94°, going round"
+9,77.7571,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+9,78.9968,Veto,FORWARD_UNLOCKED,Turned 46° away from the edge
+9,82.1668,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+9,82.2669,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+9,90.0408,Command,CANCELLED,Find cell phone (Test #66): trial done
+10,0,Command,ACCEPTED,Find cell phone (Test #67)
+10,0.0117,Behaviour,SWITCH,Idle → UserCommand: Find: looking around for the phone
+10,7.1118,Behaviour,FIND_SEEN,I can see the phone (0.82): going over
+10,7.1118,Navigation,PATH,"GoTo: 0.20 m, 1 waypoints"
+10,19.0117,Personality,FOUND,Found your phone!
+10,19.0117,Command,COMPLETED,Find cell phone (Test #67): found the phone
+1,0,Command,ACCEPTED,Find cell phone (Test #68)
+1,0.0474,Behaviour,SWITCH,Idle → UserCommand: Find: looking around for the phone
+1,20.1572,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,20.2471,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.13, 0.23)"
+1,20.2471,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning 125°, going round"
+1,22.937,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,25.8574,Veto,SONAR_BLOCK,Obstacle at 5.1 cm: forward blocked
+1,26.8574,Veto,SONAR_BLOCK,Obstacle at 5.1 cm: forward blocked
+1,27.4473,Behaviour,RECOVERED,Recovered from STALLED
+1,27.877,Veto,SONAR_BLOCK,Obstacle at 5.1 cm: forward blocked
+1,28.877,Veto,SONAR_BLOCK,Obstacle at 5.4 cm: forward blocked
+1,30.1372,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,33.8472,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+1,37.1572,Veto,SONAR_BLOCK,Obstacle at 3.0 cm: forward blocked
+1,38.1572,Veto,SONAR_BLOCK,Obstacle at 3.0 cm: forward blocked
+1,38.7471,Behaviour,RECOVERED,Recovered from STALLED
+1,39.1572,Veto,SONAR_BLOCK,Obstacle at 3.0 cm: forward blocked
+1,40.1572,Veto,SONAR_BLOCK,Obstacle at 3.6 cm: forward blocked
+1,44.7471,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+1,49.9473,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+1,50.0474,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+1,63.4087,Personality,SEEN,"Saw a toilet (0.47) at (0.23, -0.03) [ground plane]"
+1,66.6172,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+1,66.647,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -102°, going round"
+1,73.3472,Behaviour,RECOVERED,Recovered from STALLED
+1,73.4473,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+1,90.0835,Command,CANCELLED,Find cell phone (Test #68): trial done
+2,0,Command,ACCEPTED,Find cell phone (Test #69)
+2,0.0942,Behaviour,SWITCH,Idle → UserCommand: Find: looking around for the phone
+2,27.6445,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+2,27.6943,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning 115°, going round"
+2,28.3042,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+2,29.5044,Veto,FORWARD_UNLOCKED,Turned 46° away from the edge
+2,33.1943,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+2,33.2944,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+2,60.0044,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+2,60.0942,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning 103°, going round"
+2,60.6445,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+2,61.9243,Veto,FORWARD_UNLOCKED,Turned 47° away from the edge
+2,65.1943,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+2,65.2944,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+2,70.3242,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,70.3945,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -131°, going round"
+2,71.5645,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,71.5942,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.13, 0.27)"
+2,72.8042,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,72.8945,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.13, 0.27)"
+2,74.0444,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,74.0942,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.13, 0.27)"
+2,78.8945,Behaviour,RECOVERED,Recovered from STALLED
+2,80.2842,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+2,80.2944,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.00, 0.28)"
+2,83.4443,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+2,84.1045,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+2,84.7842,Veto,FORWARD_UNLOCKED,Turned 47° away from the edge
+2,87.7944,Behaviour,RECOVERED,Recovered from STALLED
+2,90.002,Command,CANCELLED,Find cell phone (Test #69): trial done
+3,0,Command,ACCEPTED,Find cell phone (Test #70)
+3,0.0825,Behaviour,SWITCH,Idle → UserCommand: Find: looking around for the phone
+3,7.2349,Personality,SEEN,"Saw a vase (0.67) at (-0.39, 0.32) [ground plane]"
+3,27.5523,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+3,27.582,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning -118°, going round"
+3,28.2124,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+3,29.5523,Veto,FORWARD_UNLOCKED,Turned 46° away from the edge
+3,33.4824,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+3,33.582,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+3,54.4321,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,54.4824,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.39, -0.10)"
+3,54.4824,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -132°, going round"
+3,60.2822,Behaviour,RECOVERED,Recovered from STALLED
+3,60.3823,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+3,69.8828,Personality,SEEN,"Saw a sink (0.62) at (-0.53, 0.04) [ground plane]"
+3,84.9522,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+3,84.9824,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.20, 0.24)"
+3,84.9824,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning 95°, going round"
+3,90.3037,Command,CANCELLED,Find cell phone (Test #70): trial done
+4,0,Command,ACCEPTED,Find cell phone (Test #71)
+4,0.0063,Behaviour,SWITCH,Idle → UserCommand: Find: looking around for the phone
+4,20.7764,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+4,20.8062,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning -92°, going round"
+4,21.4365,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+4,22.7163,Veto,FORWARD_UNLOCKED,Turned 46° away from the edge
+4,25.7065,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+4,25.8062,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+4,58.5962,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+4,58.6065,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.24, -0.23)"
+4,58.6065,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -116°, going round"
+4,64.2065,Behaviour,RECOVERED,Recovered from STALLED
+4,64.3062,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+4,85.4761,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+4,85.5064,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning 113°, going round"
+4,86.1162,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+4,87.436,Veto,FORWARD_UNLOCKED,Turned 45° away from the edge
+4,90.4893,Command,CANCELLED,Find cell phone (Test #71): trial done
+5,0,Command,ACCEPTED,Find cell phone (Test #72)
+5,0.0142,Behaviour,SWITCH,Idle → UserCommand: Find: looking around for the phone
+5,19.9644,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+5,20.0142,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning -112°, going round"
+5,20.6045,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+5,21.8643,Veto,FORWARD_UNLOCKED,Turned 47° away from the edge
+5,25.1143,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+5,25.2144,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+5,26.8047,Personality,SEEN,"Saw a umbrella (0.41) at (-0.56, -0.19) [ground plane]"
+5,90.0776,Command,CANCELLED,Find cell phone (Test #72): trial done
+6,0,Command,ACCEPTED,Find cell phone (Test #73)
+6,0.0684,Behaviour,SWITCH,Idle → UserCommand: Find: looking around for the phone
+6,20.4585,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,20.4683,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.38, -0.23)"
+6,20.4683,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning 115°, going round"
+6,26.0684,Behaviour,RECOVERED,Recovered from STALLED
+6,26.1685,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+6,73.2583,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+6,73.2681,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning 145°, going round"
+6,73.9385,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+6,75.2383,Veto,FORWARD_UNLOCKED,Turned 46° away from the edge
+6,78.5684,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+6,78.6685,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+6,86.0981,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,86.1685,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -120°, going round"
+6,89.2783,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+6,90.0562,Command,CANCELLED,Find cell phone (Test #73): trial done
+7,0,Command,ACCEPTED,Find cell phone (Test #74)
+7,0.0928,Behaviour,SWITCH,Idle → UserCommand: Find: looking around for the phone
+7,77.1924,Command,FAILED,Find cell phone (Test #74): couldn't find the phone after exploring
+8,0,Command,ACCEPTED,Find cell phone (Test #75)
+8,0.0518,Behaviour,SWITCH,Idle → UserCommand: Find: looking around for the phone
+8,19.6621,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+8,19.752,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning 115°, going round"
+8,20.3218,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+8,21.7017,Veto,FORWARD_UNLOCKED,Turned 45° away from the edge
+8,21.8818,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,23.042,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,27.3521,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+8,32.6519,Behaviour,RECOVERED,Recovered from STALLED
+8,32.752,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+8,59.2612,Personality,SEEN,"Saw a refrigerator (0.50) at (0.31, 0.17) [ground plane]"
+8,67.6021,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,67.6519,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -99°, going round"
+8,68.8418,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,68.8516,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.18, 0.00)"
+8,70.062,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,70.1519,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.18, 0.00)"
+8,71.2817,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,71.3516,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.19, 0.00)"
+8,75.6519,Behaviour,RECOVERED,Recovered from STALLED
+8,78.562,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,78.6519,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.12, -0.17)"
+8,80.022,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,81.1816,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,83.4419,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,88.6616,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+8,88.752,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.04, -0.09)"
+8,90.0488,Command,CANCELLED,Find cell phone (Test #75): trial done
+9,0,Command,ACCEPTED,Find cell phone (Test #76)
+9,0.0581,Behaviour,SWITCH,Idle → UserCommand: Find: looking around for the phone
+9,23.2881,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,23.3584,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.08, 0.20)"
+9,23.3584,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning 117°, going round"
+9,26.6084,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,28.1484,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,29.8281,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,31.9082,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,33.1484,Veto,SONAR_BLOCK,Obstacle at 5.4 cm: forward blocked
+9,34.1484,Veto,SONAR_BLOCK,Obstacle at 5.1 cm: forward blocked
+9,34.2583,Behaviour,RECOVERED,Recovered from STALLED
+9,39.5283,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+9,40.2481,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+9,40.2681,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (0° of 45°)
+9,41.2681,Veto,FORWARD_LOCKED,Forward refused near the edge: turn away first (1° of 45°)
+9,41.8584,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+9,43.8682,Veto,FORWARD_UNLOCKED,Turned 46° away from the edge
+9,47.3584,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+9,47.458,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+9,56.6284,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,56.6582,Behaviour,SWITCH,"UserCommand → SafetyRecover: STALLED: backing off, turning -140°, going round"
+9,62.3882,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,62.458,Navigation,MAP_BUMP,"Marked an unseen obstacle at (0.12, 0.13)"
+9,65.1582,Behaviour,RECOVERED,Recovered from STALLED
+9,69.3682,Veto,SONAR_BLOCK,Obstacle at 2.0 cm: forward blocked
+9,70.3682,Veto,SONAR_BLOCK,Obstacle at 2.0 cm: forward blocked
+9,70.958,Behaviour,RECOVERED,Recovered from STALLED
+9,71.3682,Veto,SONAR_BLOCK,Obstacle at 2.1 cm: forward blocked
+9,72.3682,Veto,SONAR_BLOCK,Obstacle at 2.0 cm: forward blocked
+9,73.688,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,80.2481,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,80.2583,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.01, 0.21)"
+9,81.3281,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,81.3584,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.01, 0.21)"
+9,82.3682,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,82.458,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.01, 0.21)"
+9,83.4082,Veto,STALLED,Wheels pushing but not moving (low obstacle?): motors off
+9,83.458,Navigation,MAP_BUMP,"Marked an unseen obstacle at (-0.02, 0.21)"
+9,83.458,Behaviour,RECOVERED,Recovered from SONAR_BLOCK
+9,90.127,Command,CANCELLED,Find cell phone (Test #76): trial done
+10,0,Command,ACCEPTED,Find cell phone (Test #77)
+10,0.0537,Behaviour,SWITCH,Idle → UserCommand: Find: looking around for the phone
+10,9.291,Personality,SEEN,"Saw a bench (0.56) at (0.27, 0.08) [ground plane]"
+10,17.4639,Veto,CLIFF_FRONT,Edge detected (right sensor): emergency stop
+10,17.5537,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning -104°, going round"
+10,18.104,Veto,CLIFF_REVERSED,Backed off 31 mm from the edge
+10,19.3638,Veto,FORWARD_UNLOCKED,Turned 47° away from the edge
+10,22.6538,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+10,22.7539,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+10,60.6235,Veto,CLIFF_FRONT,Edge detected (left sensor): emergency stop
+10,60.6538,Behaviour,SWITCH,"UserCommand → SafetyRecover: CLIFF_FRONT: backing off, turning 137°, going round"
+10,61.2637,Veto,CLIFF_REVERSED,Backed off 30 mm from the edge
+10,62.6035,Veto,FORWARD_UNLOCKED,Turned 45° away from the edge
+10,63.7788,Personality,SEEN,"Saw a traffic light (0.73) at (0.46, -0.13) [ground plane]"
+10,66.1538,Behaviour,RECOVERED,Recovered from CLIFF_FRONT
+10,66.2539,Behaviour,SWITCH,SafetyRecover → UserCommand: Find: looking around for the phone
+10,90.3013,Command,CANCELLED,Find cell phone (Test #77): trial done

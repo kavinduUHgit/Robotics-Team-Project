@@ -68,6 +68,16 @@ namespace DeskBuddy.Core
         public MotorRequest Applied;
 
         /// <summary>Either front cliff sensor triggered.</summary>
+        // ---- add-on sensors (null / NaN when fitted off)
+        /// <summary>Latest LiDAR scan (shared object; check its Sequence for a new one).</summary>
+        [System.NonSerialized] public LidarScan Lidar;
+        /// <summary>Latest interpreted ToF frame.</summary>
+        [System.NonSerialized] public TofFrame Tof;
+        /// <summary>Gyro-integrated heading (rad), NaN without the gyro.</summary>
+        public float GyroHeading;
+        /// <summary>Body tilt from its resting pose (deg) from the IMU's accelerometer, NaN without the IMU.</summary>
+        public float TiltDeg;
+
         public bool CliffFront => CliffLeft || CliffRight;
 
         /// <summary>A flag is set.</summary>

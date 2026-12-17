@@ -9,6 +9,8 @@ namespace DeskBuddy.Behaviours
     /// firmware's own reflex to finish, back off, then turn away from the hazard by a random
     /// 90–150°, then drive a few cm to get round it. A one-sided cliff turns away from that side;
     /// otherwise the side is random (or reversed if the last recovery didn't free the robot).
+    /// During a planned trip it only backs off: the trip marks the spot and plans another way,
+    /// which beats a blind turn (see <see cref="BehaviourConfig.recoverPlannedWindow"/>).
     /// Stands down while a human drives (WASD) or during the final dock approach.
     /// </summary>
     public class SafetyRecoverBehaviour : BehaviourBase
@@ -76,17 +78,65 @@ namespace DeskBuddy.Behaviours
             else if (Hazard.CliffRight && !Hazard.CliffLeft) side = -1f;  // edge on the right → turn left
             else if (spinning) side = -Mathf.Sign(req.Angular) * flip;   // jammed while turning → turn back
             else side = (bb.Random.Chance(0.5f) ? 1f : -1f);
-            float angle = side * bb.Random.Range(c.recoverTurnMinDeg, c.recoverTurnMaxDeg);
+            bool cliffSide = Hazard.CliffLeft != Hazard.CliffRight;      // turning towards that edge is never allowed
 
             // Back off away from what we were doing: forward if the edge is behind us or we were reversing.
+            // Stuck in the same spot again and again (a gap between a prop and the edge): back off further.
             bool goForward = Hazard.Code == "CLIFF_BACK" || req.Linear < -1e-3f;
-            float backoff = (goForward ? c.recoverBackoff : -c.recoverBackoff) * (Hazard.Code.StartsWith("CLIFF") ? 1f : flip);
+            float reach = c.recoverBackoff * (_streak >= c.recoverEscalateAfter ? c.recoverEscalateBackoff : 1f);
+            // Alternate only when the way to the hazard is unknown (jammed turning on the spot). Driving,
+            // it is the way we were going: alternating then reversed straight back into a monitor stand
+            // the robot had just stalled against while backing off, over and over.
+            bool knownWay = Hazard.Code.StartsWith("CLIFF") || Mathf.Abs(req.Linear) > 1e-3f;
+            float backoff = (goForward ? reach : -reach) * (knownWay ? 1f : flip);
+            // Only for the first hazard of a series: stopped again straight after (backed into something
+            // low behind it), the plain back-off ping-ponged between the two, so the full turn-away follows.
+            if (_streak == 0 && bb.Time - bb.PlannedDriveTime < c.recoverPlannedWindow)
+            {
+                // Always away from what stopped it (the alternating direction only made sense with a turn).
+                float away = goForward ? reach : -reach;
+                _plan = new SequenceBehaviour("Recover", new MoveExactBehaviour(away, DriveMode.Careful, "BackOff"));
+                _plan.OnEnter(bb);
+                Reason = $"{Hazard.Code}: backing off {reach * 100f:F0} cm, then planning another way" +
+                         (_streak >= c.recoverEscalateAfter ? $" (attempt {_streak + 1} here)" : "");
+                return;
+            }
+            float angle = PickTurn(bb, backoff, side, cliffSide);
             _plan = new SequenceBehaviour("Recover",
                 new MoveExactBehaviour(backoff, DriveMode.Careful, "BackOff"),
                 SpinBehaviour.By(angle, "TurnAway", DriveMode.Careful),
                 new MoveExactBehaviour(c.recoverDetour, DriveMode.Careful, "GoAround")) { ContinueOnFailure = true };
             _plan.OnEnter(bb);
-            Reason = $"{Hazard.Code}: backing off, turning {angle:F0}°, going round";
+            Reason = $"{Hazard.Code}: backing off {Mathf.Abs(backoff) * 100f:F0} cm, turning {angle:F0}°, going round" +
+                     (_streak >= c.recoverEscalateAfter ? $" (attempt {_streak + 1} here)" : "");
+        }
+
+        /// <summary>
+        /// The turn (deg, + = clockwise) for the way out: the first candidate whose short drive after
+        /// the back-off ends clear on the map (no learnt edge, no bump mark), trying the preferred
+        /// side first. Uses only the robot's own map and pose estimate. If the map has no clear way,
+        /// a random turn on the preferred side, as before.
+        /// </summary>
+        float PickTurn(BlackBoard bb, float backoff, float side, bool sideFixed)
+        {
+            var c = bb.Config.behaviour;
+            if (bb.Costs != null && c.recoverTurnCandidates != null)
+            {
+                var pose = bb.Pose;
+                var from = pose.Position + pose.Forward * backoff;
+                float look = c.recoverDetour + bb.Config.nav.robotRadius;
+                foreach (float a in c.recoverTurnCandidates)
+                    for (int k = 0; k < (sideFixed ? 1 : 2); k++)
+                    {
+                        float turn = (k == 0 ? side : -side) * a;
+                        float h = pose.Heading + turn * Mathf.Deg2Rad;
+                        var to = from + new Vector2(Mathf.Sin(h), Mathf.Cos(h)) * look;
+                        // Only the far half: right after a bump or a cliff stop the robot itself is
+                        // inside that obstacle's keep-out zone, so any line from here starts "unsafe".
+                        if (bb.Costs.LineSafe(Vector2.Lerp(from, to, 0.5f), to)) return turn;
+                    }
+            }
+            return side * bb.Random.Range(c.recoverTurnMinDeg, c.recoverTurnMaxDeg);
         }
 
         /// <inheritdoc/>

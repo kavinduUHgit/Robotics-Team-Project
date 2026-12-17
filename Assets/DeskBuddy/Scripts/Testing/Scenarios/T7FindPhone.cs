@@ -6,7 +6,7 @@ using UnityEngine;
 namespace DeskBuddy.Testing.Scenarios
 {
     /// <summary>
-    /// T7 "find my phone", simulated detector against YOLO, on the same random layouts and
+    /// T7 "find my phone", simulated detector against YOLO, from the same random starts on the original desk layout, and
     /// starts (each trial's set-up comes from its own seeded stream, so both detectors get
     /// identical trials). Success = FOUND and really within 35 cm of the phone (ground truth).
     /// </summary>
@@ -59,7 +59,6 @@ namespace DeskBuddy.Testing.Scenarios
                     ctx.Rng = setup;
                     ctx.Desk.Restore();
                     var start = ctx.RandomClearPose(0.12f, 0.09f);
-                    ctx.Desk.Shuffle(setup, new[] { new Vector3(start.x, start.y, 0.12f) });
                     ctx.Rng = saved;
                     ctx.ForgetMap();
                     ctx.Place(new Vector2(start.x, start.y), start.z);

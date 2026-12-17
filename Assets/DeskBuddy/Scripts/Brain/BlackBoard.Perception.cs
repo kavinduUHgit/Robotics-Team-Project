@@ -12,6 +12,14 @@ namespace DeskBuddy.Brain
         /// <summary>Time of the latest detections (s).</summary>
         public float DetectionsTime = float.NegativeInfinity;
 
+        /// <summary>
+        /// The robot's pose when the camera frame behind <see cref="Detections"/> was taken (null: not
+        /// known, use the current pose). Detections arrive a few times a second and the robot keeps
+        /// turning meanwhile; placing a detection with the pose of now put a plant 28 cm off and sent
+        /// the robot the wrong way.
+        /// </summary>
+        public Pose2D? DetectionsPose;
+
         /// <summary>Best current detection of a class (confidence ≥ minimum), if any.</summary>
         public bool TrySee(string label, float minConfidence, out Detection best)
         {

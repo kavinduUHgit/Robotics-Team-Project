@@ -39,6 +39,7 @@ namespace DeskBuddy.Brain
         public CommandRouter Router { get; private set; }
 
         SafetyRecoverBehaviour _recover;
+        BatteryDockBehaviour _criticalDock, _lowDock;
 
         /// <summary>Builds behaviours for commands (later phases plug navigation and perception in).</summary>
         public TaskFactory Tasks { get; private set; }
@@ -76,14 +77,15 @@ namespace DeskBuddy.Brain
             };
             // The robot wakes up on its dock, so that is where it believes it is. The contacts confirm it.
             Odometry.SetPose(BlackBoard.DockPose);
+            InitLocalisation();
 
             Arbiter = new BehaviourArbiter();
             Arbiter.Add(new EStopBehaviour());
             Arbiter.Add(_recover = new SafetyRecoverBehaviour());
-            Arbiter.Add(new BatteryDockBehaviour(Tasks, true));
+            Arbiter.Add(_criticalDock = new BatteryDockBehaviour(Tasks, true));
             Arbiter.Add(new UserCommandBehaviour(Tasks, false));
             Arbiter.Add(new UserCommandBehaviour(Tasks, true));
-            Arbiter.Add(new BatteryDockBehaviour(Tasks, false));
+            Arbiter.Add(_lowDock = new BatteryDockBehaviour(Tasks, false));
             Arbiter.Add(new AutonomousBehaviour(Tasks));
             Arbiter.Add(new IdleBehaviour());
             Arbiter.Switched += OnSwitched;
@@ -123,16 +125,37 @@ namespace DeskBuddy.Brain
         public Command Submit(Command c) => Router.Submit(c);
 
         /// <summary>Overwrite the pose estimate (tests placing the robot; never used by behaviours).</summary>
-        public void SetPoseEstimate(Pose2D pose) => Odometry.SetPose(pose);
+        public void SetPoseEstimate(Pose2D pose)
+        {
+            Odometry.SetPose(pose);
+            _localiser?.PoseKnown();
+            _poseHistory.Clear();
+        }
+
+        /// <summary>
+        /// Overwrite the pose estimate with a known uncertainty (tests: a robot whose odometry has
+        /// drifted while it drove about; never used by behaviours).
+        /// </summary>
+        public void SetPoseEstimate(Pose2D pose, float positionSigma, float headingSigmaDeg)
+        {
+            Odometry.SetPose(pose);
+            _localiser?.SetUncertainty(positionSigma, headingSigmaDeg);
+            _poseHistory.Clear();
+            BlackBoard.PoseSigma = positionSigma;
+        }
 
         /// <summary>
         /// The robot was picked up and put down somewhere else (tests, FallDetector): forget the
-        /// hazard it was recovering from, as a real robot's brain would on a reset button.
+        /// hazard it was recovering from, as a real robot's brain would on a reset button. A
+        /// half-done dock trip is dropped too: its plan started from the old pose. If the battery
+        /// is still low the slot latches again on the next tick and plans from here.
         /// </summary>
         public void ResetAfterPickUp()
         {
             BlackBoard.Hazard.Pending = false;
             _recover?.Abort();
+            _criticalDock?.Reset(BlackBoard);
+            _lowDock?.Reset(BlackBoard);
         }
 
         void OnTelemetry(Telemetry t) => BlackBoard.RecentFlags |= t.Safety;   // 50 Hz: don't miss short flags
@@ -153,8 +176,9 @@ namespace DeskBuddy.Brain
             bb.Time = now;
             _lastTick = now;
             bb.Telemetry = robot.Latest;
-            Odometry.Update(bb.Telemetry.TicksLeft, bb.Telemetry.TicksRight);
+            Odometry.Update(bb.Telemetry.TicksLeft, bb.Telemetry.TicksRight, bb.Telemetry.GyroHeading);
 
+            UpdateLocalisation(bb);
             UpdateDock(bb);
             UpdateManual(bb);
             UpdateHazards(bb);
@@ -176,6 +200,8 @@ namespace DeskBuddy.Brain
             {
                 var before = Odometry.Pose;
                 Odometry.SetPose(bb.DockPose);
+                _localiser.PoseKnown();
+                _poseHistory.Clear();
                 float err = Vector2.Distance(before.Position, bb.DockPose.Position);
                 float headErr = Pose2D.WrapAngle(before.Heading - bb.DockPose.Heading) * Mathf.Rad2Deg;
                 EventBus.Publish(RobotEventType.Navigation, "RELOCALISED",
