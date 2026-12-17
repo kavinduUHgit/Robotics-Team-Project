@@ -18,12 +18,18 @@ namespace DeskBuddy.Firmware
         [Header("Wheels")]
         public ArticulationBody wheelLeft;
         public ArticulationBody wheelRight;
+        [Tooltip("D3 tracks: the other wheel links on the left belt, driven together with wheelLeft (the encoder's sprocket).")]
+        public ArticulationBody[] trackLinksLeft = new ArticulationBody[0];
+        [Tooltip("D3 tracks: the other wheel links on the right belt.")]
+        public ArticulationBody[] trackLinksRight = new ArticulationBody[0];
 
         [Header("Sensors")]
         public SonarHCSR04 sonar;
         public CliffSensor cliffLeft;
         public CliffSensor cliffRight;
         public CliffSensor cliffBack;
+        [Tooltip("D3: rear-right cliff sensor (cliffBack is then rear-left). Either one counts as a rear cliff.")]
+        public CliffSensor cliffBackRight;
         public IRBeaconReceiver irReceiver;
         [Tooltip("Point under the robot where its charge pads touch the dock contacts.")]
         public Transform chargePads;
@@ -74,8 +80,8 @@ namespace DeskBuddy.Firmware
         {
             var c = Cfg;
             _driver = new MotorDriver(c.robot);
-            _motorLeft = new DcMotorModel(c.robot, wheelLeft);
-            _motorRight = new DcMotorModel(c.robot, wheelRight);
+            _motorLeft = new DcMotorModel(c.robot, TrackSide(wheelLeft, trackLinksLeft));
+            _motorRight = new DcMotorModel(c.robot, TrackSide(wheelRight, trackLinksRight));
             _encLeft = new WheelEncoder(c.robot, SimRandom.CreateStream("encoder-left"));
             _encRight = new WheelEncoder(c.robot, SimRandom.CreateStream("encoder-right"));
             _stall = new StallDetector(c.safety);
@@ -85,9 +91,22 @@ namespace DeskBuddy.Firmware
             _voltage = new LowPassFilter(0.5f);
             _current = new LowPassFilter(0.5f);
             _adcNoise = SimRandom.CreateStream("battery-adc");
-            _sensors = new ISensor[] { sonar, cliffLeft, cliffRight, cliffBack, irReceiver, lidar, tof, gyro };
+            _sensors = new ISensor[] { sonar, cliffLeft, cliffRight, cliffBack, cliffBackRight, irReceiver, lidar, tof, gyro };
             InitAddOns();
         }
+
+        /// <summary>The driven links of one side: the encoder wheel first, then the rest of its track.</summary>
+        static ArticulationBody[] TrackSide(ArticulationBody main, ArticulationBody[] others)
+        {
+            int n = others != null ? others.Length : 0;
+            var side = new ArticulationBody[n + 1];
+            side[0] = main;
+            for (int i = 0; i < n; i++) side[i + 1] = others[i];
+            return side;
+        }
+
+        /// <summary>True if any rear cliff sensor sees no desk.</summary>
+        bool RearCliff => cliffBack != null && cliffBack.Cliff || cliffBackRight != null && cliffBackRight.Cliff;
 
         // ------------------------------------------------------------------ IRobotLink
         /// <inheritdoc/>
@@ -144,7 +163,7 @@ namespace DeskBuddy.Firmware
                 Request = request,
                 CliffLeft = cliffLeft != null && cliffLeft.Cliff,
                 CliffRight = cliffRight != null && cliffRight.Cliff,
-                CliffBack = cliffBack != null && cliffBack.Cliff,
+                CliffBack = RearCliff,
                 SonarDistance = forward,
                 SonarEcho = forwardEcho,
                 BatteryShutdown = Battery.IsShutdown,
@@ -216,7 +235,7 @@ namespace DeskBuddy.Firmware
                 SonarEcho = sonar != null && sonar.HasEcho,
                 CliffLeft = cliffLeft != null && cliffLeft.Cliff,
                 CliffRight = cliffRight != null && cliffRight.Cliff,
-                CliffBack = cliffBack != null && cliffBack.Cliff,
+                CliffBack = RearCliff,
                 Ir = irReceiver != null ? irReceiver.Reading : default,
                 TicksLeft = _encLeft.Ticks,
                 TicksRight = _encRight.Ticks,

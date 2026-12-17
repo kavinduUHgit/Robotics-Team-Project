@@ -38,6 +38,8 @@ namespace DeskBuddy.Core
         [Tooltip("360° LiDAR on top (LDROBOT LD06).")] public bool hasLidar = true;
         [Tooltip("Front multizone ToF tilted down (ST VL53L5CX).")] public bool hasTof = true;
         [Tooltip("Gyro for heading (MPU-6050).")] public bool hasGyro = true;
+        [Tooltip("IR receiver for the dock beacon (D2). Without one, docking runs in on odometry (D3 until AprilTag docking).")]
+        public bool hasIrReceiver = true;
         [Tooltip("Add-on masses (kg): LD06 42 g, VL53L5CX and MPU-6050 breakouts ~2 g each. Added to the body at start.")]
         public Vector3 addOnMass = new Vector3(0.042f, 0.002f, 0.002f);
         [Tooltip("LiDAR scan centre above the desk (m), measured by the installer: on a plate across the top brackets.")]

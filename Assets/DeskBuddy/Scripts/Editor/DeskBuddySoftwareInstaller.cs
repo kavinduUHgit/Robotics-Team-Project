@@ -34,9 +34,10 @@ namespace DeskBuddy.EditorTools
                 Debug.LogError("[DeskBuddy] Stop Play mode before installing the robot software.");
                 return;
             }
-            if (SceneManager.GetActiveScene().path != DeskBuddySceneBuilder.ScenePath)
+            var path = SceneManager.GetActiveScene().path;
+            if (path != DeskBuddySceneBuilder.ScenePath && path != D3SceneSwap.LegacyScenePath)
             {
-                Debug.LogError("[DeskBuddy] Open " + DeskBuddySceneBuilder.ScenePath + " first.");
+                Debug.LogError("[DeskBuddy] Open " + DeskBuddySceneBuilder.ScenePath + " (D3) or " + D3SceneSwap.LegacyScenePath + " first.");
                 return;
             }
             InstallAll();
@@ -48,8 +49,9 @@ namespace DeskBuddy.EditorTools
         /// <summary>Install all layers. Safe to call repeatedly; does not save the scene.</summary>
         public static void InstallAll()
         {
-            var cfg = EnsureConfigs();
-            InstallRobot(cfg);
+            var cfg = ConfigsForScene();
+            if (IsD3) InstallRobotD3(cfg);
+            else InstallRobot(cfg);
             InstallSystems(cfg);
             DeskBuddySceneUpgrades.Apply();
             EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());

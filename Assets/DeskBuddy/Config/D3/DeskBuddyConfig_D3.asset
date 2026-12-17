@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27e16f9ba15bb4d93b762a825e933377, type: 3}
+  m_Name: DeskBuddyConfig_D3
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Core.DeskBuddyConfig
+  robot: {fileID: 11400000, guid: ea1090717ac5f41eebfb01e85e8e3c51, type: 2}
+  battery: {fileID: 11400000, guid: e4115a597e1b14c068322c181f6f190c, type: 2}
+  sensors: {fileID: 11400000, guid: c28cd83f7c08f4197b39417f3c10e83d, type: 2}
+  safety: {fileID: 11400000, guid: 96c3a60ec620447e2981a51810e81606, type: 2}
+  nav: {fileID: 11400000, guid: b995c412afea64a79b608f522d5d70e7, type: 2}
+  behaviour: {fileID: 11400000, guid: eea25f4a362ab4f35aa8b216f42a7628, type: 2}
+  personality: {fileID: 11400000, guid: 95b6f92655ff949a0a1d45c767772700, type: 2}
+  voice: {fileID: 11400000, guid: 6587415e99bbd42639abcd3043483fb7, type: 2}
+  sim: {fileID: 11400000, guid: b28c5b7037b674176ad6e2d09a1652b6, type: 2}
+  hud: {fileID: 11400000, guid: adcabd9d3a0e44fbab502d90a8821f33, type: 2}
+  perception: {fileID: 11400000, guid: 9a30c2264941f4e449bff0ccc094407f, type: 2}
+  demo: {fileID: 11400000, guid: 56afc0bf78f464c16b7757e6c30ff36c, type: 2}

@@ -149,9 +149,10 @@ namespace DeskBuddy.EditorTools
             Phys("PM_Plastic", 0.35f, 0.4f, PhysicsMaterialCombine.Average);
             Phys("PM_Ceramic", 0.5f, 0.6f, PhysicsMaterialCombine.Average);
             Phys("PM_SlickPlastic", 0.08f, 0.1f, PhysicsMaterialCombine.Average);   // glossy dock guide rails
+            Phys("PM_TrackRubber", 0.95f, 1.05f, PhysicsMaterialCombine.Maximum);   // D3 rubber tracks (spec 5.4)
         }
 
-        static void Phys(string name, float dyn, float stat, PhysicsMaterialCombine combine)
+        internal static void Phys(string name, float dyn, float stat, PhysicsMaterialCombine combine)
         {
             var path = $"{PmDir}/{name}.physicMaterial";
             var p = AssetDatabase.LoadAssetAtPath<PhysicsMaterial>(path);
@@ -172,7 +173,7 @@ namespace DeskBuddy.EditorTools
             return c;
         }
 
-        static Material Lit(string name, string hex, float metallic, float smoothness)
+        internal static Material Lit(string name, string hex, float metallic, float smoothness)
         {
             var path = $"{MatDir}/{name}.mat";
             var shader = Shader.Find("Universal Render Pipeline/Lit");
@@ -250,7 +251,7 @@ namespace DeskBuddy.EditorTools
             return m;
         }
 
-        static Material Transparent(string name, string hex, float alpha, float smoothness)
+        internal static Material Transparent(string name, string hex, float alpha, float smoothness)
         {
             var m = Lit(name, hex, 0f, smoothness);
             var c = HexC(hex); c.a = alpha;

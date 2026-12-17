@@ -31,7 +31,8 @@ vision and the web dashboard, and only ever sends **high-level actions** (never 
 
 ## How to run
 - Unity: open `DeskBuddy.unity`, Play. Works fully **Offline** (no brain needed). `H` shows the key map.
-- Rebuild/repair the scene: menu `DeskBuddy/D3/Build D3 Robot` then `DeskBuddy/Install Robot Software`.
+- Rebuild/repair the scene: menu `DeskBuddy/D3/Swap Scene To D3` (dock + robot + software, idempotent), or
+  `DeskBuddy/D3/Build D3 Robot` then `DeskBuddy/Install Robot Software` (works in both scenes; mode from the robot root name).
 - Brain: `make setup` once, then `make brain` (WebSocket `ws://127.0.0.1:8765/pbp`, dashboard `http://localhost:8081`).
   Port 8080 is taken by the MCP-for-Unity server on this machine (ADR 009).
 - Tests: Unity Test Runner (EditMode + PlayMode) or `make test`; brain `make test`, `make evals`; report `make report`.

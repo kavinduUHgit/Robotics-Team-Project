@@ -1,0 +1,9 @@
+trial,t_s,type,code,message
+1,0,Command,ACCEPTED,Move 0.2 (Test #1)
+1,0.0311,Behaviour,SWITCH,Idle → UserCommand: Move: moving 20.0 cm
+1,2.7311,Command,COMPLETED,Move 0.2 (Test #1): moved 20.2 of 20.0 cm (error +2 mm)
+1,2.8311,Behaviour,SWITCH,UserCommand → Idle: nothing to do
+2,0,Command,ACCEPTED,Move 0.2 (Test #2)
+2,0.0517,Behaviour,SWITCH,Idle → UserCommand: Move: moving 20.0 cm
+2,2.7517,Command,COMPLETED,Move 0.2 (Test #2): moved 20.2 of 20.0 cm (error +2 mm)
+2,2.8517,Behaviour,SWITCH,UserCommand → Idle: nothing to do

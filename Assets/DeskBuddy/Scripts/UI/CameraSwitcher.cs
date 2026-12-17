@@ -1,12 +1,13 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using DeskBuddy.Commands;
 using UnityEngine.UI;
 
 namespace DeskBuddy.UI
 {
     /// <summary>
-    /// Switches between the view cameras with keys 1-4:
-    /// 1 PersonView, 2 TopDown, 3 FollowCam, 4 RobotCam (the robot's RenderTexture, full screen).
+    /// Switches between the view cameras with keys 1-9:
+    /// 1 PersonView, 2 TopDown, 3 FollowCam, 4 RobotCam (the robot's RenderTexture, full screen), 5 FaceCam (D3).
     /// </summary>
     public class CameraSwitcher : MonoBehaviour
     {
@@ -24,6 +25,9 @@ namespace DeskBuddy.UI
 
         /// <summary>The full-screen robot-camera image (for the detection overlay), once built.</summary>
         public RawImage FeedImage { get; private set; }
+
+        static readonly Key[] DigitKeys = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4, Key.Digit5, Key.Digit6, Key.Digit7, Key.Digit8, Key.Digit9 };
+        static readonly Key[] NumpadKeys = { Key.Numpad1, Key.Numpad2, Key.Numpad3, Key.Numpad4, Key.Numpad5, Key.Numpad6, Key.Numpad7, Key.Numpad8, Key.Numpad9 };
 
         GUIStyle _hint;
         GameObject _robotCamOverlay;
@@ -72,10 +76,10 @@ namespace DeskBuddy.UI
         {
             var kb = Keyboard.current;
             if (kb == null) return;
-            if (kb.digit1Key.wasPressedThisFrame || kb.numpad1Key.wasPressedThisFrame) Select(0);
-            if (kb.digit2Key.wasPressedThisFrame || kb.numpad2Key.wasPressedThisFrame) Select(1);
-            if (kb.digit3Key.wasPressedThisFrame || kb.numpad3Key.wasPressedThisFrame) Select(2);
-            if (kb.digit4Key.wasPressedThisFrame || kb.numpad4Key.wasPressedThisFrame) Select(3);
+            if (InputGate.TextInputActive) return;
+            int n = Mathf.Min(views.Length, DigitKeys.Length);
+            for (int i = 0; i < n; i++)
+                if (kb[DigitKeys[i]].wasPressedThisFrame || kb[NumpadKeys[i]].wasPressedThisFrame) Select(i);
         }
 
         void OnGUI()

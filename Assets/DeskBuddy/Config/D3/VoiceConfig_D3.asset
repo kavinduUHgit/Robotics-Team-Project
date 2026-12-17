@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b690edb30f934b5885ec7894b699318, type: 3}
+  m_Name: VoiceConfig_D3
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Core.VoiceConfig
+  sampleRate: 16000
+  maxRecordSeconds: 6
+  silenceRms: 0.005
+  confidenceThreshold: 0.6
+  whisperFolder: Whisper
+  maxTokens: 48
+  decoderStepsPerFrame: 4

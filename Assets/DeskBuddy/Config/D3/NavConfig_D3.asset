@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef2e5e82c3869490d84f2bd79efe6532, type: 3}
+  m_Name: NavConfig_D3
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Core.NavConfig
+  cellSize: 0.02
+  gridMin: {x: -1, y: -0.7}
+  gridMax: {x: 1, y: 0.7}
+  logOddsOccupied: 0.85
+  logOddsFree: -0.4
+  logOddsClamp: 4
+  occupiedThreshold: 1
+  maxFreeRange: 0.5
+  bumpMarkRadius: 0.03
+  sonarMarkHalfAngle: 7.5
+  assumeDeskBoundsKnown: 0
+  deskMin: {x: -0.7, y: -0.35}
+  deskMax: {x: 0.7, y: 0.35}
+  robotRadius: 0.06
+  inscribedRadius: 0.046
+  tightCost: 15
+  edgeMargin: 0.05
+  clearanceMargin: 0.04
+  clearanceCost: 4
+  bumpCost: 30
+  unknownCost: 3
+  seenFreeCost: 1.5
+  maxExpansions: 40000
+  lookahead: 0.06
+  headingKp: 3
+  headingKi: 0
+  headingKd: 0.15
+  goalTolerance: 0.02
+  blockedArrivalDistance: 0.06
+  cliffMarkMaxTiltDeg: 4
+  cliffMarkTiltHold: 0.5
+  tofEdgeConfirmTime: 0.3
+  tofEdgeConfirmWindow: 3
+  turnInPlaceAngle: 50
+  turnClearRadius: 0.072
+  replanAfterStuck: 2.5
+  replanLookahead: 0.15
+  maxReplans: 12
+  progressDistance: 0.05
+  progressTimeout: 30
+  progressStrikes: 2
+  detourRadius: 0.07
+  detourCost: 60
+  maxDetours: 8
+  frontierRays: 16
+  frontierRange: 0.35
+  minDriveSpeed: 0.03
+  approachSlowGain: 1.2
+  maxTurnRate: 2
+  frontSpot: {x: 0, y: 0}
+  frontHeadingDeg: 180
+  centre: {x: 0, y: 0}
+  dockApproach: {x: 0.56, y: 0.075}
+  dockPose: {x: 0.56, y: 0.22}
+  dockHeadingDeg: 0
+  dockMarkers:
+  - {x: 0.056500018, y: 0, z: 180}
+  - {x: 0.08700001, y: -0.030499995, z: 270}
+  - {x: 0.08700001, y: 0.030499995, z: 90}
+  markerRangeSigma: {x: 0.003, y: 0.015}
+  markerBearingSigmaDeg: 0.6
+  markerYawSigmaDeg: {x: 1.5, y: 4}
+  odometryDriftPerMetre: {x: 0.06, y: 5}
+  odometryDriftPerStall: {x: 0.02, y: 8}
+  gyroDriftPerMinuteDeg: 2
+  lidarMapStride: 2
+  lidarMaxFreeRange: 1.2
+  dockClearRadius: 0.13
+  dockFootprint:
+  - {x: 0.005, y: 0.067, z: 0.05, w: 0.006}
+  - {x: 0.005, y: -0.067, z: 0.05, w: 0.006}
+  - {x: 0.06, y: 0, z: 0.003, w: 0.07}
+  relocaliseReportDistance: 0.02

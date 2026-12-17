@@ -42,7 +42,7 @@ namespace DeskBuddy.Commands
             Bind(Key.E, "explore", () => Send(CommandType.Explore));
             Bind(Key.F, "focus 25 min", () => Send(CommandType.Focus, 25f));
             Bind(Key.B, "take a break", () => Send(CommandType.Break));
-            Bind(Key.J, "dance", () => Send(CommandType.Dance));
+            Bind(Key.Q, "dance", () => Send(CommandType.Dance));
             Bind(Key.Z, "sleep / wake", () =>
                 Send(brain != null && brain.Ready && brain.BlackBoard.Sleeping ? CommandType.Wake : CommandType.Sleep));
             Bind(Key.N, "simulate a phone notification", () => Send(CommandType.PhoneNotify));

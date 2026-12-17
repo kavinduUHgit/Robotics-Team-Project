@@ -66,7 +66,7 @@ namespace DeskBuddy.EditorTools
         {
             if (robot == null) return;
             var p = cfg.nav.dockPose;
-            robot.transform.SetPositionAndRotation(new Vector3(p.x, DockedRootY, p.y),
+            robot.transform.SetPositionAndRotation(new Vector3(p.x, DockedY(robot), p.y),
                 Quaternion.Euler(0f, cfg.nav.dockHeadingDeg, 0f));
         }
     }

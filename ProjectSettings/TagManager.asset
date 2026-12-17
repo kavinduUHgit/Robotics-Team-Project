@@ -7,6 +7,7 @@ TagManager:
   - Desk
   - Obstacle
   - Dock
+  - Robot
   layers:
   - Default
   - TransparentFX

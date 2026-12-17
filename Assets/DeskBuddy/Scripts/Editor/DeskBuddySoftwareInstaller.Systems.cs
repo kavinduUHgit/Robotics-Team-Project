@@ -15,7 +15,7 @@ namespace DeskBuddy.EditorTools
             var systems = EnsureRoot("Systems");
             Ensure<DeskBuddyBootstrap>(systems).config = cfg;
 
-            var robot = FindRoot("PerceptBot");
+            var robot = FindRoot(RobotRootName);
             var firmware = robot != null ? robot.GetComponent<FirmwareLoop>() : null;
 
             InstallDock(cfg);
@@ -38,6 +38,7 @@ namespace DeskBuddy.EditorTools
             InstallPersonality(cfg, systems, app, robot);
             InstallHudPolish(cfg, systems, app);
             InstallControlCentre(cfg, systems, app);
+            if (IsD3 && robot != null) InstallSystemsD3(app, robot);
             PlaceRobotOnDock(robot, cfg);
         }
 

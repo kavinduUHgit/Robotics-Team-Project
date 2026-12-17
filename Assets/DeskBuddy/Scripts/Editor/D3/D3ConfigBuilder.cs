@@ -1,0 +1,162 @@
+using DeskBuddy.Core;
+using DeskBuddy.Hardware;
+using UnityEditor;
+using UnityEngine;
+
+namespace DeskBuddy.EditorTools
+{
+    /// <summary>
+    /// The D3 config set (Config/D3/): a copy of every DESKBUDDY config with the D3 robot's numbers, plus
+    /// HardwareConfig_D3. The D2 legacy scene keeps using Config/ unchanged. Assets are created once and
+    /// never overwritten afterwards (tuned values survive a rebuild); use <see cref="ResetD3Values"/> to
+    /// re-apply the spec values on purpose.
+    /// </summary>
+    public static class D3ConfigBuilder
+    {
+        /// <summary>Folder of the D3 configs.</summary>
+        public const string Dir = "Assets/DeskBuddy/Config/D3";
+        const string D2Dir = "Assets/DeskBuddy/Config";
+
+        /// <summary>The D3 root config (created on first use).</summary>
+        public static DeskBuddyConfig Ensure() => Ensure(out _);
+
+        /// <summary>The D3 hardware config.</summary>
+        public static HardwareConfigD3 Hardware()
+        {
+            var path = $"{Dir}/HardwareConfig_D3.asset";
+            var hw = AssetDatabase.LoadAssetAtPath<HardwareConfigD3>(path);
+            if (hw != null) return hw;
+            EnsureFolder();
+            hw = ScriptableObject.CreateInstance<HardwareConfigD3>();
+            AssetDatabase.CreateAsset(hw, path);
+            return hw;
+        }
+
+        /// <summary>Menu: put the spec's D3 values back into the D3 configs (overwrites tuning).</summary>
+        [MenuItem("DeskBuddy/D3/Reset D3 Config Values", priority = 40)]
+        public static void ResetD3Values()
+        {
+            ApplyD3Values(Ensure());
+            AssetDatabase.SaveAssets();
+            Debug.Log("[D3] D3 config values re-applied from the spec.");
+        }
+
+        static DeskBuddyConfig Ensure(out bool created)
+        {
+            EnsureFolder();
+            created = false;
+            var root = AssetDatabase.LoadAssetAtPath<DeskBuddyConfig>($"{Dir}/DeskBuddyConfig_D3.asset");
+            if (root == null)
+            {
+                created = true;
+                root = ScriptableObject.CreateInstance<DeskBuddyConfig>();
+                AssetDatabase.CreateAsset(root, $"{Dir}/DeskBuddyConfig_D3.asset");
+            }
+            bool any = false;
+            root.robot = Copy<RobotConfig>("RobotConfig", ref any);
+            root.battery = Copy<BatteryConfig>("BatteryConfig", ref any);
+            root.sensors = Copy<SensorConfig>("SensorConfig", ref any);
+            root.safety = Copy<SafetyConfig>("SafetyConfig", ref any);
+            root.nav = Copy<NavConfig>("NavConfig", ref any);
+            root.behaviour = Copy<BehaviourConfig>("BehaviourConfig", ref any);
+            root.personality = Copy<PersonalityConfig>("PersonalityConfig", ref any);
+            root.voice = Copy<VoiceConfig>("VoiceConfig", ref any);
+            root.sim = Copy<SimConfig>("SimConfig", ref any);
+            root.hud = Copy<HudConfig>("HudConfig", ref any);
+            root.perception = Copy<PerceptionConfig>("PerceptionConfig", ref any);
+            root.demo = Copy<DemoConfig>("DemoConfig", ref any);
+            Hardware();
+            if (created) ApplyD3Values(root);   // only on first creation: tuned values survive rebuilds
+            EditorUtility.SetDirty(root);
+            AssetDatabase.SaveAssets();
+            return root;
+        }
+
+        /// <summary>Copy Config/X.asset to Config/D3/X_D3.asset unless it is already there.</summary>
+        static T Copy<T>(string name, ref bool created) where T : ScriptableObject
+        {
+            string dst = $"{Dir}/{name}_D3.asset";
+            var asset = AssetDatabase.LoadAssetAtPath<T>(dst);
+            if (asset != null) return asset;
+            string src = $"{D2Dir}/{name}.asset";
+            if (AssetDatabase.LoadAssetAtPath<T>(src) != null) AssetDatabase.CopyAsset(src, dst);
+            else AssetDatabase.CreateAsset(ScriptableObject.CreateInstance<T>(), dst);
+            created = true;
+            return AssetDatabase.LoadAssetAtPath<T>(dst);
+        }
+
+        /// <summary>The D3 numbers (spec section 4) written into the DESKBUDDY config types.</summary>
+        static void ApplyD3Values(DeskBuddyConfig c)
+        {
+            var hw = Hardware();
+            var r = c.robot;
+            r.mass = hw.body.massKg;
+            r.wheelRadius = hw.body.trackRadius;
+            r.trackWidth = hw.body.trackSpacing;
+            r.tyreWidth = hw.body.beltWidth;
+            r.effectiveTrackWidth = 0.16f;            // skid-steer: measured in P1 (1.6 rad/s command, tracks at target, body 1.2 rad/s)
+            r.cliffFrontForward = 0.047f;
+            r.cliffFrontLateral = 0.020f;
+            r.cliffBackForward = -0.047f;
+            r.bumperForward = 0.054f;                 // hull front
+            r.cameraVerticalFov = hw.camera.vFovDeg;
+            r.cameraForward = 0.0514f;
+            r.cameraHeight = 0.1152f;
+            r.cameraPitchUpDeg = 0f;
+            r.hasLidar = false;                       // D3 has no LiDAR
+            r.hasIrReceiver = false;                  // nor an IR beacon receiver
+            r.hasTof = true;
+            r.hasGyro = true;
+            r.tofForward = 0.0518f;
+            r.tofHeight = 0.032f;
+            r.restPitchUpDeg = 0f;
+            r.encoderCPR = hw.drive.countsPerRev;
+            r.encoderSlipNoise = hw.drive.slipNoiseWood;
+            r.maxWheelRPM = hw.drive.ratedRpm;
+            r.ratedVoltage = hw.drive.ratedVoltage;
+            r.stallTorque = hw.drive.stallTorque;
+            r.stallCurrent = hw.drive.stallCurrent;
+            r.noLoadCurrent = hw.drive.noLoadCurrent;
+            r.pwmDeadband = hw.drive.pwmDeadband;
+            r.l298nDrop = hw.drive.driverDrop;        // DRV8833 instead of L298N
+            r.accelLimit = hw.drive.accel;
+            r.speedNormal = hw.drive.normalCap;
+            r.speedCareful = hw.drive.carefulCap;
+            r.speedDockFinal = hw.drive.dockFinal;
+            EditorUtility.SetDirty(r);
+
+            var b = c.battery;
+            b.capacityMah = hw.power.capacityMah;
+            b.internalResistance = hw.power.internalResistance;
+            b.vCutoff = hw.power.vCutoff;
+            b.vNominal = 7.2f;
+            b.idleCurrent = hw.power.idleW / 7.4f;      // Pi 5 + peripherals, idle companion (spec 4.5)
+            b.chargeRateC = hw.power.chargeCurrentA / (hw.power.capacityMah / 1000f);
+            EditorUtility.SetDirty(b);
+
+            var s = c.sensors;
+            s.cliffThreshold = hw.cliff.threshold;
+            s.cliffFalsePositive = hw.cliff.falseReading;
+            s.cliffDebounceSamples = hw.cliff.debounceNeeded;
+            s.tofTiltDown = -hw.tof.pitchDeg;
+            EditorUtility.SetDirty(s);
+
+            var n = c.nav;
+            n.dockPose = new Vector2(0.56f, 0.22f);    // docked robot origin = Dock_D3 origin
+            n.dockHeadingDeg = 0f;
+            n.dockApproach = new Vector2(0.56f, 0.075f);
+            n.dockFootprint = new[]
+            {
+                new Vector4(0.005f, 0.067f, 0.050f, 0.006f),    // right rail
+                new Vector4(0.005f, -0.067f, 0.050f, 0.006f),   // left rail
+                new Vector4(0.060f, 0f, 0.003f, 0.07f),         // back wall
+            };
+            EditorUtility.SetDirty(n);
+        }
+
+        static void EnsureFolder()
+        {
+            if (!AssetDatabase.IsValidFolder(Dir)) AssetDatabase.CreateFolder(D2Dir, "D3");
+        }
+    }
+}

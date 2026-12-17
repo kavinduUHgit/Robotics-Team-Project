@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 656130117eeb8482caa536974e17bca4, type: 3}
+  m_Name: BehaviourConfig_D3
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Core.BehaviourConfig
+  brainHz: 10
+  manualTurnRate: 1.6
+  stopHoldTime: 15
+  confirmWindow: 15
+  blockedHazardTime: 1
+  settleTime: 0.3
+  idleFidgetMinInterval: 10
+  idleFidgetMaxInterval: 30
+  idleFidgetAngle: 12
+  spinSpeed: 2
+  spinMinSpeed: 0.6
+  spinKp: 3
+  spinTolerance: 1.5
+  moveSpeed: 0.1
+  moveMinSpeed: 0.035
+  moveTolerance: 0.003
+  moveKp: 2
+  headingHoldKp: 3
+  moveBlockedTimeout: 1.5
+  motionTimeout: 15
+  exploreSpeed: 0.12
+  avoidDistance: 0.2
+  lookAngle: 30
+  exploreGoalRange: 0.35
+  exploreGoalTimeout: 8
+  exploreLookSettle: 0.35
+  exploreTurnMinDeg: 45
+  exploreTurnMaxDeg: 110
+  exploreWanderDeg: 35
+  recoverBackoff: 0.04
+  recoverTurnMinDeg: 90
+  recoverTurnMaxDeg: 150
+  recoverDetour: 0.08
+  recoverRepeatWindow: 8
+  dockSearchSpeed: 1
+  dockAlignSpeed: 0.06
+  dockAlignTurnDeg: 55
+  dockApproachSpeed: 0.07
+  dockSteer: 0.5
+  dockApproachMaxSwing: 15
+  dockSteerReturnGain: 1.5
+  dockHoldHeadingStrength: 0.6
+  dockHoldMaxOffset: 5
+  dockContactTimeout: 3
+  dockBackoff: 0.1
+  dockMaxRetries: 3
+  dockSeekRescanInterval: 6
+  dockTimeout: 120
+  dockPeakDropFraction: 0.8
+  dockSweepHalfAngle: 70
+  dockSweepHalfAngleNear: 35
+  dockLostSignalTime: 1.5
+  dockAlignTimeout: 8
+  dockAlignSmallStep: 0.02
+  dockNearStrength: 0.45
+  dockSeekTolerance: 0.04
+  dockAlignMinStrength: 0.12
+  dockHomeInStep: 0.15
+  chargeUntilPercent: 95
+  batteryHysteresis: 5
+  undockDistance: 0.15
+  gotoTolerance: 0.03
+  gotoTimeout: 60
+  danceTurnRate: 2.5
+  danceStepTime: 0.25
+  danceRepeats: 3
+  findMemoryMaxAge: 300
+  findStopDistance: 0.08
+  findScanStep: 45
+  findScanPause: 0.6
+  findTimeout: 60

@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9469758c1555a4e7483755350adcd286, type: 3}
+  m_Name: RobotConfig_D3
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Core.RobotConfig
+  mass: 0.46
+  wheelRadius: 0.016
+  trackWidth: 0.1
+  tyreWidth: 0.012
+  effectiveTrackWidth: 0.16
+  irReceiverForward: 0.05
+  sonarForward: 0.057
+  cliffFrontForward: 0.047
+  cliffFrontLateral: 0.02
+  cliffBackForward: -0.047
+  bumperForward: 0.054
+  footprintRadius: 0.03
+  cameraVerticalFov: 48.8
+  cameraAspect: 1.3333334
+  cameraForward: 0.0514
+  cameraHeight: 0.1152
+  cameraPitchUpDeg: 0
+  hasLidar: 0
+  hasTof: 1
+  hasGyro: 1
+  hasIrReceiver: 0
+  addOnMass: {x: 0.042, y: 0.002, z: 0.002}
+  lidarHeight: 0.08749996
+  lidarForward: 0.0075
+  tofForward: 0.0518
+  tofHeight: 0.032
+  restPitchUpDeg: 0
+  encoderCPR: 1200
+  encoderSlipNoise: 0.01
+  maxWheelRPM: 150
+  ratedVoltage: 6
+  stallTorque: 0.12
+  stallCurrent: 0.7
+  noLoadCurrent: 0.06
+  pwmDeadband: 0.12
+  gearboxHoldTorque: 0.05
+  gearboxHoldStiffness: 2
+  l298nDrop: 0.3
+  accelLimit: 0.8
+  maxAngularSpeed: 3
+  speedNormal: 0.15
+  speedCareful: 0.08
+  speedDockFinal: 0.03
+  wheelSpeedKi: 3
+  wheelSpeedIntegralLimit: 0.3

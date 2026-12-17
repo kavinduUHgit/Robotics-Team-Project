@@ -19,6 +19,7 @@ namespace DeskBuddy.Behaviours
 
         void BeginScan(BlackBoard bb, bool full)
         {
+            if (NoIr(bb)) { BeginBlindOrSeek(bb); return; }   // nothing to scan for (D3: AprilTag in Phase 4)
             var c = bb.Config.behaviour;
             _peakStrength = 0f;
             _belowPeak = 0;

@@ -50,6 +50,7 @@ namespace DeskBuddy.Behaviours
             _seekScanned = false;
             _lastSignal = _lastStrong = float.NegativeInfinity;
             _peakStrength = 0f;
+            _blind = false;
             if (bb.OnDock) SetState(DockState.Contact, bb);
             // Pose trusted (e.g. resuming after a bump, marker seen moments ago): no need to look round first.
             else if (ShouldPlanTrip(bb)) BeginSeek(bb, $"pose known to ±{bb.PoseSigma * 1000f:F0} mm: planning a route to the approach point");
@@ -95,7 +96,7 @@ namespace DeskBuddy.Behaviours
                 case DockState.Seek: return TickSeek(bb, dt, ir);
                 case DockState.HomeIn: return TickHomeIn(bb, dt, ir);
                 case DockState.Align: return TickAlign(bb, dt, ir);
-                case DockState.Approach: return TickApproach(bb, ir);
+                case DockState.Approach: return _blind ? TickBlind(bb) : TickApproach(bb, ir);
                 case DockState.Backoff:
                 {
                     var r = TickChild(bb, dt);
@@ -229,7 +230,8 @@ namespace DeskBuddy.Behaviours
         // ---------------------------------------------------------------- helpers
 
         /// <summary>True while the beam was strong recently: we are right in front of the dock.</summary>
-        bool NearDock(BlackBoard bb) => bb.Time - _lastStrong < bb.Config.behaviour.dockLostSignalTime;
+        bool NearDock(BlackBoard bb) => bb.Time - _lastStrong < bb.Config.behaviour.dockLostSignalTime ||
+                                        (_blind && _state == DockState.Approach);
 
         /// <summary>Back off straight, then scan again; fail after the retry limit (spec: 3).</summary>
         MotorRequest BeginBackoff(BlackBoard bb, string why)

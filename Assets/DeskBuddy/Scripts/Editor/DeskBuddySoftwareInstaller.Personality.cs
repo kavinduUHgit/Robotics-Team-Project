@@ -32,16 +32,19 @@ namespace DeskBuddy.EditorTools
                     go.transform.SetParent(robot.transform, false);
                     led = go.transform;
                 }
-                var visual = robot.transform.Find("Visual");
-                float top = 0.07f;
-                if (visual != null)
+                if (!IsD3)   // D3: the LED overlay sits on the RGB bar (InstallRobotD3)
                 {
-                    var b = new Bounds(robot.transform.position, Vector3.zero);
-                    foreach (var r in visual.GetComponentsInChildren<Renderer>()) b.Encapsulate(r.bounds);
-                    top = b.max.y - robot.transform.position.y;
+                    var visual = robot.transform.Find("Visual");
+                    float top = 0.07f;
+                    if (visual != null)
+                    {
+                        var b = new Bounds(robot.transform.position, Vector3.zero);
+                        foreach (var r in visual.GetComponentsInChildren<Renderer>()) b.Encapsulate(r.bounds);
+                        top = b.max.y - robot.transform.position.y;
+                    }
+                    led.localPosition = new Vector3(0f, top, LedBack);
+                    led.localScale = Vector3.one * LedDiameter;
                 }
-                led.localPosition = new Vector3(0f, top, LedBack);
-                led.localScale = Vector3.one * LedDiameter;
                 led.gameObject.layer = robot.layer;
                 ledRenderer = led.GetComponent<Renderer>();
                 ledRenderer.sharedMaterial = LedMaterial();

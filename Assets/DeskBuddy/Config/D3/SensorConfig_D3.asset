@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fa0c65f2a20e4ad08ede8f40b518303, type: 3}
+  m_Name: SensorConfig_D3
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Core.SensorConfig
+  sonarMinRange: 0.02
+  sonarMaxRange: 4
+  sonarCycle: 0.06
+  sonarResolution: 0.003
+  sonarBeamHalfAngle: 7.5
+  sonarRingRays: 6
+  sonarSpecularMaxIncidence: 35
+  sonarNoiseBase: 0.003
+  sonarNoisePerMetre: 0.01
+  sonarDropout: 0.02
+  sonarMedianWindow: 3
+  cliffThreshold: 0.02
+  cliffFalsePositive: 0.005
+  cliffDebounceSamples: 2
+  irFanHalfAngle: 60
+  irCentreBand: 3
+  irNearField: 0.1
+  irReceiverFov: 70
+  irMaxRange: 1.5
+  irReferenceDistance: 0.1
+  irMinStrength: 0.01
+  irStrengthNoise: 0.05
+  irMissChance: 0.03
+  lidarHz: 10
+  lidarBeams: 360
+  lidarMinRange: 0.02
+  lidarMaxRange: 3
+  lidarNoise: {x: 0.005, y: 0.01}
+  lidarDropout: 0.03
+  lidarMaxIncidence: 80
+  lidarCurrent: 0.135
+  tofHz: 15
+  tofZones: 8
+  tofFov: 45
+  tofTiltDown: 5
+  tofMaxRange: 0.6
+  tofNoise: {x: 0.0015, y: 0.01}
+  tofLowObjectHeight: 0.006
+  tofDropOffFactor: 1.4
+  tofConfirmFrames: 3
+  tofDeskMaxRange: 0.2
+  tofPitchToleranceDeg: 0.6
+  tofMaxTiltDeg: 2
+  tiltFilterTime: 0.15
+  tofCurrent: 0.015
+  gyroCurrent: 0.002
+  gyroNoise: 0.035
+  gyroBias: 0.03
+  gyroBiasWalk: 0.002
+  accelNoise: 0.003

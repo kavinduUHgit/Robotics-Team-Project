@@ -1,0 +1,178 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32a7674ce7b474130a572823b29b3a29, type: 3}
+  m_Name: HardwareConfig_D3
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Hardware.HardwareConfigD3
+  body:
+    massKg: 0.46
+    rootMassKg: 0.38
+    centreOfMass: {x: 0, y: 0.031, z: 0.004}
+    inertiaBox: {x: 0.1, y: 0.055, z: 0.1}
+    damping: 0.05
+    trackRadius: 0.016
+    trackSpacing: 0.1
+    axleHalf: 0.036
+    roadWheelZ: 0.012
+    axleHeight: 0.016
+    beltWidth: 0.012
+    wheelMassKg: 0.004
+    hullBottom: 0.004
+  neck:
+    panHardDeg: {x: -90, y: 90}
+    panSoftDeg: {x: -88, y: 88}
+    tiltHardDeg: {x: -20, y: 30}
+    tiltSoftDeg: {x: -19, y: 29}
+    maxSpeedDps: 360
+    servoMaxSpeedDps: 600
+    accelDps2: 3000
+    deadbandDeg: 1
+    pwmResolutionDeg: 0.5
+    stallTimeS: 0.3
+    movingPowerW: 0.15
+    driveStiffness: 2000
+    driveDamping: 40
+    forceLimit: 0.08
+    panMassKg: 0.012
+    headMassKg: 0.03
+    manualJogDps: 90
+  drive:
+    ratedVoltage: 6
+    ratedRpm: 150
+    stallTorque: 0.12
+    stallCurrent: 0.7
+    noLoadCurrent: 0.06
+    gearboxEfficiency: 0.65
+    driverDrop: 0.3
+    driverCurrentLimit: 1.5
+    pwmDeadband: 0.12
+    countsPerRev: 1200
+    slipNoiseWood: 0.01
+    slipNoisePaper: 0.04
+    topSpeed: 0.24
+    normalCap: 0.15
+    carefulCap: 0.08
+    dockFinal: 0.03
+    accel: 0.8
+  tof:
+    zones: 8
+    fovDeg: 45
+    hz8x8: 15
+    hz4x4: 60
+    pitchDeg: -5
+    minRange: 0.02
+    maxRange: 4
+    brightMaxRange: 2.5
+    brightLux: 2000
+    noise: {x: 0.003, y: 0.015}
+    subRays: 3
+    obstacleDeltaMm: -15
+    dropoffDeltaMm: 40
+    stopM: 0.06
+    slowM: 0.12
+    currentA: 0.015
+  cliff:
+    maxRange: 0.1
+    hz: 50
+    noise: 0.001
+    threshold: 0.02
+    falseReading: 0.005
+    debounceNeeded: 2
+    debounceWindow: 3
+    reverseM: 0.03
+  proximity:
+    maxRange: 0.2
+    hz: 20
+    countsAtRef: 4000
+    refDistance: 0.02
+    noise: 0.03
+    yawDeg: 25
+    coneHalfDeg: 20
+    obstacleCounts: 1500
+    defaultAlbedo: 0.5
+  imu:
+    hz: 200
+    gyroNoiseDensity: 0.0028
+    gyroBiasWalk: 0.002
+    gyroBias: 0.02
+    accelNoiseDensity: 0.00007
+    tempDrift: 0.01
+    pickupG: 0.3
+    pickupTimeS: 0.2
+    shakeReversals: 3
+    shakeWindowS: 1
+    bumpJerk: 40
+    unsafeTiltDeg: 25
+  touch:
+    patMaxS: 0.3
+    holdMinS: 1
+    strokeMinM: 0.02
+    doubleTapS: 0.35
+    debounceS: 0.02
+  mics:
+    baselineM: 0.044
+    doaNoiseDeg: 8
+    noiseFloorDb: 35
+    speechDbAt1m: 60
+  camera:
+    hFovDeg: 62.2
+    vFovDeg: 48.8
+    stream: {x: 640, y: 480}
+    photo: {x: 1640, y: 1232}
+    streamFps: 8
+    nearClip: 0.01
+    farClip: 10
+  display:
+    mono: {x: 128, y: 64}
+    colour: {x: 320, y: 240}
+    monoFps: 60
+    colourFps: 30
+    tint: {r: 0.75, g: 0.95, b: 1, a: 1}
+    emission: 2.2
+    activeArea: {x: 0.055, y: 0.0275}
+  lights:
+    ledCount: 8
+    ledPitch: 0.00375
+    gamma: 2.2
+    headlightKelvin: 4000
+    headlightRange: 0.6
+    headlightAngle: 40
+    headlightIntensity: 0.6
+    glowRange: 0.05
+    glowIntensity: 0.1
+    ledEmission: 4
+  speaker:
+    highPassHz: 300
+    lowPassHz: 8000
+    maxDbAt10cm: 85
+    minDistance: 0.1
+  power:
+    sleepW: 3.2
+    idleW: 7.2
+    listeningW: 9.2
+    llmW: 14.9
+    usableWh: 21
+    capacityMah: 3500
+    internalResistance: 0.12
+    chargeCurrentA: 1.5
+    vWarn: 6.6
+    vCutoff: 6.4
+  thermal:
+    rthCPerW: 4
+    tauS: 60
+    fanStepsC:
+    - 50
+    - 60
+    - 67.5
+    - 75
+    throttleC: 85
+    throttleFactor: 0.6
+    socShare: 0.7

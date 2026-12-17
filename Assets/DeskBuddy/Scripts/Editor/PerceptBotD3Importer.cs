@@ -43,6 +43,30 @@ namespace DeskBuddy.EditorTools
             importer.materialLocation = ModelImporterMaterialLocation.InPrefab;
         }
 
+        void OnPostprocessModel(GameObject root)
+        {
+            if (!assetPath.StartsWith(ModelFolder)) return;
+            // The CAD export has no UVs. Give every mesh a box projection in metres (UV = the two
+            // world axes across the face's dominant normal), so tiling textures such as the PETG
+            // surface normal map have a real-world scale.
+            foreach (var mf in root.GetComponentsInChildren<MeshFilter>(true))
+            {
+                var mesh = mf.sharedMesh;
+                if (mesh == null || mesh.uv.Length == mesh.vertexCount && mesh.vertexCount > 0) continue;
+                var v = mesh.vertices;
+                var n = mesh.normals;
+                var uv = new Vector2[v.Length];
+                for (int i = 0; i < v.Length; i++)
+                {
+                    var a = n.Length == v.Length ? new Vector3(Mathf.Abs(n[i].x), Mathf.Abs(n[i].y), Mathf.Abs(n[i].z)) : Vector3.up;
+                    uv[i] = a.x >= a.y && a.x >= a.z ? new Vector2(v[i].z, v[i].y)
+                          : a.y >= a.z ? new Vector2(v[i].x, v[i].z)
+                          : new Vector2(v[i].x, v[i].y);
+                }
+                mesh.uv = uv;
+            }
+        }
+
         static void OnPostprocessAllAssets(string[] imported, string[] deleted, string[] moved, string[] movedFrom)
         {
             foreach (var path in imported)

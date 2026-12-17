@@ -6,7 +6,7 @@ DESKBUDDY history (phases 0–9 and the add-ons that followed) is in `PROGRESS.m
 | Phase | Title | Status |
 |---|---|---|
 | P0 | Audit, branch, scaffolding | done |
-| P1 | Robot swap + dock v2 | |
+| P1 | Robot swap + dock v2 | done |
 | P2 | Hardware simulation | |
 | P3 | Firmware + safety v2 + watchdog + UART codec | |
 | P4 | Motion + attention + docking v2 + primitives | |
@@ -79,3 +79,81 @@ DESKBUDDY history (phases 0–9 and the add-ons that followed) is in `PROGRESS.m
 
 ### How to test
 - Unity compiles with no errors (checked via the console); nothing in Play behaviour changed in P0.
+
+## P1: Robot swap + dock v2 (done)
+
+**Menus:** `DeskBuddy/D3/Build D3 Robot`, `Build D3 Dock`, `Upgrade D3 Materials`, `Swap Scene To D3` (one shot: keeps the
+D2 scene as `DeskBuddy_D2_Legacy.unity`, builds dock + robot, FaceCam, installs the software in D3 mode and saves),
+`Reset D3 Config Values`. `DeskBuddy/Install Robot Software` now works in both scenes and picks the mode from the robot
+root's name (`PerceptBot_D3` → Config/D3, `PerceptBot` → Config).
+
+**Built:**
+- `Prefabs/PerceptBotD3.prefab`: one ArticulationBody tree. Root 0.380 kg, CoM (0, 0.031, 0.004), inertia of a
+  0.10 × 0.055 × 0.10 box. Per track: 4 revolute links (rear sprocket = encoder side, front sprocket, two road wheels
+  at z ±0.012), 4 g each. Neck_Pan about Y (±90°) and Head_Tilt about X (−20…+30°), stiffness 2000, damping 40,
+  force limit 0.08 N·m. Compound hull box + one box per track cover (the CAD covers are boxy). All 4.2 mounts and
+  touch-zone triggers. RobotCam on Mount_Camera (48.8° vertical on a 4:3 RT = 62.2° horizontal). Two 4000 K
+  headlight spots (off), 8 LED pixel quads plus one bar glow light (spec allows it). Layer Robot, tag Robot.
+- Face: `OledDisplay` (128×64 frame buffer → `RT_Face` R8, point filtered) shown by `FaceDisplay` (`DeskBuddy/OledFace`
+  shader: lit pixels, faint pixel gaps, HDR emission) just in front of the OLED panel, under the smoked glass. Test
+  pattern until the face engine (P5) draws.
+- Belts: `DeskBuddy/TrackTread` shader (procedural tread from arc length around the belt loop, scrolled by
+  `TrackVisuals` from the sprocket angle).
+- `Prefabs/Dock_D3.prefab` at (0.56, 0.75, 0.22), approach +Z (scene object still `Environment/Dock`):
+  - plate 140 × 90 × 4 mm with a 12° ramp;
+  - 6 mm rails 4 mm high (they guide the wheels and pass under the track covers, which are 9.2 mm up), with 30° flares;
+  - copper pads at (±0.008, 0.004, 0.047) and a 6 mm back wall at z 0.057, 67 mm high (the head is 3.5 mm in front
+    of it when docked);
+  - **AprilTag 36h11 id 0**, 30 mm, centred 45 mm up. The pattern was generated with OpenCV's DICT_APRILTAG_36h11
+    and checked to decode as id 0 with pupil-apriltags (my remembered bit order was wrong, so this check was needed);
+  - charge LED, DockTrigger, DockStation; no IR beacon.
+- D3 config set `Config/D3/*_D3.asset` (copied from the D2 assets once, then D3 values; never overwritten on rebuild)
+  + `HardwareConfig_D3.asset` (all section 4 / Appendix A numbers in one ScriptableObject).
+- Runtime: `Hardware/ServoModel` (trapezoid with a discrete braking curve, 1° dead band, 0.5° PWM steps, hard
+  limits, stall flag; exposes the commanded angle only), `NeckServos` (device, writes the joint drives),
+  `Firmware/ServoController` (soft limits, rate limit, PoseGuard table) + `NeckFirmware` (the only path to the servos;
+  holds on E-STOP), `NeckKeyboardSource` (I/K tilt, J/L pan, O centre). `IgnoreSelfCollision`, `FaceCam` (key 5).
+- FirmwareLoop: per-side track link arrays (`DcMotorModel` spreads the motor torque over a side's links; the encoder
+  reads their mean angle = the belt position) and a 4th cliff sensor (rear-left || rear-right = rear cliff).
+- `DockBehaviour.Blind`: robots without an IR receiver (`RobotConfig.hasIrReceiver = false`) dock on their pose
+  estimate: planned trip to the approach point, then a straight run steering at the docked pose; DockFinal from the
+  ramp (the existing veto already skips the forward block in DockFinal); stall or overshoot → back off, ≤ 3 retries.
+
+**Measured (Play, D3 scene):**
+- Sits on the dock with no jitter (pose constant to 0.1 mm for 5 s).
+- Charges on the contacts (`charging=True` at 50 %).
+- Reverses off the dock at 0.15 m/s with all 8 links within 7 %.
+- Turns on the spot at 1.2 rad/s for a 1.6 rad/s command on open desk. That gives a skid-steer effective width of
+  0.16 m = 1.6 × the track spacing; `effectiveTrackWidth` is set to 0.16.
+- Neck: a request of 120°/45° is clamped to 88°/29°. Signs checked: + pan looks right, + tilt looks up.
+- Desk edge: driving at the front edge, FL/FR saw it, the firmware reversed 15 mm and locked forward
+  (`ForwardLocked`); no fall.
+- Monitor stand ahead → `SonarBlock` (the D2 ToF clearance) at 9 cm.
+- Docking from honest driving: 2 of 3 runs docked first time (9.9 s). The misses had 9–24 mm of lateral error that
+  odometry can't see, and the wheel caught a flare. A teleported (kidnapped) robot can't dock blind, as expected.
+  P4's AprilTag docking fixes both.
+- 60 s Play run: no errors or warnings from project code.
+- Tests: EditMode 213/213 (6 new `D3NeckTests`). PlayMode T1 (no falls), T5 (MoveExact), T9 all pass on D3.
+- Legacy scene: drives, IR-docks and charges as before, with D2 configs.
+
+**Screenshots:** `docs/screenshots/p01_d3_three_quarter.png` (docked, from behind), `p01_d3_front_three_quarter.png`,
+`p01_face_cam.png` (test pattern through the glass), `p01_person_view.png`, `p01_robot_cam.png`.
+
+**Decisions / deviations (allowed fallbacks):**
+- **Physics now runs at 200 Hz.** `ProjectSettings/TimeManager` said 0.02 s, although the config, CLAUDE.md and the
+  spec all say 0.005 (the bootstrap had been warning). The D2 legacy scene was re-checked at 200 Hz.
+- Wheel colliders are crowned convex tyres as wide as the belt (12 mm) instead of 32 mm spheres. Same single-point
+  contact, but no bulge into the dock rails (the D2 notes found the same with spheres).
+- Pod colliders are boxes fitted to the CAD covers instead of capsules (a capsule as wide sticks out 3 mm).
+- One point light for the LED bar (spec option).
+- A real belt makes all of a side's wheels turn together; independent PhysX links don't. I tried an explicit belt
+  coupling; with this little inertia it acts like a 60× flywheel (the coupling lags one step), so I reverted it. Now:
+  shared motor torque and an encoder on the mean link angle. P2's TrackDrive revisits this.
+- PersonView sits at −Z and the robot docks nose-first (+Z), so a docked robot shows its back to the user (as in D2).
+  P6 (world + avatar) should decide whether the dock turns round or the person view moves.
+- Interim: the D2 ArUco marker cube (on a post on the dock wall) still feeds `MarkerDetector` pose fixes until the
+  AprilTag detector of P4. `SonarHCSR04`/`IRBeaconReceiver` are not on D3; the D2 `TofVL53L5CX` and `GyroMPU6050`
+  models sit at the D3 mounts until P2.
+- Key map: `J` was dance; it is now pan-left (Appendix B), and dance moved to `Q`.
+- Known noise: Unity's AI Generators package logs `NoSubscription` errors (not project code). The FBX importer
+  logged "inconsistent result" once while extracting materials.

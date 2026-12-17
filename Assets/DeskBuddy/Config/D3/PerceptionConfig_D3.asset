@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 723a33038b76c4c50b45649bb5f03754, type: 3}
+  m_Name: PerceptionConfig_D3
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Core.PerceptionConfig
+  maxRange: 1
+  falseNegativeRate: 0.05
+  confidenceNoise: 0.05
+  baseConfidence: 0.95
+  confidencePerMetre: 0.35
+  edgePenalty: 0.2
+  occlusionRays: 5
+  maxOcclusion: 0.75
+  yoloInputSize: 640
+  yoloScoreThreshold: 0.25
+  yoloIouThreshold: 0.5
+  memoryMinConfidence: 0.4
+  sonarBearingWindow: 5
+  sonarMaxRange: 1
+  mergeDistance: 0.15
+  mergeWeight: 0.3
+  moveConfirmations: 3
+  moveConfirmTime: 1
+  standMargin: 0.04
+  borderMargin: 0.02
+  sizes:
+  - label: cup
+    height: 0.095
+    width: 0.08
+  - label: cell phone
+    height: 0.008
+    width: 0.145
+    depth: 0.07
+  - label: keyboard
+    height: 0.025
+    width: 0.44
+  - label: mouse
+    height: 0.037
+    width: 0.07
+    depth: 0.12
+  - label: laptop
+    height: 0.02
+    width: 0.31
+  - label: book
+    height: 0.03
+    width: 0.24
+  - label: potted plant
+    height: 0.2
+    width: 0.12
+  - label: tv
+    height: 0.35
+    width: 0.55
+    standSize: 0.2
+  flatObjectHeight: 0.05
+  minGroundAngle: 2
+  memoryMaxTurnRate: 0.6
+  memoryMaxRange: 0.7
+  sonarAgreement: 0.3
+  maxHalfDepth: 0.08
+  recallMaxAge: 604800
+  findStopDistance: 0.08
+  scanStep: 45
+  scanPause: 0.8
+  findExploreTime: 60
+  findConfidence: 0.5
+  retargetDistance: 0.04
+  retargetInterval: 1
+  rightInFrontHalfWidth: 0.2
+  wiggleAngle: 15
+  wiggleCount: 2
+  faceUserHeading: 180
+  markerSize: 0.05
+  markerHz: 5
+  markerMinPixels: 14
+  markerMaxViewAngle: 65
+  markerEdgeMargin: 0.02
+  markerMaxTurnRate: 1.3
+  markerMissRate: 0.05
+  markerRangeNoise: {x: 0.002, y: 0.01}
+  markerBearingNoiseDeg: 0.4
+  markerYawNoiseDeg: {x: 1, y: 3}
