@@ -50,3 +50,19 @@ crashlytics-build.properties
 # OS
 .DS_Store
 Thumbs.db
+
+# ---- PerceptBot D3 brain (privacy: never commit data or model weights)
+/Brain/data/
+/Brain/models/*
+!/Brain/models/registry.yaml
+/Brain/.venv/
+/Brain/training/**/datasets/
+/Brain/training/**/runs/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+Firmware/rp2040/build/
