@@ -280,6 +280,9 @@ class VoiceModule:
             nxt = asyncio.create_task(self.tts.synth(sentences[i + 1])) if i + 1 < len(sentences) else None
             if trace is not None and i == 0:
                 trace.mark("tts_first_audio")
+            if i == 0 and r.get("gesture"):
+                # Body language timed with the start of this sentence (F4: nod/shake on yes/no).
+                await hal.request_action("play_clip", {"name": r["gesture"]}, priority=60, source="llm")
             self._utt = "utt-" + secrets.token_hex(3)
             self._speak_done.clear()
             await hal.speak(self._utt, sentences[i], to_wav(audio, rate), emotion=emotion if i == 0 else "neutral", sample_rate=rate)

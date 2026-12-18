@@ -38,10 +38,15 @@ class PathsConfig(Section):
 class LlmConfig(Section):
     provider: str = "ollama"
     url: str = "http://127.0.0.1:11434"
-    model: str = "qwen2.5:3b-instruct"
+    model: str = "qwen2.5:1.5b"
     fallback_model: str = "llama3.2:1b"
+    fallbacks: list[str] = Field(default_factory=lambda: ["qwen2.5:3b", "llama3.2:latest", "llama3.2:1b"])
+    keep_alive: str = "30m"
+    top_p: float = 0.9
+    max_tokens: int = 160
     timeout_s: float = 20.0
     temperature: float = 0.6
+    pi_realistic_tok_s: float = 0.0
 
 
 class AudioConfig(Section):
@@ -64,6 +69,7 @@ class VisionConfig(Section):
 class MemoryConfig(Section):
     enabled: bool = True
     embed_model: str = "BAAI/bge-small-en-v1.5"
+    allow_download: bool = True
 
 
 class PrivacyConfig(Section):

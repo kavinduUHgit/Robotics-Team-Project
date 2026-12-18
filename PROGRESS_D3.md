@@ -14,7 +14,7 @@ DESKBUDDY history (phases 0–9 and the add-ons that followed) is in `PROGRESS.m
 | P6 | World updates + PBP v1 + Unity bridge + Offline mode | done (compile-checked; tests pending) |
 | P7 | Brain skeleton | done (brain tests run; Unity link pending) |
 | P8 | Voice pipeline | done (unit tests run; live voice pending) |
-| P9 | LLM + persona + tools + memory + emotion tags | |
+| P9 | LLM + persona + tools + memory + emotion tags | done (unit tests run; golden convos need Ollama) |
 | P10 | Vision + photos + webcam mode | |
 | P11 | Companion layer + games + comfort + notifications | |
 | P12 | Control panel v2 + web dashboard | |
@@ -376,3 +376,32 @@ within 1 s and the robot still drives/stops/docks; restart → clean reconnect; 
 
 **Verify at the end:** `percy models`; live: wake → listening face < 150 ms, end of speech → fast action < 800 ms,
 end of speech → first TTS audio < 2.5 s (T13, 30 trials); barge-in with the wake word; mute; voice A/B for the ADR.
+
+## P9: LLM, persona, tools, memory (done; unit tests ran, golden conversations pending Ollama)
+
+- Flow: privacy/alarm commands → fast intents (P8) → intent classifier (embedding NN over tool examples; no-arg
+  tools at cosine ≥ 0.75 run directly) → LLM with the top-6 tools by embedding similarity + `express` + `remember`,
+  streamed sentence by sentence (`dialogue/llm_layer.py`). Up to 3 tool rounds; motion only via the action server.
+- `llm.py`: Ollama HTTP client (picks the first pulled of qwen2.5:1.5b → llama3.2:1b → qwen2.5:3b → llama3.2:latest,
+  warm-up, keep_alive 30m, temperature 0.6, top_p 0.9, 160 tokens, stop sequences, labelled Pi throttle 10 tok/s);
+  reconnects every 15 s while down (module "off", fast intents keep working).
+- Persona `prompts/persona.md` (Percy: curious, kind, slightly cheeky, British; 1–2 sentences; tool-confirmed
+  claims only; "I'm not sure"; no medical/legal/financial advice; ≤ 2 tags; offline; privacy; playful refusals;
+  `<untrusted_text>`); context block (time, presence, room, battery, mood, top-3 timers/alarms/reminders, top-5
+  memories, camera labels, modes) capped at ~900 tokens.
+- `emotion_tags.py`: strips `[happy]`/`*thinking*` etc., ≤ 2 per sentence → face emotion in the `speak` header and
+  a nod/shake `play_clip` at that sentence's start; automatic nod/shake for yes/no answers without tags.
+- Skills (`skills/`): timers (named, persisted, `timer_done` + chirp + line), alarms (daily/weekdays/weekends,
+  snooze 9 min, persisted), reminders (time via dateparser, or `on_return` on the user.present transition), to-do +
+  notes, robot control (move/look_at/gesture/express with validated, capped args), room/robot status, memory
+  (remember/recall/forget). Registry ticks at 4 Hz and pushes the timers/alarms/reminders panel to Unity (`ui`).
+- Memory (`memory/`): SQLite (people, facts with embeddings, events, timers, alarms, reminders, todos, notes,
+  photos, conversations, summaries), retrieval cosine × recency × importance → top 5, near-duplicate merge (0.9),
+  post-conversation fact extraction (≤ 3) after 60 s quiet, nightly 03:00 summary + 30-day retention, "what do you
+  know about me", "forget everything about me", "forget my face", JSON export. fastembed bge-small (hash fallback).
+- **Ran:** brain pytest 78 passed (store, tags, scripted-LLM tool round trip with tagged reply, fast intent beats
+  LLM, offline message, timer ringing, privacy commands, invalid tool args rejected). Golden conversations
+  (`tests/evals/golden_conversations.yaml`, 8 cases) skip until Ollama runs.
+
+**Verify at the end:** `ollama serve` + `ollama pull qwen2.5:1.5b`; golden conversations; T14 intent accuracy
+(150), T15 tool-call accuracy (60); F1–F9 + F27 checks with Unity.

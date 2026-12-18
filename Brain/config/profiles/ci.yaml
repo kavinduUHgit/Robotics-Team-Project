@@ -4,3 +4,4 @@ vision: {enabled: false}
 llm: {provider: "off"}
 pbp: {port: 0}
 web: {port: 0}
+memory: {allow_download: false}

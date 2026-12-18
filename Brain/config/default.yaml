@@ -16,8 +16,12 @@ paths:
 llm:
   provider: ollama
   url: http://127.0.0.1:11434
-  model: qwen2.5:3b-instruct
+  model: qwen2.5:1.5b
   fallback_model: llama3.2:1b
+  fallbacks: [qwen2.5:3b, llama3.2:latest, llama3.2:1b]
+  keep_alive: 30m
+  top_p: 0.9
+  max_tokens: 160
   timeout_s: 20.0
   temperature: 0.6
 audio:

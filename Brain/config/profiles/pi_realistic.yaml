@@ -3,4 +3,4 @@ audio:
   stt_model: base.en
   pi_realistic: true
 llm:
-  model: qwen2.5:1.5b-instruct
+  model: qwen2.5:1.5b

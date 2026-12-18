@@ -1,0 +1,83 @@
+"""Reminders (F8): at a time, or when the user comes back (presence trigger fires within 5 s of user.present)."""
+
+from __future__ import annotations
+
+import time
+from typing import Any
+
+import dateparser
+from pydantic import BaseModel, Field
+
+from percy.protocol import models as m
+from percy.skills.base import NoArgs, Skill, Tool
+
+
+class SetReminder(BaseModel):
+    text: str = Field(..., description="what to remind about")
+    when: str | None = Field(None, description="natural time, e.g. 'in 20 minutes', 'at 5pm', 'tomorrow 9am'")
+    on_return: bool = Field(False, description="remind when the user is next back at the desk")
+
+
+class ReminderSkill(Skill):
+    name = "reminders"
+
+    def __init__(self) -> None:
+        super().__init__()
+        self._present: bool | None = None
+        self.hold = False  # do-not-disturb holds reminders until "I'm back"
+
+    def tools(self) -> list[Tool]:
+        return [
+            Tool("set_reminder", "Remind the user of something at a time or when they come back", SetReminder, self.set_reminder,
+                 ["remind me to call mum at 6", "remind me to drink water in an hour", "when I get back remind me to"]),
+            Tool("list_reminders", "List pending reminders", NoArgs, self.list_reminders, ["what are my reminders"]),
+        ]
+
+    async def start(self, percy: Any) -> None:
+        await super().start(percy)
+        percy.bus.on("robot.telemetry", self._on_telemetry)
+        percy.bus.on("robot.event", self._on_event)
+
+    async def set_reminder(self, a: SetReminder) -> str:
+        if a.on_return or not a.when:
+            self.store.x("INSERT INTO reminders(text, due, trigger, state, created) VALUES (?,?, 'on_return', 'pending', ?)", (a.text, None, time.time()))
+            return f"ok: I'll remind you to {a.text} when you're back"
+        d = dateparser.parse(a.when, settings={"PREFER_DATES_FROM": "future", "RETURN_AS_TIMEZONE_AWARE": False})
+        if d is None:
+            return f"error: I couldn't understand when '{a.when}' is"
+        self.store.x("INSERT INTO reminders(text, due, trigger, state, created) VALUES (?,?, 'time', 'pending', ?)", (a.text, d.timestamp(), time.time()))
+        return f"ok: reminder at {d:%a %H:%M}: {a.text}"
+
+    async def list_reminders(self, _: NoArgs) -> str:
+        rows = self.store.q("SELECT * FROM reminders WHERE state='pending' ORDER BY due")
+        return "; ".join(f"{r['text']} ({'when you are back' if r['trigger'] == 'on_return' else time.strftime('%a %H:%M', time.localtime(r['due']))})" for r in rows) or "no reminders"
+
+    async def _fire(self, r: Any) -> None:
+        self.store.x("UPDATE reminders SET state='done' WHERE id=?", (r["id"],))
+        await self.p.hal.face("clip", name="reminder_nudge")
+        await self.say(f"Reminder: {r['text']}.", "curious")
+
+    async def tick(self, now: float) -> None:
+        if self.hold:
+            return
+        for r in self.store.q("SELECT * FROM reminders WHERE state='pending' AND trigger='time' AND due <= ?", (time.time(),)):
+            await self._fire(r)
+
+    async def user_returned(self) -> None:
+        if self.hold:
+            return
+        for r in self.store.q("SELECT * FROM reminders WHERE state='pending' AND trigger='on_return'"):
+            await self._fire(r)
+
+    async def _on_telemetry(self, t: m.Telemetry) -> None:
+        was, self._present = self._present, t.user.present
+        if was is False and t.user.present:
+            await self.user_returned()
+
+    async def _on_event(self, e: m.Event) -> None:
+        if e.kind == "user.present":
+            await self.user_returned()
+
+    def panel(self) -> dict[str, Any]:
+        return {"reminders": [{"id": r["id"], "text": r["text"], "due": r["due"], "trigger": r["trigger"]}
+                              for r in self.store.q("SELECT * FROM reminders WHERE state='pending' ORDER BY due LIMIT 5")]}
