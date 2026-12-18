@@ -37,6 +37,9 @@ namespace DeskBuddy.Bridge
             if (kb.vKey.wasReleasedThisFrame) SendVoiceInput("ptt_up");
         }
 
+        /// <summary>Hand the brain a line as if the user said it (ui.input panel "say", kind text; demo and typed chat).</summary>
+        public void SendSay(string text) => SendUi("say", text, "text");
+
         /// <summary>Send a control-panel input to the brain (ui.input).</summary>
         public void SendUi(string panel, string value, string kind = "button") =>
             client?.Send(PbpCodec.Make("ui.input", new PbpUiInput { Kind = kind, Panel = panel, Value = value }, SimMs));

@@ -34,6 +34,7 @@ class DialogueModule:
     async def start(self, percy: Percy) -> None:
         self.percy = percy
         percy.bus.on("audio.transcript", self.on_transcript)
+        percy.bus.on("ui.input", self.on_ui_input)
         percy.modules.set("intents", "available")
         try:  # P9: the LLM layer attaches itself if present
             from percy.dialogue.llm_layer import attach
@@ -44,6 +45,12 @@ class DialogueModule:
 
     async def stop(self) -> None:
         return None
+
+    async def on_ui_input(self, u: Any) -> None:
+        """Typed lines from Unity (Demo Director, chat box): ui.input panel "say", kind text → same path as speech."""
+        if getattr(u, "panel", None) == "say" and getattr(u, "kind", None) == "text" and str(u.value).strip():
+            trace = self.percy.latency.start("typed") if self.percy is not None else None
+            await self.on_transcript({"text": str(u.value), "source": "typed", "trace": trace})
 
     async def on_transcript(self, msg: dict[str, Any]) -> None:
         text = str(msg.get("text", "")).strip()

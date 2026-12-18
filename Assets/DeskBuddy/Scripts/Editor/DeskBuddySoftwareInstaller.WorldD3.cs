@@ -48,6 +48,24 @@ namespace DeskBuddy.EditorTools
             EditorUtility.SetDirty(lights);
             InstallBridgeD3(app, robot, room);
             InstallPanelD3(app, robot, room);
+            InstallDemoD3(app, room);
+        }
+
+        /// <summary>Demo Director v2 (F1 on D3); the D2 director on the same object forwards F1 to it.</summary>
+        static void InstallDemoD3(GameObject app, RoomEnvironment room)
+        {
+            var old = app.GetComponent<DeskBuddy.Testing.DemoDirector>();
+            var v2 = Ensure<DeskBuddy.Testing.Demo.DemoDirectorD3>(app);
+            v2.config = old != null ? old.config : v2.config;
+            v2.brain = app.GetComponent<RobotBrain>();
+            v2.voice = app.GetComponent<DeskBuddy.Voice.VoiceController>();
+            v2.manualDrive = Object.FindFirstObjectByType<DeskBuddy.Commands.ManualDriveSource>();
+            v2.captions = old != null ? old.captions : Object.FindFirstObjectByType<DeskBuddy.UI.CaptionPanel>(FindObjectsInactive.Include);
+            v2.bridge = app.GetComponent<PbpBridge>();
+            v2.actions = app.GetComponent<ActionServer>();
+            v2.room = room;
+            v2.avatar = Object.FindFirstObjectByType<UserAvatar>(FindObjectsInactive.Include);
+            EditorUtility.SetDirty(v2);
         }
 
         static void InstallBridgeD3(GameObject app, GameObject robot, RoomEnvironment room)

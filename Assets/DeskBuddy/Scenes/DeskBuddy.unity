@@ -3077,6 +3077,7 @@ GameObject:
   - component: {fileID: 776870214}
   - component: {fileID: 776870216}
   - component: {fileID: 776870217}
+  - component: {fileID: 776870218}
   m_Layer: 0
   m_Name: CompanionApp
   m_TagString: Untagged
@@ -3602,6 +3603,27 @@ MonoBehaviour:
   lights: {fileID: 702003058}
   deskTopY: 0.75
   perFrame: 4
+--- !u!114 &776870218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 776870190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b51e6fa764ae404291d5b1c22902bfa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Testing.Demo.DemoDirectorD3
+  config: {fileID: 11400000, guid: 653b0c62e663b44f1a3a9c47e04d45da, type: 2}
+  brain: {fileID: 776870194}
+  voice: {fileID: 776870195}
+  manualDrive: {fileID: 776870192}
+  captions: {fileID: 407421908}
+  bridge: {fileID: 776870214}
+  actions: {fileID: 776870211}
+  room: {fileID: 702003057}
+  avatar: {fileID: 457124161}
 --- !u!114 &777236418 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 463058488146331867, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}

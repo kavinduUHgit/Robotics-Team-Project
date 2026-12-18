@@ -6,7 +6,8 @@ a Python brain ("percy") talks to it over the PBP protocol and will later run un
 
 - Spec: `docs/PERCEPTBOT_D3_SPEC.md` (D3, current). Older: DESKBUDDY (see `PROGRESS.md`).
 - Progress and decisions: `PROGRESS_D3.md` (D3 phases P0–P16), `PROGRESS.md` (DESKBUDDY phases 0–9).
-- Architecture decisions: `docs/adr/`. Protocol: `Protocol/PBP_v1.md`.
+- Architecture decisions: `docs/adr/` (001–011). Protocol: `Protocol/PBP_v1.md`.
+- Viva: `docs/VIVA_RUNBOOK.md` (F1 = Demo Director v2). Results: `docs/RESULTS.md` (`make report`).
 
 ## Architecture (one paragraph)
 Unity layers mirror the robot: `Scripts/Hardware` (device models) → `Scripts/Firmware` (RP2040: 200 Hz motor PI,
@@ -35,7 +36,9 @@ vision and the web dashboard, and only ever sends **high-level actions** (never 
   `DeskBuddy/D3/Build D3 Robot` then `DeskBuddy/Install Robot Software` (works in both scenes; mode from the robot root name).
 - Brain: `make setup` once, then `make brain` (WebSocket `ws://127.0.0.1:8765/pbp`, dashboard `http://localhost:8081`).
   Port 8080 is taken by the MCP-for-Unity server on this machine (ADR 009).
-- Tests: Unity Test Runner (EditMode + PlayMode) or `make test`; brain `make test`, `make evals`; report `make report`.
+- Tests: Unity Test Runner (EditMode + PlayMode); scenarios `F5` (D3: T1–T12, T16–T19, T21–T23 → `TestResults/latest/`);
+  brain `make test` (pytest + golden conversations on FakeUnity + core coverage ≥ 70 %), `make evals`, `make report`.
+- Demo: `F1` (Demo Director v2, 12 steps, skip-on-fail, log in `TestResults/demo/`).
 
 ## Conventions
 - C#: namespaces `DeskBuddy.<Area>`; one class per file, < ~300 lines; `///` docs on public APIs; no magic numbers

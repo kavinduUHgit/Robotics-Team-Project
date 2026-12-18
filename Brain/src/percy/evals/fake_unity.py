@@ -70,6 +70,10 @@ class FakeUnity:
         assert self._ws is not None
         await self._ws.send(codec.encode_text(codec.make(t, payload, int(time.time() * 1000), src="unity")))
 
+    async def say(self, text: str) -> None:
+        """Type a line to the brain, as the Demo Director does (ui.input panel "say")."""
+        await self._send("ui.input", m.UiInput(kind="text", panel="say", value=text))
+
     async def _telemetry(self) -> None:
         assert self._ws is not None
         raw = (EXAMPLES / "telemetry.json").read_text()

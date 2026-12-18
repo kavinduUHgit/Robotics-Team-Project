@@ -557,3 +557,28 @@ train-vision` (needs `uv sync --extra yolo`), `make train-llm` (needs `mlx-lm`, 
 - EditMode/PlayMode suites.
 - `make evals` with Ollama up, after `make train-intent`.
 - `make report`.
+
+## P15: Demo Director v2, runbook, docs, skills (implemented; the "3× end to end" runs are pending)
+- **Demo Director v2.** `Scripts/Testing/Demo/DemoDirectorD3(.Helpers).cs`: F1, the 12 steps of spec 20.
+  - Every step has a success condition on robot-visible state and a timeout; a step that times out is skipped
+    with a caption.
+  - Brain-only steps are skipped when the brain isn't linked.
+  - Each run writes `TestResults/demo/demo_<ts>.csv`.
+  - It only does user-level things: speak via `ui.input` panel `say` (brain) or the Offline interpreter; press
+    U/Y/F9/P; touch; hold W. The one test hook is the forced battery.
+  - The installer adds it on D3 (all references True, scene saved). The D2 director forwards F1 and abort to it.
+  - New `DemoConfig` fields: v2StepTimeout, v2DockTimeout, brainDownSeconds, brainReconnectTimeout, speechPause.
+- **Brain.** `DialogueModule.on_ui_input` turns `say` text into a transcript; `FakeUnity.say()`; new integration test
+  (typed line → spin action on the body).
+- **Docs:**
+  - `docs/VIVA_RUNBOOK.md`: checklist, the 12 steps with evidence, fallbacks, criterion → evidence map, four
+    60-second scripts.
+  - ADR 010 (demo v2) and ADR 011 (FakeUnity evals, lint).
+  - CLAUDE.md links.
+- **Skills** in `.claude/skills/`: add-expression, add-brain-skill, add-intent, protocol-change,
+  tune-hardware-param, run-all-tests, train-models, viva-demo. Each has frontmatter `name`/`description`; every
+  path they cite was checked.
+- **Ran:** Unity compile OK; installer wiring True; brain integration + golden 18 passed (12 LLM skipped); ruff clean.
+
+**Run at the end:** F1 three times in a row with the brain and Ollama up (target 12/12 each, CSVs in `TestResults/demo/`),
+and once without the brain (steps 5, 6 and 11 skipped, the rest ok).

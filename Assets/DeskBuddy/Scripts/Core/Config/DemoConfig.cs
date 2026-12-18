@@ -19,5 +19,12 @@ namespace DeskBuddy.Core
         [Tooltip("Hold W for this long in the override step (s).")] public float holdSeconds = 3f;
         [Tooltip("Turns smaller than this are skipped (deg).")] public float turnTolerance = 5f;
         [Tooltip("Battery is forced to this % for the docking step.")] public float forcedBatteryPercent = 22f;
+
+        [Header("D3: Demo Director v2")]
+        [Tooltip("A v2 step is marked skipped after this long (s).")] public float v2StepTimeout = 45f;
+        [Tooltip("Docking step timeout (s): low battery → home → charging.")] public float v2DockTimeout = 120f;
+        [Tooltip("How long the brain stays unplugged in the watchdog step (s).")] public float brainDownSeconds = 4f;
+        [Tooltip("How long to wait for the brain to reconnect (s).")] public float brainReconnectTimeout = 20f;
+        [Tooltip("Pause after a spoken line before checking the result (s).")] public float speechPause = 4f;
     }
 }

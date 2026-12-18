@@ -27,12 +27,18 @@ namespace DeskBuddy.Testing
         bool _savedDemoMode, _savedAutonomy;
 
         /// <summary>True while the demo runs.</summary>
-        public bool Running => _run != null;
+        public bool Running => _run != null || (V2 != null && V2.Running);
+
+        /// <summary>The D3 Demo Director v2 on the same object, when installed and enabled.</summary>
+        Demo.DemoDirectorD3 V2 => (_v2 != null || TryGetComponent(out _v2)) && _v2.enabled ? _v2 : null;
+
+        Demo.DemoDirectorD3 _v2;
 
         void Update()
         {
             var kb = Keyboard.current;
             if (kb == null || InputGate.TextInputActive || !kb.f1Key.wasPressedThisFrame) return;
+            if (V2 != null) { V2.Toggle(); return; }   // D3: Demo Director v2
             if (Running) Abort("Demo aborted (F1)");
             else StartDemo();
         }
@@ -40,12 +46,14 @@ namespace DeskBuddy.Testing
         /// <summary>Start the demo (F1).</summary>
         public void StartDemo()
         {
+            if (V2 != null) { if (!V2.Running) V2.Toggle(); return; }
             if (!Running && brain != null && brain.Ready) _run = StartCoroutine(Run());
         }
 
         /// <summary>Stop the demo and put things back.</summary>
         public void Abort(string why)
         {
+            if (V2 != null && V2.Running) { V2.Abort(why); return; }
             if (_run != null) StopCoroutine(_run);
             _run = null;
             if (manualDrive != null) manualDrive.Injected = null;
