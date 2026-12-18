@@ -1,0 +1,8 @@
+# Raspberry Pi 5 + Hailo-10H (real robot, P16). Smaller models; the robot is the PBP client over localhost.
+llm:
+  model: qwen2.5:1.5b-instruct
+audio:
+  stt: faster-whisper
+  stt_model: base.en
+vision:
+  fps: 3

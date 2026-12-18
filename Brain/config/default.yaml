@@ -1,0 +1,44 @@
+# percy defaults. Profiles in config/profiles/<name>.yaml override these (deep merge); env PERCY__SECTION__KEY too.
+robot_name: perceptbot-d3
+pbp:
+  host: 127.0.0.1
+  port: 8765
+  path: /pbp
+  token: ""            # required from LAN clients when host is not localhost
+  heartbeat_hz: 5.0
+  action_ack_timeout_s: 2.0
+web:
+  host: 127.0.0.1
+  port: 8081           # 8080 is the MCP-for-Unity server on this machine (ADR 009)
+paths:
+  data_dir: data
+  models_dir: models
+llm:
+  provider: ollama
+  url: http://127.0.0.1:11434
+  model: qwen2.5:3b-instruct
+  fallback_model: llama3.2:1b
+  timeout_s: 20.0
+  temperature: 0.6
+audio:
+  input_device: null
+  sample_rate: 16000
+  wakeword: hey_percy
+  wake_threshold: 0.5
+  stt: auto            # auto | mlx-whisper | faster-whisper | off
+  stt_model: small.en
+  tts: auto            # auto | piper | say | off
+  tts_voice: en_GB-alba-medium
+vision:
+  enabled: true
+  source: robotcam     # robotcam | webcam | off
+  fps: 5
+memory:
+  enabled: true
+  embed_model: BAAI/bge-small-en-v1.5
+privacy:
+  camera: true
+  mic: true
+  memory: true
+debug:
+  record_audio: false  # raw audio is never written to disk unless this is true

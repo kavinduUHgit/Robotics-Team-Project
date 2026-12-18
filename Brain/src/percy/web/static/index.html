@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>percy · PerceptBot D3</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>percy <span class="sub">PerceptBot D3 brain</span></h1>
+  <div id="link" class="pill off">robot offline</div>
+</header>
+<main>
+  <section class="card" id="robot">
+    <h2>Robot</h2>
+    <dl>
+      <dt>Pose</dt><dd id="pose">–</dd>
+      <dt>Speed</dt><dd id="vel">–</dd>
+      <dt>Battery</dt><dd id="battery">–</dd>
+      <dt>Mode</dt><dd id="mode">–</dd>
+      <dt>Action</dt><dd id="action">–</dd>
+      <dt>Emotion</dt><dd id="emotion">–</dd>
+      <dt>Mood</dt><dd id="mood">–</dd>
+      <dt>Attention</dt><dd id="attention">–</dd>
+      <dt>Safety</dt><dd id="safety">–</dd>
+      <dt>SoC</dt><dd id="soc">–</dd>
+    </dl>
+  </section>
+  <section class="card" id="room">
+    <h2>Room</h2>
+    <dl>
+      <dt>Temperature</dt><dd id="temp">–</dd>
+      <dt>Humidity</dt><dd id="rh">–</dd>
+      <dt>CO₂</dt><dd id="co2">–</dd>
+      <dt>Light</dt><dd id="lux">–</dd>
+      <dt>Noise</dt><dd id="noise">–</dd>
+      <dt>User</dt><dd id="user">–</dd>
+    </dl>
+  </section>
+  <section class="card" id="modules-card">
+    <h2>Modules</h2>
+    <ul id="modules"></ul>
+    <h2>Controls</h2>
+    <div class="buttons">
+      <button data-a="dock">Dock</button>
+      <button data-a="turn_angle" data-args='{"degrees":90}'>Turn 90°</button>
+      <button data-a="move_distance" data-args='{"metres":0.1}'>Forward 10 cm</button>
+      <button data-a="play_clip" data-args='{"name":"greet_hello"}'>Say hi</button>
+      <button data-a="move_distance" data-args='{"metres":0.4}' title="then press Pause heartbeat">Forward 40 cm</button>
+      <button id="cancel">Cancel all</button>
+      <button id="hbpause" title="Watchdog demo">Pause heartbeat 3 s</button>
+    </div>
+    <form id="say"><input id="text" placeholder="Type to percy…" autocomplete="off"><button>Send</button></form>
+  </section>
+  <section class="card wide">
+    <h2>Events</h2>
+    <ol id="events"></ol>
+  </section>
+  <section class="card wide">
+    <h2>Latency (p50 ms)</h2>
+    <div id="latency"></div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

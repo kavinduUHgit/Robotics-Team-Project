@@ -1,0 +1,6 @@
+# Tests / CI: no audio, no LLM, no vision.
+audio: {stt: "off", tts: "off"}
+vision: {enabled: false}
+llm: {provider: "off"}
+pbp: {port: 0}
+web: {port: 0}

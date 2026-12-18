@@ -12,7 +12,7 @@ DESKBUDDY history (phases 0–9 and the add-ons that followed) is in `PROGRESS.m
 | P4 | Motion + attention + docking v2 + primitives | done (compile-checked; tests pending) |
 | P5 | Face + expressions + clips + Expression Studio | done (compile-checked; tests pending) |
 | P6 | World updates + PBP v1 + Unity bridge + Offline mode | done (compile-checked; tests pending) |
-| P7 | Brain skeleton | |
+| P7 | Brain skeleton | done (brain tests run; Unity link pending) |
 | P8 | Voice pipeline | |
 | P9 | LLM + persona + tools + memory + emotion tags | |
 | P10 | Vision + photos + webcam mode | |
@@ -330,3 +330,23 @@ with the ICM-42688 estimator).
 
 **Verify at the end:** C# contract tests; connect to the brain (P7) and see hello/heartbeat; kill the brain → Offline
 within 1 s and the robot still drives/stops/docks; restart → clean reconnect; frames and photos decode; speak plays.
+
+## P7: Brain skeleton (done; brain tests ran, Unity end-to-end pending)
+
+- `Brain/` uv project (Python 3.11): `config.py` (default.yaml + profiles laptop/pi5/ci + `PERCY__A__B` env),
+  `logging.py` (structlog, console + `data/logs/percy.jsonl`), `clock.py` (robot sim-time tracking), `bus.py`
+  (async pub/sub with wildcard, streams, wait_for), `modules.py` (available/degraded/off registry → heartbeat and
+  /health), `metrics/latency.py` (trace_id per interaction → `data/metrics/latency.jsonl`, p50/p90 summary).
+- HAL: `hal/base.py` (HAL + ActionHandle: await result, feedback, cancel; face/led/speak/sound/subscribe/toast
+  helpers), `hal/sim_hal.py` (PBP server: hello/ack with LAN token check, 5 Hz heartbeat with module states,
+  everything routed to the bus, action handles with the 2 s ack timeout, actions failed on disconnect, heartbeat
+  pause for the watchdog demo), `hal/real_hal.py` (P16 stub).
+- `app.py`: `percy run --profile laptop` (one asyncio process: SimHAL + uvicorn dashboard on 8081 + optional modules
+  loaded by guarded imports, so a missing extra only degrades), `percy health`.
+- Dashboard (`web/`): `/health`, `/api/state`, `/ws` live state, `/api/action`, `/api/cancel_all`, `/api/text` (typed
+  input = STT fallback), `/api/heartbeat_pause`; page with robot/room/modules/events/latency and demo buttons.
+- **Ran:** brain pytest 47 passed (contract, unit, SimHAL integration with a fake Unity client); `percy run` boots,
+  `/health` ok, dashboard 200.
+
+**Verify at the end:** `make brain` + Unity Play → hello/heartbeat, telemetry on the dashboard; "Forward 40 cm" then
+"Pause heartbeat 3 s" → robot stops within ~1 s (firmware watchdog) and goes Offline, then reconnects cleanly.
