@@ -147,6 +147,17 @@ def run(profile: str = typer.Option("laptop", help="config/profiles/<name>.yaml"
 
 
 @cli.command()
+def models(profile: str = typer.Option("laptop"), voices: str = typer.Option("", help="comma list; default all three")) -> None:
+    """Download runtime models (Piper voices, Silero VAD, wake word, the Ollama LLM) into Brain/models."""
+    from percy.models_dl import fetch_all
+
+    cfg = config_mod.load(profile)
+    plog.setup(None)
+    done = fetch_all(cfg.models_dir, cfg.llm.model, [v for v in voices.split(",") if v] or None)
+    print("ready:", ", ".join(done))
+
+
+@cli.command()
 def health(port: int = 8081) -> None:
     """Print /health of a running brain."""
     import json

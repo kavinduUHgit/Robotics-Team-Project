@@ -13,7 +13,7 @@ DESKBUDDY history (phases 0–9 and the add-ons that followed) is in `PROGRESS.m
 | P5 | Face + expressions + clips + Expression Studio | done (compile-checked; tests pending) |
 | P6 | World updates + PBP v1 + Unity bridge + Offline mode | done (compile-checked; tests pending) |
 | P7 | Brain skeleton | done (brain tests run; Unity link pending) |
-| P8 | Voice pipeline | |
+| P8 | Voice pipeline | done (unit tests run; live voice pending) |
 | P9 | LLM + persona + tools + memory + emotion tags | |
 | P10 | Vision + photos + webcam mode | |
 | P11 | Companion layer + games + comfort + notifications | |
@@ -350,3 +350,29 @@ within 1 s and the robot still drives/stops/docks; restart → clean reconnect; 
 
 **Verify at the end:** `make brain` + Unity Play → hello/heartbeat, telemetry on the dashboard; "Forward 40 cm" then
 "Pause heartbeat 3 s" → robot stops within ~1 s (firmware watchdog) and goes Offline, then reconnects cleanly.
+
+## P8: Voice pipeline (done; unit tests ran, live mic/robot test pending)
+
+- `percy.audio`: `mic` (sounddevice 16 kHz, 20 ms frames, 10 s ring, dB level), `vad` (Silero ONNX when
+  `models/silero_vad.onnx` exists, else adaptive energy VAD; segmenter 250 ms min speech, hangover 600 ms adaptive
+  400–900, pre-roll), `wakeword` (openWakeWord `hey_jarvis` placeholder until `models/hey_percy.onnx`, threshold 0.5,
+  refractory 2 s), `stt` (mlx-whisper → faster-whisper int8 → off; confidence from avg log-prob; `pi_realistic`
+  labelled sleep), `tts` (Piper British voice → macOS `say` fallback (degraded) → off; sentence splitting, WAV PCM16),
+  `voicefx` (+3 semitones via WSOLA + resample, 30 Hz ring-mod 8 %, 100 Hz envelope), `aec` (half-duplex gate with an
+  energy-normalised wake channel for barge-in), `pipeline` (VoiceModule state machine: idle → listening → thinking →
+  speaking → 5 s follow-up; on wake: `listen_start` clip, purple breathe LED, look_at toward the strongest DoA;
+  push-to-talk and mute via `ui.input`; whisper mode 22:00–07:00 or "speak quietly" → volume 40 %; sentence
+  streaming with the next sentence synthesised during playback; latency trace marks for T13; audio only written
+  when `debug.record_audio`).
+- `percy.dialogue`: `intents` (fast rule-based intents: stop, dock, undock, come here, turn ±N°, spin, move ±N cm
+  (capped 50 cm), look at me, dance, explore, time, greetings, thanks, sleep/wake, yes/no, mute, whisper on/off),
+  `manager` (DialogueModule: transcript → intent → HAL actions + face + reply; slow path hook for the P9 LLM).
+- `percy models` downloads Piper voices (alba, alan, jenny_dioco), Silero VAD, openWakeWord models and the Ollama
+  model into `Brain/models/` (git-ignored). Profiles: `pi_realistic` added.
+- Unity: while the brain is online with STT, `V` push-to-talk and the `M` privacy state go to the brain
+  (`ui.input` panel "voice"); the in-Unity Whisper stays as the Offline fallback (`VoiceController.DeferToBrain`).
+- **Ran:** brain pytest 67 passed (intents, segmenter, WSOLA pitch shift keeps duration and lands at ≈ 238 Hz from
+  200 Hz, WAV round trip, sentence split).
+
+**Verify at the end:** `percy models`; live: wake → listening face < 150 ms, end of speech → fast action < 800 ms,
+end of speech → first TTS audio < 2.5 s (T13, 30 trials); barge-in with the wake word; mute; voice A/B for the ADR.

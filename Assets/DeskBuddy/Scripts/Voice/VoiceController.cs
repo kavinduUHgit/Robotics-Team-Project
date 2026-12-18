@@ -91,9 +91,19 @@ namespace DeskBuddy.Voice
             brain.Submit(new Command(brain.BlackBoard.PrivacyMode ? CommandType.Unmute : CommandType.Privacy, CommandSource.Keyboard));
         }
 
+        /// <summary>
+        /// When this returns true (the PBP bridge sets it while the brain is online with speech-to-text), push-to-talk
+        /// goes to the brain instead of the in-Unity Whisper; the local path stays as the Offline fallback.
+        /// </summary>
+        public static System.Func<bool> DeferToBrain;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetDefer() => DeferToBrain = null;
+
         void Update()
         {
             if (microphone == null || brain == null || !brain.Ready) return;
+            if (DeferToBrain != null && DeferToBrain()) { if (microphone.Recording) microphone.End(true); return; }
             if (brain.BlackBoard.PrivacyMode)
             {
                 if (microphone.Recording) microphone.End(true);   // privacy wins immediately; nothing kept

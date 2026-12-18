@@ -1,0 +1,6 @@
+# Laptop run with robot-like timings: STT padded to whisper.cpp-on-Pi-5 speed (labelled sleep), smaller models.
+audio:
+  stt_model: base.en
+  pi_realistic: true
+llm:
+  model: qwen2.5:1.5b-instruct

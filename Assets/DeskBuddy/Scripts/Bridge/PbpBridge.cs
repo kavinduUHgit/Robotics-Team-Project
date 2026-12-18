@@ -108,6 +108,7 @@ namespace DeskBuddy.Bridge
             }
             UpdateStreams();
             UpdateSpeech();
+            UpdateVoiceInput();
         }
 
         void SendHello()

@@ -1,0 +1,90 @@
+"""Dialogue manager: transcript → fast intent → robot actions + reply; otherwise the LLM (P9) or a fallback.
+
+Listens on `audio.transcript` ({text, source, trace?}); publishes `dialogue.reply` ({text, emotion, trace?}) for the
+voice module to speak, `dialogue.intent` for the panels, and drives the robot through the HAL.
+"""
+
+from __future__ import annotations
+
+import time
+from collections.abc import Awaitable, Callable
+from typing import TYPE_CHECKING, Any
+
+import structlog
+
+from percy.dialogue.intents import Intent, match
+
+if TYPE_CHECKING:
+    from percy.app import Percy
+
+_log = structlog.get_logger("dialogue")
+SlowPath = Callable[[str, dict[str, Any]], Awaitable[None]]
+
+
+class DialogueModule:
+    name = "dialogue"
+
+    def __init__(self) -> None:
+        self.percy: Percy | None = None
+        self.slow_path: SlowPath | None = None   # set by the LLM layer (P9)
+        self.history: list[dict[str, str]] = []
+
+    async def start(self, percy: Percy) -> None:
+        self.percy = percy
+        percy.bus.on("audio.transcript", self.on_transcript)
+        percy.modules.set("intents", "available")
+        try:  # P9: the LLM layer attaches itself if present
+            from percy.dialogue.llm_layer import attach
+
+            await attach(self, percy)
+        except ImportError:
+            percy.modules.set("llm", "off", "not installed yet")
+
+    async def stop(self) -> None:
+        return None
+
+    async def on_transcript(self, msg: dict[str, Any]) -> None:
+        text = str(msg.get("text", "")).strip()
+        if not text or self.percy is None:
+            return
+        trace = msg.get("trace")
+        intent = match(text)
+        if trace is not None:
+            trace.mark("intent")
+        await self.percy.bus.publish("dialogue.intent", {"text": text, "intent": intent.name if intent else None})
+        self.history.append({"role": "user", "content": text})
+        if intent is not None:
+            await self.execute(intent, trace)
+        elif self.slow_path is not None:
+            await self.slow_path(text, msg)
+        else:
+            await self.reply("Sorry, I can only do simple commands until my thinking module is installed.", "confused", trace)
+
+    async def execute(self, intent: Intent, trace: Any = None) -> None:
+        assert self.percy is not None
+        p = self.percy
+        _log.info("intent", name=intent.name, slots=intent.slots)
+        if intent.control:
+            await p.bus.publish("voice.control", intent.control)
+        if intent.control == "cancel":
+            await p.hal.cancel_all("user said stop")
+        if intent.face:
+            await p.hal.face(**intent.face)
+        for a in intent.actions:
+            h = await p.hal.request_action(a.type, a.args, priority=a.priority, source="voice")
+            if trace is not None:
+                trace.mark("action_started")
+            _log.info("action.sent", type=a.type, id=h.action_id, status=h.status)
+        reply = intent.reply
+        if reply == "__time__":
+            reply = time.strftime("It's %-I:%M %p.")
+        if reply:
+            await self.reply(reply, intent.emotion, trace)
+        elif trace is not None:
+            await p.bus.publish("dialogue.done", {"trace": trace})
+
+    async def reply(self, text: str, emotion: str = "neutral", trace: Any = None) -> None:
+        assert self.percy is not None
+        self.history.append({"role": "assistant", "content": text})
+        self.history = self.history[-20:]
+        await self.percy.bus.publish("dialogue.reply", {"text": text, "emotion": emotion, "trace": trace})
