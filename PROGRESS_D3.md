@@ -9,7 +9,7 @@ DESKBUDDY history (phases 0–9 and the add-ons that followed) is in `PROGRESS.m
 | P1 | Robot swap + dock v2 | done |
 | P2 | Hardware simulation | done (untested items listed) |
 | P3 | Firmware + safety v2 + watchdog + UART codec | done (compile-checked; tests pending) |
-| P4 | Motion + attention + docking v2 + primitives | |
+| P4 | Motion + attention + docking v2 + primitives | done (compile-checked; tests pending) |
 | P5 | Face + expressions + clips + Expression Studio | |
 | P6 | World updates + PBP v1 + Unity bridge + Offline mode | |
 | P7 | Brain skeleton | |
@@ -234,3 +234,41 @@ Play runs and test suites happen together at the end. "Verify" lists collect wha
 poses) and the same reversing toward the edge; picked-up relaxes the neck; 200 Hz motor PI still tracks (T5); D2 legacy.
 The old D2 ToF/gyro models still run on D3 for the forward-range path and the gyro heading (P4 replaces the heading
 with the ICM-42688 estimator).
+
+## P4: Motion and attention (done; compile-checked, test pass pending)
+
+- **Config:** `Config/D3/MotionConfig_D3.asset` (`Motion/MotionConfigD3`): estimator, look-at, attention, actions,
+  docking v2 and `PrimitiveConfig`. Nav: robot radius 0.065 m, edge margin 0.05 m, look-ahead 0.06 m (A*,
+  pure pursuit and replanning are the existing DESKBUDDY planner/path follower).
+- **Estimation:** odometry + ICM-42688 yaw as a complementary filter (`Odometry.GyroWeight` 0.98 on D3; D2 = 1,
+  gyro only). The firmware integrates the IMU gyro (`FirmwareLoop.ImuHeading`) and sends it as `GyroHeading`.
+  Covariance is the localiser's (`bb.PoseSigma`); re-localise on the dock and on tag fixes as before.
+- **Mapping:** `Brain/Tof8x8Mapper` adds 8×8 zones to the occupancy grid (desk returns clear cells, obstacles hit,
+  bottom-row drop-offs mark seen edges); telemetry carries the raw frame + floor model (`Telemetry.Tof8`).
+- **Action server** (`Motion/ActionServer` + `.Tasks`): ROS-action style (id, type, args, priority, timeout, cancel;
+  feedback + result events; history). One motion action at a time, pre-empted by priority; neck channel in
+  parallel (`look_at`, `track_face`, `neck_pose`, head primitives via `play_clip`); `play_clip` falls back to the face
+  hook (`PlayFaceClip`, P5) and body primitives. Motion actions run in the new arbiter level
+  `BrainActionBehaviour` (priority 65: below safety, battery and the keyboard; above scheduled/autonomous).
+  `drive_velocity` has a 0.5 s deadman. The firmware is told when the brain owns motion (heartbeat watchdog).
+  Console: `action <type> k=v ...`, `actions`, `cancel <id>`, `prims`.
+- **Look-at** (`Attention/LookAtController`): eyes lead 80 ms (`EyeOffset` for the face engine), neck as a
+  critically damped 4 Hz spring, 2° hysteresis, |pan| > 70° → body turn to ±30°, idle micro-saccades. Behaviours'
+  `BlackBoard.LookRequest` now holds the neck through the controller until they ask for (0, 0).
+- **Attention** (`Attention/AttentionManager`): voice DoA (0.8, 2 s decay, mirror resolved by confidence, θ + own neck
+  pan), touch (1.0, 1 s), faces / moving objects via hooks (P10), brain look_at/track_face (0.9), idle glances (0.1);
+  switch margin 0.1; HUD line at the bottom-left. `,` / `.` step the talker left/right (`VoiceSourceSim`).
+- **Docking v2** (`Behaviours/Tasks/DockV2Behaviour`, used on D3 via `TaskFactory.MakeDock`): SEARCH (±90° head sweep
+  at 60°/s, then 90° body turns ×4) → ACQUIRE (3 sightings) → ALIGN (0.18 m out, ±15 mm, ±4°) → APPROACH (0.06 m/s,
+  head −15°, axis hold + bearing term) → FINAL (0.03 m/s dock-final) → CONTACT; per-state timeouts, 0.08 m back-off,
+  ≤ 3 retries; the Oracle error (lateral, yaw) is published as a Test event `DOCKV2_ERROR`.
+  The tag detector is the existing `MarkerDetector` with the AprilTag quad, now with 1.5 px corner noise propagated
+  into the pose noise (`markerCornerNoisePx`) and bearings reported relative to the body using the robot's own pan
+  command (so sightings during the head sweep are fused correctly).
+- **Primitives** (`Motion/Primitives`): nod_yes, shake_no, maybe, look_around, look_down_at_desk, stretch, shy_turn,
+  wiggle, happy_bounce, startle_back, dizzy, peek_edge, spin_360, dance_step_a–d, bow.
+- Tests written (not run): `D3MotionTests`.
+
+**Verify at the end:** quick T3 (dock from 20 random poses ≥ 95 %) with docking v2; `T` + `,`/`.` head follows the talker;
+`action play_clip name=nod_yes` / `shake_no` frame capture; brain-action pre-emption; the gyro sign of `ImuHeading`
+(turning right must increase the heading); `Tof8x8Mapper` marks on the minimap.

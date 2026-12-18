@@ -48,6 +48,8 @@ namespace DeskBuddy.EditorTools
             var link = Ensure<NeckLink>(app);
             link.brain = app.GetComponent<RobotBrain>();
             link.neck = robot != null ? robot.GetComponent<DeskBuddy.Firmware.NeckFirmware>() : null;
+            detector.neck = link.neck;
+            InstallMotionD3(cfg, app, robot, link);
         }
     }
 }

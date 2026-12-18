@@ -27,6 +27,9 @@ namespace DeskBuddy.Brain
         /// <summary>A dock-marker sighting waiting to be fused (set by the marker detector, consumed each tick).</summary>
         public MarkerSighting? PendingMarker;
 
+        /// <summary>The last marker sighting the localiser consumed (docking v2 servos on it).</summary>
+        public MarkerSighting? LastMarker;
+
         /// <summary>When the pose was last corrected from the dock marker (s).</summary>
         public float LastFixTime = float.NegativeInfinity;
 

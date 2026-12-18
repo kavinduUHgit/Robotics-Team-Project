@@ -21,6 +21,8 @@ namespace DeskBuddy.Perception
         [Tooltip("The robot's camera.")] public Camera robotCamera;
         [Tooltip("The dock's marker quads, indexed by id (each visible face points along -forward).")] public Transform[] markers;
         [Tooltip("The brain that receives sightings.")] public RobotBrain brain;
+        [Tooltip("D3: the neck firmware. Bearings are reported relative to the body using the robot's own pan command.")]
+        public DeskBuddy.Firmware.NeckFirmware neck;
 
         readonly Vector3[] _corners = new Vector3[4];
         System.Random _rng;
@@ -116,12 +118,23 @@ namespace DeskBuddy.Perception
             float facing = Mathf.Atan2(normal.x, normal.z);
             float rangeSigma = p.markerRangeNoise.x + p.markerRangeNoise.y * range;
             float yawSigma = (p.markerYawNoiseDeg.x + p.markerYawNoiseDeg.y * range) * Mathf.Deg2Rad;
+            float bearingSigma = p.markerBearingNoiseDeg * Mathf.Deg2Rad;
+            if (p.markerCornerNoisePx > 0f)
+            {
+                // AprilTag: the corners are found to ~1.5 px; propagate that through the 4-corner pose solve.
+                float f = cam.pixelHeight / (2f * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad));
+                float px = Mathf.Max(1f, pixels), n = p.markerCornerNoisePx;
+                rangeSigma = Mathf.Sqrt(rangeSigma * rangeSigma + Sq(range * n / px));
+                bearingSigma = Mathf.Sqrt(bearingSigma * bearingSigma + Sq(n / (2f * f)));
+                yawSigma = Mathf.Sqrt(yawSigma * yawSigma + Sq(2f * range * n / (px * p.markerSize)));
+            }
             miss = "";
             return new MarkerSighting
             {
                 Id = id,
                 Range = range + Gaussian() * rangeSigma,
-                Bearing = Pose2D.WrapAngle(sight - yaw) + Gaussian() * p.markerBearingNoiseDeg * Mathf.Deg2Rad,
+                // Camera bearing + the pan the robot commanded itself (known to it) = bearing from the body.
+                Bearing = Pose2D.WrapAngle(sight - yaw + (neck != null ? neck.PanCommand * Mathf.Deg2Rad : 0f)) + Gaussian() * bearingSigma,
                 RelativeYaw = Pose2D.WrapAngle(facing - sight - Mathf.PI) + Gaussian() * yawSigma,
                 Time = SimClock.Now
             };
@@ -136,6 +149,8 @@ namespace DeskBuddy.Perception
             _lastYawTime = now;
             return rate;
         }
+
+        static float Sq(float x) => x * x;
 
         float Gaussian()
         {

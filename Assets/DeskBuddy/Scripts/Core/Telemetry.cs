@@ -73,6 +73,12 @@ namespace DeskBuddy.Core
         [System.NonSerialized] public LidarScan Lidar;
         /// <summary>Latest interpreted ToF frame.</summary>
         [System.NonSerialized] public TofFrame Tof;
+        /// <summary>D3: latest raw 8×8 ToF frame (null on D2).</summary>
+        [System.NonSerialized] public DeskBuddy.Hardware.TofFrame8x8 Tof8;
+        /// <summary>D3: the ToF's flat-desk model (mount geometry: a build constant the robot knows).</summary>
+        [System.NonSerialized] public DeskBuddy.Hardware.TofFloorModel Tof8Floor;
+        /// <summary>D3: ToF mount position ahead of the robot origin (m).</summary>
+        public float Tof8Forward;
         /// <summary>Gyro-integrated heading (rad), NaN without the gyro.</summary>
         public float GyroHeading;
         /// <summary>Body tilt from its resting pose (deg) from the IMU's accelerometer, NaN without the IMU.</summary>

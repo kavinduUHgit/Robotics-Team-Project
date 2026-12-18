@@ -32,6 +32,29 @@ namespace DeskBuddy.EditorTools
             return hw;
         }
 
+        /// <summary>The D3 motion/attention config (created on first use).</summary>
+        public static DeskBuddy.Motion.MotionConfigD3 Motion()
+        {
+            var path = $"{Dir}/MotionConfig_D3.asset";
+            var m = AssetDatabase.LoadAssetAtPath<DeskBuddy.Motion.MotionConfigD3>(path);
+            if (m != null) return m;
+            EnsureFolder();
+            m = ScriptableObject.CreateInstance<DeskBuddy.Motion.MotionConfigD3>();
+            AssetDatabase.CreateAsset(m, path);
+            return m;
+        }
+
+        /// <summary>P4: navigation and perception numbers of spec section 8.</summary>
+        public static void ApplyMotionValues(DeskBuddyConfig c)
+        {
+            c.nav.robotRadius = 0.065f;
+            c.nav.edgeMargin = 0.05f;
+            c.nav.lookahead = 0.06f;
+            EditorUtility.SetDirty(c.nav);
+            c.perception.markerCornerNoisePx = 1.5f;
+            EditorUtility.SetDirty(c.perception);
+        }
+
         /// <summary>Menu: put the spec's D3 values back into the D3 configs (overwrites tuning).</summary>
         [MenuItem("DeskBuddy/D3/Reset D3 Config Values", priority = 40)]
         public static void ResetD3Values()
@@ -158,6 +181,7 @@ namespace DeskBuddy.EditorTools
             };
             EditorUtility.SetDirty(n);
             ApplyFirmwareV2Values(c);
+            ApplyMotionValues(c);
         }
 
         /// <summary>P3: RP2040 firmware at 200 Hz and the SafetyVeto v2 numbers (spec section 7).</summary>

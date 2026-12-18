@@ -36,7 +36,7 @@ namespace DeskBuddy.Firmware
         public float TiltDeg => _up == Vector3.zero || _tofInterpreter == null ? float.NaN : Vector3.Angle(_up, _tofInterpreter.RestUp);
 
         /// <summary>Gyro-integrated heading (rad), or NaN without the gyro.</summary>
-        public float GyroHeading => Cfg.robot.hasGyro && gyro != null ? _gyroHeading : float.NaN;
+        public float GyroHeading => imu != null ? ImuHeading : Cfg.robot.hasGyro && gyro != null ? _gyroHeading : float.NaN;
 
         /// <summary>Battery current the fitted add-ons draw (A): the price of better senses, in run time.</summary>
         public float AddOnCurrent
@@ -71,6 +71,7 @@ namespace DeskBuddy.Firmware
 
         void UpdateAddOns(float dt)
         {
+            UpdateImuHeading(dt);
             bool imu = gyro != null && Cfg.robot.hasGyro;
             if (imu)
             {

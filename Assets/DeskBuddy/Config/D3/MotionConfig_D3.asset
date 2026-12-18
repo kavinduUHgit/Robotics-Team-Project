@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e286606a155114d318d9dc7e0f7f3f5a, type: 3}
+  m_Name: MotionConfig_D3
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Motion.MotionConfigD3
+  estimator:
+    gyroWeight: 0.98
+    posVarPerMetre: 0.0004
+    headVarPerRad: 0.0003
+    headVarPerSecond: 0.000005
+    dockedSigma: 0.003
+  lookAt:
+    eyeLeadS: 0.08
+    eyeRangeDeg: 25
+    neckHz: 4
+    hysteresisDeg: 2
+    bodyTurnPanDeg: 70
+    bodyTurnKeepDeg: 30
+    saccadeDeg: 1.5
+    saccadeInterval: {x: 0.6, y: 2.2}
+    neckSpeedDps: 180
+  attention:
+    voice: 0.8
+    voiceDecayS: 2
+    face: 0.75
+    touch: 1
+    touchS: 1
+    motion: 0.5
+    brain: 0.9
+    idle: 0.1
+    idleInterval: {x: 3, y: 8}
+    switchMargin: 0.1
+    minDoaConfidence: 0.15
+    voiceTiltDeg: 12
+  actions:
+    defaultTimeoutS: 60
+    driveVelocityDeadmanS: 0.5
+    historySize: 32
+  dock:
+    useDockV2: 1
+    sweepDeg: 90
+    sweepDps: 60
+    searchTurns: 4
+    searchTurnDeg: 90
+    acquireSightings: 3
+    alignDistance: 0.18
+    alignTolerance: 0.015
+    alignHeadingDeg: 4
+    approachSpeed: 0.06
+    approachTiltDeg: -15
+    bearingGain: 2
+    lateralGain: 12
+    finalDistance: 0.08
+    finalSpeed: 0.03
+    finalTimeoutS: 6
+    backoff: 0.08
+    retries: 3
+    stateTimeouts: {x: 40, y: 5, z: 25, w: 15}
+  primitives:
+    nod: {x: 12, y: 2, z: 0.45}
+    shake: {x: 20, y: 2, z: 0.5}
+    maybe: {x: 10, y: 0.8}
+    lookAround: {x: 60, y: 0.6}
+    lookDown: {x: -25, y: 1.2}
+    stretch: {x: 20, y: 1}
+    shy: {x: 35, y: -12, z: 1.2}
+    wiggle: {x: 1.6, y: 3, z: 0.3}
+    bounce: {x: 0.05, y: 3, z: 0.3}
+    startle: {x: 0.06, y: 0.35, z: 15}
+    dizzy: {x: 2.5, y: 1.6, z: 15}
+    peek: {x: 0.02, y: 0.8, z: -30}
+    spinRate: 2.5
+    dance: {x: 0.05, y: 2, z: 0.4}
+    bow: {x: -30, y: 0.8}

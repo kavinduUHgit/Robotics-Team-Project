@@ -74,7 +74,14 @@ namespace DeskBuddy.Brain
                 _lastTof = t.Tof.Sequence;
                 if (steady) AddTof(bb, t.Tof, level);
             }
+            if (t.Tof8 != null && t.Tof8Floor != null && t.Tof8.Sequence != _lastTof8)
+            {
+                _lastTof8 = t.Tof8.Sequence;
+                if (steady && level) Tof8x8Mapper.Add(bb, t.Tof8, t.Tof8Floor, t.Tof8Forward);
+            }
         }
+
+        int _lastTof8 = -1;
 
         /// <summary>
         /// LiDAR: free along each beam, occupied at the return. Returns at the robot's own dock (it

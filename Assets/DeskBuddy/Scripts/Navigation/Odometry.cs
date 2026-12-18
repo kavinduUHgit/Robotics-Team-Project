@@ -27,6 +27,12 @@ namespace DeskBuddy.Navigation
         /// <summary>Create from the robot config.</summary>
         public Odometry(RobotConfig cfg) : this(cfg.OdometryRadius, cfg.encoderCPR, cfg.effectiveTrackWidth) { }
 
+        /// <summary>
+        /// Complementary filter: share of a step's turn taken from the gyro when there is one (1 = gyro only, the D2
+        /// behaviour). D3 uses 0.98: the encoders correct the gyro's slow bias drift.
+        /// </summary>
+        public float GyroWeight { get; set; } = 1f;
+
         /// <summary>Current pose estimate.</summary>
         public Pose2D Pose { get; private set; }
 
@@ -75,7 +81,8 @@ namespace DeskBuddy.Navigation
         public void Integrate(float dl, float dr, float? turn = null)
         {
             float ds = 0.5f * (dl + dr);
-            float dTheta = turn ?? (dl - dr) / _track;      // left wheel further = turned right = heading up
+            float encoder = (dl - dr) / _track;             // left wheel further = turned right = heading up
+            float dTheta = turn.HasValue ? GyroWeight * turn.Value + (1f - GyroWeight) * encoder : encoder;
             var p = Pose;
             float mid = p.Heading + 0.5f * dTheta;
             Pose = new Pose2D(p.X + ds * Mathf.Sin(mid), p.Z + ds * Mathf.Cos(mid), p.Heading + dTheta);

@@ -129,6 +129,9 @@ namespace DeskBuddy.Core
         [Tooltip("Chance a fully visible marker is still missed (glare, blur).")] public float markerMissRate = 0.05f;
         [Tooltip("Range noise of the pose solve: a + b × range (m, 1 σ).")] public Vector2 markerRangeNoise = new Vector2(0.002f, 0.01f);
         [Tooltip("Bearing noise (deg, 1 σ).")] public float markerBearingNoiseDeg = 0.4f;
+        [Tooltip("D3 AprilTag: corner noise in pixels (1 σ). Adds the pose noise a 4-corner solve gets from it " +
+                 "(range σ = r·σpx/px, bearing σ = σpx/2f, yaw σ = 2·r·σpx/(px·s)). 0 = off (D2).")]
+        public float markerCornerNoisePx = 0f;
         [Tooltip("Marker yaw noise: a + b × range (deg, 1 σ).")] public Vector2 markerYawNoiseDeg = new Vector2(1f, 3f);
     }
 }

@@ -103,4 +103,5 @@ MonoBehaviour:
   markerMissRate: 0.05
   markerRangeNoise: {x: 0.002, y: 0.01}
   markerBearingNoiseDeg: 0.4
+  markerCornerNoisePx: 1.5
   markerYawNoiseDeg: {x: 1, y: 3}

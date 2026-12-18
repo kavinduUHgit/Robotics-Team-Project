@@ -265,6 +265,9 @@ namespace DeskBuddy.Firmware
                 Lidar = Cfg.robot.hasLidar && lidar != null ? lidar.Latest : null,
                 Tof = Cfg.robot.hasTof && tof != null ? tof.Latest : null,
                 GyroHeading = GyroHeading,
+                Tof8 = tof8x8 != null ? tof8x8.Latest : null,
+                Tof8Floor = tof8x8 != null ? tof8x8.Floor : null,
+                Tof8Forward = Tof8Forward,
                 TiltDeg = TiltDeg
             };
         }

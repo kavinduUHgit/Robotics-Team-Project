@@ -101,7 +101,10 @@ namespace DeskBuddy.Behaviours
 
         /// <summary>Dock, then charge (until full, or until a command arrives if <paramref name="yieldToCommands"/>).</summary>
         public IBehaviour DockAndCharge(bool yieldToCommands) =>
-            new SequenceBehaviour("DockAndCharge", new DockBehaviour(this), new ChargingBehaviour(yieldToCommands));
+            new SequenceBehaviour("DockAndCharge", MakeDock != null ? MakeDock() : new DockBehaviour(this), new ChargingBehaviour(yieldToCommands));
+
+        /// <summary>D3: makes the docking behaviour (docking v2 with the AprilTag); null = the DESKBUDDY dock behaviour.</summary>
+        public System.Func<IBehaviour> MakeDock;
 
         /// <summary>If the robot is on the dock, reverse off it first (it faces the dock wall).</summary>
         public IBehaviour WithUndock(BlackBoard bb, IBehaviour task)

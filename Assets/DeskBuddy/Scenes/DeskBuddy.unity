@@ -1094,6 +1094,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5500679071881209776, guid: 3b976f88ae08b4f9794887afb015a219, type: 3}
   m_PrefabInstance: {fileID: 8796036823332653803}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &362724640 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8379327539441099866, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+  m_PrefabInstance: {fileID: 4065018539209371860}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f06be7ca3e6f4a6290bcfc843ffd4e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Hardware.MicArray
 --- !u!1 &373087282 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3209139634743563662, guid: 477b229b1d91949048f0709e6a950aad, type: 3}
@@ -2364,6 +2375,10 @@ GameObject:
   - component: {fileID: 776870206}
   - component: {fileID: 776870207}
   - component: {fileID: 776870208}
+  - component: {fileID: 776870212}
+  - component: {fileID: 776870211}
+  - component: {fileID: 776870210}
+  - component: {fileID: 776870209}
   m_Layer: 0
   m_Name: CompanionApp
   m_TagString: Untagged
@@ -2598,6 +2613,7 @@ MonoBehaviour:
   markers:
   - {fileID: 1715727537}
   brain: {fileID: 776870194}
+  neck: {fileID: 4065018539209371861}
 --- !u!114 &776870205
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2663,6 +2679,69 @@ MonoBehaviour:
   brain: {fileID: 776870194}
   neck: {fileID: 4065018539209371861}
   lookSpeedDps: 120
+  lookAt: {fileID: 776870212}
+--- !u!114 &776870209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 776870190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b11b96301ef494f1e854a7bd8db4d627, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Motion.ActionConsole
+  server: {fileID: 776870211}
+--- !u!114 &776870210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 776870190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c6394def743542bd932ef88fc17607c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Attention.AttentionManager
+  config: {fileID: 11400000, guid: 9736556779fd3489585ee3133321e3f1, type: 2}
+  lookAt: {fileID: 776870212}
+  mics: {fileID: 362724640}
+  touch: {fileID: 7050239053813484693}
+  actions: {fileID: 776870211}
+  showHud: 1
+--- !u!114 &776870211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 776870190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6698d8eb3ad742cb8eb05bdf0bee56b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Motion.ActionServer
+  config: {fileID: 11400000, guid: 9736556779fd3489585ee3133321e3f1, type: 2}
+  brain: {fileID: 776870194}
+  lookAt: {fileID: 776870212}
+  attention: {fileID: 776870210}
+  firmware: {fileID: 4065018539209371862}
+--- !u!114 &776870212
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 776870190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16778291397b34497b18b441eaa3cdac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Attention.LookAtController
+  config: {fileID: 11400000, guid: 9736556779fd3489585ee3133321e3f1, type: 2}
+  neck: {fileID: 4065018539209371861}
 --- !u!1 &787075223 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 305422611020631584, guid: a0f7156e9870b4cceaa32d7429c58f5c, type: 3}
@@ -6008,6 +6087,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.World.VoiceSourceSim
   keyboard: {fileID: 776870193}
   bindKey: 1
+  step: 0.15
+  maxOffset: 0.6
 --- !u!1 &1765461112
 GameObject:
   m_ObjectHideFlags: 0
@@ -9286,6 +9367,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7157213463666861940, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
   m_PrefabInstance: {fileID: 4065018539209371860}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7050239053813484693 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4219983311964240844, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+  m_PrefabInstance: {fileID: 4065018539209371860}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb869462ee1b442c0be86cd01fe2155c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Hardware.TouchPads
 --- !u!1001 &8582805080081534884
 PrefabInstance:
   m_ObjectHideFlags: 0

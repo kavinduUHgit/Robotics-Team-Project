@@ -13,11 +13,14 @@ namespace DeskBuddy.Brain
         [Tooltip("The brain.")] public RobotBrain brain;
         [Tooltip("The neck firmware on the robot.")] public NeckFirmware neck;
         [Tooltip("Speed of brain look requests (deg/s).")] public float lookSpeedDps = 120f;
+        [Tooltip("D3: route look requests through the look-at controller, so tasks and attention share the neck.")]
+        public DeskBuddy.Attention.LookAtController lookAt;
 
         void Update()
         {
             if (brain == null || neck == null || !brain.Ready || brain.BlackBoard.LookRequest != null) return;
-            brain.BlackBoard.LookRequest = (pan, tilt) => neck.RequestPose(pan, tilt, lookSpeedDps);
+            if (lookAt != null) brain.BlackBoard.LookRequest = lookAt.TaskHold;
+            else brain.BlackBoard.LookRequest = (pan, tilt) => neck.RequestPose(pan, tilt, lookSpeedDps);
         }
     }
 }

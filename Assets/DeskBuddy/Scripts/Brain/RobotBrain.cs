@@ -84,6 +84,7 @@ namespace DeskBuddy.Brain
             Arbiter.Add(_recover = new SafetyRecoverBehaviour());
             Arbiter.Add(_criticalDock = new BatteryDockBehaviour(Tasks, true));
             Arbiter.Add(new UserCommandBehaviour(Tasks, false));
+            Arbiter.Add(new BrainActionBehaviour());
             Arbiter.Add(new UserCommandBehaviour(Tasks, true));
             Arbiter.Add(_lowDock = new BatteryDockBehaviour(Tasks, false));
             Arbiter.Add(new AutonomousBehaviour(Tasks));

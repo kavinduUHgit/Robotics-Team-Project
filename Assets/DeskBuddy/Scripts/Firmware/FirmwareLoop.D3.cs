@@ -24,6 +24,7 @@ namespace DeskBuddy.Firmware
         public ThermalDevice thermal;
 
         float _lastHeartbeat = float.NegativeInfinity;
+        float _imuHeading;
         float _tofObstacle = float.PositiveInfinity;
         bool _tofDropOff;
         int _lastTof8Sequence = -1;
@@ -73,6 +74,19 @@ namespace DeskBuddy.Firmware
                 drop = floor.IsDropOff(z, frame.RangeMm[z] * 0.001f, frame.Status[z], t.dropoffDeltaMm * 0.001f);
             }
             _tofDropOff = drop;
+        }
+
+        /// <summary>ToF mount distance ahead of the robot origin (m): fixed by the CAD, read once.</summary>
+        float Tof8Forward => tof8x8 != null ? transform.InverseTransformPoint(tof8x8.transform.position).z : 0f;
+
+        /// <summary>ICM-42688 yaw rate integrated (rad, + = right), or NaN without the IMU.</summary>
+        public float ImuHeading => imu != null ? _imuHeading : float.NaN;
+
+        /// <summary>Integrate the IMU's yaw rate (body Y: + = turning right in Unity's left-handed frame).</summary>
+        void UpdateImuHeading(float dt)
+        {
+            if (imu == null) return;
+            _imuHeading = Pose2D.WrapAngle(_imuHeading + imu.Latest.GyroDps.y * Mathf.Deg2Rad * dt);
         }
 
         /// <summary>Add the D3 readings to this tick's safety inputs.</summary>

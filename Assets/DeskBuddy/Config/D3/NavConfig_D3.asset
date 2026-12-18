@@ -25,7 +25,7 @@ MonoBehaviour:
   assumeDeskBoundsKnown: 0
   deskMin: {x: -0.7, y: -0.35}
   deskMax: {x: 0.7, y: 0.35}
-  robotRadius: 0.06
+  robotRadius: 0.065
   inscribedRadius: 0.046
   tightCost: 15
   edgeMargin: 0.05

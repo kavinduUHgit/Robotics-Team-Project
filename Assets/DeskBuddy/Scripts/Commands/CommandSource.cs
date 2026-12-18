@@ -16,6 +16,8 @@ namespace DeskBuddy.Commands
         /// <summary>Automated tests.</summary>
         Test,
         /// <summary>A button on the on-screen control panel.</summary>
-        Panel
+        Panel,
+        /// <summary>The Python brain (PBP) through the action server (D3).</summary>
+        Brain
     }
 }

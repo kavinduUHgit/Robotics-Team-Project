@@ -47,6 +47,7 @@ namespace DeskBuddy.Brain
 
             var s = bb.PendingMarker;
             bb.PendingMarker = null;
+            if (s.HasValue) bb.LastMarker = s;
             if (s.HasValue && !bb.OnDock && bb.Time - s.Value.Time <= MaxSightingAge && _localiser.Knows(s.Value.Id))
             {
                 var before = Odometry.Pose;
