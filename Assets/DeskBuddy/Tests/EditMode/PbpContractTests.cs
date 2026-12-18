@@ -37,6 +37,17 @@ namespace DeskBuddy.Tests
         }
 
         [Test]
+        public void FaceFrameVariant_Parses()
+        {
+            var env = PbpCodec.Decode(File.ReadAllText(Path.Combine(Dir, "variants", "frame.face.json")));
+            var h = (PbpFrameHeader)PbpCodec.PayloadOf(env);
+            Assert.That(h.Stream, Is.EqualTo("face"));
+            Assert.That(h.Format, Is.EqualTo("png"));
+            Assert.That(h.W, Is.EqualTo(128));
+            Assert.That(h.H, Is.EqualTo(64));
+        }
+
+        [Test]
         public void Binary_RoundTrips()
         {
             var env = PbpCodec.Make("photo", new PbpPhotoHeader { RequestId = "x", W = 2, H = 1 }, 5);

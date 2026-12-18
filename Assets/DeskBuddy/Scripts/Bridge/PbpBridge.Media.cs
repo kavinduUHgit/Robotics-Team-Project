@@ -12,8 +12,10 @@ namespace DeskBuddy.Bridge
         [Tooltip("Hard cap on the frame rate (spec: ≤ 15 fps).")] public float maxFps = 15f;
 
         string _utterance;
-        bool _speaking, _subscribed;
-        float _nextFrame, _fps = 5f;
+        bool _speaking, _subscribed, _faceSubscribed;
+        float _nextFrame, _fps = 5f, _nextFace, _faceFps = 5f;
+        long _faceSeq;
+        Texture2D _faceReadback;
         int _w = 640, _h = 480;
         long _frameSeq;
         RenderTexture _scaled;
@@ -52,7 +54,10 @@ namespace DeskBuddy.Bridge
         // ------------------------------------------------------------------ camera
         void OnSubscribe(PbpSubscribe s)
         {
-            _subscribed = s.Enabled && s.Stream == "robotcam";
+            // Subscriptions are per stream: the face mirror (dashboard) and the camera (vision) are independent.
+            if (s.Stream == "face") { _faceSubscribed = s.Enabled; _faceFps = Mathf.Clamp((float)s.Fps, 0.5f, maxFps); return; }
+            if (s.Stream != "robotcam") return;
+            _subscribed = s.Enabled;
             _fps = Mathf.Clamp((float)s.Fps, 0.5f, maxFps);
             _w = Mathf.Clamp(s.W, 64, 1280);
             _h = Mathf.Clamp(s.H, 48, 960);
@@ -60,6 +65,7 @@ namespace DeskBuddy.Bridge
 
         void UpdateStreams()
         {
+            UpdateFaceStream();
             if (!_subscribed || robotCamera == null || robotCamera.stream == null || robotCamera.ShutterClosed) return;
             if (Time.time < _nextFrame) return;
             _nextFrame = Time.time + 1f / _fps;
@@ -71,6 +77,23 @@ namespace DeskBuddy.Bridge
                 Neck = new PbpNeck { PanCmd = neck != null ? neck.Pan.CommandedAngle : 0, TiltCmd = neck != null ? neck.Tilt.CommandedAngle : 0 },
             };
             client.SendBinary(PbpCodec.Make("frame", header, SimMs), jpg);
+        }
+
+        /// <summary>OLED mirror as PNG (128×64, R8 as the panel shows it) for the dashboard's Live tab.</summary>
+        void UpdateFaceStream()
+        {
+            var rt = face != null && face.oled != null ? face.oled.faceRT : null;
+            if (!_faceSubscribed || rt == null || Time.time < _nextFace) return;
+            _nextFace = Time.time + 1f / _faceFps;
+            if (_faceReadback == null || _faceReadback.width != rt.width || _faceReadback.height != rt.height)
+                _faceReadback = new Texture2D(rt.width, rt.height, TextureFormat.RGB24, false);
+            var prev = RenderTexture.active;
+            RenderTexture.active = rt;
+            _faceReadback.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0, false);
+            _faceReadback.Apply(false);
+            RenderTexture.active = prev;
+            var header = new PbpFrameHeader { Stream = "face", W = rt.width, H = rt.height, Seq = ++_faceSeq, Ts = SimMs, Q = 100, Format = "png" };
+            client.SendBinary(PbpCodec.Make("frame", header, SimMs), _faceReadback.EncodeToPNG());
         }
 
         byte[] Grab(Texture src, int w, int h, int quality)

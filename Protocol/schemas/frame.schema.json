@@ -20,7 +20,7 @@
   }
  },
  "$id": "pbp/v1/frame",
- "description": "Binary: robot camera frame (JPEG q80).",
+ "description": "Binary: robot camera frame (JPEG q80), or the OLED face mirror (stream \"face\", PNG) for the dashboard.",
  "properties": {
   "cam_pose": {
    "items": {
@@ -30,8 +30,11 @@
    "type": "array"
   },
   "format": {
-   "const": "jpeg",
    "default": "jpeg",
+   "enum": [
+    "jpeg",
+    "png"
+   ],
    "title": "Format",
    "type": "string"
   },

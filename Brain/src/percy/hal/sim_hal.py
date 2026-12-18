@@ -41,6 +41,8 @@ class SimHAL(HAL):
         self._seq = 0
         self._hb_paused_until = 0.0
         self._drive: ActionHandle | None = None
+        self.face_png: bytes | None = None
+        self.face_seq = 0
         self.stats: dict[str, int] = {"rx": 0, "tx": 0, "bad": 0, "connects": 0}
 
     # ------------------------------------------------------------------ lifecycle
@@ -145,7 +147,10 @@ class SimHAL(HAL):
 
     async def _on_binary(self, env: m.Envelope, data: bytes) -> None:
         payload = codec.payload_of(env)
-        if isinstance(payload, m.FrameHeader):
+        if isinstance(payload, m.FrameHeader) and payload.stream == "face":
+            self.face_png = data   # OLED mirror for the dashboard (PNG); not a camera frame
+            self.face_seq += 1
+        elif isinstance(payload, m.FrameHeader):
             await self.bus.publish("robot.frame", (payload, data))
         elif isinstance(payload, m.PhotoHeader):
             await self.bus.publish("robot.photo", (payload, data))

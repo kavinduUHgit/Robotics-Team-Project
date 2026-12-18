@@ -61,3 +61,8 @@ Everything in `telemetry`/`sensors` is the robot's own reading or estimate (pose
 | `config.set` | key, value | **whitelist only**: volume, colour_mode, sim_time_scale, privacy.camera/mic/memory. Safety settings can never be set; anything else is refused and reported as a `veto` event |
 | `ui` | kind toast/panel, toast {text}, panel {timers, alarms, reminders, chat_line, transcript, intent, latency} | toast / control panel |
 | `vision.results` | frame_seq, detections [label, conf, bbox, track_id, name, az, el], gestures, tag_poses | faces become an attention source |
+
+### Face mirror stream (D3 P12)
+`subscribe {"stream":"face","fps":5}` makes Unity send `frame` binaries with `stream: "face"`, `format: "png"`,
+128×64: the OLED as the robot shows it, for the web dashboard's Live tab. These frames never reach vision.
+Example: `Protocol/examples/variants/frame.face.json`. Subscriptions are per stream (`robotcam` and `face` independent).

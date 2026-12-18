@@ -50,3 +50,9 @@ def test_config_set_whitelist_has_no_safety_keys() -> None:
     from percy.protocol.models import CONFIG_WHITELIST
 
     assert not any(k for k in CONFIG_WHITELIST if "safety" in k or "veto" in k or "cliff" in k or "watchdog" in k)
+
+
+def test_face_frame_variant() -> None:
+    raw = (EXAMPLES / "variants" / "frame.face.json").read_text()
+    p = codec.payload_of(codec.decode_text(raw))
+    assert p.stream == "face" and p.format == "png" and (p.w, p.h) == (128, 64)

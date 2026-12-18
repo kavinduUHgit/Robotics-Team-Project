@@ -207,7 +207,7 @@ class ActionResult(Msg):
 
 
 class FrameHeader(Msg):
-    """Binary: robot camera frame (JPEG q80)."""
+    """Binary: robot camera frame (JPEG q80), or the OLED face mirror (stream "face", PNG) for the dashboard."""
 
     stream: str = "robotcam"
     w: int
@@ -217,7 +217,7 @@ class FrameHeader(Msg):
     neck: Neck
     cam_pose: list[float] = Field(default_factory=list)
     q: int = 80
-    format: Literal["jpeg"] = "jpeg"
+    format: Literal["jpeg", "png"] = "jpeg"
 
 
 class PhotoHeader(Msg):
