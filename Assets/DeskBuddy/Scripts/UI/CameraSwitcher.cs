@@ -76,7 +76,7 @@ namespace DeskBuddy.UI
         {
             var kb = Keyboard.current;
             if (kb == null) return;
-            if (InputGate.TextInputActive) return;
+            if (InputGate.TextInputActive || kb.shiftKey.isPressed) return;   // Shift+digit = emotions (control panel)
             int n = Mathf.Min(views.Length, DigitKeys.Length);
             for (int i = 0; i < n; i++)
                 if (kb[DigitKeys[i]].wasPressedThisFrame || kb[NumpadKeys[i]].wasPressedThisFrame) Select(i);

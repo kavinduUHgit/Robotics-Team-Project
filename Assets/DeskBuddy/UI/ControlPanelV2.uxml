@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="ControlPanelV2.uss" />
+    <ui:VisualElement name="root" class="root" picking-mode="Ignore">
+        <ui:VisualElement name="top-bar" class="panel" />
+        <ui:VisualElement name="columns" picking-mode="Ignore">
+            <ui:VisualElement name="left" picking-mode="Ignore" />
+            <ui:VisualElement name="centre-left" picking-mode="Ignore" />
+            <ui:VisualElement name="spacer" class="grow" picking-mode="Ignore" />
+            <ui:VisualElement name="centre-right" picking-mode="Ignore" />
+            <ui:VisualElement name="right" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="bottom" picking-mode="Ignore" />
+        <ui:VisualElement name="palette" class="panel" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -17,6 +17,15 @@ namespace DeskBuddy.Commands
         [Tooltip("The head camera.")] public RobotCamera robotCamera;
         [Tooltip("Folder for offline photos, relative to the project root.")] public string photoFolder = "Brain/data/photos";
 
+        /// <summary>
+        /// Set by the PBP bridge: returns true when the brain took the photo (online: countdown + QR gallery link), so the
+        /// offline save is skipped. Reset on play (domain reload is off).
+        /// </summary>
+        public static System.Func<bool> PhotoRoute;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() => PhotoRoute = null;
+
         /// <summary>Path of the last saved photo.</summary>
         public string LastPhotoPath { get; private set; }
 
@@ -30,6 +39,7 @@ namespace DeskBuddy.Commands
         /// <summary>Take a photo and save it (offline mode).</summary>
         public void TakePhoto()
         {
+            if (PhotoRoute != null && PhotoRoute()) return;
             var tex = robotCamera.TakePhoto();
             if (tex == null)
             {

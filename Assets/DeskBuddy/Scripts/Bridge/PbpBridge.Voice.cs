@@ -36,5 +36,28 @@ namespace DeskBuddy.Bridge
             if (kb.vKey.wasPressedThisFrame) SendVoiceInput("ptt_down");
             if (kb.vKey.wasReleasedThisFrame) SendVoiceInput("ptt_up");
         }
+
+        /// <summary>Send a control-panel input to the brain (ui.input).</summary>
+        public void SendUi(string panel, string value, string kind = "button") =>
+            client?.Send(PbpCodec.Make("ui.input", new PbpUiInput { Kind = kind, Panel = panel, Value = value }, SimMs));
+
+        /// <summary>
+        /// Take a photo: with the brain online it runs the photo skill (countdown, QR to the gallery); offline the robot
+        /// saves a JPEG itself to Brain/data/photos (git-ignored).
+        /// </summary>
+        public void TakePhoto()
+        {
+            if (BrainOnline) { SendUi("camera", "photo"); return; }
+            if (robotCamera == null || robotCamera.ShutterClosed) { Core.Toasts.Show("Camera shutter is closed", Core.ToastKind.Alert); return; }
+            face?.PlayClip("photo_snap");
+            var tex = robotCamera.TakePhoto();
+            if (tex == null) return;
+            string dir = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(Application.dataPath) ?? ".", "Brain", "data", "photos");
+            System.IO.Directory.CreateDirectory(dir);
+            string path = System.IO.Path.Combine(dir, $"offline-{System.DateTime.Now:yyyyMMdd-HHmmss}.jpg");
+            System.IO.File.WriteAllBytes(path, tex.EncodeToJPG(photoQuality));
+            Destroy(tex);
+            Core.Toasts.Show("Photo saved (offline)", Core.ToastKind.Info);
+        }
     }
 }

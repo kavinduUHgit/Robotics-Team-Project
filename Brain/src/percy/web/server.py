@@ -1,6 +1,7 @@
 """Web dashboard (port 8081): GET /health, GET /api/state, WS /ws (live state at 5 Hz), POST /api/action, static UI.
 
-P7 shows link, telemetry, modules, events and latency; P12 grows it into the full dashboard.
+P12 dashboard v2 (spec 17): Live, Skills, Timers & Alarms, Memory, Photos, Settings, Metrics, Logs (routes in api.py);
+LAN clients need the token (auth.py).
 """
 
 from __future__ import annotations
@@ -14,6 +15,9 @@ from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
+
+from percy.web import api
+from percy.web.auth import make_middleware
 
 if TYPE_CHECKING:
     from percy.app import Percy
@@ -39,7 +43,9 @@ class NotifyBody(BaseModel):
 
 def create_app(percy: Percy) -> FastAPI:
     app = FastAPI(title="percy", docs_url="/api/docs")
+    app.middleware("http")(make_middleware(percy.cfg.web.token))
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
+    api.register(app, percy)
 
     @app.get("/")
     async def index() -> FileResponse:

@@ -19,6 +19,10 @@ _log = structlog.get_logger("skills")
 ALWAYS = ("express", "remember")
 
 
+# F10 pi-realistic timing (matches config/profiles/pi_realistic.yaml).
+PI_TOK_S, PI_VISION_FPS, LAPTOP_VISION_FPS = 8.0, 3.0, 5.0
+
+
 class Registry:
     def __init__(self, percy: Percy) -> None:
         self.p = percy
@@ -29,6 +33,8 @@ class Registry:
         self._task: asyncio.Task[None] | None = None
         self._last_panel = ""
         self.online = False
+        self.conversation: dict[str, Any] = {}
+        self._panel_dirty = False
 
     def add(self, skill: Skill) -> None:
         self.skills.append(skill)
@@ -46,7 +52,29 @@ class Registry:
     async def start(self) -> None:
         for s in self.skills:
             await s.start(self.p)
+        self._hook_conversation()
+        self.p.bus.on("ui.input", self._on_ui)
         self._task = asyncio.create_task(self._loop())
+
+    async def _on_ui(self, u: Any) -> None:
+        """Unity control panel buttons: Take photo, cancel timer/alarm by label."""
+        panel, value = getattr(u, "panel", ""), getattr(u, "value", "")
+        if panel == "camera" and value == "photo" and "take_photo" in self.tools:
+            await self.call("take_photo", {})
+        elif panel == "profile":
+            # F10: emulate the Pi 5's slower LLM and vision (timing only; the pipeline is the same).
+            pi = value == "pi_realistic"
+            self.p.cfg.llm.pi_realistic_tok_s = PI_TOK_S if pi else 0.0
+            self.p.cfg.vision.fps = PI_VISION_FPS if pi else LAPTOP_VISION_FPS
+            llm = getattr(self.p.brain, "llm", None) if self.p.brain is not None else None
+            if llm is not None:
+                llm.pi_tok_s = self.p.cfg.llm.pi_realistic_tok_s
+            _log.info("profile.timing", pi_realistic=pi)
+        elif panel == "timers" and value.startswith("cancel:"):
+            _, kind, label = (value.split(":", 2) + ["", ""])[:3]
+            tool = {"timer": "cancel_timer", "alarm": "cancel_alarm"}.get(kind)
+            if tool in self.tools:
+                await self.call(tool, {"label": label or None})
 
     async def _loop(self) -> None:
         loop = asyncio.get_running_loop()
@@ -60,7 +88,8 @@ class Registry:
                 except Exception:
                     _log.exception("skill.tick_failed", skill=s.name)
             n += 1
-            if n % 4 == 0:
+            if n % 4 == 0 or self._panel_dirty:
+                self._panel_dirty = False
                 await self._publish_panel()
 
     async def _publish_panel(self) -> None:
@@ -68,11 +97,14 @@ class Registry:
         for s in self.skills:
             for k, v in s.panel().items():
                 merged.setdefault(k, []).extend(v) if isinstance(v, list) else merged.__setitem__(k, v)
-        key = json.dumps(merged, sort_keys=True, default=str)
+        conv = self.conversation
+        key = json.dumps([merged, conv], sort_keys=True, default=str)
         if key == self._last_panel:
             return
         self._last_panel = key
-        panel = m.PanelData(timers=merged.get("timers", []), alarms=merged.get("alarms", []), reminders=merged.get("reminders", []))
+        panel = m.PanelData(timers=merged.get("timers", []), alarms=merged.get("alarms", []), reminders=merged.get("reminders", []),
+                            transcript=conv.get("transcript"), intent=conv.get("intent"), chat_line=conv.get("chat_line"),
+                            latency=conv.get("latency", {}))
         self.p.bus.last["ui.panel"] = merged
         await self.p.hal.send("ui", m.Ui(kind="panel", panel=panel))
 
@@ -91,7 +123,26 @@ class Registry:
                 picked.append(a)
         return [self.tools[n] for n in picked]
 
+    def note(self, **kw: Any) -> None:
+        """Conversation fields for the Unity panel (transcript, intent, chat_line, tool, latency); pushed promptly."""
+        self.conversation.update({k: v for k, v in kw.items() if v is not None})
+        self._panel_dirty = True
+
+    def _hook_conversation(self) -> None:
+        bus = self.p.bus
+        bus.on("audio.transcript", lambda d: self.note(transcript=str(d.get("text", ""))[:200], chat_line=""))
+        bus.on("dialogue.intent", lambda d: self.note(intent=d.get("intent") or "→ LLM"))
+        bus.on("dialogue.reply", lambda d: self.note(chat_line=(self.conversation.get("chat_line", "") + " " + str(d.get("text", ""))).strip()[-300:]))
+
+        def done(d: dict[str, Any]) -> None:
+            tr = d.get("trace")
+            if tr is not None and getattr(tr, "marks", None):
+                self.note(latency={k: float(v) for k, v in tr.marks.items()})
+
+        bus.on("dialogue.done", done)
+
     async def call(self, name: str, args: dict[str, Any]) -> str:
+        self.note(intent=f"tool: {name}")
         t = self.tools.get(name)
         if t is None:
             return f"error: no tool named {name}"

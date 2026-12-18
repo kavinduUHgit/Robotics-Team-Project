@@ -55,6 +55,16 @@ namespace DeskBuddy.Bridge
         public IReadOnlyDictionary<string, string> BrainModules => _modules;
         /// <summary>Latest panel data from the brain (timers, transcript, latency...).</summary>
         public PbpPanel Panel { get; private set; }
+        /// <summary>The WebSocket is connected (the heartbeat may still be stale).</summary>
+        public bool Linked => client != null && client.Connected;
+        /// <summary>Milliseconds since the last brain heartbeat (link health in the panel).</summary>
+        public float HeartbeatAgeMs => (Time.time - _lastHeartbeat) * 1000f;
+        /// <summary>The brain is subscribed to the robot camera.</summary>
+        public bool Streaming => _subscribed;
+        /// <summary>Latest vision results from the brain (boxes for the camera panel).</summary>
+        public PbpVisionResults LastVision { get; private set; }
+        /// <summary>Time (s) the last vision results arrived.</summary>
+        public float LastVisionAt { get; private set; } = -100f;
         /// <summary>Brain went on/offline.</summary>
         public event System.Action<bool> OnlineChanged;
 
@@ -74,6 +84,7 @@ namespace DeskBuddy.Bridge
                 client.ReceivedBinary += OnReceivedBinary;
             }
             HookEvents(true);
+            HookKeys();
             ConsoleCommands.Register("pbp", RunConsole);
         }
 
@@ -108,6 +119,7 @@ namespace DeskBuddy.Bridge
                 client.Send(PbpCodec.Make("sensors", BuildSensors(), SimMs));
             }
             UpdateStreams();
+            UpdateKeys();
             UpdateSpeech();
             UpdateVoiceInput();
         }
@@ -148,7 +160,7 @@ namespace DeskBuddy.Bridge
             if (actions != null)
                 foreach (var a in actions.History.Where(x => x.FromBrain && !x.Done).ToList()) actions.Cancel(a.Id);
             StopSpeech(true);
-            _subscribed = false;
+            _subscribed = _faceSubscribed = false;
             attention?.ClearBrainTarget();
             Toasts.Show("Offline mode: " + why, ToastKind.Alert);
         }

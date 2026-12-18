@@ -1,0 +1,65 @@
+/* PerceptBot D3 control panel v2 (spec 17). Colours: panel #0E1116 @ 85 %, accent #FF7A1A, text #E9EEF5,
+   muted #8FA3B8, good #3DDC97, warn #FFC145, bad #FF5A5F; radius 8. */
+.root { flex-grow: 1; padding: 8px; color: #E9EEF5; font-size: 12px; }
+.panel { background-color: rgba(14, 17, 22, 0.85); border-radius: 8px; padding: 8px; margin: 4px; }
+.title { color: #8FA3B8; font-size: 10px; -unity-font-style: bold; margin-bottom: 4px; letter-spacing: 1px; }
+.muted { color: #8FA3B8; }
+.good { color: #3DDC97; }
+.warn { color: #FFC145; }
+.bad { color: #FF5A5F; }
+.accent { color: #FF7A1A; }
+.row { flex-direction: row; align-items: center; }
+.grow { flex-grow: 1; }
+
+#top-bar { flex-direction: row; align-items: center; height: 34px; padding: 4px 10px; }
+#top-bar Label { margin-right: 14px; }
+.chip { padding: 2px 8px; border-radius: 8px; -unity-font-style: bold; font-size: 11px; }
+.chip-online { background-color: #3DDC97; color: #0E1116; }
+.chip-offline { background-color: #FFC145; color: #0E1116; }
+.chip-demo { background-color: #FF7A1A; color: #0E1116; }
+
+#columns { flex-direction: row; flex-grow: 1; justify-content: space-between; }
+/* The middle stays clear so the 3D view of the robot is visible. */
+#left, #right { width: 16%; min-width: 210px; }
+#centre-left, #centre-right { width: 19%; min-width: 260px; }
+#bottom { flex-direction: row; height: 190px; }
+#bottom > .panel { flex-grow: 1; }
+#minimap-panel { width: 200px; flex-grow: 0; }
+
+.tof-grid { flex-direction: row; flex-wrap: wrap; width: 160px; height: 160px; }
+.tof-cell { width: 20px; height: 20px; border-width: 0; }
+.tof-cell.obstacle { border-width: 2px; border-color: #FF7A1A; }
+.tof-cell.dropoff { border-width: 2px; border-color: #FF5A5F; }
+.bar-bg { height: 8px; background-color: #1C232C; border-radius: 4px; flex-grow: 1; margin: 2px 0 2px 6px; }
+.bar-fill { height: 8px; background-color: #FF7A1A; border-radius: 4px; width: 0; }
+.bar-label { width: 70px; color: #8FA3B8; }
+.footprint { width: 90px; height: 110px; border-width: 1px; border-color: #8FA3B8; border-radius: 8px; margin: 4px; }
+.cliff-dot { position: absolute; width: 14px; height: 14px; border-radius: 7px; background-color: #3DDC97; }
+.cliff-dot.on { background-color: #FF5A5F; }
+
+#face-mirror { width: 256px; height: 128px; background-color: #000; border-radius: 6px; }
+#face-grid { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.dial-row { flex-direction: row; align-items: center; }
+.dial-row Slider { flex-grow: 1; }
+
+#camera-view { width: 256px; height: 192px; background-color: #000; border-radius: 6px; overflow: hidden; }
+.det-box { position: absolute; border-width: 2px; border-color: #3DDC97; }
+.det-box Label { background-color: rgba(14, 17, 22, 0.8); font-size: 10px; position: absolute; top: -16px; left: -2px; padding: 0 3px; }
+.badge { position: absolute; right: 6px; top: 6px; background-color: #FF7A1A; color: #0E1116; padding: 1px 6px; border-radius: 6px; font-size: 10px; }
+
+Button { background-color: #1C232C; color: #E9EEF5; border-width: 0; border-radius: 6px; padding: 3px 10px; margin: 2px; }
+Button:hover { background-color: #2A3440; }
+Button.primary { background-color: #FF7A1A; color: #0E1116; }
+
+.log-line { font-size: 11px; white-space: nowrap; }
+.wf-row { flex-direction: row; height: 14px; align-items: center; }
+.wf-label { width: 60px; font-size: 10px; color: #8FA3B8; }
+.wf-bar { height: 10px; background-color: #FF7A1A; border-radius: 3px; }
+.wf-ms { font-size: 10px; margin-left: 4px; }
+
+#palette { position: absolute; left: 25%; right: 25%; top: 70px; }
+#palette TextField { font-size: 15px; }
+.suggestion { padding: 2px 6px; }
+.suggestion.selected { background-color: #2A3440; color: #FF7A1A; }
+
+#minimal-bar { position: absolute; left: 8px; top: 8px; }

@@ -17,7 +17,7 @@ DESKBUDDY history (phases 0–9 and the add-ons that followed) is in `PROGRESS.m
 | P9 | LLM + persona + tools + memory + emotion tags | done (unit tests run; golden convos need Ollama) |
 | P10 | Vision + photos + webcam mode | done (unit tests run; live vision pending) |
 | P11 | Companion layer + games + comfort + notifications | done (unit tests run; live pending) |
-| P12 | Control panel v2 + web dashboard | |
+| P12 | Control panel v2 + web dashboard | done (compile + brain tests; screenshots/fps pending Play) |
 | P13 | Training pipelines | |
 | P14 | Testing + evals + report pack | |
 | P15 | Demo Director v2 + runbook + docs + project skills | |
@@ -459,3 +459,34 @@ F15 gestures (40 samples, palm stop < 500 ms); F16 find my things (10 trials); F
 
 **Verify at the end:** pet reactions timing (< 1 frame), standby clock, dark sleep, each game once with webcam,
 dance on a real song, `/drive` from a phone on the LAN, notifications via `curl -X POST :8081/notify`.
+
+## P12: Control panel v2 + web dashboard (done; compile + brain tests; Play checks pending)
+
+- Unity UI Toolkit panel (`Assets/DeskBuddy/UI/ControlPanelV2.uxml/.uss`, `Scripts/UI/V2/`), spec palette (panel
+  #0E1116 @ 85 %, accent #FF7A1A, radius 8). `Tab`: Full → Debug → Minimal → Off (the legacy uGUI HUD hides while
+  the full panel shows). Top bar: name, ONLINE/OFFLINE/DEMO ×N chip, brain heartbeat age, battery, SoC temp + fan,
+  room sensors, mic and camera state, sim clock. Left: ToF 8×8 heatmap with obstacle/drop-off outlines from the
+  robot's own floor model, IR bars, cliff dots on a footprint, IMU tilt + picked up, encoders, touch pads, mic level +
+  DoA. Centre-left: live OLED mirror 2× (4× in Debug) with pixel grid, emotion / mode / clip / face latency, draggable
+  pan/tilt sliders bounded by the soft limits (a LookAt override; firmware limits still apply), mood bars, active
+  action + progress, attention target + score, current behaviour. Centre-right: live robot camera, brain boxes /
+  names / gestures / tag poses, WEBCAM badge, Take photo, Shutter. Right: transcript, intent / tool, streamed reply,
+  latency waterfall, brain modules. Bottom: timers / alarms / reminders with cancel (ui.input → brain), colour-coded
+  event log, minimap (occupancy, remembered edges, path, estimated pose; the true pose only in Debug, marked as
+  ground truth for display). `` ` `` command palette over ConsoleCommands with autocomplete (Tab), history, ↑/↓ (the
+  legacy console is disabled in D3 so ` opens only one). Text refresh ≤ 15 Hz; images are render textures.
+- Hotkeys added: F2 dashboard, F9 brain link off/on, F10 Pi-realistic brain timing (LLM tok/s + vision fps),
+  Shift+1…9 emotions; P runs the brain's photo skill while online (offline it saves locally as before).
+- PBP (separate commit): `frame.format` may be `png`; `subscribe` is per stream; `stream: "face"` sends the OLED mirror.
+- Brain → panel: the skill registry now also publishes transcript, intent / tool, reply text and latency marks.
+- Web dashboard v2 (8081): Live (robot camera MJPEG, face PNG stream, chat history + input, quick actions incl. photo
+  and focus, joystick link, robot + room state, modules, events), Skills, Timers & Alarms (cancel), Memory (people,
+  facts, forget face/person/fact, export JSON, forget everything), Photos gallery, Settings (whitelisted brain options
+  only: privacy, online, vision source/fps, wake threshold, voice, LLM model/temperature; nothing touches robot
+  safety), Metrics (latency p50/p95, modules, vision fps, uptime), Logs (in-memory ring of the last 500 events).
+  Mobile-friendly; LAN clients need `web.token` (`?token=` once → HttpOnly cookie, or `X-Percy-Token`).
+- **Ran:** compile OK; installer wired panel (uxml, settings, theme, bridge, sensors, legacy HUD); brain pytest 91
+  passed (incl. dashboard routes, settings whitelist rejects `safety.*`, LAN token, face-frame contract).
+
+**Verify at the end:** Play → panels live, ≥ 60 fps in Full, screenshots `docs/screenshots/p12_panel_{full,debug}.png`;
+face mirror PNG reaches the dashboard (R8 → RGB24 readback); palette autocomplete; neck sliders; F9/F10; phone on LAN.

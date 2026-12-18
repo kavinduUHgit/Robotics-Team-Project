@@ -4,10 +4,19 @@ from __future__ import annotations
 
 import logging
 import sys
+from collections import deque
 from pathlib import Path
 from typing import Any
 
 import structlog
+
+# The last 500 log events for the dashboard's Logs tab (in memory only).
+RECENT: deque[dict[str, Any]] = deque(maxlen=500)
+
+
+def _remember(_: Any, __: str, event: dict[str, Any]) -> dict[str, Any]:
+    RECENT.append({k: (v if isinstance(v, (int, float, bool)) or v is None else str(v)[:300]) for k, v in event.items()})
+    return event
 
 
 def setup(data_dir: Path | None = None, dev: bool = False) -> None:
@@ -24,6 +33,7 @@ def setup(data_dir: Path | None = None, dev: bool = False) -> None:
         structlog.contextvars.merge_contextvars,
         structlog.processors.add_log_level,
         structlog.processors.TimeStamper(fmt="iso"),
+        _remember,
     ]
     renderer: Any = structlog.dev.ConsoleRenderer(colors=sys.stderr.isatty()) if dev or sys.stderr.isatty() else structlog.processors.JSONRenderer()
     structlog.configure(

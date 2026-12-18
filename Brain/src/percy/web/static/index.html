@@ -8,60 +8,74 @@
 </head>
 <body>
 <header>
-  <h1>percy <span class="sub">PerceptBot D3 brain</span></h1>
+  <h1>percy <span class="sub">PerceptBot D3</span></h1>
   <div id="link" class="pill off">robot offline</div>
 </header>
-<main>
-  <section class="card" id="robot">
-    <h2>Robot</h2>
-    <dl>
-      <dt>Pose</dt><dd id="pose">–</dd>
-      <dt>Speed</dt><dd id="vel">–</dd>
-      <dt>Battery</dt><dd id="battery">–</dd>
-      <dt>Mode</dt><dd id="mode">–</dd>
-      <dt>Action</dt><dd id="action">–</dd>
-      <dt>Emotion</dt><dd id="emotion">–</dd>
-      <dt>Mood</dt><dd id="mood">–</dd>
-      <dt>Attention</dt><dd id="attention">–</dd>
-      <dt>Safety</dt><dd id="safety">–</dd>
-      <dt>SoC</dt><dd id="soc">–</dd>
-    </dl>
+<nav id="tabs">
+  <a href="#live">Live</a><a href="#skills">Skills</a><a href="#schedule">Timers &amp; Alarms</a><a href="#memory">Memory</a>
+  <a href="#photos">Photos</a><a href="#settings">Settings</a><a href="#metrics">Metrics</a><a href="#logs">Logs</a>
+</nav>
+
+<main id="live" class="tab">
+  <section class="card media">
+    <h2>Robot camera</h2>
+    <img id="cam" alt="robot camera (when vision is running)">
+    <h2>Face</h2>
+    <img id="face" class="face" alt="robot face">
   </section>
-  <section class="card" id="room">
-    <h2>Room</h2>
-    <dl>
-      <dt>Temperature</dt><dd id="temp">–</dd>
-      <dt>Humidity</dt><dd id="rh">–</dd>
-      <dt>CO₂</dt><dd id="co2">–</dd>
-      <dt>Light</dt><dd id="lux">–</dd>
-      <dt>Noise</dt><dd id="noise">–</dd>
-      <dt>User</dt><dd id="user">–</dd>
-    </dl>
-  </section>
-  <section class="card" id="modules-card">
-    <h2>Modules</h2>
-    <ul id="modules"></ul>
-    <h2>Controls</h2>
+  <section class="card">
+    <h2>Chat</h2>
+    <div id="chat" class="chat"></div>
+    <form id="say"><input id="text" placeholder="Type to percy…" autocomplete="off"><button>Send</button></form>
+    <h2>Quick actions</h2>
     <div class="buttons">
-      <button data-a="dock">Dock</button>
+      <button data-a="dock">Go dock</button>
       <button data-a="turn_angle" data-args='{"degrees":90}'>Turn 90°</button>
       <button data-a="move_distance" data-args='{"metres":0.1}'>Forward 10 cm</button>
       <button data-a="play_clip" data-args='{"name":"greet_hello"}'>Say hi</button>
-      <button data-a="move_distance" data-args='{"metres":0.4}' title="then press Pause heartbeat">Forward 40 cm</button>
+      <button data-a="play_clip" data-args='{"name":"dance_step_a"}'>Dance</button>
+      <button data-a="spin" data-args='{"degrees":360}'>Spin</button>
+      <button data-tool="take_photo">Take photo</button>
+      <button data-tool="start_focus" data-args='{"minutes":25}'>Focus 25 min</button>
       <button id="cancel">Cancel all</button>
       <button id="hbpause" title="Watchdog demo">Pause heartbeat 3 s</button>
+      <a class="button" href="/drive">Joystick ↗</a>
     </div>
-    <form id="say"><input id="text" placeholder="Type to percy…" autocomplete="off"><button>Send</button></form>
   </section>
-  <section class="card wide">
-    <h2>Events</h2>
-    <ol id="events"></ol>
+  <section class="card" id="robot">
+    <h2>Robot</h2>
+    <dl>
+      <dt>Pose</dt><dd id="pose">–</dd><dt>Speed</dt><dd id="vel">–</dd><dt>Battery</dt><dd id="battery">–</dd>
+      <dt>Mode</dt><dd id="mode">–</dd><dt>Action</dt><dd id="action">–</dd><dt>Emotion</dt><dd id="emotion">–</dd>
+      <dt>Mood</dt><dd id="mood">–</dd><dt>Attention</dt><dd id="attention">–</dd><dt>Safety</dt><dd id="safety">–</dd>
+      <dt>SoC</dt><dd id="soc">–</dd><dt>Room</dt><dd id="roomline">–</dd><dt>User</dt><dd id="user">–</dd>
+    </dl>
+    <h2>Modules</h2>
+    <ul id="modules"></ul>
   </section>
-  <section class="card wide">
-    <h2>Latency (p50 ms)</h2>
-    <div id="latency"></div>
+  <section class="card wide"><h2>Events</h2><ol id="events"></ol></section>
+</main>
+
+<main id="skills" class="tab"><section class="card wide"><h2>What percy can do</h2><div id="skill-list"></div></section></main>
+<main id="schedule" class="tab"><section class="card wide"><h2>Timers, alarms, reminders</h2><div id="sched"></div></section></main>
+<main id="memory" class="tab">
+  <section class="card"><h2>People</h2><ul id="people" class="list"></ul></section>
+  <section class="card"><h2>Facts</h2><ul id="facts" class="list"></ul></section>
+  <section class="card"><h2>Privacy</h2><div class="buttons">
+    <a class="button" href="/api/memory/export">Export everything (JSON)</a>
+    <button id="forget-all" class="danger">Forget everything</button></div>
+    <p class="mute">Memory lives only on this machine (Brain/data). Raw audio is never stored unless debug recording is on.</p>
   </section>
 </main>
+<main id="photos" class="tab"><section class="card wide"><h2>Photos</h2><div id="gallery" class="gallery"></div></section></main>
+<main id="settings" class="tab"><section class="card wide"><h2>Settings</h2><div id="settings-form"></div>
+  <p class="mute">Robot safety (edge and obstacle vetoes, servo limits, watchdog) runs in the robot's firmware and cannot be changed here.</p></section></main>
+<main id="metrics" class="tab">
+  <section class="card wide"><h2>Latency (p50 / p95 ms)</h2><div id="latency"></div></section>
+  <section class="card"><h2>Modules</h2><ul id="modules2" class="list"></ul></section>
+  <section class="card"><h2>Vision</h2><div id="vision-stats" class="mute">–</div><h2>Uptime</h2><div id="uptime">–</div></section>
+</main>
+<main id="logs" class="tab"><section class="card wide"><h2>Logs <select id="loglevel"><option value="">all</option><option>info</option><option>warning</option><option>error</option></select></h2><pre id="log"></pre></section></main>
 <script src="/static/app.js"></script>
 </body>
 </html>

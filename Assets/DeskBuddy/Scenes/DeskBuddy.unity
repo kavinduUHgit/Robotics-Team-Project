@@ -3075,6 +3075,7 @@ GameObject:
   - component: {fileID: 776870213}
   - component: {fileID: 776870215}
   - component: {fileID: 776870214}
+  - component: {fileID: 776870216}
   m_Layer: 0
   m_Name: CompanionApp
   m_TagString: Untagged
@@ -3513,6 +3514,7 @@ MonoBehaviour:
   tof: {fileID: 1591676157}
   thermal: {fileID: 7050239053813484694}
   room: {fileID: 702003057}
+  avatar: {fileID: 457124161}
   telemetryHz: 10
   heartbeatTimeout: 1
   robotName: perceptbot-d3
@@ -3539,6 +3541,30 @@ MonoBehaviour:
   SentBytes: 0
   ReceivedBytes: 0
   DecodeErrors: 0
+--- !u!114 &776870216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 776870190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 519db2f09727a4b40b0d3a6647a15b8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Face.FaceLife
+  face: {fileID: 776870213}
+  firmware: {fileID: 4065018539209371862}
+  touch: {fileID: 7050239053813484693}
+  imu: {fileID: 141413056}
+  robotCamera: {fileID: 4065018539209371866}
+  thermal: {fileID: 7050239053813484694}
+  standbyAfterS: 60
+  luxRange: {x: 5, y: 300}
+  brightnessRange: {x: 0.25, y: 1}
+  darkLux: 5
+  sleepAfterS: 120
+  lowBatteryPct: 20
 --- !u!114 &777236418 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 463058488146331867, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
@@ -6238,7 +6264,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1471758802}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e10001210360472fa62a582f7fc66ba, type: 3}
   m_Name: 
@@ -9572,6 +9598,95 @@ Transform:
   - {fileID: 1166270888}
   m_Father: {fileID: 101555294}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2106070945
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2106070948}
+  - component: {fileID: 2106070947}
+  - component: {fileID: 2106070946}
+  m_Layer: 0
+  m_Name: ControlPanelV2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2106070946
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2106070945}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90b39ebec95b94817b921ee784808b29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.UI.V2.ControlPanelV2
+  brain: {fileID: 776870194}
+  firmware: {fileID: 4065018539209371862}
+  bridge: {fileID: 776870214}
+  face: {fileID: 776870213}
+  actions: {fileID: 776870211}
+  attention: {fileID: 776870210}
+  lookAt: {fileID: 776870212}
+  tof: {fileID: 1591676157}
+  irLeft: {fileID: 521370633}
+  irRight: {fileID: 777236418}
+  imu: {fileID: 141413056}
+  touch: {fileID: 7050239053813484693}
+  mics: {fileID: 362724640}
+  neck: {fileID: 7050239053813484697}
+  robotCamera: {fileID: 4065018539209371866}
+  thermal: {fileID: 7050239053813484694}
+  room: {fileID: 702003057}
+  legacyHud: {fileID: 1810959404}
+  refreshHz: 15
+  mode: 0
+  irFullScaleCounts: 4000
+--- !u!114 &2106070947
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2106070945}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: c6371c96e09f84bf2b6702959b48a674, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: aaf227077f18d493eada6433ab7c57ea, type: 3}
+  m_SortingOrder: 0
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!4 &2106070948
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2106070945}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2109593391
 GameObject:
   m_ObjectHideFlags: 0
@@ -11444,3 +11559,4 @@ SceneRoots:
   - {fileID: 1529231546}
   - {fileID: 767898406}
   - {fileID: 4065018539209371860}
+  - {fileID: 2106070948}

@@ -47,6 +47,7 @@ namespace DeskBuddy.EditorTools
             EditorUtility.SetDirty(room);
             EditorUtility.SetDirty(lights);
             InstallBridgeD3(app, robot, room);
+            InstallPanelD3(app, robot, room);
         }
 
         static void InstallBridgeD3(GameObject app, GameObject robot, RoomEnvironment room)
