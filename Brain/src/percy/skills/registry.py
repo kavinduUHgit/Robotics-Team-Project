@@ -137,8 +137,8 @@ class Registry:
 
     def _hook_conversation(self) -> None:
         bus = self.p.bus
-        bus.on("audio.transcript", lambda d: self.note(transcript=str(d.get("text", ""))[:200], chat_line=""))
-        bus.on("dialogue.intent", lambda d: self.note(intent=d.get("intent") or "→ LLM"))
+        bus.on("dialogue.heard", lambda d: self.note(transcript=str(d.get("text", ""))[:200], chat_line=""))
+        bus.on("dialogue.intent", lambda d: self.note(intent=f"{d['intent']} · rules" if d.get("intent") else "→ LLM"))
         bus.on(
             "dialogue.reply",
             lambda d: self.note(chat_line=(self.conversation.get("chat_line", "") + " " + str(d.get("text", ""))).strip()[-300:]),
@@ -151,8 +151,9 @@ class Registry:
 
         bus.on("dialogue.done", done)
 
-    async def call(self, name: str, args: dict[str, Any]) -> str:
-        self.note(intent=f"tool: {name}")
+    async def call(self, name: str, args: dict[str, Any], route: str = "LLM") -> str:
+        """Run a tool. `route` (rules / classifier 0.83 / LLM) is shown with the intent on the Unity panel."""
+        self.note(intent=f"tool: {name} · {route}")
         t = self.tools.get(name)
         if t is None:
             return f"error: no tool named {name}"

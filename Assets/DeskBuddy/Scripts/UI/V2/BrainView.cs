@@ -13,6 +13,8 @@ namespace DeskBuddy.UI.V2
         readonly Label _transcript, _intent, _reply, _modules;
         readonly VisualElement _waterfall;
         string _lastLatencyKey = "";
+        int _moduleCount = -1;
+        float _nextModules;
 
         /// <summary>Build into the right column.</summary>
         public BrainView(ControlPanelV2 p, VisualElement col)
@@ -47,7 +49,13 @@ namespace DeskBuddy.UI.V2
             _transcript.text = panel != null && !string.IsNullOrEmpty(panel.Transcript) ? $"you: “{panel.Transcript}”" : "you: …";
             _intent.text = panel != null && !string.IsNullOrEmpty(panel.Intent) ? panel.Intent : "";
             _reply.text = panel != null && !string.IsNullOrEmpty(panel.ChatLine) ? $"percy: {panel.ChatLine}" : "";
-            _modules.text = string.Join("  ", b.BrainModules.Select(kv => $"{kv.Key}:{kv.Value}"));
+            if (b.BrainModules.Count != _moduleCount || Time.unscaledTime >= _nextModules)
+            {
+                // Module states change rarely: rebuilt once a second (or when one appears), not at 15 Hz.
+                _moduleCount = b.BrainModules.Count;
+                _nextModules = Time.unscaledTime + 1f;
+                _modules.text = string.Join("  ", b.BrainModules.Select(kv => $"{kv.Key}:{kv.Value}"));
+            }
             if (panel == null || panel.Latency == null) return;
             string key = string.Join(",", panel.Latency.Select(kv => kv.Key + kv.Value));
             if (key == _lastLatencyKey) return;

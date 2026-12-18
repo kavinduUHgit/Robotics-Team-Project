@@ -44,9 +44,9 @@ async def run_case(case: dict[str, Any], data_dir: Path, use_llm: bool) -> list[
         if p.skills is not None:
             orig = p.skills.call
 
-            async def spy(name: str, args: dict[str, Any]) -> str:
+            async def spy(name: str, args: dict[str, Any], route: str = "LLM") -> str:
                 calls.append(name)
-                return str(await orig(name, args))
+                return str(await orig(name, args, route=route))
 
             p.skills.call = spy
         controls: list[str] = []

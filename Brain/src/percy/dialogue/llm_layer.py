@@ -47,6 +47,7 @@ if TYPE_CHECKING:
 
 _log = structlog.get_logger("llm_layer")
 SENT_END = re.compile(r"(.+?[.!?])(\s+|$)", re.S)
+MAX_SPOKEN_SENTENCES = 2  # persona: reply in 1-2 short sentences
 MAX_TOOL_ROUNDS = 3
 PENDING_S = 20.0
 QUIET_S = 60.0
@@ -134,16 +135,17 @@ class Brain:
                 return
             # Body facts and advice Percy must not give: fixed answers, not left to a small model.
             if (qa := quick_answer(text)) is not None:
+                self.skills.note(intent="quick answer · rules")
                 self.store.log_turn(self.session, "assistant", emotion_tags.strip(qa[0]))
                 await self._sentence(qa[0], trace)
                 return
             # The everyday task list by rules: a small LLM picks the wrong tool for these too often.
             if (task := match_task(text)) is not None and task.tool in self.skills.tools:
-                res = await self.skills.call(task.tool, task.args)
+                res = await self.skills.call(task.tool, task.args, route="rules")
                 await self._say(phrase(task.tool, res), "neutral" if not res.startswith("error") else "confused", trace)
                 return
             if self.clf is not None and (hit := self.clf.classify(text)) is not None:
-                res = await self.skills.call(hit.tool, {})
+                res = await self.skills.call(hit.tool, {}, route=f"classifier {hit.confidence:.2f}")
                 await self._say(res if not res.startswith("error") else "Hmm, I couldn't do that.", "neutral", trace)
                 return
             if self.llm is None or not self.p.modules.ok("llm") and self.p.modules.state("llm") != "degraded":
@@ -204,13 +206,15 @@ class Brain:
                         buf += ch.text
                         while (m := SENT_END.match(buf)) is not None:
                             sentence, buf = m.group(1).strip(), buf[m.end() :]
-                            spoken.append(await self._sentence(sentence, trace))
+                            # The persona allows 1-2 sentences (they're spoken); small models run on, so cap it here.
+                            if sum(1 for x in spoken if x) < MAX_SPOKEN_SENTENCES:
+                                spoken.append(await self._sentence(sentence, trace))
                     calls.extend(ch.tool_calls)
             except Exception as e:
                 _log.warning("llm.failed", error=str(e)[:160])
                 await self._say("Sorry, my thoughts got tangled. Try again?", "confused", trace)
                 return
-            if buf.strip():
+            if buf.strip() and sum(1 for x in spoken if x) < MAX_SPOKEN_SENTENCES:
                 spoken.append(await self._sentence(buf.strip(), trace))
             if not calls:
                 break

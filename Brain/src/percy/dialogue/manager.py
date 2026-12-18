@@ -56,6 +56,8 @@ class DialogueModule:
         text = str(msg.get("text", "")).strip()
         if not text or self.percy is None:
             return
+        # Spoken or typed, everything heard goes through here: the panel's "you:" line follows this topic.
+        await self.percy.bus.publish("dialogue.heard", {"text": text, "source": msg.get("source", "voice")})
         trace = msg.get("trace")
         intent = match(text)
         if trace is not None:

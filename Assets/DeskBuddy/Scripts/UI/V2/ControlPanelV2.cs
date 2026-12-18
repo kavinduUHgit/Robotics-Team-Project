@@ -17,7 +17,8 @@ namespace DeskBuddy.UI.V2
     /// Control panel v2 (spec 17), UI Toolkit: top bar, sensors (left), face + neck + mood + action (centre-left),
     /// robot camera with detections (centre-right), brain conversation + latency (right), timers / event log /
     /// minimap (bottom), and the <c>`</c> command palette. <c>Tab</c> cycles Full → Debug → Minimal → Off.
-    /// Text and bars refresh at ≤ 15 Hz; the face mirror and camera are live render textures.
+    /// Text and bars refresh at ≤ 15 Hz, each view on its own staggered schedule (at most one view per frame, so the
+    /// work never lands in one spike frame); the face mirror and camera are live render textures.
     /// Everything shown comes from the robot's own sensors and estimates, except the true pose on the Debug minimap
     /// (SimulationOracle, marked there).
     /// </summary>
@@ -44,6 +45,9 @@ namespace DeskBuddy.UI.V2
         public RoomEnvironment room;
         [Header("Panel")]
         [Tooltip("The legacy uGUI HUD, hidden while the full panel is showing.")] public HudToggle legacyHud;
+        [Tooltip("The uGUI quick-control pad (E-STOP, talk, action tabs): hidden while the full panel shows its own Control " +
+                 "section, which it would otherwise cover; back in Minimal and Off. Found in the scene if not set.")]
+        public ControlPanel controlPad;
         [Tooltip("Text refresh rate (Hz, spec ≤ 15).")] public float refreshHz = 15f;
         [Tooltip("Start mode.")] public PanelMode mode = PanelMode.Full;
         [Tooltip("IR counts shown as a full bar (VCNL4040 counts at 2 cm on white).")] public float irFullScaleCounts = 4000f;
@@ -59,7 +63,15 @@ namespace DeskBuddy.UI.V2
         BrainView _brainView;
         BottomView _bottomView;
         CommandPalette _palette;
-        float _next;
+        CommandBarView _commandBar;
+        readonly float[] _due = new float[Views];
+        int _slot;
+        float _frameMs = 16.7f;
+        const int Views = 6;
+        const float FrameSmoothing = 0.05f;
+
+        /// <summary>Smoothed frame time (ms, unscaled): the panel's fps readout.</summary>
+        public float FrameMs => _frameMs;
 
         void OnEnable()
         {
@@ -73,8 +85,10 @@ namespace DeskBuddy.UI.V2
             _face = new FaceView(this, _root.Q("centre-left"));
             _camera = new CameraView(this, _root.Q("centre-right"));
             _brainView = new BrainView(this, _root.Q("right"));
+            _commandBar = new CommandBarView(this, _root.Q("right"));
             _bottomView = new BottomView(this, _bottom);
             _palette = new CommandPalette(_root.Q("palette"));
+            if (controlPad == null) controlPad = FindFirstObjectByType<ControlPanel>(FindObjectsInactive.Include);   // once, at enable
             Apply(false);
         }
 
@@ -91,15 +105,34 @@ namespace DeskBuddy.UI.V2
             }
             else if (kb != null && _palette.IsOpen && kb.escapeKey.wasPressedThisFrame) _palette.Close();
             _palette.Update();
-            if (mode == PanelMode.Off || Time.unscaledTime < _next) return;
-            _next = Time.unscaledTime + 1f / Mathf.Max(1f, refreshHz);
-            _top.Refresh();
-            if (mode == PanelMode.Minimal) return;
-            _sensors.Refresh();
-            _face.Refresh(mode == PanelMode.Debug);
-            _camera.Refresh();
-            _brainView.Refresh(mode == PanelMode.Debug);
-            _bottomView.Refresh(mode == PanelMode.Debug);
+            _frameMs = Mathf.Lerp(_frameMs, Time.unscaledDeltaTime * 1000f, FrameSmoothing);
+            if (mode == PanelMode.Off) return;
+            // One due view per frame, round-robin; each view refreshes at refreshHz.
+            float now = Time.unscaledTime, period = 1f / Mathf.Max(1f, refreshHz);
+            int views = mode == PanelMode.Minimal ? 1 : Views;
+            for (int k = 0; k < views; k++)
+            {
+                int i = (_slot + k) % views;
+                if (now < _due[i]) continue;
+                _due[i] = Mathf.Max(now + period * 0.5f, _due[i] + period);
+                RefreshView(i);
+                _slot = (i + 1) % views;
+                break;
+            }
+        }
+
+        void RefreshView(int i)
+        {
+            bool debug = mode == PanelMode.Debug;
+            switch (i)
+            {
+                case 0: _top.Refresh(); break;
+                case 1: _sensors.Refresh(); break;
+                case 2: _face.Refresh(debug); break;
+                case 3: _camera.Refresh(); break;
+                case 4: _brainView.Refresh(debug); break;
+                case 5: _bottomView.Refresh(debug); break;
+            }
         }
 
         /// <summary>Show / hide regions for the current mode.</summary>
@@ -111,6 +144,7 @@ namespace DeskBuddy.UI.V2
             _columns.style.display = full ? DisplayStyle.Flex : DisplayStyle.None;
             _bottom.style.display = full ? DisplayStyle.Flex : DisplayStyle.None;
             if (legacyHud != null) legacyHud.SetVisible(!full);
+            if (controlPad != null) controlPad.gameObject.SetActive(!full);
             if (toast) Core.Toasts.Show($"Panel: {mode}", Core.ToastKind.Info);
         }
     }

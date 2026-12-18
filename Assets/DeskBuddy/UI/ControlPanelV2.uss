@@ -63,3 +63,11 @@ Button.primary { background-color: #FF7A1A; color: #0E1116; }
 .suggestion.selected { background-color: #2A3440; color: #FF7A1A; }
 
 #minimal-bar { position: absolute; left: 8px; top: 8px; }
+
+/* Control: say field + quick actions (manual control) */
+.wrap { flex-wrap: wrap; }
+Button.quick { padding: 3px 8px; font-size: 12px; }
+Button.btn-stop { background-color: #FF5A5F; color: #0E1116; -unity-font-style: bold; }
+Button.btn-stop:hover { background-color: #FF7A7E; }
+#right TextField { margin: 2px; min-width: 120px; }
+#right TextField > .unity-base-text-field__input { background-color: #161B22; color: #E9EEF5; border-color: #2A3440; border-radius: 6px; }

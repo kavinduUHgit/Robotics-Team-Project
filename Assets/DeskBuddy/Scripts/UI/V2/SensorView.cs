@@ -19,6 +19,9 @@ namespace DeskBuddy.UI.V2
 
         readonly ControlPanelV2 _p;
         readonly VisualElement[] _cells = new VisualElement[Zones];
+        readonly Color32[] _cellColour = new Color32[Zones];   // last colour set: unchanged cells aren't restyled
+        readonly byte[] _cellClass = new byte[Zones];          // 0 none, 1 obstacle, 2 drop-off
+        int _touchMask = -1;
         readonly VisualElement _irL, _irR, _mic;
         readonly VisualElement _cliffFL, _cliffFR, _cliffB;
         readonly Label _imu, _enc, _touch, _doa;
@@ -92,13 +95,19 @@ namespace DeskBuddy.UI.V2
             }
             if (_p.touch != null)
             {
-                var sb = new System.Text.StringBuilder("touch ");
-                for (int i = 0; i < 4; i++)
+                int mask = 0;
+                for (int i = 0; i < 4; i++) if (_p.touch.IsTouched(_p.touch.PadName(i))) mask |= 1 << i;
+                if (mask != _touchMask)
                 {
-                    string n = _p.touch.PadName(i);
-                    sb.Append(_p.touch.IsTouched(n) ? $"[{n}] " : $"{n} ");
+                    _touchMask = mask;
+                    var sb = new System.Text.StringBuilder("touch ");
+                    for (int i = 0; i < 4; i++)
+                    {
+                        string n = _p.touch.PadName(i);
+                        sb.Append((mask & (1 << i)) != 0 ? $"[{n}] " : $"{n} ");
+                    }
+                    _touch.text = sb.ToString();
                 }
-                _touch.text = sb.ToString();
             }
             if (_p.mics != null)
             {
@@ -125,14 +134,18 @@ namespace DeskBuddy.UI.V2
                 bool valid = zi < f.Zones && f.Status[zi] == TofZoneStatus.Valid;
                 float mm = valid ? f.RangeMm[zi] : FarMm;
                 float k = 1f - Mathf.InverseLerp(NearMm, FarMm, mm);
-                cell.style.backgroundColor = valid ? Color.Lerp(new Color(0.08f, 0.1f, 0.14f), UiKit.Accent, k) : new Color(0.04f, 0.05f, 0.07f);
+                Color32 col = valid ? Color.Lerp(new Color(0.08f, 0.1f, 0.14f), UiKit.Accent, k) : new Color(0.04f, 0.05f, 0.07f);
+                if (!col.Equals(_cellColour[i])) { _cellColour[i] = col; cell.style.backgroundColor = (Color)col; }
                 var st = zi < f.Zones ? f.Status[zi] : TofZoneStatus.NoTarget;
                 float m = zi < f.Zones ? f.RangeMm[zi] * 0.001f : 0f;
                 bool ok = floor != null && floor.Zones == side;
                 bool obstacle = ok && floor.IsObstacle(zi, m, st, ObstacleDeltaM);
                 bool drop = ok && floor.IsDropOff(zi, m, st, DropDeltaM);
-                cell.EnableInClassList("obstacle", obstacle && !drop);
-                cell.EnableInClassList("dropoff", drop);
+                byte cls = (byte)(drop ? 2 : obstacle ? 1 : 0);
+                if (cls == _cellClass[i]) continue;
+                _cellClass[i] = cls;
+                cell.EnableInClassList("obstacle", cls == 1);
+                cell.EnableInClassList("dropoff", cls == 2);
             }
         }
     }

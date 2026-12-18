@@ -7,7 +7,7 @@ namespace DeskBuddy.UI.V2
     public class TopBarView
     {
         readonly ControlPanelV2 _p;
-        readonly Label _name, _chip, _link, _battery, _soc, _room, _mic, _cam, _clock;
+        readonly Label _name, _chip, _link, _battery, _soc, _room, _mic, _cam, _fps, _clock;
 
         /// <summary>Build into the top-bar element.</summary>
         public TopBarView(ControlPanelV2 p, VisualElement bar)
@@ -25,6 +25,7 @@ namespace DeskBuddy.UI.V2
             var spacer = new VisualElement();
             spacer.AddToClassList("grow");
             bar.Add(spacer);
+            _fps = UiKit.Label(bar, "", "muted");
             _clock = UiKit.Label(bar, "", "muted");
         }
 
@@ -64,6 +65,9 @@ namespace DeskBuddy.UI.V2
             bool shut = _p.robotCamera != null && _p.robotCamera.ShutterClosed;
             _cam.text = shut ? "camera shutter closed" : b != null && b.Streaming ? "camera ● streaming" : "camera on";
             UiKit.Status(_cam, shut ? "warn" : null);
+            float ms = _p.FrameMs;
+            _fps.text = $"{1000f / Mathf.Max(0.1f, ms):0} fps  {ms:0.0} ms";
+            UiKit.Status(_fps, ms > 1000f / 30f ? "bad" : ms > 1000f / 59f ? "warn" : null);
             double s = Time.timeAsDouble;
             _clock.text = $"sim {(int)(s / 3600):00}:{(int)(s / 60) % 60:00}:{(int)s % 60:00}  {System.DateTime.Now:HH:mm}";
         }
