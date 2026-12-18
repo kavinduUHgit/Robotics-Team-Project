@@ -1,3 +1,9 @@
 # Development laptop (macOS, Apple silicon): MLX Whisper, Ollama on localhost.
 audio:
   stt: auto
+# Light LLM: qwen2.5:0.5b (~400 MB, tool calls supported). The intent rules + classifier handle the everyday
+# commands (timers, to-dos, moves) without it; the LLM covers chat and anything they abstain on.
+# `make ollama` serves models from Brain/models/ollama (git-ignored). 1.5b (the spec's choice) is used if pulled.
+llm:
+  model: qwen2.5:0.5b
+  fallbacks: [qwen2.5:1.5b, llama3.2:1b]

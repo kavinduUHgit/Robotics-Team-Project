@@ -34,7 +34,7 @@ Installed with `uv` from PyPI (versions pinned in `uv.lock`). Optional extras ar
 
 | Package / model | Licence | Used for |
 |---|---|---|
-| Ollama (user's existing install) + qwen2.5:1.5b / llama3.2 | MIT (Ollama); Apache-2.0 (Qwen2.5 1.5B); Llama 3.2 Community Licence | local LLM |
+| Ollama (Homebrew, models in Brain/models/ollama) + qwen2.5:0.5b (laptop default) / qwen2.5:1.5b / llama3.2 | MIT (Ollama); Apache-2.0 (Qwen2.5 0.5B, 1.5B); Llama 3.2 Community Licence | local LLM |
 | ollama (Python client, optional) / httpx | MIT / BSD-3-Clause | Ollama HTTP API |
 | fastembed + BAAI/bge-small-en-v1.5 | Apache-2.0 / MIT | memory embeddings, tool selection, intent classifier |
 

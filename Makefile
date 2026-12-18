@@ -3,13 +3,21 @@ BRAIN := Brain
 UV    := uv
 PROFILE ?= laptop
 
-.PHONY: help setup models brain brain-dev test lint evals report train-intent train-llm train-vision synth-data demo
+.PHONY: help setup ollama models brain brain-dev test lint evals report train-intent train-llm train-vision synth-data demo
 
 help:          ## list targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/ :/'
 
 setup:         ## create the brain venv (Python 3.11) and install dependencies
 	cd $(BRAIN) && $(UV) python install 3.11 && $(UV) sync --all-extras
+
+# Ollama keeps its models in the project (git-ignored), not in ~/.ollama. Install once: brew install ollama.
+OLLAMA_MODELS ?= $(CURDIR)/$(BRAIN)/models/ollama
+ollama:        ## start the local LLM server (models in Brain/models/ollama) and pull the light model
+	@mkdir -p "$(OLLAMA_MODELS)"
+	@curl -sf http://127.0.0.1:11434/api/version >/dev/null || \
+	  (OLLAMA_MODELS="$(OLLAMA_MODELS)" OLLAMA_HOST=127.0.0.1:11434 nohup ollama serve > "$(OLLAMA_MODELS)/serve.log" 2>&1 & sleep 2)
+	OLLAMA_HOST=127.0.0.1:11434 ollama pull qwen2.5:0.5b
 
 models:        ## download/pull runtime models (Ollama LLM, vision, voices) into Brain/models
 	cd $(BRAIN) && $(UV) run percy models --profile $(PROFILE)

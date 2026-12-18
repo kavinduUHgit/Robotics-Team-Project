@@ -92,20 +92,32 @@ def eval_tool_calls(cfg: config.Config, n: int) -> dict[str, Any]:
         return {"tool_accuracy": None, "note": "No LLM test set yet: python -m training.llm.build_data"}
     rows = [json.loads(x) for x in LLM_TEST.read_text().splitlines() if x.strip()]
     rows = [r for r in rows if "tools" in r][:n]
-    hits, ttft = 0, []
+    from percy.dialogue.task_rules import match_task
+
+    hits, routed_hits, by_rules, ttft = 0, 0, 0, []
     for r in rows:
         want = r["messages"][2]["tool_calls"][0]["function"]
         msg, first, _ = chat(model, r["messages"][:2], r["tools"])
         ttft.append(first * 1000)
         got = (msg.get("tool_calls") or [{}])[0].get("function", {})
         args = got.get("arguments") or {}
-        hits += got.get("name") == want["name"] and all(k in args for k in want["arguments"])
+        ok = got.get("name") == want["name"] and all(k in args for k in want["arguments"])
+        hits += ok
+        # What the robot really does: the task rules first, the LLM only when they don't match.
+        task = match_task(str(r["messages"][1]["content"]))
+        if task is not None:
+            by_rules += 1
+            ok = task.tool == want["name"] and all(k in task.args for k in want["arguments"])
+        routed_hits += ok
     return {
         "tool_accuracy": round(hits / max(1, len(rows)), 4),
+        "routed_tool_accuracy": round(routed_hits / max(1, len(rows)), 4),
+        "handled_by_rules": by_rules,
         "n": len(rows),
         "model": model,
         "ttft_ms_p50": _pct(ttft, 0.5),
-        "note": f"{model} on {len(rows)} held-out tool cases (right tool + required args).",
+        "note": f"{model} alone on {len(rows)} held-out tool cases (right tool + required args); routed = task rules first, "
+        f"then the LLM ({by_rules} handled by rules).",
     }
 
 

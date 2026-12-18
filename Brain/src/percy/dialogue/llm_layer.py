@@ -22,6 +22,8 @@ from percy.dialogue import emotion_tags
 from percy.dialogue.intent_clf import IntentClassifier
 from percy.dialogue.llm import Llm
 from percy.dialogue.persona import system_prompt
+from percy.dialogue.quick_answers import quick_answer
+from percy.dialogue.task_rules import match_task, phrase
 from percy.memory import summariser
 from percy.memory.people import People
 from percy.memory.store import Store
@@ -129,6 +131,16 @@ class Brain:
         async with self._lock:
             self.store.log_turn(self.session, "user", text)
             if await self._commands(text, trace):
+                return
+            # Body facts and advice Percy must not give: fixed answers, not left to a small model.
+            if (qa := quick_answer(text)) is not None:
+                self.store.log_turn(self.session, "assistant", emotion_tags.strip(qa[0]))
+                await self._sentence(qa[0], trace)
+                return
+            # The everyday task list by rules: a small LLM picks the wrong tool for these too often.
+            if (task := match_task(text)) is not None and task.tool in self.skills.tools:
+                res = await self.skills.call(task.tool, task.args)
+                await self._say(phrase(task.tool, res), "neutral" if not res.startswith("error") else "confused", trace)
                 return
             if self.clf is not None and (hit := self.clf.classify(text)) is not None:
                 res = await self.skills.call(hit.tool, {})
