@@ -30,8 +30,13 @@ namespace DeskBuddy.EditorTools
         const string RobotTag = "Robot";
         /// <summary>Crown of the wheel colliders (edge radius this much smaller than the centre).</summary>
         const float WheelCrown = 0.002f;
-        /// <summary>Wheel link inertia (kg·m²): a little above a 4 g, 16 mm disc so PhysX stays stable at 200 Hz.</summary>
-        const float WheelInertia = 1e-6f;
+        /// <summary>
+        /// Wheel link inertia (kg·m²): the tyre plus its share of the rubber belt. At 1e-6 (the bare disc) the PhysX
+        /// solver didn't converge on the tiny links next to the 0.46 kg body: contact friction locked the wheels and
+        /// the robot could not turn on the spot at all. 1e-5 turns at ~1.6 rad/s; RobotConfig.trackBeltInertia was
+        /// lowered by the same 4 × 1e-5 per side, so the drivetrain's total inertia is unchanged.
+        /// </summary>
+        public const float WheelInertia = 1e-5f;
 
         static readonly string[] Sides = { "L", "R" };
 

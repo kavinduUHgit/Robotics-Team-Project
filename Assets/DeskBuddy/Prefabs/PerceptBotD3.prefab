@@ -2294,7 +2294,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 6
   m_Mass: 0.004
-  m_ParentAnchorPosition: {x: -0.050000012, y: 0.015999973, z: 0.0119999945}
+  m_ParentAnchorPosition: {x: -0.05, y: 0.016, z: 0.012}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0, w: 1}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -2337,7 +2337,7 @@ ArticulationBody:
   m_AngularDamping: 0.05
   m_JointFriction: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 0.000001, y: 0.000001, z: 0.000001}
+  m_InertiaTensor: {x: 0.00001, y: 0.00001, z: 0.00001}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
   m_IncludeLayers:
     serializedVersion: 2
@@ -3513,7 +3513,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 6
   m_Mass: 0.004
-  m_ParentAnchorPosition: {x: 0.050000012, y: 0.015999973, z: 0.0119999945}
+  m_ParentAnchorPosition: {x: 0.05, y: 0.016, z: 0.012}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0, w: 1}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -3556,7 +3556,7 @@ ArticulationBody:
   m_AngularDamping: 0.05
   m_JointFriction: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 0.000001, y: 0.000001, z: 0.000001}
+  m_InertiaTensor: {x: 0.00001, y: 0.00001, z: 0.00001}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
   m_IncludeLayers:
     serializedVersion: 2
@@ -4696,7 +4696,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 6
   m_Mass: 0.004
-  m_ParentAnchorPosition: {x: -0.050000012, y: 0.015999973, z: -0.036}
+  m_ParentAnchorPosition: {x: -0.05, y: 0.016, z: -0.036}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0, w: 1}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -4739,7 +4739,7 @@ ArticulationBody:
   m_AngularDamping: 0.05
   m_JointFriction: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 0.000001, y: 0.000001, z: 0.000001}
+  m_InertiaTensor: {x: 0.00001, y: 0.00001, z: 0.00001}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
   m_IncludeLayers:
     serializedVersion: 2
@@ -6047,7 +6047,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 6
   m_Mass: 0.004
-  m_ParentAnchorPosition: {x: -0.050000012, y: 0.015999973, z: 0.035999984}
+  m_ParentAnchorPosition: {x: -0.05, y: 0.016, z: 0.036}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0, w: 1}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -6090,7 +6090,7 @@ ArticulationBody:
   m_AngularDamping: 0.05
   m_JointFriction: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 0.000001, y: 0.000001, z: 0.000001}
+  m_InertiaTensor: {x: 0.00001, y: 0.00001, z: 0.00001}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
   m_IncludeLayers:
     serializedVersion: 2
@@ -6500,7 +6500,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 6
   m_Mass: 0.004
-  m_ParentAnchorPosition: {x: -0.050000012, y: 0.015999973, z: -0.0119999945}
+  m_ParentAnchorPosition: {x: -0.05, y: 0.016, z: -0.012}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0, w: 1}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -6543,7 +6543,7 @@ ArticulationBody:
   m_AngularDamping: 0.05
   m_JointFriction: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 0.000001, y: 0.000001, z: 0.000001}
+  m_InertiaTensor: {x: 0.00001, y: 0.00001, z: 0.00001}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
   m_IncludeLayers:
     serializedVersion: 2
@@ -6748,7 +6748,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 6
   m_Mass: 0.004
-  m_ParentAnchorPosition: {x: 0.050000012, y: 0.015999973, z: 0.035999984}
+  m_ParentAnchorPosition: {x: 0.05, y: 0.016, z: 0.036}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0, w: 1}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -6791,7 +6791,7 @@ ArticulationBody:
   m_AngularDamping: 0.05
   m_JointFriction: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 0.000001, y: 0.000001, z: 0.000001}
+  m_InertiaTensor: {x: 0.00001, y: 0.00001, z: 0.00001}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
   m_IncludeLayers:
     serializedVersion: 2
@@ -7463,7 +7463,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 6
   m_Mass: 0.012
-  m_ParentAnchorPosition: {x: 0, y: 0.06269997, z: 0.025999993}
+  m_ParentAnchorPosition: {x: 0, y: 0.0627, z: 0.026}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
@@ -7562,7 +7562,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 6
   m_Mass: 0.004
-  m_ParentAnchorPosition: {x: 0.050000012, y: 0.015999973, z: -0.0119999945}
+  m_ParentAnchorPosition: {x: 0.05, y: 0.016, z: -0.012}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0, w: 1}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -7605,7 +7605,7 @@ ArticulationBody:
   m_AngularDamping: 0.05
   m_JointFriction: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 0.000001, y: 0.000001, z: 0.000001}
+  m_InertiaTensor: {x: 0.00001, y: 0.00001, z: 0.00001}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
   m_IncludeLayers:
     serializedVersion: 2
@@ -9692,7 +9692,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 6
   m_Mass: 0.03
-  m_ParentAnchorPosition: {x: 0, y: 0.023499995, z: 0.009999983}
+  m_ParentAnchorPosition: {x: 0, y: 0.023499995, z: 0.009999994}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0, w: 1}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -10816,7 +10816,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 6
   m_Mass: 0.004
-  m_ParentAnchorPosition: {x: 0.050000012, y: 0.015999973, z: -0.036}
+  m_ParentAnchorPosition: {x: 0.05, y: 0.016, z: -0.036}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0, w: 1}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -10859,7 +10859,7 @@ ArticulationBody:
   m_AngularDamping: 0.05
   m_JointFriction: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 0.000001, y: 0.000001, z: 0.000001}
+  m_InertiaTensor: {x: 0.00001, y: 0.00001, z: 0.00001}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
   m_IncludeLayers:
     serializedVersion: 2

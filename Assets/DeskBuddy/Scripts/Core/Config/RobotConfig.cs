@@ -12,7 +12,7 @@ namespace DeskBuddy.Core
         [Header("Body")]
         [Tooltip("Total mass (kg).")] public float mass = 0.31f;
         [Tooltip("Wheel radius (m).")] public float wheelRadius = 0.032f;
-        [Tooltip("Tracks: motor rotor inertia reflected to the sprocket (kg·m²): N20 rotor ~1e-8 × 150² gear ratio².")]
+        [Tooltip("Tracks: motor rotor inertia reflected to the sprocket (kg·m²): N20 rotor ~1e-8 × 150² gear ratio², minus the wheel links' own inertia (D3: 2.25e-4 − 4 × 1e-5).")]
         public float trackBeltInertia = 2.25e-4f;
         [Tooltip("Tracks: damping that ties every wheel link to the belt speed (N·m per rad/s). Stiff = rigid belt.")]
         public float trackBeltCoupling = 0.05f;

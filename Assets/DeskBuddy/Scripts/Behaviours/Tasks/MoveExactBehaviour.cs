@@ -10,12 +10,15 @@ namespace DeskBuddy.Behaviours
     /// </summary>
     public class MoveExactBehaviour : BehaviourBase
     {
+        const float SpeedFilter = 0.3f;   // EMA weight per tick for the odometry speed
+
         readonly float _distance;
         readonly DriveMode _mode;
         float _startDist;
         float _startHeading;
         float _settleStart;
         float _blockedTime;
+        float _lastMoved, _speed;
 
         /// <summary>Move by a distance (m, negative = backwards).</summary>
         public MoveExactBehaviour(float metres, DriveMode mode = DriveMode.Normal, string name = "Move") : base(name)
@@ -35,6 +38,8 @@ namespace DeskBuddy.Behaviours
             _startHeading = bb.Pose.Heading;
             _settleStart = -1f;
             _blockedTime = 0f;
+            _lastMoved = 0f;
+            _speed = 0f;
             Reason = $"moving {_distance * 100f:F1} cm";
         }
 
@@ -48,6 +53,9 @@ namespace DeskBuddy.Behaviours
             var c = bb.Config.behaviour;
             float moved = bb.Odometry.SignedDistance - _startDist;
             float rem = _distance - moved;
+            // Speed from odometry (the robot's own estimate), lightly filtered: the encoders tick in steps.
+            if (dt > 0f) _speed = Mathf.Lerp(_speed, (moved - _lastMoved) / dt, SpeedFilter);
+            _lastMoved = moved;
 
             if (_settleStart >= 0f)
             {
@@ -55,7 +63,9 @@ namespace DeskBuddy.Behaviours
                 FinalError = moved - _distance;
                 return Succeed($"moved {moved * 100f:F1} of {_distance * 100f:F1} cm (error {FinalError * 1000f:+0;-0} mm)");
             }
-            if (Mathf.Abs(rem) < c.moveTolerance)
+            // Stop early by the distance the drive still rolls after the stop request (only while closing in).
+            float lead = Mathf.Sign(rem) == Mathf.Sign(_speed) ? Mathf.Abs(_speed) * c.moveStopLead : 0f;
+            if (Mathf.Abs(rem) < c.moveTolerance + lead)
             {
                 _settleStart = bb.Time;
                 return MotorRequest.Stop;

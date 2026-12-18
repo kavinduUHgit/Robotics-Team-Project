@@ -90,7 +90,7 @@ namespace DeskBuddy.Tests
             foreach (FaceMode m in System.Enum.GetValues(typeof(FaceMode)))
             {
                 var e = Engine();
-                e.SetMode(m, m == FaceMode.Qr ? "HELLO" : m == FaceMode.Timer ? "30/60" : "HI");
+                e.SetMode(m, m == FaceMode.Qr ? "HELLO" : m == FaceMode.Timer ? "30/60" : m == FaceMode.IconCaption ? "battery_2|LOW BATTERY" : "HI");
                 e.Tick(0.5f);
                 int lit = 0;
                 foreach (var p in e.Canvas.Pixels) if (p > 0) lit++;

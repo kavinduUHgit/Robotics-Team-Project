@@ -190,7 +190,9 @@ namespace DeskBuddy.Face
         {
             var c = Canvas;
             float total = 3f;
-            if (!string.IsNullOrEmpty(ModeArgs)) float.TryParse(ModeArgs, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out total);
+            // TryParse writes 0 on failure: keep the default unless the argument is a positive number.
+            if (float.TryParse(ModeArgs, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float parsed) && parsed > 0f)
+                total = parsed;
             float left = total - (_now - _modeStart);
             if (left <= 0f)
             {

@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Core.RobotConfig
   mass: 0.46
   wheelRadius: 0.016
-  trackBeltInertia: 0.000225
+  trackBeltInertia: 0.000185
   trackBeltCoupling: 0.05
-  odometryRadius: 0.0151
+  odometryRadius: 0.01532
   trackWidth: 0.1
   tyreWidth: 0.012
   effectiveTrackWidth: 0.16

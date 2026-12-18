@@ -31,6 +31,8 @@ namespace DeskBuddy.Core
         [Tooltip("Forward speed for MoveExact (m/s).")] public float moveSpeed = 0.10f;
         [Tooltip("Slowest speed near the end of a MoveExact (m/s).")] public float moveMinSpeed = 0.035f;
         [Tooltip("Stop when within this distance (m).")] public float moveTolerance = 0.003f;
+        [Tooltip("Stop early by measured speed × this (s): the drive keeps rolling after the stop request (D3 tracks ≈ 8 mm at the end of a move). 0 = off.")]
+        public float moveStopLead = 0f;
         [Tooltip("Proportional gain on the remaining distance (1/s).")] public float moveKp = 2.0f;
         [Tooltip("Heading-hold gain while driving straight (1/s).")] public float headingHoldKp = 3.0f;
         [Tooltip("Fail a move if the veto blocks it this long (s).")] public float moveBlockedTimeout = 1.5f;

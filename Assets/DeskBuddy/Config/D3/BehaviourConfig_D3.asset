@@ -28,6 +28,7 @@ MonoBehaviour:
   moveSpeed: 0.1
   moveMinSpeed: 0.035
   moveTolerance: 0.003
+  moveStopLead: 0.12
   moveKp: 2
   headingHoldKp: 3
   moveBlockedTimeout: 1.5
@@ -45,8 +46,19 @@ MonoBehaviour:
   recoverTurnMinDeg: 90
   recoverTurnMaxDeg: 150
   recoverDetour: 0.08
+  recoverPlannedWindow: 0.5
   recoverRepeatWindow: 8
+  recoverEscalateAfter: 2
+  recoverEscalateBackoff: 2.5
+  recoverTurnCandidates:
+  - 90
+  - 120
+  - 150
+  - 180
+  - 60
   dockSearchSpeed: 1
+  dockFixMaxSigma: 0.05
+  dockTripMinDistance: 0.1
   dockAlignSpeed: 0.06
   dockAlignTurnDeg: 55
   dockApproachSpeed: 0.07
@@ -73,6 +85,8 @@ MonoBehaviour:
   chargeUntilPercent: 95
   batteryHysteresis: 5
   undockDistance: 0.15
+  undockAttempts: 5
+  undockNudge: 0.01
   gotoTolerance: 0.03
   gotoTimeout: 60
   danceTurnRate: 2.5

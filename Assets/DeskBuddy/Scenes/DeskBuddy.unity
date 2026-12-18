@@ -400,9 +400,9 @@ GameObject:
   - component: {fileID: 91598914}
   - component: {fileID: 91598913}
   - component: {fileID: 91598912}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ToyCube
-  m_TagString: Untagged
+  m_TagString: Obstacle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -10765,10 +10765,66 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 17939835934982803, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.x
+      value: -0.050000012
+      objectReference: {fileID: 0}
+    - target: {fileID: 17939835934982803, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.y
+      value: 0.015999973
+      objectReference: {fileID: 0}
+    - target: {fileID: 17939835934982803, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.z
+      value: 0.035999984
+      objectReference: {fileID: 0}
+    - target: {fileID: 1924365421696090888, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.x
+      value: 0.050000012
+      objectReference: {fileID: 0}
+    - target: {fileID: 1924365421696090888, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.y
+      value: 0.015999973
+      objectReference: {fileID: 0}
+    - target: {fileID: 1924365421696090888, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.z
+      value: 0.0119999945
+      objectReference: {fileID: 0}
+    - target: {fileID: 3817046488689682039, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.x
+      value: 0.050000012
+      objectReference: {fileID: 0}
+    - target: {fileID: 3817046488689682039, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.y
+      value: 0.015999973
+      objectReference: {fileID: 0}
+    - target: {fileID: 3817046488689682039, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.z
+      value: 0.035999984
+      objectReference: {fileID: 0}
     - target: {fileID: 4219983311964240844, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
       propertyPath: cameras
       value: 
       objectReference: {fileID: 1529231545}
+    - target: {fileID: 5838036067916197692, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.x
+      value: 0.050000012
+      objectReference: {fileID: 0}
+    - target: {fileID: 5838036067916197692, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.y
+      value: 0.015999973
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384499317742768423, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.x
+      value: -0.050000012
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384499317742768423, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.y
+      value: 0.015999973
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384499317742768423, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.z
+      value: -0.0119999945
+      objectReference: {fileID: 0}
     - target: {fileID: 7157213463666861940, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.56
@@ -10808,6 +10864,50 @@ PrefabInstance:
     - target: {fileID: 7157213463666861940, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7446429216300789360, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.z
+      value: 0.009999983
+      objectReference: {fileID: 0}
+    - target: {fileID: 7596219999376468942, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.x
+      value: -0.050000012
+      objectReference: {fileID: 0}
+    - target: {fileID: 7596219999376468942, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.y
+      value: 0.015999973
+      objectReference: {fileID: 0}
+    - target: {fileID: 7596219999376468942, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.z
+      value: 0.0119999945
+      objectReference: {fileID: 0}
+    - target: {fileID: 7973929088803400831, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.x
+      value: -0.050000012
+      objectReference: {fileID: 0}
+    - target: {fileID: 7973929088803400831, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.y
+      value: 0.015999973
+      objectReference: {fileID: 0}
+    - target: {fileID: 8090973562149994536, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.x
+      value: 0.050000012
+      objectReference: {fileID: 0}
+    - target: {fileID: 8090973562149994536, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.y
+      value: 0.015999973
+      objectReference: {fileID: 0}
+    - target: {fileID: 8090973562149994536, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.z
+      value: -0.0119999945
+      objectReference: {fileID: 0}
+    - target: {fileID: 8096605654154121664, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.y
+      value: 0.06269997
+      objectReference: {fileID: 0}
+    - target: {fileID: 8096605654154121664, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: m_ParentAnchorPosition.z
+      value: 0.025999993
       objectReference: {fileID: 0}
     - target: {fileID: 9162434981405742963, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
       propertyPath: m_Name

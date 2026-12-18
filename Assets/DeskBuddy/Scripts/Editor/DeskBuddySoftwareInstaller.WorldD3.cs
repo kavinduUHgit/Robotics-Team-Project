@@ -162,6 +162,9 @@ namespace DeskBuddy.EditorTools
             go.transform.SetParent(parent.transform, true);
             if (t == null) go.transform.position = new Vector3(0.25f, 0.75f + 0.02f, 0.05f);
             go.transform.localScale = Vector3.one * 0.04f;
+            // Same tag and layer as the other desk props, so test set-up (clear-start and clear-path checks) sees it.
+            go.tag = "Obstacle";
+            go.layer = LayerMask.NameToLayer("Environment");
             var r = go.GetComponent<Renderer>();
             r.sharedMaterial = WorldMat("M_ToyCube", new Color(1f, 0.48f, 0.1f));
             var rb = Ensure<Rigidbody>(go);

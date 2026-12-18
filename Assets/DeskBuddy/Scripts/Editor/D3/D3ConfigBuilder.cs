@@ -44,6 +44,9 @@ namespace DeskBuddy.EditorTools
             return m;
         }
 
+        /// <summary>MoveExact stop lead on the D3 tracks (s), tuned in the final test pass on T5.</summary>
+        public const float MoveStopLead = 0.12f;
+
         /// <summary>P4: navigation and perception numbers of spec section 8.</summary>
         public static void ApplyMotionValues(DeskBuddyConfig c)
         {
@@ -53,6 +56,8 @@ namespace DeskBuddy.EditorTools
             EditorUtility.SetDirty(c.nav);
             c.perception.markerCornerNoisePx = 1.5f;
             EditorUtility.SetDirty(c.perception);
+            c.behaviour.moveStopLead = MoveStopLead;
+            EditorUtility.SetDirty(c.behaviour);
         }
 
         /// <summary>Menu: put the spec's D3 values back into the D3 configs (overwrites tuning).</summary>
@@ -118,7 +123,7 @@ namespace DeskBuddy.EditorTools
             r.trackWidth = hw.body.trackSpacing;
             r.tyreWidth = hw.body.beltWidth;
             r.effectiveTrackWidth = 0.16f;            // skid-steer: measured in P1 (1.6 rad/s command, tracks at target, body 1.2 rad/s)
-            r.odometryRadius = 0.0151f;   // straight-line calibration: ground / encoder = 0.945 (P2, 8 T5 trials)
+            r.odometryRadius = 0.01532f;  // straight-line calibration with the belt model + 1e-5 wheel links: ground / encoder 1.0144 on 0.0151 (final test pass, 10 T5 trials)
             r.cliffFrontForward = 0.047f;
             r.cliffFrontLateral = 0.020f;
             r.cliffBackForward = -0.047f;
