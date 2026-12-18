@@ -49,6 +49,8 @@ namespace DeskBuddy.Hardware
         /// <returns>True if the command changed the servo's target.</returns>
         public bool Command(float angleDeg)
         {
+            // Mathf.Clamp lets NaN through: a non-finite command is rejected outright (the servo holds its last angle).
+            if (float.IsNaN(angleDeg) || float.IsInfinity(angleDeg)) return false;
             float q = Quantise(Mathf.Clamp(angleDeg, _hard.x, _hard.y), _cfg.pwmResolutionDeg);
             bool atStop = q == _hard.x || q == _hard.y;   // the end stops are always reachable
             if (q == CommandedAngle || (Mathf.Abs(q - CommandedAngle) < _cfg.deadbandDeg && !atStop)) return false;

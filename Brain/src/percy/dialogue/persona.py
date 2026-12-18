@@ -40,8 +40,15 @@ def context_block(p: Percy, memories: list[dict[str, Any]], whisper: bool = Fals
         lines.append("You can see: " + ", ".join(labels[:3]) + ".")
     if memories:
         lines.append("You remember: " + " | ".join(m["text"] for m in memories[:5]))
-    modes = [m for m, on in (("whisper mode (keep it very short and quiet)", whisper), ("focus mode", bool(p.bus.last.get("focus.active"))),
-                             ("privacy mode", not p.cfg.privacy.camera)) if on]
+    modes = [
+        m
+        for m, on in (
+            ("whisper mode (keep it very short and quiet)", whisper),
+            ("focus mode", bool(p.bus.last.get("focus.active"))),
+            ("privacy mode", not p.cfg.privacy.camera),
+        )
+        if on
+    ]
     if modes:
         lines.append("Modes: " + ", ".join(modes) + ".")
     return "\n".join(lines)

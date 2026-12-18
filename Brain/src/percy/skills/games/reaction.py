@@ -37,13 +37,13 @@ class Reaction(Game):
             await self.say("Too early!", "annoyed")
             asyncio.create_task(self.arm())
             return
-        ms = (time.monotonic() - self.go_at) * 1000.0   # includes the touch → PBP path (~10–30 ms)
+        ms = (time.monotonic() - self.go_at) * 1000.0  # includes the touch → PBP path (~10–30 ms)
         self.tries.append(ms)
         if len(self.tries) < 3:
             await self.say(f"{ms:.0f} milliseconds!", "excited")
             asyncio.create_task(self.arm())
             return
         best = min(self.tries)
-        prev = -self.save_score(-best)   # store negative so MAX = fastest
+        prev = -self.save_score(-best)  # store negative so MAX = fastest
         self.done = True
         await self.say(f"Best of three: {best:.0f} milliseconds." + (" A new record!" if best < prev else ""), "proud")

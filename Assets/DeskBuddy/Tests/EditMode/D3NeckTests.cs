@@ -22,6 +22,18 @@ namespace DeskBuddy.Tests
         }
 
         [Test]
+        public void Servo_RejectsNonFiniteCommands()
+        {
+            var s = new ServoModel(_hw.neck, _hw.neck.panHardDeg);
+            s.Command(30f);
+            Assert.IsFalse(s.Command(float.NaN));
+            Assert.IsFalse(s.Command(float.PositiveInfinity));
+            Assert.AreEqual(30f, s.CommandedAngle, 0.5f);
+            s.Command(720f);
+            Assert.LessOrEqual(s.CommandedAngle, _hw.neck.panHardDeg.y);
+        }
+
+        [Test]
         public void Servo_ReachesTarget_WithinTrapezoidTime()
         {
             var s = new ServoModel(_hw.neck, _hw.neck.panHardDeg);

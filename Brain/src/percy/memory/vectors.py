@@ -21,8 +21,7 @@ class Embedder:
         try:
             from fastembed import TextEmbedding
 
-            self._m = TextEmbedding(model_name=model, cache_dir=str(cache_dir) if cache_dir else None,
-                                    local_files_only=not allow_download)
+            self._m = TextEmbedding(model_name=model, cache_dir=str(cache_dir) if cache_dir else None, local_files_only=not allow_download)
             self.name = model
         except Exception as e:
             _log.info("embedder.fallback", error=str(e)[:120])
@@ -30,7 +29,7 @@ class Embedder:
     def embed(self, texts: list[str]) -> np.ndarray:
         if not texts:
             return np.zeros((0, DIM_FALLBACK), np.float32)
-        if self._m is not None:
+        if self._m is not None:  # noqa: SIM108
             v = np.array(list(self._m.embed(texts)), dtype=np.float32)
         else:
             v = np.stack([_hash_vec(t) for t in texts])

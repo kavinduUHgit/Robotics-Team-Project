@@ -16,9 +16,9 @@ MATCH = 0.36
 
 @dataclass
 class Face:
-    bbox: tuple[float, float, float, float]   # x, y, w, h (pixels)
+    bbox: tuple[float, float, float, float]  # x, y, w, h (pixels)
     score: float
-    landmarks: np.ndarray                     # 5 × 2
+    landmarks: np.ndarray  # 5 × 2
     embedding: np.ndarray | None = None
     name: str | None = None
     similarity: float = 0.0
@@ -65,8 +65,13 @@ class FaceEngine:
 class Enrolment:
     """Five guided captures (centre, left, right, up, closer) averaged into one template."""
 
-    PROMPTS = ("Look straight at me.", "Turn a little to your left.", "Now a little to your right.", "Tilt your chin up a bit.",
-               "And come a little closer.")
+    PROMPTS = (
+        "Look straight at me.",
+        "Turn a little to your left.",
+        "Now a little to your right.",
+        "Tilt your chin up a bit.",
+        "And come a little closer.",
+    )
 
     def __init__(self, name: str) -> None:
         self.name = name

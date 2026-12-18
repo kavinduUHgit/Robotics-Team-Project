@@ -82,6 +82,7 @@ namespace DeskBuddy.Face
             EdgeAndSafetyCues(t);
             BatteryAndHeat(t);
             Privacy();
+            Faults();
             if (Mathf.Abs(t.WheelSpeedLeft) + Mathf.Abs(t.WheelSpeedRight) > 0.01f || (face.speaker != null && face.speaker.Playing)) Activity();
             Brightness();
             Standby(t);

@@ -55,9 +55,11 @@ class VisionModule:
             percy.modules.set("vision", "off", "disabled")
             return
         md = cfg.models_dir
-        for attr, label, factory in (("faces", "faces", "percy.vision.faces:FaceEngine"),
-                                     ("gestures", "gestures", "percy.vision.gestures:GestureEngine"),
-                                     ("objects", "objects", "percy.vision.objects:ObjectEngine")):
+        for attr, label, factory in (
+            ("faces", "faces", "percy.vision.faces:FaceEngine"),
+            ("gestures", "gestures", "percy.vision.gestures:GestureEngine"),
+            ("objects", "objects", "percy.vision.objects:ObjectEngine"),
+        ):
             mod, cls = factory.split(":")
             try:
                 import importlib
@@ -70,9 +72,11 @@ class VisionModule:
         if self.faces is not None and percy.people is not None:
             self.faces.known = percy.people.faces()
         percy.bus.on("vision.forget_faces", lambda _: setattr(self.faces, "known", []) if self.faces else None)
-        percy.vision = self   # type: ignore[attr-defined]
+        percy.vision = self  # type: ignore[attr-defined]
         ok = [n for n in ("faces", "gestures", "objects") if percy.modules.ok(n)]
-        percy.modules.set("vision", "available" if len(ok) == 3 else "degraded" if ok else "off", f"{self.source.name}: {', '.join(ok) or 'nothing'}")
+        percy.modules.set(
+            "vision", "available" if len(ok) == 3 else "degraded" if ok else "off", f"{self.source.name}: {', '.join(ok) or 'nothing'}"
+        )
         self._task = asyncio.create_task(self._loop())
 
     async def set_source(self, name: str) -> None:
@@ -139,8 +143,17 @@ class VisionModule:
         for fc in faces:
             x, y, bw, bh = fc.bbox
             az, el = bearing(x + bw / 2, y + bh / 2, w, h)
-            dets.append(m.Detection(label="face", conf=fc.score, bbox=[x / w, y / h, bw / w, bh / h], track_id=fc.track_id,
-                                    name=fc.name, az=round(az, 2), el=round(el, 2)))
+            dets.append(
+                m.Detection(
+                    label="face",
+                    conf=fc.score,
+                    bbox=[x / w, y / h, bw / w, bh / h],
+                    track_id=fc.track_id,
+                    name=fc.name,
+                    az=round(az, 2),
+                    el=round(el, 2),
+                )
+            )
         for o in objs:
             dets.append(m.Detection(label=o.label, conf=o.conf, bbox=list(o.bbox), az=round(o.az, 2), el=round(o.el, 2)))
         if objs:
@@ -149,10 +162,17 @@ class VisionModule:
         if f.source == "webcam" and faces:
             big = max(faces, key=lambda fc: fc.bbox[2] * fc.bbox[3])
             user_head = [round((big.bbox[0] + big.bbox[2] / 2) / w * 2 - 1, 3), round(-((big.bbox[1] + big.bbox[3] / 2) / h * 2 - 1), 3)]
-        await p.hal.send("vision.results", m.VisionResults(
-            frame_seq=f.seq, source=f.source, user_head=user_head, detections=dets,  # type: ignore[arg-type]
-            gestures=[m.Gesture(name=g.name, conf=g.conf) for g in gestures],
-            tag_poses=[m.TagPose(**t) for t in tags]))   # type: ignore[arg-type]
+        await p.hal.send(
+            "vision.results",
+            m.VisionResults(
+                frame_seq=f.seq,
+                source=f.source,
+                user_head=user_head,
+                detections=dets,  # type: ignore[arg-type]
+                gestures=[m.Gesture(name=g.name, conf=g.conf) for g in gestures],
+                tag_poses=[m.TagPose(**t) for t in tags],
+            ),
+        )  # type: ignore[arg-type]
         await p.bus.publish("vision.detections", {"faces": faces, "objects": objs, "frame": f})
         for g in gestures:
             await self._on_gesture(g.name, g.conf)

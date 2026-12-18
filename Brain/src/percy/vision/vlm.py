@@ -22,7 +22,15 @@ async def pick_model(url: str) -> str | None:
 
 async def describe(url: str, model: str, jpeg: bytes, prompt: str = PROMPT, timeout: float = 30.0) -> str:
     async with httpx.AsyncClient(timeout=timeout) as c:
-        r = await c.post(f"{url}/api/generate", json={"model": model, "prompt": prompt, "stream": False,
-                                                       "images": [base64.b64encode(jpeg).decode()], "options": {"num_predict": 60}})
+        r = await c.post(
+            f"{url}/api/generate",
+            json={
+                "model": model,
+                "prompt": prompt,
+                "stream": False,
+                "images": [base64.b64encode(jpeg).decode()],
+                "options": {"num_predict": 60},
+            },
+        )
         r.raise_for_status()
         return str(r.json().get("response", "")).strip()

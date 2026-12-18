@@ -25,8 +25,13 @@ class FocusSkill(Skill):
 
     def tools(self) -> list[Tool]:
         return [
-            Tool("start_focus", "Start a focus session (pomodoro)", StartFocus, self.start_focus,
-                 ["help me focus for 25 minutes", "start a pomodoro", "I need to concentrate"]),
+            Tool(
+                "start_focus",
+                "Start a focus session (pomodoro)",
+                StartFocus,
+                self.start_focus,
+                ["help me focus for 25 minutes", "start a pomodoro", "I need to concentrate"],
+            ),
             Tool("stop_focus", "End the focus session early", NoArgs, self.stop_focus, ["stop focus mode", "I'm done focusing"]),
         ]
 

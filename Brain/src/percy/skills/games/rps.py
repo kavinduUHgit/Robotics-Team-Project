@@ -25,7 +25,7 @@ class Rps(Game):
         await self.throw()
 
     async def throw(self) -> None:
-        mine = random.SystemRandom().choice(list(BEATS))   # chosen before looking: fair
+        mine = random.SystemRandom().choice(list(BEATS))  # chosen before looking: fair
         for word in ("Rock", "paper", "scissors", "shoot!"):
             await self.p.hal.face("caption", text=word.upper(), seconds=0.8)
             await self.p.hal.sound("Ack", 0.5)
@@ -49,7 +49,9 @@ class Rps(Game):
         if max(self.score) >= 2:
             won = self.score[0] > self.score[1]
             await self.p.hal.face("clip", name="celebrate" if not won else "answer_yes")
-            await self.say(f"{'You win' if won else 'I win'}, {max(self.score)} to {min(self.score)}! Good game.", "happy" if won else "proud")
+            await self.say(
+                f"{'You win' if won else 'I win'}, {max(self.score)} to {min(self.score)}! Good game.", "happy" if won else "proud"
+            )
             self.save_score(self.score[0])
             self.done = True
             return

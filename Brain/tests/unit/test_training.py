@@ -16,7 +16,7 @@ def test_intent_dataset_balanced_and_no_test_leak() -> None:
     test = {norm(t) for t, _ in yaml.safe_load((INTENT / "test_set.yaml").read_text())}
     assert len(test) >= 150 and not test & {r["text"] for r in rows}
     labels = {lab for _, lab in yaml.safe_load((INTENT / "test_set.yaml").read_text())}
-    assert labels <= set(c)   # every test label is a trained label
+    assert labels <= set(c)  # every test label is a trained label
 
 
 def test_llm_dataset_valid_tool_calls() -> None:

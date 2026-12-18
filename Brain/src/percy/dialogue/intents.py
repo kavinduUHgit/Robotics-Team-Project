@@ -10,8 +10,25 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
-_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "ten": 10, "twenty": 20, "thirty": 30, "forty": 40,
-          "forty five": 45, "fifty": 50, "sixty": 60, "ninety": 90, "a hundred": 100, "hundred": 100, "a": 1, "an": 1}
+_WORDS = {
+    "one": 1,
+    "two": 2,
+    "three": 3,
+    "four": 4,
+    "five": 5,
+    "ten": 10,
+    "twenty": 20,
+    "thirty": 30,
+    "forty": 40,
+    "forty five": 45,
+    "fifty": 50,
+    "sixty": 60,
+    "ninety": 90,
+    "a hundred": 100,
+    "hundred": 100,
+    "a": 1,
+    "an": 1,
+}
 
 
 @dataclass
@@ -29,8 +46,8 @@ class Intent:
     actions: list[Action] = field(default_factory=list)
     reply: str = ""
     emotion: str = "neutral"
-    face: dict[str, Any] | None = None   # face op for the robot (clip, mode...)
-    control: str | None = None           # voice control (mute, whisper_on, whisper_off, cancel)
+    face: dict[str, Any] | None = None  # face op for the robot (clip, mode...)
+    control: str | None = None  # voice control (mute, whisper_on, whisper_off, cancel)
 
 
 def normalise(text: str) -> str:
@@ -70,10 +87,11 @@ def match(text: str) -> Intent | None:
         return Intent("whisper_on", reply="I'll keep my voice down.", control="whisper_on")
     if has(r"\bspeak (normally|up|louder)\b", r"\bnormal voice\b"):
         return Intent("whisper_off", reply="Back to my normal voice.", control="whisper_off")
+    # Before "dock": "get off the dock" contains the word dock.
+    if has(r"\b(get|come|drive|roll) (off|out of) (the|your) (dock|charger|base)\b", r"\bundock\b", r"\bleave (the|your) (dock|charger)\b"):
+        return Intent("undock", actions=[Action("undock")], reply="Off we go.")
     if has(r"\b(go|get) (home|back to (your|the) (dock|charger|base))\b", r"\b(dock|charge yourself|go charge|recharge)\b"):
         return Intent("dock", actions=[Action("dock")], reply="Heading home to charge.", face={"op": "clip", "name": "going_home"})
-    if has(r"\bget off (the|your) (dock|charger)\b", r"\bundock\b"):
-        return Intent("undock", actions=[Action("undock")], reply="Off we go.")
     if has(r"\bcome (here|over|to me)\b"):
         return Intent("come_here", actions=[Action("come_here")], reply="Coming!", emotion="happy")
     if m := re.search(rf"\bturn (left|right|around)(?: {NUM} degrees?)?", t):

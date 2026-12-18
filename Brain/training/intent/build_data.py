@@ -34,10 +34,10 @@ def typo(s: str, rng: random.Random) -> str:
     i = rng.randrange(1, len(s) - 2)
     op = rng.choice(["drop", "double", "swap"])
     if op == "drop":
-        return s[:i] + s[i + 1:]
+        return s[:i] + s[i + 1 :]
     if op == "double":
         return s[:i] + s[i] + s[i:]
-    return s[:i] + s[i + 1] + s[i] + s[i + 2:]
+    return s[:i] + s[i + 1] + s[i] + s[i + 2 :]
 
 
 def variants(seed: str, rng: random.Random) -> list[str]:
@@ -70,9 +70,10 @@ def oos(rng: random.Random) -> list[str]:
 def paraphrase(text: str, model: str, url: str) -> list[str]:
     import httpx
 
-    prompt = f"Give 3 different casual British English ways to say: \"{text}\". One per line, no numbering, no quotes."
-    r = httpx.post(f"{url}/api/generate", json={"model": model, "prompt": prompt, "stream": False,
-                                                 "options": {"temperature": 0.8}}, timeout=60)
+    prompt = f'Give 3 different casual British English ways to say: "{text}". One per line, no numbering, no quotes.'
+    r = httpx.post(
+        f"{url}/api/generate", json={"model": model, "prompt": prompt, "stream": False, "options": {"temperature": 0.8}}, timeout=60
+    )
     return [norm(x.strip("-• ").strip()) for x in r.json().get("response", "").splitlines() if 3 < len(x.strip()) < 80]
 
 
@@ -88,7 +89,7 @@ def build(seed: int = 7, para: bool = False, model: str = "qwen2.5:3b", url: str
             if para:
                 try:
                     pool.update(paraphrase(p, model, url))
-                except Exception as e:   # Ollama not running: templates only
+                except Exception as e:  # Ollama not running: templates only
                     print(f"paraphrase skipped ({type(e).__name__})")
                     para = False
         pool -= test

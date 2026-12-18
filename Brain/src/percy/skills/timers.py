@@ -23,8 +23,11 @@ def say_duration(s: float) -> str:
     s = round(s)
     h, rem = divmod(s, 3600)
     mi, sec = divmod(rem, 60)
-    parts = [f"{h} hour{'s' * (h != 1)}" if h else "", f"{mi} minute{'s' * (mi != 1)}" if mi else "",
-             f"{sec} second{'s' * (sec != 1)}" if sec and not h else ""]
+    parts = [
+        f"{h} hour{'s' * (h != 1)}" if h else "",
+        f"{mi} minute{'s' * (mi != 1)}" if mi else "",
+        f"{sec} second{'s' * (sec != 1)}" if sec and not h else "",
+    ]
     return " ".join(p for p in parts if p) or "0 seconds"
 
 
@@ -33,16 +36,29 @@ class TimersSkill(Skill):
 
     def tools(self) -> list[Tool]:
         return [
-            Tool("set_timer", "Start a countdown timer", SetTimer, self.set_timer,
-                 ["set a timer for 5 minutes", "tea timer 3 minutes", "remind me in 10 minutes", "countdown"]),
+            Tool(
+                "set_timer",
+                "Start a countdown timer",
+                SetTimer,
+                self.set_timer,
+                ["set a timer for 5 minutes", "tea timer 3 minutes", "remind me in 10 minutes", "countdown"],
+            ),
             Tool("cancel_timer", "Cancel a running timer", CancelTimer, self.cancel_timer, ["cancel the timer", "stop the tea timer"]),
-            Tool("list_timers", "List running timers and time left", NoArgs, self.list_timers, ["how long is left on my timer", "what timers"]),
+            Tool(
+                "list_timers",
+                "List running timers and time left",
+                NoArgs,
+                self.list_timers,
+                ["how long is left on my timer", "what timers"],
+            ),
         ]
 
     async def set_timer(self, a: SetTimer) -> str:
         label = a.label.strip().lower() or "timer"
         self.store.x("DELETE FROM timers WHERE label=? AND state='running'", (label,))
-        self.store.x("INSERT INTO timers(label, ends, seconds, state) VALUES (?,?,?, 'running')", (label, time.time() + a.seconds, a.seconds))
+        self.store.x(
+            "INSERT INTO timers(label, ends, seconds, state) VALUES (?,?,?, 'running')", (label, time.time() + a.seconds, a.seconds)
+        )
         return f"ok: {label} timer set for {say_duration(a.seconds)}"
 
     async def cancel_timer(self, a: CancelTimer) -> str:
@@ -78,5 +94,9 @@ class TimersSkill(Skill):
 
     def panel(self) -> dict[str, Any]:
         now = time.time()
-        return {"timers": [{"id": r["id"], "label": r["label"], "remaining_s": round(max(0, r["ends"] - now)),
-                            "total_s": r["seconds"]} for r in self.running()]}
+        return {
+            "timers": [
+                {"id": r["id"], "label": r["label"], "remaining_s": round(max(0, r["ends"] - now)), "total_s": r["seconds"]}
+                for r in self.running()
+            ]
+        }

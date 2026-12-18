@@ -40,6 +40,8 @@ namespace DeskBuddy.Testing.Scenarios
             ctx.Desk.Restore();
             ctx.ForgetMap();
             var dock = DockStation.All[0].transform;
+            // D3 docks by the fiducial on the dock (camera MarkerDetector): count sightings per trial.
+            var marker = Object.FindFirstObjectByType<DeskBuddy.Perception.MarkerDetector>();
             var dockPos = new Vector2(dock.position.x, dock.position.z);
             var csv = ctx.Csv(FileName, "trial", "object", "x", "z", "heading_deg", "success", "seconds", "driven_m", "straight_m",
                               "directness", "stalls", "recoveries", "lateral_mm", "yaw_deg");
@@ -62,6 +64,7 @@ namespace DeskBuddy.Testing.Scenarios
                 ctx.Place(new Vector2(start.x, start.y), start.z);
                 yield return new WaitForSeconds(0.3f);
                 ctx.BeginTrial();
+                int sightings0 = marker != null ? marker.Sightings : 0;
                 ctx.Firmware.ForceBatteryPercent(StartBattery);   // so it really charges once docked
                 // Ground truth: the path really driven, for scoring only.
                 float driven = 0f;
@@ -87,6 +90,7 @@ namespace DeskBuddy.Testing.Scenarios
                 s.Add(Id, "success (%)", success ? 100 : 0);
                 s.Add(Id, "stalls per trial", stalls);
                 s.Add(Id, "recoveries per trial", recoveries);
+                if (marker != null) s.Add(Id, "marker sightings per trial", marker.Sightings - sightings0);
                 if (success)
                 {
                     s.Add(Id, "time to dock (s)", secs);

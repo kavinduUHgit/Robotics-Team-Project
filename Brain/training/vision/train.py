@@ -34,8 +34,21 @@ def main(epochs: int = 50, imgsz: int = 640, device: str = "mps", batch: int = 1
         device = "cpu"
     d = out_dir("desk_yolo")
     model = YOLO("yolo11n.pt")
-    model.train(data=str(data), epochs=epochs, imgsz=imgsz, device=device, batch=batch, patience=10, seed=0,
-                deterministic=True, project=str(d), name="train", exist_ok=True, plots=True, verbose=False)
+    model.train(
+        data=str(data),
+        epochs=epochs,
+        imgsz=imgsz,
+        device=device,
+        batch=batch,
+        patience=10,
+        seed=0,
+        deterministic=True,
+        project=str(d),
+        name="train",
+        exist_ok=True,
+        plots=True,
+        verbose=False,
+    )
     best = d / "train" / "weights" / "best.pt"
     tuned = YOLO(str(best))
     val = tuned.val(data=str(data), imgsz=imgsz, device=device, verbose=False)
@@ -46,8 +59,15 @@ def main(epochs: int = 50, imgsz: int = 640, device: str = "mps", batch: int = 1
     UNITY.mkdir(parents=True, exist_ok=True)
     shutil.copy(d / "desk_yolo11n.onnx", UNITY / "desk_yolo11n.onnx")
     shutil.copy(d / "names.txt", UNITY / "desk_classes.txt")
-    m = {"map50": round(float(val.box.map50), 4), "map50_95": round(float(val.box.map), 4), "epochs": epochs, "imgsz": imgsz,
-         "device": device, "dataset": str(DATASET.relative_to(BRAIN)), "classes": len(names)}
+    m = {
+        "map50": round(float(val.box.map50), 4),
+        "map50_95": round(float(val.box.map), 4),
+        "epochs": epochs,
+        "imgsz": imgsz,
+        "device": device,
+        "dataset": str(DATASET.relative_to(BRAIN)),
+        "classes": len(names),
+    }
     write_metrics(d, m)
     register("desk_yolo", d, m, {"onnx": "desk_yolo11n.onnx", "names": "names.txt", "weights": "train/weights/best.pt"})
     print(m)

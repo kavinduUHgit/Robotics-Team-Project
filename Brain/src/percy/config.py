@@ -26,9 +26,9 @@ class PbpConfig(Section):
 
 
 class WebConfig(Section):
-    host: str = "127.0.0.1"   # 0.0.0.0 to reach the dashboard / photos from a phone on the LAN (then set token)
+    host: str = "127.0.0.1"  # 0.0.0.0 to reach the dashboard / photos from a phone on the LAN (then set token)
     port: int = 8081
-    token: str = ""           # required from non-loopback clients when set (?token=… once, then a cookie)
+    token: str = ""  # required from non-loopback clients when set (?token=… once, then a cookie)
 
 
 class PathsConfig(Section):

@@ -11,11 +11,22 @@ from percy.dialogue.intents import match, normalise
 @pytest.mark.parametrize(
     ("text", "name"),
     [
-        ("Percy, go home", "dock"), ("hey percy go charge", "dock"), ("stop", "stop"), ("STOP!", "stop"),
-        ("come here please", "come_here"), ("turn left", "turn"), ("turn right 45 degrees", "turn"),
-        ("go forward 20 cm", "move"), ("look at me", "look_at_me"), ("can you dance", "dance"),
-        ("what time is it", "time"), ("hello", "greet"), ("thanks percy", "thanks"), ("stop listening", "mute"),
-        ("speak quietly", "whisper_on"), ("explore", "explore"),
+        ("Percy, go home", "dock"),
+        ("hey percy go charge", "dock"),
+        ("stop", "stop"),
+        ("STOP!", "stop"),
+        ("come here please", "come_here"),
+        ("turn left", "turn"),
+        ("turn right 45 degrees", "turn"),
+        ("go forward 20 cm", "move"),
+        ("look at me", "look_at_me"),
+        ("can you dance", "dance"),
+        ("what time is it", "time"),
+        ("hello", "greet"),
+        ("thanks percy", "thanks"),
+        ("stop listening", "mute"),
+        ("speak quietly", "whisper_on"),
+        ("explore", "explore"),
     ],
 )
 def test_fast_intents(text: str, name: str) -> None:
@@ -29,7 +40,7 @@ def test_intent_slots_and_misses() -> None:
     left = match("turn left")
     assert left and left.actions[0].args == {"degrees": -90.0}
     back = match("go back 2 metres")
-    assert back and back.actions[0].args["metres"] == -0.5   # capped at 50 cm
+    assert back and back.actions[0].args["metres"] == -0.5  # capped at 50 cm
     assert match("tell me about the history of rome") is None
     assert normalise("Hey Percy, um, could you dock?") == "dock"
 
@@ -42,7 +53,9 @@ def _tone(seconds: float, amp: float, hz: float = 220.0) -> np.ndarray:
 def test_segmenter_finds_one_utterance() -> None:
     vad, seg = EnergyVad(), Segmenter()
     rng = np.random.default_rng(0)
-    audio = np.concatenate([rng.normal(0, 0.001, RATE).astype(np.float32), _tone(1.0, 0.3), rng.normal(0, 0.001, RATE * 2).astype(np.float32)])
+    audio = np.concatenate(
+        [rng.normal(0, 0.001, RATE).astype(np.float32), _tone(1.0, 0.3), rng.normal(0, 0.001, RATE * 2).astype(np.float32)]
+    )
     utts = []
     for i in range(0, len(audio) - FRAME, FRAME):
         f = audio[i : i + FRAME]
@@ -58,7 +71,7 @@ def test_voicefx_keeps_duration_and_raises_pitch() -> None:
     assert abs(len(y) - len(x)) < RATE * 0.05
     spec = np.abs(np.fft.rfft(y[2000:14000]))
     peak_hz = np.argmax(spec) * RATE / 12000
-    assert 225 < peak_hz < 252   # 200 Hz × 2^(3/12) ≈ 238 Hz
+    assert 225 < peak_hz < 252  # 200 Hz × 2^(3/12) ≈ 238 Hz
     assert np.max(np.abs(robot_voice(x, RATE))) <= 0.951
     assert len(envelope(x, RATE)) == 100
 

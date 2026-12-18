@@ -20,8 +20,15 @@ class FindObjectSkill(Skill):
     name = "find_object"
 
     def tools(self) -> list[Tool]:
-        return [Tool("find_object", "Look for an object on the desk", FindObject, self.find,
-                     ["where's my phone", "find my mug", "have you seen my keys", "where is the toy cube"])]
+        return [
+            Tool(
+                "find_object",
+                "Look for an object on the desk",
+                FindObject,
+                self.find,
+                ["where's my phone", "find my mug", "have you seen my keys", "where is the toy cube"],
+            )
+        ]
 
     async def find(self, a: FindObject) -> str:
         p = self.p

@@ -58,8 +58,9 @@ class MicSource:
         import sounddevice as sd  # optional dependency
 
         self._loop = asyncio.get_running_loop()
-        self._stream = sd.InputStream(samplerate=self.rate, channels=1, dtype="float32", blocksize=FRAME,
-                                      device=self.device, callback=self._callback)
+        self._stream = sd.InputStream(
+            samplerate=self.rate, channels=1, dtype="float32", blocksize=FRAME, device=self.device, callback=self._callback
+        )
         self._stream.start()
         _log.info("mic.started", device=str(self._stream.device), rate=self.rate)
 

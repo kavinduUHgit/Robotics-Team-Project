@@ -23,10 +23,20 @@ class WhatIsThisSkill(Skill):
 
     def tools(self) -> list[Tool]:
         return [
-            Tool("describe_view", "Describe what the camera sees right now", NoArgs, self.describe,
-                 ["what is this", "what am I holding", "what can you see"]),
-            Tool("read_text", "Read printed text held up to the camera", NoArgs, self.read,
-                 ["read this", "what does this say", "can you read this card"]),
+            Tool(
+                "describe_view",
+                "Describe what the camera sees right now",
+                NoArgs,
+                self.describe,
+                ["what is this", "what am I holding", "what can you see"],
+            ),
+            Tool(
+                "read_text",
+                "Read printed text held up to the camera",
+                NoArgs,
+                self.read,
+                ["read this", "what does this say", "can you read this card"],
+            ),
         ]
 
     async def describe(self, _: NoArgs) -> str:
@@ -40,7 +50,11 @@ class WhatIsThisSkill(Skill):
         model = await vlm.pick_model(p.cfg.llm.url)
         if model is None:
             labels = p.bus.last.get("vision.labels") or []
-            return untrusted("objects detected: " + ", ".join(labels[:3])) if labels else "error: no vision-language model pulled (try `ollama pull moondream`)"
+            return (
+                untrusted("objects detected: " + ", ".join(labels[:3]))
+                if labels
+                else "error: no vision-language model pulled (try `ollama pull moondream`)"
+            )
         await p.hal.face("clip", name="think_loop")
         return untrusted(await vlm.describe(p.cfg.llm.url, model, jpg))
 
@@ -53,6 +67,6 @@ class WhatIsThisSkill(Skill):
         if self._ocr is None:
             from percy.vision.ocr import Ocr
 
-            self._ocr = Ocr()   # type: ignore[assignment]
-        text = await asyncio.to_thread(self._ocr.read, np.ascontiguousarray(img))   # type: ignore[union-attr]
+            self._ocr = Ocr()  # type: ignore[assignment]
+        text = await asyncio.to_thread(self._ocr.read, np.ascontiguousarray(img))  # type: ignore[union-attr]
         return untrusted(text) if text else "no readable text found"

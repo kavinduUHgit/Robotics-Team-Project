@@ -76,8 +76,9 @@ class HAL(abc.ABC):
     async def stop(self) -> None: ...
 
     @abc.abstractmethod
-    async def request_action(self, type_: str, args: dict[str, Any] | None = None, priority: int = 50,
-                             timeout_s: float = 30.0, source: m.ActionSource = "skill") -> ActionHandle: ...
+    async def request_action(
+        self, type_: str, args: dict[str, Any] | None = None, priority: int = 50, timeout_s: float = 30.0, source: m.ActionSource = "skill"
+    ) -> ActionHandle: ...
 
     @abc.abstractmethod
     async def cancel_all(self, reason: str = "") -> None: ...
@@ -96,8 +97,9 @@ class HAL(abc.ABC):
         return await self.send("led", m.Led(pattern=pattern, colour=colour, **kw))  # type: ignore[arg-type]
 
     async def speak(self, utterance_id: str, text: str, wav: bytes, emotion: str = "neutral", sample_rate: int = 22050) -> bool:
-        return await self.send_binary("speak", m.SpeakHeader(utterance_id=utterance_id, text=text, emotion=emotion,
-                                                              sample_rate=sample_rate), wav)
+        return await self.send_binary(
+            "speak", m.SpeakHeader(utterance_id=utterance_id, text=text, emotion=emotion, sample_rate=sample_rate), wav
+        )
 
     async def sound(self, name: str, volume: float = 1.0) -> bool:
         return await self.send("sound", m.Sound(name=name, volume=volume))

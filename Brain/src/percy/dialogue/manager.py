@@ -26,7 +26,7 @@ class DialogueModule:
 
     def __init__(self) -> None:
         self.percy: Percy | None = None
-        self.slow_path: SlowPath | None = None   # set by the LLM layer (P9)
+        self.slow_path: SlowPath | None = None  # set by the LLM layer (P9)
         # An active game or guided flow may take the user's words first (returns True when it handled them).
         self.interceptor: Callable[[str], Awaitable[bool]] | None = None
         self.history: list[dict[str, str]] = []

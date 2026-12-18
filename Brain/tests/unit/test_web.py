@@ -39,4 +39,4 @@ async def test_lan_token(tmp_path) -> None:  # type: ignore[no-untyped-def]
         assert (await c.get("/api/skills", headers={"X-Percy-Token": "s3cret"})).status_code == 200
     _, local = await _client(tmp_path / "b", token="s3cret")
     async with local:
-        assert (await local.get("/api/skills")).status_code == 200   # loopback is trusted
+        assert (await local.get("/api/skills")).status_code == 200  # loopback is trusted

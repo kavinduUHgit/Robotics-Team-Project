@@ -33,8 +33,18 @@ def ollama_binary() -> str | None:
 
 
 class Llm:
-    def __init__(self, url: str, model: str, fallbacks: list[str], temperature: float = 0.6, top_p: float = 0.9,
-                 max_tokens: int = 160, keep_alive: str = "30m", timeout_s: float = 20.0, pi_tok_s: float = 0.0) -> None:
+    def __init__(
+        self,
+        url: str,
+        model: str,
+        fallbacks: list[str],
+        temperature: float = 0.6,
+        top_p: float = 0.9,
+        max_tokens: int = 160,
+        keep_alive: str = "30m",
+        timeout_s: float = 20.0,
+        pi_tok_s: float = 0.0,
+    ) -> None:
         self.url, self.wanted, self.fallbacks = url.rstrip("/"), model, fallbacks
         self.model: str | None = None
         self.opts = {"temperature": temperature, "top_p": top_p, "num_predict": max_tokens, "stop": ["\nUser:", "\nuser:"]}
@@ -63,8 +73,9 @@ class Llm:
             return None
         t0 = time.monotonic()
         try:
-            await self.client.post(f"{self.url}/api/generate", json={"model": self.model, "prompt": "", "keep_alive": self.keep_alive},
-                                   timeout=120)
+            await self.client.post(
+                f"{self.url}/api/generate", json={"model": self.model, "prompt": "", "keep_alive": self.keep_alive}, timeout=120
+            )
         except Exception as e:
             _log.warning("llm.warmup_failed", error=str(e)[:100])
         _log.info("llm.ready", model=self.model, warmup_ms=round((time.monotonic() - t0) * 1000))
@@ -72,7 +83,13 @@ class Llm:
 
     async def chat(self, messages: list[dict[str, Any]], tools: list[dict[str, Any]] | None = None) -> AsyncIterator[Chunk]:
         assert self.model is not None
-        body: dict[str, Any] = {"model": self.model, "messages": messages, "stream": True, "options": self.opts, "keep_alive": self.keep_alive}
+        body: dict[str, Any] = {
+            "model": self.model,
+            "messages": messages,
+            "stream": True,
+            "options": self.opts,
+            "keep_alive": self.keep_alive,
+        }
         if tools:
             body["tools"] = tools
         t_last = time.monotonic()

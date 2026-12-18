@@ -34,6 +34,7 @@ async def _recv_type(ws, t: str, timeout: float = 2.0) -> dict:
             d = json.loads(await ws.recv())
             if d["t"] == t:
                 return d
+
     return await asyncio.wait_for(loop(), timeout)
 
 
@@ -56,7 +57,11 @@ async def test_hello_heartbeat_telemetry_action() -> None:
             req = await _recv_type(ws, "action.request")
             assert req["p"]["type"] == "turn_angle" and req["p"]["args"] == {"deg": 90}
             aid = req["p"]["action_id"]
-            await ws.send(codec.encode_text(codec.make("action.feedback", m.ActionFeedback(action_id=aid, status="running", progress=0.5), 1, src="unity")))
+            await ws.send(
+                codec.encode_text(
+                    codec.make("action.feedback", m.ActionFeedback(action_id=aid, status="running", progress=0.5), 1, src="unity")
+                )
+            )
             await ws.send(codec.encode_text(codec.make("action.result", m.ActionResult(action_id=aid, status="succeeded"), 2, src="unity")))
             r = await handle.result(timeout=2)
             assert r.status == "succeeded" and handle.feedback[0].progress == 0.5
@@ -74,7 +79,9 @@ async def test_unacked_action_times_out_and_disconnect_fails_actions() -> None:
             assert (await h.result(timeout=2)).status == "timed_out"
             h2 = await hal.request_action("dock")
             await _recv_type(ws, "action.request")
-            await ws.send(codec.encode_text(codec.make("action.feedback", m.ActionFeedback(action_id=h2.action_id, status="running"), 1, src="unity")))
+            await ws.send(
+                codec.encode_text(codec.make("action.feedback", m.ActionFeedback(action_id=h2.action_id, status="running"), 1, src="unity"))
+            )
             await asyncio.sleep(0.05)
         r2 = await h2.result(timeout=2)
         assert r2.status == "failed" and "disconnected" in r2.detail

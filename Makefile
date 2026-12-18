@@ -20,8 +20,12 @@ brain:         ## run the brain (PBP server + dashboard)
 brain-dev:     ## run the brain with auto-reload and debug logs
 	cd $(BRAIN) && $(UV) run percy run --profile $(PROFILE) --dev
 
+# Core = protocol, bus, config, HAL, rule dialogue, memory store, skill registry (spec P14: ≥ 70 %).
+CORE_COV := --include='src/percy/bus.py,src/percy/clock.py,src/percy/config.py,src/percy/modules.py,src/percy/protocol/*,src/percy/hal/sim_hal.py,src/percy/dialogue/intents.py,src/percy/dialogue/manager.py,src/percy/memory/store.py,src/percy/skills/registry.py,src/percy/evals/fake_unity.py,src/percy/evals/golden.py'
+
 test:          ## brain unit + contract + integration tests with coverage
 	cd $(BRAIN) && $(UV) run pytest -q --cov=percy --cov-report=term-missing
+	cd $(BRAIN) && $(UV) run coverage report --fail-under=70 $(CORE_COV)
 
 lint:          ## ruff + mypy
 	cd $(BRAIN) && $(UV) run ruff check src tests && $(UV) run ruff format --check src tests && $(UV) run mypy

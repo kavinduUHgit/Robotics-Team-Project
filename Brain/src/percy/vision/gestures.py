@@ -11,8 +11,14 @@ from typing import Any
 
 import numpy as np
 
-MP_NAMES = {"Thumb_Up": "thumbs_up", "Thumb_Down": "thumbs_down", "Open_Palm": "open_palm", "Victory": "victory",
-            "Pointing_Up": "pointing", "Closed_Fist": "fist"}
+MP_NAMES = {
+    "Thumb_Up": "thumbs_up",
+    "Thumb_Down": "thumbs_down",
+    "Open_Palm": "open_palm",
+    "Victory": "victory",
+    "Pointing_Up": "pointing",
+    "Closed_Fist": "fist",
+}
 
 
 @dataclass
@@ -83,10 +89,16 @@ class GestureEngine:
         fl = models_dir / "vision" / "face_landmarker.task"
         if not g.exists():
             raise FileNotFoundError(f"{g} (run `percy models`)")
-        self.rec = v.GestureRecognizer.create_from_options(v.GestureRecognizerOptions(
-            base_options=BaseOptions(model_asset_path=str(g)), running_mode=v.RunningMode.VIDEO, num_hands=1))
-        self.face = v.FaceLandmarker.create_from_options(v.FaceLandmarkerOptions(
-            base_options=BaseOptions(model_asset_path=str(fl)), running_mode=v.RunningMode.VIDEO, num_faces=1)) if fl.exists() else None
+        self.rec = v.GestureRecognizer.create_from_options(
+            v.GestureRecognizerOptions(base_options=BaseOptions(model_asset_path=str(g)), running_mode=v.RunningMode.VIDEO, num_hands=1)
+        )
+        self.face = (
+            v.FaceLandmarker.create_from_options(
+                v.FaceLandmarkerOptions(base_options=BaseOptions(model_asset_path=str(fl)), running_mode=v.RunningMode.VIDEO, num_faces=1)
+            )
+            if fl.exists()
+            else None
+        )
         self.wave = Oscillation(1.5, 0.06, 3)
         self.nod = Oscillation(1.2, 0.015, 2)
         self.shake = Oscillation(1.2, 0.02, 2)

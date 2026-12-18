@@ -10,9 +10,22 @@ import numpy as np
 
 from percy.vision.geometry import bearing
 
-ROBOT_VOCAB = {"cup": "mug", "cell phone": "phone", "tv": "monitor", "potted plant": "plant", "dining table": "desk",
-               "laptop": "laptop", "book": "book", "keyboard": "keyboard", "mouse": "mouse", "bottle": "bottle",
-               "scissors": "scissors", "person": "person", "teddy bear": "toy", "sports ball": "toy"}
+ROBOT_VOCAB = {
+    "cup": "mug",
+    "cell phone": "phone",
+    "tv": "monitor",
+    "potted plant": "plant",
+    "dining table": "desk",
+    "laptop": "laptop",
+    "book": "book",
+    "keyboard": "keyboard",
+    "mouse": "mouse",
+    "bottle": "bottle",
+    "scissors": "scissors",
+    "person": "person",
+    "teddy bear": "toy",
+    "sports ball": "toy",
+}
 UNITY_YOLO = Path(__file__).resolve().parents[4] / "Assets" / "DeskBuddy" / "Models" / "ML" / "YOLO"
 
 
@@ -20,7 +33,7 @@ UNITY_YOLO = Path(__file__).resolve().parents[4] / "Assets" / "DeskBuddy" / "Mod
 class Obj:
     label: str
     conf: float
-    bbox: tuple[float, float, float, float]   # normalised x, y, w, h
+    bbox: tuple[float, float, float, float]  # normalised x, y, w, h
     az: float
     el: float
 
@@ -39,7 +52,7 @@ class ObjectEngine:
     def __init__(self, models_dir: Path, conf: float = 0.35) -> None:
         import onnxruntime as ort
 
-        model, names = self._trained(models_dir)   # P13 desk_yolo (synthetic desk classes) when trained
+        model, names = self._trained(models_dir)  # P13 desk_yolo (synthetic desk classes) when trained
         if model is None:
             model = models_dir / "vision" / "yolov8n.onnx"
             if not model.exists():
@@ -71,7 +84,7 @@ class ObjectEngine:
 
         h, w = bgr.shape[:2]
         x = (cv2.resize(bgr, (640, 640))[:, :, ::-1].transpose(2, 0, 1)[None].astype(np.float32) / 255.0).astype(self.dtype)
-        out = self.sess.run(None, {self.inp: x})[0][0].astype(np.float32)   # (84, 8400)
+        out = self.sess.run(None, {self.inp: x})[0][0].astype(np.float32)  # (84, 8400)
         boxes, scores = out[:4].T, out[4:].T
         cls = scores.argmax(1)
         conf = scores.max(1)

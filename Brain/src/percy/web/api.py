@@ -21,9 +21,16 @@ if TYPE_CHECKING:
     from percy.app import Percy
 
 SETTINGS: dict[str, type] = {
-    "privacy.camera": bool, "privacy.mic": bool, "privacy.memory": bool,
-    "online.enabled": bool, "vision.source": str, "vision.fps": float,
-    "audio.wake_threshold": float, "audio.tts_voice": str, "llm.model": str, "llm.temperature": float,
+    "privacy.camera": bool,
+    "privacy.mic": bool,
+    "privacy.memory": bool,
+    "online.enabled": bool,
+    "vision.source": str,
+    "vision.fps": float,
+    "audio.wake_threshold": float,
+    "audio.tts_voice": str,
+    "llm.model": str,
+    "llm.temperature": float,
 }
 
 
@@ -33,7 +40,7 @@ class SettingBody(BaseModel):
 
 
 class ForgetBody(BaseModel):
-    kind: str            # fact | person | face | everything
+    kind: str  # fact | person | face | everything
     id: int | None = None
     name: str | None = None
 
@@ -44,7 +51,7 @@ class ToolBody(BaseModel):
 
 
 class CancelBody(BaseModel):
-    kind: str            # timer | alarm
+    kind: str  # timer | alarm
     label: str | None = None
 
 
@@ -59,8 +66,11 @@ def register(app: FastAPI, percy: Percy) -> None:
         reg = percy.skills
         if reg is None:
             return []
-        return [{"name": t.name, "skill": s.name, "description": t.description, "examples": t.examples, "online_only": t.online_only}
-                for s in reg.skills for t in s.tools()]
+        return [
+            {"name": t.name, "skill": s.name, "description": t.description, "examples": t.examples, "online_only": t.online_only}
+            for s in reg.skills
+            for t in s.tools()
+        ]
 
     @app.post("/api/tool")
     async def tool(b: ToolBody) -> dict[str, str]:
@@ -85,10 +95,14 @@ def register(app: FastAPI, percy: Percy) -> None:
         st = percy.store
         if st is None:
             return {"people": [], "facts": []}
-        people = [{"id": r["id"], "name": r["name"], "has_face": r["face_template"] is not None, "last_seen": r["last_seen"]}
-                  for r in st.q("SELECT * FROM people ORDER BY name")]
-        facts = [{"id": r["id"], "text": r["text"], "about": r["about"], "importance": r["importance"]}
-                 for r in st.q("SELECT id, text, about, importance FROM facts ORDER BY id DESC LIMIT 300")]
+        people = [
+            {"id": r["id"], "name": r["name"], "has_face": r["face_template"] is not None, "last_seen": r["last_seen"]}
+            for r in st.q("SELECT * FROM people ORDER BY name")
+        ]
+        facts = [
+            {"id": r["id"], "text": r["text"], "about": r["about"], "importance": r["importance"]}
+            for r in st.q("SELECT id, text, about, importance FROM facts ORDER BY id DESC LIMIT 300")
+        ]
         return {"people": people, "facts": facts}
 
     @app.get("/api/memory/export")
@@ -141,14 +155,17 @@ def register(app: FastAPI, percy: Percy) -> None:
     @app.get("/api/metrics")
     async def metrics() -> dict[str, Any]:
         vis = percy.vision
-        return {"latency": percy.latency.summary(),
-                "modules": percy.modules.snapshot(), "vision": vis.stats if vis else None,
-                "uptime_s": round(time.time() - percy.started, 1)}
+        return {
+            "latency": percy.latency.summary(),
+            "modules": percy.modules.snapshot(),
+            "vision": vis.stats if vis else None,
+            "uptime_s": round(time.time() - percy.started, 1),
+        }
 
     @app.get("/api/logs")
     async def logs(n: int = 200, level: str = "") -> list[dict[str, Any]]:
         rows = [r for r in RECENT if not level or r.get("level") == level]
-        return rows[-max(1, min(n, 500)):]
+        return rows[-max(1, min(n, 500)) :]
 
     @app.get("/api/chat")
     async def chat(n: int = 40) -> list[dict[str, Any]]:

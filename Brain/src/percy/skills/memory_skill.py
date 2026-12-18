@@ -25,8 +25,13 @@ class MemorySkill(Skill):
 
     def tools(self) -> list[Tool]:
         return [
-            Tool("remember", "Store a lasting fact about the user or the world", Remember, self.remember,
-                 ["remember that my favourite colour is green", "my name is Sam", "I'm allergic to nuts"]),
+            Tool(
+                "remember",
+                "Store a lasting fact about the user or the world",
+                Remember,
+                self.remember,
+                ["remember that my favourite colour is green", "my name is Sam", "I'm allergic to nuts"],
+            ),
             Tool("recall", "Look up what you remember", Recall, self.recall, ["what's my favourite colour", "do you remember my name"]),
             Tool("forget", "Delete remembered facts", Forget, self.forget, ["forget that", "forget my birthday"]),
         ]

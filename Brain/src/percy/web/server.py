@@ -97,6 +97,7 @@ def create_app(percy: Percy) -> FastAPI:
     @app.get("/drive/stream")
     async def drive_stream() -> StreamingResponse:
         """MJPEG of the robot camera (the frames vision already receives)."""
+
         async def gen():  # type: ignore[no-untyped-def]
             last = -1
             while True:
@@ -108,6 +109,7 @@ def create_app(percy: Percy) -> FastAPI:
                     if jpg:
                         yield b"--frame\r\nContent-Type: image/jpeg\r\n\r\n" + jpg + b"\r\n"
                 await asyncio.sleep(0.07)
+
         return StreamingResponse(gen(), media_type="multipart/x-mixed-replace; boundary=frame")
 
     @app.websocket("/ws/drive")
@@ -116,9 +118,9 @@ def create_app(percy: Percy) -> FastAPI:
         try:
             while True:
                 msg = await asyncio.wait_for(sock.receive_json(), timeout=0.5)
-                await percy.hal.drive(float(msg.get("linear", 0)), float(msg.get("angular", 0)))   # type: ignore[attr-defined]
+                await percy.hal.drive(float(msg.get("linear", 0)), float(msg.get("angular", 0)))  # type: ignore[attr-defined]
         except (TimeoutError, WebSocketDisconnect, RuntimeError):
-            await percy.hal.drive(0.0, 0.0)   # type: ignore[attr-defined]  # let go = stop (the deadman would anyway)
+            await percy.hal.drive(0.0, 0.0)  # type: ignore[attr-defined]  # let go = stop (the deadman would anyway)
 
     @app.post("/api/vision_source")
     async def vision_source(source: str = "robotcam") -> dict[str, str]:

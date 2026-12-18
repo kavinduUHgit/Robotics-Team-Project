@@ -10,14 +10,26 @@ import re
 
 from percy.skills.games.base import Game
 
-TRIVIA = [("What planet is known as the red planet?", ["mars"]), ("How many legs does a spider have?", ["eight", "8"]),
-          ("What is the largest ocean on Earth?", ["pacific"]), ("What gas do plants breathe in?", ["carbon dioxide", "co2"]),
-          ("How many sides does a hexagon have?", ["six", "6"]), ("What is the capital of Japan?", ["tokyo"]),
-          ("Which animal is the tallest in the world?", ["giraffe"]), ("What do bees make?", ["honey"]),
-          ("How many minutes are in an hour?", ["sixty", "60"]), ("What is frozen water called?", ["ice"])]
-RIDDLES = [("What has keys but can't open locks?", ["piano", "keyboard"]), ("What gets wetter the more it dries?", ["towel"]),
-           ("What has hands but can't clap?", ["clock"]), ("What has a neck but no head?", ["bottle"]),
-           ("What can you catch but not throw?", ["cold"]), ("What goes up but never comes down?", ["age"])]
+TRIVIA = [
+    ("What planet is known as the red planet?", ["mars"]),
+    ("How many legs does a spider have?", ["eight", "8"]),
+    ("What is the largest ocean on Earth?", ["pacific"]),
+    ("What gas do plants breathe in?", ["carbon dioxide", "co2"]),
+    ("How many sides does a hexagon have?", ["six", "6"]),
+    ("What is the capital of Japan?", ["tokyo"]),
+    ("Which animal is the tallest in the world?", ["giraffe"]),
+    ("What do bees make?", ["honey"]),
+    ("How many minutes are in an hour?", ["sixty", "60"]),
+    ("What is frozen water called?", ["ice"]),
+]
+RIDDLES = [
+    ("What has keys but can't open locks?", ["piano", "keyboard"]),
+    ("What gets wetter the more it dries?", ["towel"]),
+    ("What has hands but can't clap?", ["clock"]),
+    ("What has a neck but no head?", ["bottle"]),
+    ("What can you catch but not throw?", ["cold"]),
+    ("What goes up but never comes down?", ["age"]),
+]
 
 
 class Quiz(Game):
@@ -85,7 +97,14 @@ class TwentyQuestions(Game):
         llm = getattr(self.p.brain, "llm", None) if self.p.brain else None
         verdict = "maybe"
         if llm is not None and llm.model:
-            ans = await llm.complete([{"role": "user", "content": f"The secret thing is {self.secret}. Answer the question about it with only yes, no or maybe.\nQuestion: {text}"}])
+            ans = await llm.complete(
+                [
+                    {
+                        "role": "user",
+                        "content": f"The secret thing is {self.secret}. Answer the question about it with only yes, no or maybe.\nQuestion: {text}",  # noqa: E501
+                    }
+                ]
+            )
             verdict = "yes" if "yes" in ans.lower() else "no" if "no" in ans.lower() else "maybe"
         clip = {"yes": "nod_yes", "no": "shake_no"}.get(verdict, "maybe")
         await self.p.hal.request_action("play_clip", {"name": clip}, priority=60, source="skill")

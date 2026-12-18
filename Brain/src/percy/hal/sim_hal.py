@@ -27,8 +27,18 @@ LOCALHOST = {"127.0.0.1", "::1", "localhost"}
 
 
 class SimHAL(HAL):
-    def __init__(self, bus: Bus, modules: Modules, host: str = "127.0.0.1", port: int = 8765, path: str = "/pbp",
-                 token: str = "", heartbeat_hz: float = 5.0, ack_timeout_s: float = 2.0, version: str = "percy 0.1.0") -> None:
+    def __init__(
+        self,
+        bus: Bus,
+        modules: Modules,
+        host: str = "127.0.0.1",
+        port: int = 8765,
+        path: str = "/pbp",
+        token: str = "",
+        heartbeat_hz: float = 5.0,
+        ack_timeout_s: float = 2.0,
+        version: str = "percy 0.1.0",
+    ) -> None:
         self.bus, self.modules = bus, modules
         self.host, self.port, self.path, self.token = host, port, path, token
         self.heartbeat_hz, self.ack_timeout_s, self.version = heartbeat_hz, ack_timeout_s, version
@@ -148,7 +158,7 @@ class SimHAL(HAL):
     async def _on_binary(self, env: m.Envelope, data: bytes) -> None:
         payload = codec.payload_of(env)
         if isinstance(payload, m.FrameHeader) and payload.stream == "face":
-            self.face_png = data   # OLED mirror for the dashboard (PNG); not a camera frame
+            self.face_png = data  # OLED mirror for the dashboard (PNG); not a camera frame
             self.face_seq += 1
         elif isinstance(payload, m.FrameHeader):
             await self.bus.publish("robot.frame", (payload, data))
@@ -163,8 +173,9 @@ class SimHAL(HAL):
                 continue
             self._seq += 1
             degraded = any(v == "degraded" for v in self.modules.snapshot().values())
-            await self.send("heartbeat", m.Heartbeat(seq=self._seq, brain_state="degraded" if degraded else "ok",
-                                                     modules=self.modules.snapshot()))
+            await self.send(
+                "heartbeat", m.Heartbeat(seq=self._seq, brain_state="degraded" if degraded else "ok", modules=self.modules.snapshot())
+            )
 
     def pause_heartbeat(self, seconds: float) -> None:
         """Watchdog demo: stop the heartbeat for a while; the robot goes Offline and stops brain-owned motion."""
@@ -194,16 +205,19 @@ class SimHAL(HAL):
         except ConnectionClosed:
             return False
 
-    async def request_action(self, type_: str, args: dict[str, Any] | None = None, priority: int = 50,
-                             timeout_s: float = 30.0, source: m.ActionSource = "skill") -> ActionHandle:
+    async def request_action(
+        self, type_: str, args: dict[str, Any] | None = None, priority: int = 50, timeout_s: float = 30.0, source: m.ActionSource = "skill"
+    ) -> ActionHandle:
         h = ActionHandle(action_id=codec.next_id("a"), type=type_, args=dict(args or {}))
         h._cancel = lambda reason: self.send("action.cancel", m.ActionCancel(action_id=h.action_id, reason=reason))
         if not self.connected:
             h.finish(m.ActionResult(action_id=h.action_id, status="rejected", detail="robot offline"))
             return h
         self.actions[h.action_id] = h
-        await self.send("action.request", m.ActionRequest(action_id=h.action_id, type=type_, args=h.args,
-                                                          priority=priority, timeout_s=timeout_s, source=source))
+        await self.send(
+            "action.request",
+            m.ActionRequest(action_id=h.action_id, type=type_, args=h.args, priority=priority, timeout_s=timeout_s, source=source),
+        )
         asyncio.create_task(self._ack_watch(h))
         return h
 
@@ -213,11 +227,21 @@ class SimHAL(HAL):
         linear, angular = max(-0.12, min(0.12, linear)), max(-2.5, min(2.5, angular))
         h = self._drive
         if h is None or h.done:
-            h = await self.request_action("drive_velocity", {"linear": linear, "angular": angular}, priority=priority, timeout_s=0, source="ui")
+            h = await self.request_action(
+                "drive_velocity", {"linear": linear, "angular": angular}, priority=priority, timeout_s=0, source="ui"
+            )
             self._drive = h
         else:
-            await self.send("action.request", m.ActionRequest(action_id=h.action_id, type="drive_velocity",
-                                                              args={"linear": linear, "angular": angular}, priority=priority, source="ui"))
+            await self.send(
+                "action.request",
+                m.ActionRequest(
+                    action_id=h.action_id,
+                    type="drive_velocity",
+                    args={"linear": linear, "angular": angular},
+                    priority=priority,
+                    source="ui",
+                ),
+            )
         return h.action_id
 
     async def _ack_watch(self, h: ActionHandle) -> None:

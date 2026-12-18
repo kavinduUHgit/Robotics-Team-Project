@@ -46,7 +46,7 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 
 [tool.ruff]
-line-length = 120
+line-length = 140   # matches the C# side and the existing code; formatter uses the same
 target-version = "py311"
 src = ["src", "tests"]
 

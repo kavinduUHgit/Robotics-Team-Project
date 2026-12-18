@@ -146,6 +146,7 @@ class FrameReader:
 
 # ---- message bodies (little-endian, fixed point) ----
 
+
 def pack_drive(linear_mps: float, angular_rps: float, mode: int) -> bytes:
     """DRIVE_VELOCITY: int16 mm/s, int16 mrad/s, uint8 mode."""
     return struct.pack("<hhB", round(linear_mps * 1000), round(angular_rps * 1000), mode)
@@ -186,8 +187,17 @@ class Telemetry:
 
     def pack(self) -> bytes:
         return struct.pack(
-            TELEMETRY_FMT, self.ticks_left, self.ticks_right, self.speed_left_mmps, self.speed_right_mmps,
-            self.pwm_left_pct, self.pwm_right_pct, self.battery_mv, self.current_ma, self.safety_flags, self.cliffs,
+            TELEMETRY_FMT,
+            self.ticks_left,
+            self.ticks_right,
+            self.speed_left_mmps,
+            self.speed_right_mmps,
+            self.pwm_left_pct,
+            self.pwm_right_pct,
+            self.battery_mv,
+            self.current_ma,
+            self.safety_flags,
+            self.cliffs,
         )
 
     @staticmethod

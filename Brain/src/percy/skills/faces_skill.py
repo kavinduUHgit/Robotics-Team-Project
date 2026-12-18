@@ -15,8 +15,15 @@ class FacesSkill(Skill):
     name = "faces"
 
     def tools(self) -> list[Tool]:
-        return [Tool("enrol_face", "Learn a person's face so you can greet them by name", Enrol, self.enrol,
-                     ["remember my face, I'm Sam", "learn who I am", "this is my friend Alex, remember her"])]
+        return [
+            Tool(
+                "enrol_face",
+                "Learn a person's face so you can greet them by name",
+                Enrol,
+                self.enrol,
+                ["remember my face, I'm Sam", "learn who I am", "this is my friend Alex, remember her"],
+            )
+        ]
 
     async def enrol(self, a: Enrol) -> str:
         vis = getattr(self.p, "vision", None)

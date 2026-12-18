@@ -12,9 +12,29 @@ from pydantic import BaseModel, Field
 
 from percy.skills.base import Skill, Tool
 
-CODES = {0: "clear", 1: "mostly clear", 2: "partly cloudy", 3: "cloudy", 45: "foggy", 48: "foggy", 51: "drizzly", 53: "drizzly",
-         55: "drizzly", 61: "rainy", 63: "rainy", 65: "very rainy", 71: "snowy", 73: "snowy", 75: "snowy", 80: "showery",
-         81: "showery", 82: "stormy showers", 95: "thundery", 96: "thundery", 99: "thundery"}
+CODES = {
+    0: "clear",
+    1: "mostly clear",
+    2: "partly cloudy",
+    3: "cloudy",
+    45: "foggy",
+    48: "foggy",
+    51: "drizzly",
+    53: "drizzly",
+    55: "drizzly",
+    61: "rainy",
+    63: "rainy",
+    65: "very rainy",
+    71: "snowy",
+    73: "snowy",
+    75: "snowy",
+    80: "showery",
+    81: "showery",
+    82: "stormy showers",
+    95: "thundery",
+    96: "thundery",
+    99: "thundery",
+}
 
 
 class GetWeather(BaseModel):
@@ -30,22 +50,43 @@ class WeatherSkill(Skill):
 
     def tools(self) -> list[Tool]:
         return [
-            Tool("get_weather", "Weather forecast (needs internet)", GetWeather, self.weather, ["what's the weather", "will it rain tomorrow"], online_only=True),
-            Tool("web_search", "Look something up online (needs internet)", WebSearch, self.search, ["search the web for", "look up"], online_only=True),
+            Tool(
+                "get_weather",
+                "Weather forecast (needs internet)",
+                GetWeather,
+                self.weather,
+                ["what's the weather", "will it rain tomorrow"],
+                online_only=True,
+            ),
+            Tool(
+                "web_search",
+                "Look something up online (needs internet)",
+                WebSearch,
+                self.search,
+                ["search the web for", "look up"],
+                online_only=True,
+            ),
         ]
 
     async def forecast_text(self, when: str = "today") -> str:
         o = self.p.cfg.online
         if not o.enabled or o.latitude is None or o.longitude is None:
             return "error: weather needs online mode and a location in the config"
-        params: dict[str, Any] = {"latitude": o.latitude, "longitude": o.longitude, "forecast_days": 2, "timezone": "auto",
-                                  "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max"}
+        params: dict[str, Any] = {
+            "latitude": o.latitude,
+            "longitude": o.longitude,
+            "forecast_days": 2,
+            "timezone": "auto",
+            "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
+        }
         async with httpx.AsyncClient(timeout=5) as c:
             d = (await c.get("https://api.open-meteo.com/v1/forecast", params=params)).json()["daily"]
         i = 1 if when.lower().startswith("tom") else 0
         desc = CODES.get(int(d["weather_code"][i]), "mixed")
-        return (f"{'Tomorrow' if i else 'Today'} looks {desc}, {d['temperature_2m_min'][i]:.0f} to {d['temperature_2m_max'][i]:.0f} degrees, "
-                f"{d['precipitation_probability_max'][i]:.0f} percent chance of rain.")
+        return (
+            f"{'Tomorrow' if i else 'Today'} looks {desc}, {d['temperature_2m_min'][i]:.0f} to {d['temperature_2m_max'][i]:.0f} degrees, "
+            f"{d['precipitation_probability_max'][i]:.0f} percent chance of rain."
+        )
 
     async def weather(self, a: GetWeather) -> str:
         try:

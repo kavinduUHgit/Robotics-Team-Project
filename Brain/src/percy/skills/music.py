@@ -45,7 +45,7 @@ def beats(x: np.ndarray, rate: int, bpm_range: tuple[float, float] = (70.0, 180.
     ac = np.correlate(flux, flux, mode="full")[len(flux) - 1 :]
     lags = np.arange(len(ac))
     lo, hi = int(fps * 60 / bpm_range[1]), int(fps * 60 / bpm_range[0])
-    weight = np.exp(-0.5 * (np.log2((60 * fps / np.maximum(lags[lo:hi], 1)) / 120.0) / 0.9) ** 2)   # prefer ~120 BPM
+    weight = np.exp(-0.5 * (np.log2((60 * fps / np.maximum(lags[lo:hi], 1)) / 120.0) / 0.9) ** 2)  # prefer ~120 BPM
     period = lo + int(np.argmax(ac[lo:hi] * weight))
     phase = int(np.argmax([flux[p::period].sum() for p in range(period)]))
     t = (np.arange(phase, len(flux), period) + 1) / fps
@@ -79,10 +79,20 @@ class MusicSkill(Skill):
 
     def tools(self) -> list[Tool]:
         return [
-            Tool("play_music", "Play music from the music folder (optionally dance)", PlayMusic, self.play,
-                 ["play some music", "play something relaxing", "dance to a song"]),
-            Tool("music_control", "Pause, resume, stop or change music volume", MusicControl, self.control,
-                 ["pause the music", "turn it up", "stop the song"]),
+            Tool(
+                "play_music",
+                "Play music from the music folder (optionally dance)",
+                PlayMusic,
+                self.play,
+                ["play some music", "play something relaxing", "dance to a song"],
+            ),
+            Tool(
+                "music_control",
+                "Pause, resume, stop or change music volume",
+                MusicControl,
+                self.control,
+                ["pause the music", "turn it up", "stop the song"],
+            ),
         ]
 
     def library(self) -> list[Path]:
@@ -132,7 +142,7 @@ class MusicSkill(Skill):
                 return
             if self._paused:
                 continue
-            if i % 2 == 0:   # every other beat: steps are ~0.5 s long
+            if i % 2 == 0:  # every other beat: steps are ~0.5 s long
                 await self.p.hal.request_action("play_clip", {"name": DANCE[(i // 2) % 4]}, priority=55, source="skill")
             i += 1
 

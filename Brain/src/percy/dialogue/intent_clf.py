@@ -40,7 +40,7 @@ def load_trained(models_dir: Path | None) -> Any:
             return None
         import joblib
 
-        model = joblib.load(models_dir / entry["path"] / entry["files"]["model"])   # type: ignore[operator]
+        model = joblib.load(models_dir / entry["path"] / entry["files"]["model"])  # type: ignore[operator]
         _log.info("intent_clf.trained", path=entry["path"], acc=entry.get("metrics", {}).get("test_accuracy"))
         return model
     except Exception as e:
@@ -65,7 +65,7 @@ class IntentClassifier:
 
     def classify(self, text: str) -> ClfResult | None:
         if self.emb.name == "hash":
-            return None   # the hashing fallback is too crude to act on directly
+            return None  # the hashing fallback is too crude to act on directly
         if self.trained is not None:
             proba = self.trained.predict_proba(self.emb.one(text)[None, :])[0]
             i = int(np.argmax(proba))

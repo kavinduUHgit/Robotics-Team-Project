@@ -21,11 +21,15 @@ class People:
             if blob is not None:
                 self.s.x("UPDATE people SET face_template=? WHERE id=?", (blob, row[0]["id"]))
             return int(row[0]["id"])
-        return self.s.x("INSERT INTO people(name, face_template, created, last_seen) VALUES (?,?,?,?)", (name, blob, time.time(), time.time()))
+        return self.s.x(
+            "INSERT INTO people(name, face_template, created, last_seen) VALUES (?,?,?,?)", (name, blob, time.time(), time.time())
+        )
 
     def faces(self) -> list[tuple[str, np.ndarray]]:
-        return [(r["name"], np.frombuffer(r["face_template"], np.float32)) for r in
-                self.s.q("SELECT name, face_template FROM people WHERE face_template IS NOT NULL")]
+        return [
+            (r["name"], np.frombuffer(r["face_template"], np.float32))
+            for r in self.s.q("SELECT name, face_template FROM people WHERE face_template IS NOT NULL")
+        ]
 
     def seen(self, name: str) -> None:
         self.present = name

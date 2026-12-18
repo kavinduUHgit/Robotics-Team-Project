@@ -51,8 +51,13 @@ class AlarmsSkill(Skill):
 
     def tools(self) -> list[Tool]:
         return [
-            Tool("set_alarm", "Set an alarm for a time of day", SetAlarm, self.set_alarm,
-                 ["wake me up at 7", "set an alarm for 6:30 tomorrow", "alarm every weekday at 8"]),
+            Tool(
+                "set_alarm",
+                "Set an alarm for a time of day",
+                SetAlarm,
+                self.set_alarm,
+                ["wake me up at 7", "set an alarm for 6:30 tomorrow", "alarm every weekday at 8"],
+            ),
             Tool("cancel_alarm", "Cancel an alarm", CancelAlarm, self.cancel_alarm, ["cancel my alarm", "delete the morning alarm"]),
             Tool("list_alarms", "List alarms", NoArgs, self.list_alarms, ["what alarms do I have"]),
         ]
@@ -97,8 +102,15 @@ class AlarmsSkill(Skill):
                 self.store.x("UPDATE alarms SET next=? WHERE id=?", (next_fire(r["hhmm"], r["repeat"], t).timestamp(), r["id"]))
             await self.p.hal.face("clip", name="alarm_ring")
             await self.p.hal.sound("Alert", 1.0)
-            await self.say(f"It's {r['hhmm']}. {'Your ' + r['label'] + ' alarm!' if r['label'] != 'alarm' else 'Time to get up!'} Say snooze for nine more minutes.", "excited")
+            await self.say(
+                f"It's {r['hhmm']}. {'Your ' + r['label'] + ' alarm!' if r['label'] != 'alarm' else 'Time to get up!'} Say snooze for nine more minutes.",  # noqa: E501
+                "excited",
+            )
 
     def panel(self) -> dict[str, Any]:
-        return {"alarms": [{"id": r["id"], "label": r["label"], "time": r["hhmm"], "repeat": r["repeat"]}
-                           for r in self.store.q("SELECT * FROM alarms WHERE enabled=1 ORDER BY next LIMIT 5")]}
+        return {
+            "alarms": [
+                {"id": r["id"], "label": r["label"], "time": r["hhmm"], "repeat": r["repeat"]}
+                for r in self.store.q("SELECT * FROM alarms WHERE enabled=1 ORDER BY next LIMIT 5")
+            ]
+        }

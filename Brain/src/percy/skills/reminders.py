@@ -28,8 +28,13 @@ class ReminderSkill(Skill):
 
     def tools(self) -> list[Tool]:
         return [
-            Tool("set_reminder", "Remind the user of something at a time or when they come back", SetReminder, self.set_reminder,
-                 ["remind me to call mum at 6", "remind me to drink water in an hour", "when I get back remind me to"]),
+            Tool(
+                "set_reminder",
+                "Remind the user of something at a time or when they come back",
+                SetReminder,
+                self.set_reminder,
+                ["remind me to call mum at 6", "remind me to drink water in an hour", "when I get back remind me to"],
+            ),
             Tool("list_reminders", "List pending reminders", NoArgs, self.list_reminders, ["what are my reminders"]),
         ]
 
@@ -40,17 +45,29 @@ class ReminderSkill(Skill):
 
     async def set_reminder(self, a: SetReminder) -> str:
         if a.on_return or not a.when:
-            self.store.x("INSERT INTO reminders(text, due, trigger, state, created) VALUES (?,?, 'on_return', 'pending', ?)", (a.text, None, time.time()))
+            self.store.x(
+                "INSERT INTO reminders(text, due, trigger, state, created) VALUES (?,?, 'on_return', 'pending', ?)",
+                (a.text, None, time.time()),
+            )
             return f"ok: I'll remind you to {a.text} when you're back"
         d = dateparser.parse(a.when, settings={"PREFER_DATES_FROM": "future", "RETURN_AS_TIMEZONE_AWARE": False})
         if d is None:
             return f"error: I couldn't understand when '{a.when}' is"
-        self.store.x("INSERT INTO reminders(text, due, trigger, state, created) VALUES (?,?, 'time', 'pending', ?)", (a.text, d.timestamp(), time.time()))
+        self.store.x(
+            "INSERT INTO reminders(text, due, trigger, state, created) VALUES (?,?, 'time', 'pending', ?)",
+            (a.text, d.timestamp(), time.time()),
+        )
         return f"ok: reminder at {d:%a %H:%M}: {a.text}"
 
     async def list_reminders(self, _: NoArgs) -> str:
         rows = self.store.q("SELECT * FROM reminders WHERE state='pending' ORDER BY due")
-        return "; ".join(f"{r['text']} ({'when you are back' if r['trigger'] == 'on_return' else time.strftime('%a %H:%M', time.localtime(r['due']))})" for r in rows) or "no reminders"
+        return (
+            "; ".join(
+                f"{r['text']} ({'when you are back' if r['trigger'] == 'on_return' else time.strftime('%a %H:%M', time.localtime(r['due']))})"  # noqa: E501
+                for r in rows
+            )
+            or "no reminders"
+        )
 
     async def _fire(self, r: Any) -> None:
         self.store.x("UPDATE reminders SET state='done' WHERE id=?", (r["id"],))
@@ -79,5 +96,9 @@ class ReminderSkill(Skill):
             await self.user_returned()
 
     def panel(self) -> dict[str, Any]:
-        return {"reminders": [{"id": r["id"], "text": r["text"], "due": r["due"], "trigger": r["trigger"]}
-                              for r in self.store.q("SELECT * FROM reminders WHERE state='pending' ORDER BY due LIMIT 5")]}
+        return {
+            "reminders": [
+                {"id": r["id"], "text": r["text"], "due": r["due"], "trigger": r["trigger"]}
+                for r in self.store.q("SELECT * FROM reminders WHERE state='pending' ORDER BY due LIMIT 5")
+            ]
+        }

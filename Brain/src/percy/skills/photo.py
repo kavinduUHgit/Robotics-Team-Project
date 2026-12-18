@@ -22,7 +22,7 @@ class TakePhoto(BaseModel):
 def lan_ip() -> str:
     try:
         s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-        s.connect(("10.255.255.255", 1))   # no packets are sent for UDP connect
+        s.connect(("10.255.255.255", 1))  # no packets are sent for UDP connect
         ip = str(s.getsockname()[0])
         s.close()
         return ip
@@ -34,8 +34,15 @@ class PhotoSkill(Skill):
     name = "photo"
 
     def tools(self) -> list[Tool]:
-        return [Tool("take_photo", "Take a photo of the user with the robot's camera", TakePhoto, self.take_photo,
-                     ["take a picture of me", "selfie time", "take a group photo", "say cheese"])]
+        return [
+            Tool(
+                "take_photo",
+                "Take a photo of the user with the robot's camera",
+                TakePhoto,
+                self.take_photo,
+                ["take a picture of me", "selfie time", "take a group photo", "say cheese"],
+            )
+        ]
 
     async def take_photo(self, a: TakePhoto) -> str:
         p = self.p
@@ -63,8 +70,10 @@ class PhotoSkill(Skill):
         d.mkdir(parents=True, exist_ok=True)
         path = d / f"{rid}.jpg"
         path.write_bytes(jpg)
-        p.store.x("INSERT INTO photos(id, path, w, h, created, people) VALUES (?,?,?,?,?,?)",
-                  (rid, str(path), hdr.w, hdr.h, time.time(), p.people.present if p.people else None))
+        p.store.x(
+            "INSERT INTO photos(id, path, w, h, created, people) VALUES (?,?,?,?,?,?)",
+            (rid, str(path), hdr.w, hdr.h, time.time(), p.people.present if p.people else None),
+        )
         url = f"http://{lan_ip()}:{p.cfg.web.port}/photos/{rid}"
         await p.hal.face("mode", mode="qr", args=url)
         asyncio.get_running_loop().call_later(15, lambda: asyncio.ensure_future(p.hal.face("mode", mode="eyes")))

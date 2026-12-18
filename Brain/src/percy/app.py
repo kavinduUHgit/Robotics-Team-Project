@@ -46,8 +46,17 @@ class Percy:
         self.cfg = cfg
         self.bus = Bus()
         self.modules = Modules()
-        self.hal = SimHAL(self.bus, self.modules, cfg.pbp.host, cfg.pbp.port, cfg.pbp.path, cfg.pbp.token,
-                          cfg.pbp.heartbeat_hz, cfg.pbp.action_ack_timeout_s, f"percy {__version__}")
+        self.hal = SimHAL(
+            self.bus,
+            self.modules,
+            cfg.pbp.host,
+            cfg.pbp.port,
+            cfg.pbp.path,
+            cfg.pbp.token,
+            cfg.pbp.heartbeat_hz,
+            cfg.pbp.action_ack_timeout_s,
+            f"percy {__version__}",
+        )
         self.latency = LatencyRecorder(cfg.data_dir)
         self.events: deque[dict[str, Any]] = deque(maxlen=60)
         self.started = time.time()
@@ -85,20 +94,27 @@ class Percy:
         self.events.append({"time": time.strftime("%H:%M:%S"), "kind": e.kind, "detail": e.detail})
 
     async def _on_link(self, info: dict[str, Any]) -> None:
-        self.events.append({"time": time.strftime("%H:%M:%S"), "kind": "link", "detail": "connected" if info.get("connected") else "disconnected"})
+        self.events.append(
+            {"time": time.strftime("%H:%M:%S"), "kind": "link", "detail": "connected" if info.get("connected") else "disconnected"}
+        )
 
     def health(self) -> dict[str, Any]:
         mods = self.modules.details()
         down = [k for k, v in mods.items() if v["state"] == "off"]
         status = "ok" if not down else "degraded"
-        return {"status": status, "robot_connected": self.hal.connected, "uptime_s": round(time.time() - self.started, 1),
-                "version": __version__, "profile": self.cfg.profile, "modules": mods}
+        return {
+            "status": status,
+            "robot_connected": self.hal.connected,
+            "uptime_s": round(time.time() - self.started, 1),
+            "version": __version__,
+            "profile": self.cfg.profile,
+            "modules": mods,
+        }
 
     def state(self) -> dict[str, Any]:
         t = self.hal.telemetry
         return {
-            "robot": {"connected": self.hal.connected, "name": self.hal.hello.robot if self.hal.hello else None,
-                      "stats": self.hal.stats},
+            "robot": {"connected": self.hal.connected, "name": self.hal.hello.robot if self.hal.hello else None, "stats": self.hal.stats},
             "telemetry": t.model_dump(mode="json") if t and self.hal.connected else None,
             "modules": self.modules.details(),
             "events": list(self.events)[-30:],
@@ -113,8 +129,9 @@ async def _serve(cfg: config_mod.Config, dev: bool) -> None:
     percy = Percy(cfg)
     _install_modules(percy)
     await percy.start()
-    server = uvicorn.Server(uvicorn.Config(create_app(percy), host=cfg.web.host, port=cfg.web.port,
-                                           log_level="info" if dev else "warning", lifespan="off"))
+    server = uvicorn.Server(
+        uvicorn.Config(create_app(percy), host=cfg.web.host, port=cfg.web.port, log_level="info" if dev else "warning", lifespan="off")
+    )
     stop = asyncio.Event()
     loop = asyncio.get_running_loop()
     for sig in (signal.SIGINT, signal.SIGTERM):
@@ -132,8 +149,12 @@ def _install_modules(percy: Percy) -> None:
     """Optional modules (added by later phases); each import is guarded so a missing extra only degrades."""
     import importlib
 
-    for path in ("percy.audio.pipeline:VoiceModule", "percy.dialogue.manager:DialogueModule",
-                 "percy.vision.pipeline:VisionModule", "percy.companion:CompanionModule"):
+    for path in (
+        "percy.audio.pipeline:VoiceModule",
+        "percy.dialogue.manager:DialogueModule",
+        "percy.vision.pipeline:VisionModule",
+        "percy.companion:CompanionModule",
+    ):
         mod_name, cls_name = path.split(":")
         try:
             cls = getattr(importlib.import_module(mod_name), cls_name)
@@ -145,7 +166,9 @@ def _install_modules(percy: Percy) -> None:
 
 
 @cli.command()
-def run(profile: str = typer.Option("laptop", help="config/profiles/<name>.yaml"), dev: bool = typer.Option(False, help="debug logs")) -> None:
+def run(
+    profile: str = typer.Option("laptop", help="config/profiles/<name>.yaml"), dev: bool = typer.Option(False, help="debug logs")
+) -> None:
     """Run the brain: PBP server + dashboard + modules."""
     cfg = config_mod.load(profile)
     plog.setup(cfg.data_dir, dev)

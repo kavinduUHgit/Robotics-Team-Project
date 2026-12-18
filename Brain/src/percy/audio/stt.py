@@ -45,8 +45,12 @@ class Stt:
                 elif b == "faster-whisper":
                     from faster_whisper import WhisperModel
 
-                    self._impl = WhisperModel(model.replace("small", "base") if pi_realistic else model, device="cpu",
-                                              compute_type="int8", download_root=str(models_dir / "whisper") if models_dir else None)
+                    self._impl = WhisperModel(
+                        model.replace("small", "base") if pi_realistic else model,
+                        device="cpu",
+                        compute_type="int8",
+                        download_root=str(models_dir / "whisper") if models_dir else None,
+                    )
                 else:
                     continue
                 self.backend = b
@@ -60,8 +64,9 @@ class Stt:
 
     def _run(self, audio: np.ndarray) -> tuple[str, float, str]:
         if self.backend == "mlx-whisper":
-            r = self._impl.transcribe(audio.astype(np.float32), path_or_hf_repo=self._repo, language="en",
-                                      condition_on_previous_text=False, temperature=0.0)
+            r = self._impl.transcribe(
+                audio.astype(np.float32), path_or_hf_repo=self._repo, language="en", condition_on_previous_text=False, temperature=0.0
+            )
             segs = r.get("segments") or []
             conf = float(np.exp(np.mean([s.get("avg_logprob", -1.0) for s in segs]))) if segs else 0.0
             return str(r.get("text", "")).strip(), conf, str(r.get("language", "en"))

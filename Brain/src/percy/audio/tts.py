@@ -61,8 +61,7 @@ def from_wav(data: bytes) -> tuple[np.ndarray, int]:
 
 
 class Tts:
-    def __init__(self, backend: str = "auto", voice: str = "en_GB-alba-medium", models_dir: Path | None = None,
-                 fx: bool = True) -> None:
+    def __init__(self, backend: str = "auto", voice: str = "en_GB-alba-medium", models_dir: Path | None = None, fx: bool = True) -> None:
         self.voice_name, self.fx = voice, fx
         self.backend = "off"
         self._voice: Any = None
@@ -98,8 +97,9 @@ class Tts:
         else:
             with tempfile.TemporaryDirectory() as d:  # transient TTS output, deleted at once (not user audio)
                 out = Path(d) / "s.wav"
-                subprocess.run(["say", "-v", "Daniel", "-o", str(out), "--data-format=LEI16@22050", text],
-                               check=True, capture_output=True, timeout=30)
+                subprocess.run(
+                    ["say", "-v", "Daniel", "-o", str(out), "--data-format=LEI16@22050", text], check=True, capture_output=True, timeout=30
+                )
                 audio, rate = from_wav(out.read_bytes())
         if self.fx:
             audio = robot_voice(audio, rate)

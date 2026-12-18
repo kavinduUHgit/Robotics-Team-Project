@@ -7,7 +7,7 @@ namespace DeskBuddy.Testing.Scenarios
     /// <summary>
     /// T10 low obstacle: drive (MoveExact 25 cm) straight at a low object. Two targets:
     /// - the keyboard (the spec's case): its raised back edge is 3.3 cm tall, so the sonar's lower
-    ///   rays usually catch it first (reported as "sonar stopped first");
+    ///   rays usually catch it first (reported as RangeLabel);
     /// - the notebook: 8 mm thick with a pen lying on it, below the beam. The robot may drive over
     ///   it (fine) or get stuck on it (the case stall detection is for).
     /// Stall detection is scored from the moment the robot is truly blocked (ground truth: less
@@ -31,6 +31,18 @@ namespace DeskBuddy.Testing.Scenarios
         const float DetectWindow = 2f;      // s after being blocked that a stall flag still counts
         static readonly string[] Targets = { "Keyboard", "Notebook" };
 
+        /// <summary>D3 has the 8×8 ToF + IR proximity instead of the sonar; the firmware reports a ToF block as SONAR_BLOCK.</summary>
+        static bool IsD3 => Object.FindFirstObjectByType<DeskBuddy.Hardware.Tof8x8>(FindObjectsInactive.Include) != null;
+
+        static string RangeLabel => IsD3 ? "ToF/IR stopped first" : "sonar stopped first";
+
+        /// <summary>First range-sensor block (sonar or ToF, and the D3 IR proximity pair), or NaN.</summary>
+        static float RangeBlockAt(ScenarioContext ctx)
+        {
+            float a = ctx.FirstEvent("SONAR_BLOCK"), b = ctx.FirstEvent("PROXIMITY_BLOCK");
+            return float.IsNaN(a) ? b : float.IsNaN(b) ? a : Mathf.Min(a, b);
+        }
+
         /// <inheritdoc/>
         public IEnumerator Run(ScenarioContext ctx)
         {
@@ -44,7 +56,7 @@ namespace DeskBuddy.Testing.Scenarios
                 var box = Footprint(target);
                 s.Get(Id, $"{target}: stall detected (% of blocked runs)", "≥ 90 %", m => m.Mean >= 90);
                 s.Get(Id, $"{target}: time to detect after blocked (ms)");
-                s.Get(Id, $"{target}: sonar stopped first (%)");
+                s.Get(Id, $"{target}: {RangeLabel} (%)");
                 s.Get(Id, $"{target}: drove over or past (%)");
                 s.Get(Id, $"{target}: blocked (%)");
                 var tally = new Dictionary<string, int>();
@@ -68,12 +80,12 @@ namespace DeskBuddy.Testing.Scenarios
                         var p = ctx.Oracle.TruePose;
                         trail.Enqueue(new KeyValuePair<float, Vector2>(now, new Vector2(p.X, p.Z)));
                         while (trail.Count > 1 && now - trail.Peek().Key > BlockedWindow) trail.Dequeue();
-                        bool driving = float.IsNaN(ctx.FirstEvent("SONAR_BLOCK")) && float.IsNaN(ctx.FirstEvent("STALLED"));
+                        bool driving = float.IsNaN(RangeBlockAt(ctx)) && float.IsNaN(ctx.FirstEvent("STALLED"));
                         if (float.IsNaN(blockedAt) && now > SpinUp && driving && now - trail.Peek().Key >= BlockedWindow * 0.9f &&
                             Vector2.Distance(trail.Peek().Value, new Vector2(p.X, p.Z)) < BlockedMove)
                             blockedAt = now;
                     }
-                    float sonarAt = ctx.FirstEvent("SONAR_BLOCK");
+                    float sonarAt = RangeBlockAt(ctx);
                     float stallAt = ctx.FirstEvent("STALLED");
                     float contactAt = float.IsNaN(ctx.Probe.FirstContactTime) ? float.NaN : ctx.Probe.FirstContactTime - ctx.TrialStart;
                     bool contact = !float.IsNaN(contactAt) && (float.IsNaN(sonarAt) || contactAt < sonarAt);
@@ -83,12 +95,12 @@ namespace DeskBuddy.Testing.Scenarios
                     bool stall = blocked && !float.IsNaN(stallAt) && stallAt >= blockedAt - BlockedWindow && stallAt - blockedAt <= DetectWindow;
                     float ms = stall ? Mathf.Max(0f, stallAt - blockedAt) * 1000f : float.NaN;
 
-                    string outcome = !float.IsNaN(sonarAt) && !contact ? "sonar stopped first"
+                    string outcome = !float.IsNaN(sonarAt) && !contact ? RangeLabel
                                    : blocked ? (stall ? "blocked, stall flagged" : "blocked, NOT flagged")
                                    : contact ? "drove over or past" : "no contact";
                     tally[outcome] = tally.TryGetValue(outcome, out int c) ? c + 1 : 1;
                     if (blocked) { blockedRuns++; if (stall) detected++; }
-                    s.Add(Id, $"{target}: sonar stopped first (%)", outcome == "sonar stopped first" ? 100 : 0);
+                    s.Add(Id, $"{target}: {RangeLabel} (%)", outcome == RangeLabel ? 100 : 0);
                     s.Add(Id, $"{target}: drove over or past (%)", outcome == "drove over or past" ? 100 : 0);
                     s.Add(Id, $"{target}: blocked (%)", blocked ? 100 : 0);
                     if (blocked) s.Add(Id, $"{target}: stall detected (% of blocked runs)", stall ? 100 : 0);

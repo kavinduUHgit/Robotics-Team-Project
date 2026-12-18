@@ -16,7 +16,10 @@ namespace DeskBuddy.Testing.Scenarios
     public class T11EverydayCommands : IScenario
     {
         /// <inheritdoc/>
-        public string Id => "T11";
+        public string Id => IdOverride ?? "T11";
+
+        /// <summary>D3 renumbers this D2 test (T11 is neck tracking there).</summary>
+        public string IdOverride { get; set; }
         /// <inheritdoc/>
         public string FileName => "T11_everyday_commands";
         /// <inheritdoc/>

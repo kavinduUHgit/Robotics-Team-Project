@@ -225,7 +225,9 @@ class VoiceModule:
             await hal.led("off")
             self._finish_trace()
             return
-        await self.percy.bus.publish("audio.transcript", {"text": tr.text, "source": "voice", "trace": self._trace, "whisper": self.whisper_mode})
+        await self.percy.bus.publish(
+            "audio.transcript", {"text": tr.text, "source": "voice", "trace": self._trace, "whisper": self.whisper_mode}
+        )
 
     def _record(self, audio: np.ndarray) -> None:
         """Debug only (`debug.record_audio: true`): keep the utterance in data/recordings/."""
@@ -286,11 +288,9 @@ class VoiceModule:
             self._utt = "utt-" + secrets.token_hex(3)
             self._speak_done.clear()
             await hal.speak(self._utt, sentences[i], to_wav(audio, rate), emotion=emotion if i == 0 else "neutral", sample_rate=rate)
-            try:
+            with contextlib.suppress(TimeoutError):
                 await asyncio.wait_for(self._speak_done.wait(), timeout=len(audio) / rate + 3.0)
-            except TimeoutError:
-                pass
-            if self.state != "speaking":   # interrupted
+            if self.state != "speaking":  # interrupted
                 if nxt:
                     nxt.cancel()
                 break

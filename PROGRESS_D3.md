@@ -515,3 +515,45 @@ face mirror PNG reaches the dashboard (R8 → RGB24 readback); palette autocompl
 
 **Run at the end:** `make train-intent` (targets 95 % / 90 %), a 4-image smoke capture then the full 2,300, `make
 train-vision` (needs `uv sync --extra yolo`), `make train-llm` (needs `mlx-lm`, `LLAMA_CPP_DIR`, Ollama), sim-to-real.
+
+## P14: Testing (implemented; the Unity runs are pending the final test pass)
+- **Unity scenarios.** `ScenarioRunner.AllScenarios()` chooses the list from the scene:
+  - D2 keeps T1–T11.
+  - D3 runs T1–T10, T11 neck tracking, T12 expression latency, T16 watchdog (kill the brain mid-move), T17 servo fuzz
+    (1,000 commands incl. NaN/±∞), T18 battery + thermal under LLM load, T19 room sensors, T21 soak (events, link drops,
+    memory, exceptions), T22 fault injection, and T23 (the old D2 everyday-commands test, renumbered).
+  - T13/T14/T15/T20 are brain-side and imported from `Brain/data/evals/latest.json` (`BrainEvalImport`).
+- **Upgraded tests:**
+  - T1 runs every other trial in **reverse** towards the edge (rear cliff, `CLIFF_BACK`); forward trials also accept
+    the ToF `DROPOFF_AHEAD`. The new metric is "reverse falls", target 0.
+  - T8 on D3 is a **ToF per-zone bench** against the true range along each zone ray (scoring only).
+  - T3 counts dock-marker sightings.
+  - T10 on D3 counts ToF/IR blocks.
+- **Bugs found while writing the tests, and fixed:**
+  - `ServoModel.Command` let NaN through `Mathf.Clamp`. It now rejects non-finite commands; EditMode test added.
+  - "get off the dock" was routed to **dock**. The `undock` rule now comes first and has more phrasings.
+  - No fault face existed for T22. FaceLife now publishes `DEVICE_FAULT`/`DEVICE_OK` and shows a confused face plus a
+    new `wrench` icon while any device is Degraded/Failed.
+- **Outputs:** `TestResults/<ts>/` (CSV, events, summary.md), `TestResults/latest` symlink and `LATEST.txt`.
+- **Brain:**
+  - `percy.evals.fake_unity.FakeUnity`: a scripted PBP body that acks every action.
+  - **25 golden conversations**: 13 deterministic cases always run against FakeUnity; 12 need the LLM.
+  - `percy.evals.run_all` (`make evals`): intent router on the 150 held-out phrases, tool calls, golden pass rate,
+    voice latency from recorded traces, detector metrics.
+  - `percy.metrics.report` (`make report`): Unity summary, evals and registry go into `docs/RESULTS.md`, with plots
+    in `docs/results/`.
+- **Lint:**
+  - Ruff line length set to 140, to match the codebase; `ruff format` applied.
+  - B023/SIM fixed; `ruff check` and `format --check` are clean.
+  - `make test` also gates core coverage at ≥ 70 % (now 89 %).
+- **Ran:**
+  - Unity compile OK, console clean.
+  - Brain: 107 passed, 12 skipped (LLM cases).
+  - `make evals --skip-llm`: golden 13/13; intent 0.39, rules only until `make train-intent`.
+  - `make report` writes RESULTS.md.
+
+**Run at the end:**
+- Every Unity scenario on D3, in particular T1 reverse and T22.
+- EditMode/PlayMode suites.
+- `make evals` with Ollama up, after `make train-intent`.
+- `make report`.

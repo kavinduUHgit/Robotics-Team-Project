@@ -53,18 +53,62 @@ def main(iters: int = 800, quantize_base: bool = False) -> dict[str, object]:
         return status
     (d / "lora.yaml").write_text(LORA_CFG)
     adapters = d / "adapters"
-    ok = run([sys.executable, "-m", "mlx_lm", "lora", "--model", BASE_HF, "--train", "--data", str(DATA),
-              "--iters", str(iters), "--batch-size", "4", "--learning-rate", "1e-4", "--mask-prompt",
-              "--steps-per-report", "20", "--steps-per-eval", "100", "--adapter-path", str(adapters),
-              "--config", str(d / "lora.yaml")] + (["--grad-checkpoint"] if quantize_base else []), log)
+    ok = run(
+        [
+            sys.executable,
+            "-m",
+            "mlx_lm",
+            "lora",
+            "--model",
+            BASE_HF,
+            "--train",
+            "--data",
+            str(DATA),
+            "--iters",
+            str(iters),
+            "--batch-size",
+            "4",
+            "--learning-rate",
+            "1e-4",
+            "--mask-prompt",
+            "--steps-per-report",
+            "20",
+            "--steps-per-eval",
+            "100",
+            "--adapter-path",
+            str(adapters),
+            "--config",
+            str(d / "lora.yaml"),
+        ]
+        + (["--grad-checkpoint"] if quantize_base else []),
+        log,
+    )
     status["lora"] = "ok" if ok else "failed (see pipeline.log)"
     if not ok:
         write_metrics(d, status)
         return status
     plot_loss(log, d / "loss.png")
     fused = d / "fused"
-    status["fuse"] = "ok" if run([sys.executable, "-m", "mlx_lm", "fuse", "--model", BASE_HF, "--adapter-path", str(adapters),
-                                  "--save-path", str(fused), "--dequantize"], log) else "failed"
+    status["fuse"] = (
+        "ok"
+        if run(
+            [
+                sys.executable,
+                "-m",
+                "mlx_lm",
+                "fuse",
+                "--model",
+                BASE_HF,
+                "--adapter-path",
+                str(adapters),
+                "--save-path",
+                str(fused),
+                "--dequantize",
+            ],
+            log,
+        )
+        else "failed"
+    )
     llama = Path(os.environ.get("LLAMA_CPP_DIR", ""))
     gguf, q4 = d / "percy-f16.gguf", d / "percy-q4_k_m.gguf"
     if status["fuse"] == "ok" and (llama / "convert_hf_to_gguf.py").exists():

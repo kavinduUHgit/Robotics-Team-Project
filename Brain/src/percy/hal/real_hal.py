@@ -30,8 +30,9 @@ class RealHAL(HAL):
     async def stop(self) -> None:
         return None
 
-    async def request_action(self, type_: str, args: dict[str, Any] | None = None, priority: int = 50,
-                             timeout_s: float = 30.0, source: m.ActionSource = "skill") -> ActionHandle:
+    async def request_action(
+        self, type_: str, args: dict[str, Any] | None = None, priority: int = 50, timeout_s: float = 30.0, source: m.ActionSource = "skill"
+    ) -> ActionHandle:
         raise NotImplementedError(_MSG)
 
     async def cancel_all(self, reason: str = "") -> None:

@@ -56,8 +56,9 @@ class Store:
         return int(cur.lastrowid or 0)
 
     # ------------------------------------------------------------------ facts
-    def add_fact(self, text: str, about: str = "user", importance: float = 0.5, source: str = "conversation",
-                 dedupe: float = 0.9) -> int | None:
+    def add_fact(
+        self, text: str, about: str = "user", importance: float = 0.5, source: str = "conversation", dedupe: float = 0.9
+    ) -> int | None:
         """Store a fact unless a near duplicate (cosine ≥ dedupe) exists; returns its id or None."""
         v = self.emb.one(text)
         for r in self.q("SELECT id, embedding FROM facts"):
@@ -66,8 +67,10 @@ class Store:
                 self.x("UPDATE facts SET last_used=?, importance=MIN(1, importance+0.1) WHERE id=?", (time.time(), r["id"]))
                 return None
         now = time.time()
-        return self.x("INSERT INTO facts(text, about, embedding, importance, created, last_used, source) VALUES (?,?,?,?,?,?,?)",
-                      (text, about, v.astype(np.float32).tobytes(), importance, now, now, source))
+        return self.x(
+            "INSERT INTO facts(text, about, embedding, importance, created, last_used, source) VALUES (?,?,?,?,?,?,?)",
+            (text, about, v.astype(np.float32).tobytes(), importance, now, now, source),
+        )
 
     def recall(self, query: str, k: int = 5, half_life_days: float = 14.0) -> list[dict[str, Any]]:
         """Top-k facts by cosine × recency × importance."""
@@ -97,8 +100,12 @@ class Store:
         if what.startswith("about:"):
             return self.db.execute("DELETE FROM facts WHERE about=?", (what[6:],)).rowcount + self._commit()
         v = self.emb.one(what)
-        ids = [r["id"] for r in self.q("SELECT id, embedding FROM facts")
-               if len(np.frombuffer(r["embedding"], np.float32)) == len(v) and float(np.frombuffer(r["embedding"], np.float32) @ v) >= threshold]
+        ids = [
+            r["id"]
+            for r in self.q("SELECT id, embedding FROM facts")
+            if len(np.frombuffer(r["embedding"], np.float32)) == len(v)
+            and float(np.frombuffer(r["embedding"], np.float32) @ v) >= threshold
+        ]
         for i in ids:
             self.db.execute("DELETE FROM facts WHERE id=?", (i,))
         self.db.commit()
@@ -143,7 +150,7 @@ class Store:
         out: dict[str, Any] = {}
         for t in ("people", "facts", "events", "timers", "alarms", "reminders", "todos", "notes", "photos", "summaries"):
             rows = self.q(f"SELECT * FROM {t}")  # noqa: S608 - fixed table names
-            out[t] = [{k: (None if isinstance(r[k], bytes) else r[k]) for k in r.keys()} for r in rows]
+            out[t] = [{k: (None if isinstance(r[k], bytes) else r[k]) for k in r.keys()} for r in rows]  # noqa: SIM118 - sqlite3.Row has no __iter__ over keys
         return out
 
     def export_to(self, path: Path) -> Path:

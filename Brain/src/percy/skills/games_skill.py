@@ -33,8 +33,13 @@ class GamesSkill(Skill):
 
     def tools(self) -> list[Tool]:
         return [
-            Tool("play_game", "Play a game: rps, simon, staring, reaction, trivia, riddles, twenty_questions, hide_seek", PlayGame, self.play,
-                 ["let's play rock paper scissors", "play simon says", "staring contest", "ask me a riddle", "play hide and seek", "trivia"]),
+            Tool(
+                "play_game",
+                "Play a game: rps, simon, staring, reaction, trivia, riddles, twenty_questions, hide_seek",
+                PlayGame,
+                self.play,
+                ["let's play rock paper scissors", "play simon says", "staring contest", "ask me a riddle", "play hide and seek", "trivia"],
+            ),
             Tool("stop_game", "Stop the current game", NoArgs, self.stop, ["stop the game", "I don't want to play"]),
         ]
 
@@ -49,9 +54,16 @@ class GamesSkill(Skill):
 
     def _make(self, name: str) -> Game:
         p = self.p
-        return {"rps": lambda: Rps(p), "simon": lambda: Simon(p), "staring": lambda: Staring(p), "reaction": lambda: Reaction(p),
-                "trivia": lambda: Quiz(p, TRIVIA, "trivia"), "riddles": lambda: Quiz(p, RIDDLES, "riddles", 3),
-                "twenty_questions": lambda: TwentyQuestions(p), "hide_seek": lambda: HideSeek(p)}[name]()
+        return {
+            "rps": lambda: Rps(p),
+            "simon": lambda: Simon(p),
+            "staring": lambda: Staring(p),
+            "reaction": lambda: Reaction(p),
+            "trivia": lambda: Quiz(p, TRIVIA, "trivia"),
+            "riddles": lambda: Quiz(p, RIDDLES, "riddles", 3),
+            "twenty_questions": lambda: TwentyQuestions(p),
+            "hide_seek": lambda: HideSeek(p),
+        }[name]()
 
     async def play(self, a: PlayGame) -> str:
         if self.game and not self.game.done:

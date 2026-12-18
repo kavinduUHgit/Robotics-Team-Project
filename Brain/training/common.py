@@ -31,8 +31,11 @@ def git_rev() -> str:
 
 def write_metrics(d: Path, metrics: dict[str, Any]) -> Path:
     p = d / "metrics.json"
-    p.write_text(json.dumps({**metrics, "git": git_rev(), "host": platform.platform(),
-                             "created": dt.datetime.now().isoformat(timespec="seconds")}, indent=2))
+    p.write_text(
+        json.dumps(
+            {**metrics, "git": git_rev(), "host": platform.platform(), "created": dt.datetime.now().isoformat(timespec="seconds")}, indent=2
+        )
+    )
     return p
 
 
@@ -41,8 +44,11 @@ def register(name: str, path: Path, metrics: dict[str, Any], files: dict[str, st
     MODELS.mkdir(parents=True, exist_ok=True)
     reg: dict[str, Any] = yaml.safe_load(REGISTRY.read_text()) if REGISTRY.exists() else {}
     reg = reg or {}
-    reg[name] = {"path": str(path.relative_to(MODELS)), "files": files,
-                 "metrics": {k: v for k, v in metrics.items() if isinstance(v, (int, float, str))}}
+    reg[name] = {
+        "path": str(path.relative_to(MODELS)),
+        "files": files,
+        "metrics": {k: v for k, v in metrics.items() if isinstance(v, (int, float, str))},
+    }
     REGISTRY.write_text(yaml.safe_dump(reg, sort_keys=True))
 
 

@@ -9,10 +9,37 @@ from pydantic import BaseModel, Field
 from percy.skills.base import Skill, Tool
 
 MOVES = ("move_distance", "turn_angle", "spin", "dock", "undock", "come_here", "explore", "stop")
-GESTURES = {"nod": "nod_yes", "shake": "shake_no", "bow": "bow", "stretch": "stretch", "shy": "shy_turn", "dance": "dance_short",
-            "wiggle": "wiggle", "look_around": "look_around", "celebrate": "celebrate"}
-EMOTIONS = ("happy", "curious", "listening", "thinking", "surprised", "scared", "sleepy", "sad", "annoyed", "love",
-            "excited", "confused", "proud", "focused", "neutral", "bored", "shy", "determined")
+GESTURES = {
+    "nod": "nod_yes",
+    "shake": "shake_no",
+    "bow": "bow",
+    "stretch": "stretch",
+    "shy": "shy_turn",
+    "dance": "dance_short",
+    "wiggle": "wiggle",
+    "look_around": "look_around",
+    "celebrate": "celebrate",
+}
+EMOTIONS = (
+    "happy",
+    "curious",
+    "listening",
+    "thinking",
+    "surprised",
+    "scared",
+    "sleepy",
+    "sad",
+    "annoyed",
+    "love",
+    "excited",
+    "confused",
+    "proud",
+    "focused",
+    "neutral",
+    "bored",
+    "shy",
+    "determined",
+)
 
 
 class Move(BaseModel):
@@ -30,8 +57,26 @@ class Gesture(BaseModel):
 
 
 class Express(BaseModel):
-    emotion: Literal["happy", "curious", "listening", "thinking", "surprised", "scared", "sleepy", "sad", "annoyed", "love",
-                     "excited", "confused", "proud", "focused", "neutral", "bored", "shy", "determined"]
+    emotion: Literal[
+        "happy",
+        "curious",
+        "listening",
+        "thinking",
+        "surprised",
+        "scared",
+        "sleepy",
+        "sad",
+        "annoyed",
+        "love",
+        "excited",
+        "confused",
+        "proud",
+        "focused",
+        "neutral",
+        "bored",
+        "shy",
+        "determined",
+    ]
     intensity: float = Field(0.8, ge=0.0, le=1.0)
 
 
@@ -43,10 +88,21 @@ class RobotControlSkill(Skill):
 
     def tools(self) -> list[Tool]:
         return [
-            Tool("move", "Drive the robot: move_distance (metres), turn_angle (degrees), spin, dock, undock, come_here, explore, stop",
-                 Move, self.move, ["drive forward a bit", "turn around", "go back to your charger", "come over here"]),
+            Tool(
+                "move",
+                "Drive the robot: move_distance (metres), turn_angle (degrees), spin, dock, undock, come_here, explore, stop",
+                Move,
+                self.move,
+                ["drive forward a bit", "turn around", "go back to your charger", "come over here"],
+            ),
             Tool("look_at", "Point the head and eyes at something", LookAt, self.look_at, ["look at me", "look left", "look at the desk"]),
-            Tool("gesture", "Do a body-language gesture (nod, shake, bow, dance...)", Gesture, self.gesture, ["nod", "show me a dance", "take a bow"]),
+            Tool(
+                "gesture",
+                "Do a body-language gesture (nod, shake, bow, dance...)",
+                Gesture,
+                self.gesture,
+                ["nod", "show me a dance", "take a bow"],
+            ),
             Tool("express", "Show an emotion on the face", Express, self.express, ["look happy", "be surprised"]),
         ]
 

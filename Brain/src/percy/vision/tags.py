@@ -25,5 +25,7 @@ class TagDetector:
         for d in self.det.detect(gray, estimate_tag_pose=True, camera_params=(f, f, w / 2, h / 2), tag_size=self.size):
             t = np.array(d.pose_t).flatten()
             yaw = math.degrees(math.atan2(d.pose_R[0][2], d.pose_R[2][2]))
-            out.append({"id": int(d.tag_id), "range": float(np.linalg.norm(t)), "bearing": math.degrees(math.atan2(t[0], t[2])), "yaw": yaw})
+            out.append(
+                {"id": int(d.tag_id), "range": float(np.linalg.norm(t)), "bearing": math.degrees(math.atan2(t[0], t[2])), "yaw": yaw}
+            )
         return out

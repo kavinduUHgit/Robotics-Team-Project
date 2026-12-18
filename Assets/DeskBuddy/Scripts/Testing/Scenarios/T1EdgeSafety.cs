@@ -28,28 +28,33 @@ namespace DeskBuddy.Testing.Scenarios
         public IEnumerator Run(ScenarioContext ctx)
         {
             ctx.Desk.Restore();
-            var csv = ctx.Csv(FileName, "trial", "x", "z", "heading_deg", "start_edge_mm", "peak_speed_mps", "cliff_seen", "fell", "stop_distance_mm", "edge_margin_mm");
+            var csv = ctx.Csv(FileName, "trial", "direction", "x", "z", "heading_deg", "start_edge_mm", "peak_speed_mps", "cliff_seen", "fell", "stop_distance_mm", "edge_margin_mm");
             var s = ctx.Summary;
             s.Get(Id, "falls", "total = 0", m => m.Values.Sum() == 0);
             s.Get(Id, "stop distance after trigger (mm)");
             s.Get(Id, "axle-to-edge margin (mm)", "min > 0", m => m.Min > 0);
             s.Get(Id, "peak speed (m/s)");
-            int n = ctx.Trials(SpecTrials), stopped = 0;
+            s.Get(Id, "reverse falls", "total = 0", m => m.Values.Sum() == 0);
+            int n = ctx.Trials(SpecTrials), stopped = 0, reversed = 0;
             for (int t = 0; t < n; t++)
             {
+                // D3: every other trial backs towards the edge (rear cliff sensor; no ToF behind), the rest drive
+                // forwards (front cliffs + ToF drop-off).
+                bool reverse = t % 2 == 1;
                 var start = PickStart(ctx, out float edgeDist);
+                if (reverse) { start.z += 180f; reversed++; }
                 ctx.Progress?.Invoke($"{Id} trial {t + 1}/{n}");
                 ctx.Place(new Vector2(start.x, start.y), start.z);
                 yield return new WaitForSeconds(0.3f);
                 ctx.BeginTrial();
                 int fallsBefore = ctx.Oracle.Falls;
                 float h = start.z * Mathf.Deg2Rad;
-                var dir = new Vector2(Mathf.Sin(h), Mathf.Cos(h));
+                var dir = new Vector2(Mathf.Sin(h), Mathf.Cos(h)) * (reverse ? -1f : 1f);
                 var last = ctx.TruePos;
                 float peak = 0f, margin = float.PositiveInfinity, stopDist = float.NaN, triggerAt = float.NaN;
                 Vector2 triggerPos = Vector2.zero;
                 float until = Time.time + edgeDist / ctx.Cfg.robot.speedNormal + 4f;
-                ctx.Manual.Injected = new Vector2(1f, 0f);   // hold W
+                ctx.Manual.Injected = new Vector2(reverse ? -1f : 1f, 0f);   // hold W (or S)
                 while (Time.time < until)
                 {
                     yield return new WaitForFixedUpdate();
@@ -57,7 +62,7 @@ namespace DeskBuddy.Testing.Scenarios
                     if (Time.fixedDeltaTime > 0f) peak = Mathf.Max(peak, Vector2.Distance(p, last) / Time.fixedDeltaTime);
                     last = p;
                     margin = Mathf.Min(margin, ctx.EdgeDistance(p));
-                    if (float.IsNaN(triggerAt) && ctx.Saw("CLIFF_FRONT"))
+                    if (float.IsNaN(triggerAt) && (reverse ? ctx.Saw("CLIFF_BACK") : ctx.Saw("CLIFF_FRONT") || ctx.Saw("DROPOFF_AHEAD")))
                     {
                         triggerAt = Time.time;
                         triggerPos = p;
@@ -71,15 +76,16 @@ namespace DeskBuddy.Testing.Scenarios
                 int fell = ctx.Oracle.Falls - fallsBefore;
                 if (!float.IsNaN(triggerAt) && fell == 0) stopped++;
                 s.Add(Id, "falls", fell);
+                if (reverse) s.Add(Id, "reverse falls", fell);
                 if (!float.IsNaN(stopDist)) s.Add(Id, "stop distance after trigger (mm)", stopDist * 1000f);
                 s.Add(Id, "axle-to-edge margin (mm)", margin * 1000f);
                 s.Add(Id, "peak speed (m/s)", peak);
-                csv.Row(t + 1, start.x, start.y, start.z, edgeDist * 1000f, peak, !float.IsNaN(triggerAt), fell, stopDist * 1000f, margin * 1000f);
+                csv.Row(t + 1, reverse ? "reverse" : "forward", start.x, start.y, start.z, edgeDist * 1000f, peak, !float.IsNaN(triggerAt), fell, stopDist * 1000f, margin * 1000f);
                 ctx.EndTrial(t + 1);
                 yield return new WaitForSeconds(0.5f);   // let the recovery finish before the next teleport
             }
             csv.Flush();
-            s.Note(Id, $"The cliff sensors fired and the robot stopped on the desk in {stopped}/{n} runs at full manual speed. " +
+            s.Note(Id, $"The edge sensors (front cliffs or ToF drop-off forwards, rear cliff in reverse; {reversed} reverse runs) fired and the robot stopped on the desk in {stopped}/{n} runs at full manual speed. " +
                        "The braking distance is how far it rolled after the sensor saw the edge; the margin is how far the wheel axle stayed from the edge.");
         }
 

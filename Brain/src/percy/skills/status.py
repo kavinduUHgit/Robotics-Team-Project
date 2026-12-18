@@ -10,10 +10,20 @@ class StatusSkill(Skill):
 
     def tools(self) -> list[Tool]:
         return [
-            Tool("room_status", "Room temperature, humidity, CO2, light and noise", NoArgs, self.room,
-                 ["how warm is it", "is the air stuffy", "what's the temperature", "is it dark in here"]),
-            Tool("robot_status", "The robot's battery, temperature, mode and safety state", NoArgs, self.robot,
-                 ["how's your battery", "are you charging", "are you ok", "how hot are you"]),
+            Tool(
+                "room_status",
+                "Room temperature, humidity, CO2, light and noise",
+                NoArgs,
+                self.room,
+                ["how warm is it", "is the air stuffy", "what's the temperature", "is it dark in here"],
+            ),
+            Tool(
+                "robot_status",
+                "The robot's battery, temperature, mode and safety state",
+                NoArgs,
+                self.robot,
+                ["how's your battery", "are you charging", "are you ok", "how hot are you"],
+            ),
         ]
 
     async def room(self, _: NoArgs) -> str:
@@ -30,5 +40,7 @@ class StatusSkill(Skill):
             return "error: robot offline"
         b = t.battery
         state = "charging on the dock" if b.charging else "docked" if b.docked else "on battery"
-        safety = "e-stop on" if t.safety.estop else ("active: " + ", ".join(t.safety.active_vetoes)) if t.safety.active_vetoes else "all clear"
-        return f"battery {b.pct:.0f} % ({state}), SoC {t.soc_temp:.0f} °C{' throttled' if t.throttle else ''}, mode {t.mode}, safety {safety}, mood {t.mood.label}"
+        safety = (
+            "e-stop on" if t.safety.estop else ("active: " + ", ".join(t.safety.active_vetoes)) if t.safety.active_vetoes else "all clear"
+        )
+        return f"battery {b.pct:.0f} % ({state}), SoC {t.soc_temp:.0f} °C{' throttled' if t.throttle else ''}, mode {t.mode}, safety {safety}, mood {t.mood.label}"  # noqa: E501

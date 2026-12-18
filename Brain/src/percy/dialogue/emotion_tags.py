@@ -8,8 +8,25 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-FACE_TAGS = {"happy", "sad", "surprised", "curious", "thinking", "excited", "confused", "proud", "love", "shy", "scared",
-             "annoyed", "sleepy", "bored", "neutral", "determined", "focused"}
+FACE_TAGS = {
+    "happy",
+    "sad",
+    "surprised",
+    "curious",
+    "thinking",
+    "excited",
+    "confused",
+    "proud",
+    "love",
+    "shy",
+    "scared",
+    "annoyed",
+    "sleepy",
+    "bored",
+    "neutral",
+    "determined",
+    "focused",
+}
 GESTURE_TAGS = {"nod": "nod_yes", "shake": "shake_no", "think": "thinking", "bow": "bow"}
 TAG = re.compile(r"\[([a-zA-Z_ ]{2,20})\]|\*([a-zA-Z_ ]{2,20})\*")
 

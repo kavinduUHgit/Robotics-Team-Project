@@ -102,9 +102,15 @@ class Registry:
         if key == self._last_panel:
             return
         self._last_panel = key
-        panel = m.PanelData(timers=merged.get("timers", []), alarms=merged.get("alarms", []), reminders=merged.get("reminders", []),
-                            transcript=conv.get("transcript"), intent=conv.get("intent"), chat_line=conv.get("chat_line"),
-                            latency=conv.get("latency", {}))
+        panel = m.PanelData(
+            timers=merged.get("timers", []),
+            alarms=merged.get("alarms", []),
+            reminders=merged.get("reminders", []),
+            transcript=conv.get("transcript"),
+            intent=conv.get("intent"),
+            chat_line=conv.get("chat_line"),
+            latency=conv.get("latency", {}),
+        )
         self.p.bus.last["ui.panel"] = merged
         await self.p.hal.send("ui", m.Ui(kind="panel", panel=panel))
 
@@ -132,7 +138,10 @@ class Registry:
         bus = self.p.bus
         bus.on("audio.transcript", lambda d: self.note(transcript=str(d.get("text", ""))[:200], chat_line=""))
         bus.on("dialogue.intent", lambda d: self.note(intent=d.get("intent") or "→ LLM"))
-        bus.on("dialogue.reply", lambda d: self.note(chat_line=(self.conversation.get("chat_line", "") + " " + str(d.get("text", ""))).strip()[-300:]))
+        bus.on(
+            "dialogue.reply",
+            lambda d: self.note(chat_line=(self.conversation.get("chat_line", "") + " " + str(d.get("text", ""))).strip()[-300:]),
+        )
 
         def done(d: dict[str, Any]) -> None:
             tr = d.get("trace")

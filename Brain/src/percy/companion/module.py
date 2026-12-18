@@ -44,7 +44,7 @@ class CompanionModule:
 
     async def start(self, percy: Percy) -> None:
         self.p = percy
-        percy.companion = self   # type: ignore[attr-defined]
+        percy.companion = self  # type: ignore[attr-defined]
         if percy.skills is not None:
             from percy.skills.focus import FocusSkill
             from percy.skills.games_skill import GamesSkill
@@ -96,13 +96,18 @@ class CompanionModule:
         if self.busy:
             return
         if t.room.co2 > 1200 and self._due("co2"):
-            await self.p.hal.face("overlay", name="sweat", seconds=3)   # type: ignore[union-attr]
+            await self.p.hal.face("overlay", name="sweat", seconds=3)  # type: ignore[union-attr]
             await self.say(f"The air's getting stuffy, {t.room.co2:.0f} ppm of CO2. Maybe open a window?", "curious")
         elif t.room.temp_c < 18 and self._due("cold"):
-            await self.p.hal.face("clip", name="cold_brr")   # type: ignore[union-attr]
+            await self.p.hal.face("clip", name="cold_brr")  # type: ignore[union-attr]
             await self.say(f"Brr, it's only {t.room.temp_c:.0f} degrees in here.", "sad")
-        if self.present_since and now - self.present_since > BREAK_AFTER_S and now > self.break_snooze_until and self._due("break", BREAK_AFTER_S):
-            await self.p.hal.face("clip", name="break_stretch")   # type: ignore[union-attr]
+        if (
+            self.present_since
+            and now - self.present_since > BREAK_AFTER_S
+            and now > self.break_snooze_until
+            and self._due("break", BREAK_AFTER_S)
+        ):
+            await self.p.hal.face("clip", name="break_stretch")  # type: ignore[union-attr]
             await self.say("You've been at it for nearly an hour. Time for a stretch and a glass of water?", "happy")
             self.present_since = now
 
@@ -118,7 +123,7 @@ class CompanionModule:
             await self.say("Phew, I'm running hot. I'll take it easy for a bit.", "sad")
             vis = getattr(self.p, "vision", None)
             if vis is not None:
-                self.p.cfg.vision.fps = max(2.0, self.p.cfg.vision.fps / 2)   # thinking lighter while hot
+                self.p.cfg.vision.fps = max(2.0, self.p.cfg.vision.fps / 2)  # thinking lighter while hot
         elif e.kind in ("touch.pat", "touch.stroke"):
             await self._nudge_mood(social=0.05, reason="petting")
 
@@ -144,7 +149,7 @@ class CompanionModule:
         self.p.bus.last["dnd.active"] = on
         rem = next((s for s in (self.p.skills.skills if self.p.skills else []) if s.name == "reminders"), None)
         if rem is not None:
-            rem.hold = on   # type: ignore[attr-defined]
+            rem.hold = on  # type: ignore[attr-defined]
         await self.p.bus.publish("voice.control", "mute" if on else "unmute")
         if on:
             await self.p.hal.led("off")
@@ -153,9 +158,11 @@ class CompanionModule:
             await self.p.hal.face("mode", mode="eyes")
             await self.say("Welcome back!", "happy")
             if rem is not None:
-                await rem.user_returned()   # type: ignore[attr-defined]
+                await rem.user_returned()  # type: ignore[attr-defined]
             if self.notifications:
-                await self.say(f"You have {len(self.notifications)} new message{'s' * (len(self.notifications) > 1)}. Say read it to hear them.")
+                await self.say(
+                    f"You have {len(self.notifications)} new message{'s' * (len(self.notifications) > 1)}. Say read it to hear them."
+                )
 
     async def _maybe_brief(self, force: bool = False) -> None:
         assert self.p is not None
@@ -175,7 +182,7 @@ class CompanionModule:
         weather = next((s for s in (self.p.skills.skills if self.p.skills else []) if s.name == "weather"), None)
         if weather is not None and self.p.skills.online:
             try:
-                w = await weather.forecast_text("today")   # type: ignore[attr-defined]
+                w = await weather.forecast_text("today")  # type: ignore[attr-defined]
                 if w and not w.startswith("error"):
                     parts.append(w)
             except Exception:

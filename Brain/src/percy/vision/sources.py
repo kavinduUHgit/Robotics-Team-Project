@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 
 @dataclass
 class Frame:
-    image: np.ndarray            # BGR uint8
+    image: np.ndarray  # BGR uint8
     seq: int
     t: float
     source: str
@@ -81,7 +81,7 @@ class WebcamSource:
             ok, img = cap.read()
             if ok:
                 self._seq += 1
-                self.latest = Frame(cv2.flip(img, 1), self._seq, time.monotonic(), "webcam")   # mirror like a selfie
+                self.latest = Frame(cv2.flip(img, 1), self._seq, time.monotonic(), "webcam")  # mirror like a selfie
             time.sleep(max(0.0, period - (time.monotonic() - t0)))
         cap.release()
 

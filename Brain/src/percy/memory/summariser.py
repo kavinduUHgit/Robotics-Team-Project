@@ -49,8 +49,13 @@ async def nightly(llm: Any, store: Store) -> str | None:
     rows = store.q("SELECT role, text FROM conversations WHERE t >= ? ORDER BY t", (since,))
     text = None
     if rows and llm is not None:
-        text = await llm.complete([{"role": "user", "content": DAY_PROMPT.format(chat=_chat([{"role": r["role"], "content": r["text"]} for r in rows]))}])
-        store.x("INSERT INTO summaries(day, text, created) VALUES (?,?,?)", (dt.date.today().isoformat(), text.strip(), dt.datetime.now().timestamp()))
+        text = await llm.complete(
+            [{"role": "user", "content": DAY_PROMPT.format(chat=_chat([{"role": r["role"], "content": r["text"]} for r in rows]))}]
+        )
+        store.x(
+            "INSERT INTO summaries(day, text, created) VALUES (?,?,?)",
+            (dt.date.today().isoformat(), text.strip(), dt.datetime.now().timestamp()),
+        )
     store.apply_retention()
     return text
 

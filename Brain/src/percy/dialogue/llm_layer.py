@@ -59,13 +59,26 @@ class Brain:
     def __init__(self, dialogue: DialogueModule, percy: Percy) -> None:
         self.d, self.p = dialogue, percy
         cfg = percy.cfg
-        self.store = Store(cfg.data_dir / "memory.db", Embedder(cfg.memory.embed_model, cfg.models_dir / "embed", cfg.memory.allow_download))
+        self.store = Store(
+            cfg.data_dir / "memory.db", Embedder(cfg.memory.embed_model, cfg.models_dir / "embed", cfg.memory.allow_download)
+        )
         percy.store = self.store
         percy.people = People(self.store)
         self.skills = Registry(percy)
         percy.skills = self.skills
-        for s in (TimersSkill(), AlarmsSkill(), ReminderSkill(), TodoSkill(), RobotControlSkill(), StatusSkill(), MemorySkill(),
-                  PhotoSkill(), FindObjectSkill(), WhatIsThisSkill(), FacesSkill()):
+        for s in (
+            TimersSkill(),
+            AlarmsSkill(),
+            ReminderSkill(),
+            TodoSkill(),
+            RobotControlSkill(),
+            StatusSkill(),
+            MemorySkill(),
+            PhotoSkill(),
+            FindObjectSkill(),
+            WhatIsThisSkill(),
+            FacesSkill(),
+        ):
             self.skills.add(s)
         self.alarms = next(s for s in self.skills.skills if isinstance(s, AlarmsSkill))
         self.llm: Llm | None = None
@@ -83,8 +96,17 @@ class Brain:
         p.modules.set("memory", "available" if self.store.emb.name != "hash" else "degraded", self.store.emb.name)
         if cfg.llm.provider == "ollama":
             lc = cfg.llm
-            self.llm = Llm(lc.url, lc.model, [lc.fallback_model, *lc.fallbacks], lc.temperature, lc.top_p, lc.max_tokens,
-                           lc.keep_alive, lc.timeout_s, lc.pi_realistic_tok_s or (10.0 if getattr(cfg.audio, "pi_realistic", False) else 0.0))
+            self.llm = Llm(
+                lc.url,
+                lc.model,
+                [lc.fallback_model, *lc.fallbacks],
+                lc.temperature,
+                lc.top_p,
+                lc.max_tokens,
+                lc.keep_alive,
+                lc.timeout_s,
+                lc.pi_realistic_tok_s or (10.0 if getattr(cfg.audio, "pi_realistic", False) else 0.0),
+            )
             asyncio.create_task(self._connect_llm())
         else:
             p.modules.set("llm", "off", "disabled in config")
@@ -125,7 +147,11 @@ class Brain:
             return True
         if re.search(r"\bwhat do you (know|remember) about me\b", t):
             facts = self.store.what_do_you_know("user")
-            await self._say(("I remember that " + "; ".join(facts[:4]) + ".") if facts else "I don't remember anything about you yet.", "thinking", trace)
+            await self._say(
+                ("I remember that " + "; ".join(facts[:4]) + ".") if facts else "I don't remember anything about you yet.",
+                "thinking",
+                trace,
+            )
             return True
         if re.search(r"\bforget everything about me\b", t):
             self.store.forget_person("user")
@@ -134,7 +160,7 @@ class Brain:
             _log.info("privacy.forget_everything", facts=n)
             return True
         if re.search(r"\bforget my face\b", t):
-            for name in self.p.people.names():   # type: ignore[union-attr]
+            for name in self.p.people.names():  # type: ignore[union-attr]
                 self.store.forget_person(name, face_only=True)
             await self.p.bus.publish("vision.forget_faces", None)
             await self._say("Okay, I've forgotten your face.", "neutral", trace)
@@ -165,7 +191,7 @@ class Brain:
                             first = False
                         buf += ch.text
                         while (m := SENT_END.match(buf)) is not None:
-                            sentence, buf = m.group(1).strip(), buf[m.end():]
+                            sentence, buf = m.group(1).strip(), buf[m.end() :]
                             spoken.append(await self._sentence(sentence, trace))
                     calls.extend(ch.tool_calls)
             except Exception as e:
@@ -205,7 +231,9 @@ class Brain:
                 await self.p.hal.face("emotion", name=cue.emotion, intensity=0.8, duration_s=2.5)
             return ""
         gesture = cue.gesture or emotion_tags.yes_no(cue.text)
-        await self.p.bus.publish("dialogue.reply", {"text": cue.text, "emotion": cue.emotion or "neutral", "gesture": gesture, "trace": trace})
+        await self.p.bus.publish(
+            "dialogue.reply", {"text": cue.text, "emotion": cue.emotion or "neutral", "gesture": gesture, "trace": trace}
+        )
         return cue.text
 
     async def _say(self, text: str, emotion: str, trace: Any) -> None:

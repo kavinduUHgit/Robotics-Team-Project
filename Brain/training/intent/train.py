@@ -76,10 +76,19 @@ def main(seed: int = 7, paraphrase: bool = False) -> dict[str, float]:
     def oos_recall(y: list[str], p: list[str]) -> float:
         return float(recall_score([v == "llm" for v in y], [v == "llm" for v in p]))
 
-    m = {"heldout_accuracy": round(accuracy_score(yte, pte), 4), "heldout_oos_recall": round(oos_recall(yte, pte), 4),
-         "test_accuracy": round(accuracy_score(tlabels, pt), 4), "test_oos_recall": round(oos_recall(tlabels, pt), 4),
-         "n_train": len(ytr), "n_heldout": len(yte), "n_test": len(tlabels), "labels": len(set(labels)),
-         "embedder": emb.name, "target_accuracy": TARGET_ACC, "target_oos_recall": TARGET_OOS}
+    m = {
+        "heldout_accuracy": round(accuracy_score(yte, pte), 4),
+        "heldout_oos_recall": round(oos_recall(yte, pte), 4),
+        "test_accuracy": round(accuracy_score(tlabels, pt), 4),
+        "test_oos_recall": round(oos_recall(tlabels, pt), 4),
+        "n_train": len(ytr),
+        "n_heldout": len(yte),
+        "n_test": len(tlabels),
+        "labels": len(set(labels)),
+        "embedder": emb.name,
+        "target_accuracy": TARGET_ACC,
+        "target_oos_recall": TARGET_OOS,
+    }
     m["passed"] = bool(m["test_accuracy"] >= TARGET_ACC and m["test_oos_recall"] >= TARGET_OOS)
 
     # Final model on all data.
@@ -88,7 +97,9 @@ def main(seed: int = 7, paraphrase: bool = False) -> dict[str, float]:
     joblib.dump(final, d / "intent_clf.joblib")
     (d / "labels.json").write_text(json.dumps(sorted(set(labels)), indent=1))
     uniq = sorted(set(labels))
-    confusion_png(tlabels, pt, uniq, d / "confusion.png", f"Intent test set: acc {m['test_accuracy']:.3f}, OOS recall {m['test_oos_recall']:.3f}")
+    confusion_png(
+        tlabels, pt, uniq, d / "confusion.png", f"Intent test set: acc {m['test_accuracy']:.3f}, OOS recall {m['test_oos_recall']:.3f}"
+    )
     with (d / "errors.csv").open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["set", "text", "true", "predicted", "confidence"])

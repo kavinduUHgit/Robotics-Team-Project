@@ -18,7 +18,7 @@ from percy.memory.vectors import Embedder
 def test_store_facts_dedupe_recall_forget(tmp_path) -> None:  # type: ignore[no-untyped-def]
     s = Store(tmp_path / "m.db", Embedder(allow_download=False))
     assert s.add_fact("Sam likes green tea")
-    assert s.add_fact("Sam likes green tea") is None   # near duplicate
+    assert s.add_fact("Sam likes green tea") is None  # near duplicate
     s.add_fact("Sam's birthday is on 3 May", importance=0.9)
     hits = s.recall("what tea does Sam like", k=2)
     assert hits and "tea" in hits[0]["text"]
@@ -31,13 +31,16 @@ def test_store_facts_dedupe_recall_forget(tmp_path) -> None:  # type: ignore[no-
     assert s.apply_retention() == 1
 
 
-@pytest.mark.parametrize(("raw", "text", "emotion", "gesture"), [
-    ("[happy] Hello there!", "Hello there!", "happy", None),
-    ("[nod] [excited] Yes, let's go!", "Yes, let's go!", "excited", "nod_yes"),
-    ("[shake] No thanks.", "No thanks.", None, "shake_no"),
-    ("*thinking* Let me see.", "Let me see.", "thinking", None),
-    ("[weird] Odd tag gone.", "Odd tag gone.", None, None),
-])
+@pytest.mark.parametrize(
+    ("raw", "text", "emotion", "gesture"),
+    [
+        ("[happy] Hello there!", "Hello there!", "happy", None),
+        ("[nod] [excited] Yes, let's go!", "Yes, let's go!", "excited", "nod_yes"),
+        ("[shake] No thanks.", "No thanks.", None, "shake_no"),
+        ("*thinking* Let me see.", "Let me see.", "thinking", None),
+        ("[weird] Odd tag gone.", "Odd tag gone.", None, None),
+    ],
+)
 def test_emotion_tags(raw: str, text: str, emotion: str | None, gesture: str | None) -> None:
     c = emotion_tags.parse(raw)
     assert (c.text, c.emotion, c.gesture) == (text, emotion, gesture)
@@ -72,6 +75,7 @@ class FakeHal:
 
         class H:
             status, detail, action_id = "accepted", "", "a-1"
+
         return H()
 
     async def cancel_all(self, reason: str = "") -> None:
@@ -125,7 +129,7 @@ async def test_llm_layer_tool_call_and_tagged_reply(tmp_path) -> None:  # type: 
 async def test_fast_intent_beats_llm_and_offline_message(tmp_path) -> None:  # type: ignore[no-untyped-def]
     p, d, replies = await _percy(tmp_path)
     await d.on_transcript({"text": "percy go home", "source": "typed"})
-    assert p.hal.actions[0][0] == "dock"   # type: ignore[attr-defined]
+    assert p.hal.actions[0][0] == "dock"  # type: ignore[attr-defined]
     await d.on_transcript({"text": "tell me a story about dragons", "source": "typed"})
     assert "offline" in replies[-1]["text"]
 

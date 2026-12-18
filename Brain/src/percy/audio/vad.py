@@ -88,8 +88,15 @@ class Utterance:
 class Segmenter:
     """Turns frames + speech probabilities into utterances."""
 
-    def __init__(self, threshold: float = 0.5, min_speech_ms: int = 250, hangover_ms: int = 600,
-                 hangover_range: tuple[int, int] = (400, 900), max_s: float = 15.0, preroll_ms: int = 300) -> None:
+    def __init__(
+        self,
+        threshold: float = 0.5,
+        min_speech_ms: int = 250,
+        hangover_ms: int = 600,
+        hangover_range: tuple[int, int] = (400, 900),
+        max_s: float = 15.0,
+        preroll_ms: int = 300,
+    ) -> None:
         self.threshold, self.min_frames = threshold, min_speech_ms // 20
         self.hangover_ms, self.hang_lo, self.hang_hi = hangover_ms, *hangover_range
         self.max_frames = int(max_s * RATE / FRAME)

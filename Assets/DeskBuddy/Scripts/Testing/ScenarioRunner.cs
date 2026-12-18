@@ -41,11 +41,28 @@ namespace DeskBuddy.Testing
         public event Action<string> Finished;
 
         /// <summary>All scenarios, in report order.</summary>
-        public static IScenario[] AllScenarios() => new IScenario[]
+        public static IScenario[] AllScenarios()
         {
-            new T1EdgeSafety(), new T2ObstacleAvoidance(), new T3Docking(), new T4Spin(), new T5MoveExact(),
-            new T6OdometryDrift(), new T7FindPhone(), new T8SonarBench(), new T9IntentAccuracy(), new T10LowObstacle(), new T11EverydayCommands(),
-        };
+            // D3 (has the 8×8 ToF): ToF bench instead of sonar, plus T11–T22; D2 keeps its original set.
+            bool d3 = UnityEngine.Object.FindFirstObjectByType<DeskBuddy.Hardware.Tof8x8>(FindObjectsInactive.Include) != null;
+            if (!d3)
+                return new IScenario[]
+                {
+                    new T1EdgeSafety(), new T2ObstacleAvoidance(), new T3Docking(), new T4Spin(), new T5MoveExact(),
+                    new T6OdometryDrift(), new T7FindPhone(), new T8SonarBench(), new T9IntentAccuracy(), new T10LowObstacle(), new T11EverydayCommands(),
+                };
+            var list = new System.Collections.Generic.List<IScenario>
+            {
+                new T1EdgeSafety(), new T2ObstacleAvoidance(), new T3Docking(), new T4Spin(), new T5MoveExact(),
+                new T6OdometryDrift(), new T7FindPhone(), new Scenarios.D3.T8TofBench(), new T9IntentAccuracy(), new T10LowObstacle(),
+                new Scenarios.D3.T11NeckTracking(), new Scenarios.D3.T12ExpressionLatency(),
+                new Scenarios.D3.T16Watchdog(), new Scenarios.D3.T17ServoFuzz(), new Scenarios.D3.T18BatteryThermal(),
+                new Scenarios.D3.T19RoomSensors(), new Scenarios.D3.T21Soak(), new Scenarios.D3.T22FaultInjection(),
+                new T11EverydayCommands { IdOverride = "T23" },
+            };
+            list.AddRange(Scenarios.D3.BrainEvalImport.All());
+            return list.ToArray();
+        }
 
         Coroutine _run;
         string _memoryBackup;
@@ -175,6 +192,22 @@ namespace DeskBuddy.Testing
                 "- Scored with the SimulationOracle (ground truth); the robot itself only had its sensors, odometry and memory.\n" +
                 "- Per-trial data: `<scenario>.csv`; every robot event of every trial: `<scenario>_events.csv`.";
             ctx.Summary.Write(Path.Combine(folder, "summary.md"), header);
+            PointLatest(folder);
+        }
+
+        /// <summary>TestResults/latest → this run (symlink on macOS/Linux; LATEST.txt everywhere). Plots: `make report`.</summary>
+        static void PointLatest(string folder)
+        {
+            string root = Path.GetDirectoryName(folder), name = Path.GetFileName(folder);
+            File.WriteAllText(Path.Combine(root, "LATEST.txt"), name + "\n");
+            if (Application.platform == RuntimePlatform.WindowsEditor) return;
+            try
+            {
+                var psi = new System.Diagnostics.ProcessStartInfo("/bin/ln", $"-sfn \"{name}\" \"{Path.Combine(root, "latest")}\"")
+                    { UseShellExecute = false, CreateNoWindow = true };
+                System.Diagnostics.Process.Start(psi)?.WaitForExit(2000);
+            }
+            catch (System.Exception e) { Debug.LogWarning("TestResults/latest link: " + e.Message); }
         }
 
         static string BackupMemory(BlackBoard bb)
