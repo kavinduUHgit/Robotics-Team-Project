@@ -19,6 +19,8 @@ namespace DeskBuddy.Brain
         void Update()
         {
             if (brain == null || neck == null || !brain.Ready || brain.BlackBoard.LookRequest != null) return;
+            // The neck's own commanded angles (what the RP2040 reports), for placing what the head camera sees.
+            brain.BlackBoard.NeckAngles = () => new Vector2(neck.PanCommand, neck.TiltCommand);
             if (lookAt != null) brain.BlackBoard.LookRequest = lookAt.TaskHold;
             else brain.BlackBoard.LookRequest = (pan, tilt) => neck.RequestPose(pan, tilt, lookSpeedDps);
         }

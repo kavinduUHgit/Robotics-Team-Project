@@ -32,6 +32,9 @@ MonoBehaviour:
   cameraForward: 0.0514
   cameraHeight: 0.1152
   cameraPitchUpDeg: 0
+  neckPanAxisForward: 0.026
+  neckTiltPivotForward: 0.036
+  neckTiltPivotHeight: 0.0862
   hasLidar: 0
   hasTof: 1
   hasGyro: 1

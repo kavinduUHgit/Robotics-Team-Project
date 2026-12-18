@@ -49,6 +49,9 @@ namespace DeskBuddy.Firmware
         /// <param name="speedDps">Speed limit for this move (clamped to the configured maximum).</param>
         public void RequestPose(float panDeg, float tiltDeg, float speedDps = float.PositiveInfinity)
         {
+            // A non-finite request (a diverged controller upstream) is ignored: Clamp passes NaN straight through.
+            if (float.IsNaN(panDeg) || float.IsInfinity(panDeg) || float.IsNaN(tiltDeg) || float.IsInfinity(tiltDeg)) return;
+            if (float.IsNaN(speedDps)) return;
             _wantPan = _ctrl.ClampPan(panDeg);
             _wantTilt = _ctrl.ClampTilt(tiltDeg);
             _speed = Mathf.Min(speedDps, hardware.neck.maxSpeedDps);

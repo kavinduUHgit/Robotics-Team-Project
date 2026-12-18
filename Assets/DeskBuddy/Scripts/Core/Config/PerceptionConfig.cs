@@ -102,6 +102,10 @@ namespace DeskBuddy.Core
         [Tooltip("Re-aim the approach if a new sighting moves the object by more than this (m).")] public float retargetDistance = 0.04f;
         [Tooltip("At most one re-aim per this many seconds.")] public float retargetInterval = 1f;
         [Tooltip("A box cut off at the bottom within this distance of the image centre (fraction) means the object is right in front.")] public float rightInFrontHalfWidth = 0.2f;
+        [Tooltip("Searching with a neck (D3): hold the head straight ahead and tilted this much (deg, - = down), so the image's " +
+                 "bottom edge meets the desk near the robot (a box cut off there really is right in front) and attention can't " +
+                 "swing the camera mid-search. 0 = leave the neck to attention.")]
+        public float findNeckTiltDeg = 0f;
         [Tooltip("Greeting wiggle angle (deg).")] public float wiggleAngle = 15f;
         [Tooltip("Wiggle repeats: greeting swings, and twist pairs in the quick found-it wiggle.")] public int wiggleCount = 2;
         [Tooltip("Heading that faces the user (deg; the user sits at the front, -Z).")] public float faceUserHeading = 180f;

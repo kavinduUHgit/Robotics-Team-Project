@@ -186,7 +186,10 @@ namespace DeskBuddy.Firmware
             if (linkLost) output.Flags |= SafetyFlags.LinkTimeout;
             if ((output.Flags & SafetyFlags.Stalled) != 0) { _stall.Reset(); _slip.Reset(); }
 
-            _driver.Update(output.Applied, output.Brake, vBatt, _encLeft.Speed, _encRight.Speed, dt);
+            // A watchdog stop (brain lost) decelerates within watchdogStopS, as the RP2040 does (STOP_DECEL_S).
+            bool watchdogStop = (output.Flags & SafetyFlags.BrainLost) != 0;
+            _driver.Update(output.Applied, output.Brake, vBatt, _encLeft.Speed, _encRight.Speed, dt,
+                           watchdogStop ? Cfg.safety.watchdogStopS : 0f, watchdogStop ? Cfg.safety.watchdogPlugPwm : 0f);
             // Hold position when there is nothing to do (L298N "fast motor stop"), else drive.
             bool holdLeft = output.Brake || Mathf.Abs(_driver.PwmLeft) < 1e-4f && Mathf.Abs(_driver.SetPointLeft) < 1e-4f;
             bool holdRight = output.Brake || Mathf.Abs(_driver.PwmRight) < 1e-4f && Mathf.Abs(_driver.SetPointRight) < 1e-4f;
@@ -216,7 +219,7 @@ namespace DeskBuddy.Firmware
         {
             var b = Cfg.battery;
             var dock = chargePads != null ? DockStation.FindTouching(chargePads.position) : null;
-            float load = b.idleCurrent + AddOnCurrent + _motorLeft.BatteryCurrent + _motorRight.BatteryCurrent;
+            float load = BaseLoadCurrent(b) + AddOnCurrent + _motorLeft.BatteryCurrent + _motorRight.BatteryCurrent;
             bool wasCharging = Battery.IsCharging;
             Battery.Step(load, dock != null, dt, SimClock.BatteryMultiplier);
 

@@ -40,6 +40,14 @@ namespace DeskBuddy.Behaviours
         /// <summary>No "Found your ..." toast (used when another routine announces the result).</summary>
         public bool Quiet { get; set; }
 
+        /// <summary>
+        /// Where the robot believes the object is (world heading, deg), e.g. from hearing it ring; NaN = no idea. The first
+        /// look-around starts by turning that way.
+        /// </summary>
+        public float HintHeadingDeg { get; set; } = float.NaN;
+
+        bool _hintUsed;
+
         /// <summary>Friendly name for messages ("cell phone" → "phone").</summary>
         public static string Friendly(string label) => label == "cell phone" ? "phone" : label == "cup" ? "mug" : label;
 
@@ -51,6 +59,7 @@ namespace DeskBuddy.Behaviours
             _approachTries = 0;
             _approachTurnDeg = 0f;
             _seen = false;
+            _hintUsed = false;
             var p = bb.Config.perception;
             if (bb.Memory.TryRecall(_label, out var o) && bb.Memory.AgeSeconds(o) < p.recallMaxAge)
             {
@@ -58,6 +67,13 @@ namespace DeskBuddy.Behaviours
                 return;
             }
             BeginScan(bb, $"looking around for the {Friendly(_label)}");
+        }
+
+        /// <inheritdoc/>
+        public override void OnExit(BlackBoard bb)
+        {
+            if (bb.Config.perception.findNeckTiltDeg != 0f) bb.LookRequest?.Invoke(0f, 0f);   // hand the neck back to attention
+            base.OnExit(bb);
         }
 
         /// <summary>Carry on with the same step (a trip replans from here, avoiding where it got stuck).</summary>
@@ -68,6 +84,7 @@ namespace DeskBuddy.Behaviours
         {
             if (Status != BehaviourStatus.Running) return MotorRequest.Stop;
             var p = bb.Config.perception;
+            if (p.findNeckTiltDeg != 0f) bb.LookRequest?.Invoke(0f, p.findNeckTiltDeg);   // search pose (held, see config)
             if (_step < Step.FaceUser && Elapsed(bb) > p.findTimeout) return GiveUp($"after {p.findTimeout:0} s");
 
             // Seen it? (Not while already heading for it or celebrating.)
@@ -99,7 +116,8 @@ namespace DeskBuddy.Behaviours
                     float bearing = Mathf.Atan((det.Box.center.x - 0.5f) * 2f *
                         Mathf.Tan(bb.Config.robot.cameraVerticalFov * 0.5f * Mathf.Deg2Rad) * bb.Config.robot.cameraAspect);
                     StopChild(bb);
-                    StartChild(SpinBehaviour.By(bearing * Mathf.Rad2Deg, "LookAt"), bb);
+                    // The camera rides on the neck: the body turns by the bearing plus where the head was pointing.
+                    StartChild(SpinBehaviour.By(bearing * Mathf.Rad2Deg + bb.DetectionsNeck.x, "LookAt"), bb);
                     _step = Step.Centre;
                     Reason = $"glimpsed the {Friendly(_label)}: turning to look";
                 }
@@ -197,6 +215,15 @@ namespace DeskBuddy.Behaviours
         {
             StopChild(bb);
             _scanSteps = 0;
+            if (!_hintUsed && !float.IsNaN(HintHeadingDeg))
+            {
+                // Heard it (or was told roughly where): turn that way first, then look around from there.
+                _hintUsed = true;
+                StartChild(SpinBehaviour.ToHeading(HintHeadingDeg * Mathf.Deg2Rad, "TowardHint"), bb);
+                _step = Step.Centre;
+                Reason = $"I hear the {Friendly(_label)} over this way: turning to look";
+                return;
+            }
             _step = Step.ScanPause;
             _pauseUntil = bb.Time + bb.Config.perception.scanPause;   // look before the first turn too
             Reason = why;

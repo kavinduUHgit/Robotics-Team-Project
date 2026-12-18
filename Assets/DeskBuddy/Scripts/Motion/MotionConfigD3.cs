@@ -47,6 +47,13 @@ namespace DeskBuddy.Motion
             [Tooltip("Idle micro-saccade size (deg).")] public float saccadeDeg = 1.5f;
             [Tooltip("Idle micro-saccade interval (s, min/max).")] public Vector2 saccadeInterval = new Vector2(0.6f, 2.2f);
             [Tooltip("Neck speed limit for look-at moves (deg/s).")] public float neckSpeedDps = 180f;
+            [Tooltip("Tracking a moving target: aim this far ahead along its estimated angular velocity (s). Covers the camera " +
+                     "pipeline (~0.12 s), half a detection frame and the spring's ramp lag (2/ω).")]
+            public float trackLeadS = 0.2f;
+            [Tooltip("A same-name target update bigger than this is a jump (new eye lead, velocity reset), not tracking (deg).")]
+            public float trackJumpDeg = 15f;
+            [Tooltip("Velocity estimate smoothing: weight of the newest update (0-1).")] public float trackVelocityGain = 0.5f;
+            [Tooltip("Cap on the estimated target angular speed (deg/s).")] public float trackMaxDps = 120f;
         }
 
         /// <summary>Attention numbers.</summary>

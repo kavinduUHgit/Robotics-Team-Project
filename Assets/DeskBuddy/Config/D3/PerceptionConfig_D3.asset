@@ -91,6 +91,7 @@ MonoBehaviour:
   retargetDistance: 0.04
   retargetInterval: 1
   rightInFrontHalfWidth: 0.2
+  findNeckTiltDeg: -10
   wiggleAngle: 15
   wiggleCount: 2
   faceUserHeading: 180

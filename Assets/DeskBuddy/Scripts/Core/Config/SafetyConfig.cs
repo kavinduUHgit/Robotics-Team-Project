@@ -59,6 +59,10 @@ namespace DeskBuddy.Core
         [Tooltip("Battery warning below this voltage (V). 0 = off.")] public float batteryWarnVolts = 0f;
         [Tooltip("SoC temperature limit (°C). 0 = off.")] public float socTempLimitC = 0f;
         [Tooltip("Brain heartbeat older than this while it owns an action = brain lost (s).")] public float brainHeartbeatTimeout = 1.0f;
+        [Tooltip("Watchdog stop: the wheels ramp to 0 within this (s), like the RP2040's STOP_DECEL_S. 0 = normal accel ramp.")]
+        public float watchdogStopS = 0.2f;
+        [Tooltip("Watchdog stop: after the ramp, drive against remaining wheel motion with at most this PWM (active braking). 0 = brake only.")]
+        public float watchdogPlugPwm = 0.6f;
         [Tooltip("Size of the safety event log kept for telemetry and the panel.")] public int eventLogSize = 32;
     }
 }

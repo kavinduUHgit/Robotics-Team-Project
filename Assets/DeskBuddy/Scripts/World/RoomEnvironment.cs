@@ -85,7 +85,9 @@ namespace DeskBuddy.World
                 if (kb.yKey.wasPressedThisFrame) { WindowOpen = !WindowOpen; Toasts.Show(WindowOpen ? "Window open" : "Window closed"); }
                 if (kb.bKey.wasPressedThisFrame && kb.shiftKey.isPressed) { LampOn = !LampOn; Toasts.Show(LampOn ? "Desk lamp on" : "Desk lamp off"); }
             }
-            float dtMin = Time.deltaTime / 60f * Mathf.Max(1f, hoursPerSecond * 60f);
+            // Room minutes this frame: real minutes × the speed-up (sim seconds per real second = hoursPerSecond · 3600).
+            // (It was × hoursPerSecond · 60, so 72× ran at 1.2× and T19's CO₂ trend drowned in sensor noise.)
+            float dtMin = Time.deltaTime / 60f * Mathf.Max(1f, hoursPerSecond * 3600f);
             // Ground truth (world state).
             float target = WindowOpen ? outdoorTempC : DailyTemp(Hour);
             float rate = WindowOpen ? windowRateCPerMin : 0.05f;

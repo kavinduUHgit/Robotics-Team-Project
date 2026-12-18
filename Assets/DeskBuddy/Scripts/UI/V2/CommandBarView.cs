@@ -40,7 +40,7 @@ namespace DeskBuddy.UI.V2
             Btn(buttons, "Explore", () => Command(CommandType.Explore));
             Btn(buttons, "Spin", () => Command(CommandType.Spin, 360f));
             Btn(buttons, "Dance", () => Command(CommandType.Dance));
-            Btn(buttons, "Find phone", () => Command(CommandType.Find, float.NaN, "phone"));
+            Btn(buttons, "Find phone", () => Command(CommandType.Find, float.NaN, "cell phone"));
         }
 
         static void Btn(VisualElement row, string text, System.Action click, string cls = null)

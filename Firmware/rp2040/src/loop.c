@@ -173,7 +173,9 @@ void loop_tick(uint32_t now) {
 
     float tl, tr;
     motor_mix(S.out.lin_mps, S.out.ang_rps, &tl, &tr);
-    float pl = motor_pi_step(&S.left, tl, S.spd_l, dt), pr = motor_pi_step(&S.right, tr, S.spd_r, dt);
+    bool wd = (S.out.flags & SF_WATCHDOG) != 0;   /* brain lost: fast stop with capped active braking */
+    float pl = wd ? motor_pi_stop_step(&S.left, S.spd_l, dt) : motor_pi_step(&S.left, tl, S.spd_l, dt);
+    float pr = wd ? motor_pi_stop_step(&S.right, S.spd_r, dt) : motor_pi_step(&S.right, tr, S.spd_r, dt);
     hw_motor_pwm(pl, pr);
     servo_guard_rate(&S.neck_cur, &S.neck_goal, S.neck_dps, dt);
     hw_servos_cdeg(S.neck_cur.pan_cdeg, S.neck_cur.tilt_cdeg, S.out.servos_relax);

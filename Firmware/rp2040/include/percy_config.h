@@ -50,6 +50,7 @@
 #define MOTOR_KP 2.5f
 #define MOTOR_KI 18.0f
 #define STOP_DECEL_S 0.2f         /* watchdog: decelerate to 0 within this */
+#define STOP_PLUG_PWM 0.6f        /* watchdog: active braking against remaining motion is capped at this PWM */
 
 /* ---- neck ---- */
 #define PAN_HARD_MIN_CDEG (-9000)
@@ -77,7 +78,7 @@
 #define STALL_PWM 0.40f
 #define STALL_ENC_FRAC 0.10f
 #define STALL_MS 400
-#define BRAIN_TIMEOUT_MS 1000
+#define BRAIN_TIMEOUT_MS 500   /* 2.5 missed 5 Hz heartbeats: stop < 1.0 s after the last one (T16) */
 #define MOTION_MISSED_TICKS 3
 #define BATTERY_WARN_MV 6600
 #define BATTERY_CUTOFF_MV 6400

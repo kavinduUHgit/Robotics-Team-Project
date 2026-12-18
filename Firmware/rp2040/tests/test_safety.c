@@ -119,6 +119,16 @@ static void guards(void) {
     CHECK(m.target_mps <= ACCEL_MPS2 * 0.005f + 1e-6f && pwm > 0.0f, "accel limited, pushing forward");
     for (int i = 0; i < 200; i++) motor_pi_step(&m, 0.15f, 0.0f, 0.005f);
     CHECK(motor_pi_stalled(&m), "stall after > 0.4 s of push with no motion");
+    motor_pi_t w;
+    motor_pi_init(&w);
+    for (int i = 0; i < 100; i++) motor_pi_step(&w, TOP_SPEED_MPS, TOP_SPEED_MPS * 0.8f, 0.005f);   /* cruising, wound up */
+    int ticks = 0;
+    while (w.target_mps > 0.0f && ticks < 1000) { motor_pi_stop_step(&w, TOP_SPEED_MPS * 0.5f, 0.005f); ticks++; }
+    CHECK(ticks * 0.005f <= STOP_DECEL_S + 0.01f, "watchdog stop ramps to 0 within STOP_DECEL_S");
+    float brake = motor_pi_stop_step(&w, 0.1f, 0.005f);
+    CHECK(brake < 0.0f && brake >= -STOP_PLUG_PWM - 1e-6f, "watchdog stop brakes against motion, capped");
+    CHECK(w.integ == 0.0f, "watchdog stop drops the wound-up integral");
+    CHECK(motor_pi_stop_step(&w, 0.0f, 0.005f) == 0.0f, "watchdog stop idles once still");
     float l, r;
     motor_mix(0.0f, 1.0f, &l, &r);
     CHECK(l > 0.0f && r < 0.0f, "positive angular turns right");

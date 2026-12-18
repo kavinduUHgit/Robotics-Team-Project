@@ -100,15 +100,16 @@ namespace DeskBuddy.Brain
             float vHalf = r.cameraVerticalFov * 0.5f * Mathf.Deg2Rad;
             float tanV = Mathf.Tan(vHalf);
             float tanH = tanV * r.cameraAspect;
-            // + bearing = to the right, the same sign as heading.
-            float bearing = Mathf.Atan((d.Box.center.x - 0.5f) * 2f * tanH);
+            // + bearing = to the right, the same sign as heading; relative to the body (the head may be panned).
+            CameraPose(r, bb.DetectionsNeck, out float camForward, out float camSide, out float camHeight, out float pitchDeg, out float panRad);
+            float bearing = panRad + Mathf.Atan((d.Box.center.x - 0.5f) * 2f * tanH);
 
             float range = 0f;
             float m = p.borderMargin;
             p.TryGetSize(d.Label, out var size);
             // Angle of the box's bottom edge below the horizon: below the optical axis, minus the
             // camera's calibrated upward pitch.
-            float tanDown = Mathf.Tan(Mathf.Atan((0.5f - d.Box.yMin) * 2f * tanV) - r.cameraPitchUpDeg * Mathf.Deg2Rad);
+            float tanDown = Mathf.Tan(Mathf.Atan((0.5f - d.Box.yMin) * 2f * tanV) - pitchDeg * Mathf.Deg2Rad);
             bool tall = size.label != null && size.height >= p.flatObjectHeight;
             bool ground = d.Box.yMin > m && tanDown > Mathf.Tan(p.minGroundAngle * Mathf.Deg2Rad);
             if (ground)
@@ -116,8 +117,8 @@ namespace DeskBuddy.Brain
                 // Ground plane: everything rests on the desk, so the box's bottom edge is where the
                 // object touches it. Depth along the camera axis = camera height / tan(angle down);
                 // the off-centre bearing stretches that into the planar distance.
-                float depth = r.cameraHeight / tanDown;
-                range = depth / Mathf.Cos(bearing) + Mathf.Min(size.width * 0.5f, p.maxHalfDepth);
+                float depth = camHeight / tanDown;
+                range = depth / Mathf.Cos(bearing - panRad) + Mathf.Min(size.width * 0.5f, p.maxHalfDepth);
                 how = HowGroundPlane;
             }
             // Held up on a stand (a monitor): a cut-off view is the overhanging panel's end, and its box
@@ -133,7 +134,7 @@ namespace DeskBuddy.Brain
                 // an independent range: the ground plane, else the box size. With neither it is not
                 // used: a monitor's panel is held up above the beam, which passed under it to the plant
                 // behind, and the monitor was remembered 43 cm off. Flat objects are under the beam.
-                float sonar = bb.SonarDistance + r.sonarForward - r.cameraForward;
+                float sonar = bb.SonarDistance + r.sonarForward - camForward;
                 float check = ground ? range : boxRange;
                 if ((ground || sized) && Mathf.Abs(sonar - check) <= p.sonarAgreement * check)
                 {
@@ -148,10 +149,35 @@ namespace DeskBuddy.Brain
                 how = "box size";
             }
             var pose = bb.DetectionsPose ?? bb.Pose;   // where the robot was when the frame was taken
-            Vector2 cam = pose.Position + pose.Forward * r.cameraForward;
+            var right = new Vector2(pose.Forward.y, -pose.Forward.x);
+            Vector2 cam = pose.Position + pose.Forward * camForward + right * camSide;
             float h = pose.Heading + bearing;
             position = cam + new Vector2(Mathf.Sin(h), Mathf.Cos(h)) * Mathf.Max(0f, range);
             return true;
+        }
+
+        /// <summary>
+        /// Where the camera is (body frame: forward, right, height, m) and how it points (pitch deg, pan rad) for a neck
+        /// pose (pan, tilt deg). The config's camera numbers are at pan = tilt = 0; a fixed camera (D2) ignores the neck.
+        /// </summary>
+        public static void CameraPose(RobotConfig r, Vector2 neckDeg, out float forward, out float side, out float height,
+                                      out float pitchDeg, out float panRad)
+        {
+            forward = r.cameraForward;
+            side = 0f;
+            height = r.cameraHeight;
+            pitchDeg = r.cameraPitchUpDeg;
+            panRad = 0f;
+            if (r.neckTiltPivotHeight <= 0f) return;
+            // Tilt swings the lens about the tilt pivot (+ = up), then pan swings that about the pan axis (+ = right).
+            float t = neckDeg.y * Mathf.Deg2Rad, ct = Mathf.Cos(t), st = Mathf.Sin(t);
+            float f0 = r.cameraForward - r.neckTiltPivotForward, u0 = r.cameraHeight - r.neckTiltPivotHeight;
+            float f = r.neckTiltPivotForward + f0 * ct - u0 * st - r.neckPanAxisForward;
+            height = r.neckTiltPivotHeight + f0 * st + u0 * ct;
+            panRad = neckDeg.x * Mathf.Deg2Rad;
+            forward = r.neckPanAxisForward + f * Mathf.Cos(panRad);
+            side = f * Mathf.Sin(panRad);
+            pitchDeg = r.cameraPitchUpDeg + neckDeg.y;
         }
 
         /// <summary>Range from the box's size and the class's typical size; false if unknown or cut off.</summary>

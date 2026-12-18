@@ -44,6 +44,10 @@ namespace DeskBuddy.Core
         [Tooltip("Robot camera: distance ahead of the robot centre (m).")] public float cameraForward = 0.053f;
         [Tooltip("Robot camera: lens height above the desk (m), from the CAD model. The camera looks level.")] public float cameraHeight = 0.062f;
         [Tooltip("Camera pitch above level (deg): the robot sits nose-up on its skids. Calibrated once, like a real camera.")] public float cameraPitchUpDeg = 2f;
+        [Tooltip("Camera on a pan/tilt neck (D3): pan axis distance ahead of the robot centre (m). The camera numbers above are at pan = tilt = 0.")]
+        public float neckPanAxisForward = 0f;
+        [Tooltip("Camera on a pan/tilt neck (D3): tilt pivot ahead of the robot centre (m).")] public float neckTiltPivotForward = 0f;
+        [Tooltip("Camera on a pan/tilt neck (D3): tilt pivot height above the desk (m). 0 = fixed camera (D2).")] public float neckTiltPivotHeight = 0f;
 
         [Header("Add-on sensors (switch all off for the original robot)")]
         [Tooltip("360° LiDAR on top (LDROBOT LD06).")] public bool hasLidar = true;

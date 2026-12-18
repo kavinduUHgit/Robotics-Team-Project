@@ -49,11 +49,17 @@ namespace DeskBuddy.Testing.Scenarios.D3
             }
             thermal.State = prev;
             float used = pct0 - ctx.Firmware.Latest.BatteryPercent;
-            float hours = used > 0.01f ? dur / 3600f * 100f / used : float.PositiveInfinity;
+            // The gauge's 100 % is the whole pack; the spec's runtime is to the cut-off (usable Wh of the nominal Wh):
+            // extrapolate to that share, from the robot's own percentage and its configured pack numbers.
+            var bc = ctx.Cfg.battery;
+            float usablePct = 100f * Mathf.Clamp01(thermal.hardware != null
+                ? thermal.hardware.power.usableWh / (bc.capacityMah / 1000f * bc.vNominal) : 1f);
+            float hours = used > 0.01f ? dur / 3600f * usablePct / used : float.PositiveInfinity;
             s.Add(Id, "extrapolated runtime (h)", hours);
             s.Add(Id, "peak SoC temperature (°C)", peak);
             s.Add(Id, "time throttled (%)", samples > 0 ? 100f * throttled / samples : 0f);
             csv.Flush();
+            s.Note(Id, $"Runtime is extrapolated to the usable {usablePct:0} % of the pack (to the cut-off), as the spec's 21 Wh ÷ 14.9 W.");
             s.Note(Id, $"{dur / 60f:0} min of LLM load used {used:0.0} % of the battery (the percentage comes from the robot's own INA219/voltage estimate).");
         }
     }

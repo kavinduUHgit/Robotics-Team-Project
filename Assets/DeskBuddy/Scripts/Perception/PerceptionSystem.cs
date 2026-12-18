@@ -75,10 +75,11 @@ namespace DeskBuddy.Perception
             _next = SimClock.Now + 1f / Cfg.sim.detectorHz;
             var detector = Current;
             var takenAt = brain.BlackBoard.Pose;   // the robot's own pose estimate as the frame is taken
-            detector.Detect(d => OnDetections(detector, d, takenAt));
+            var neckAt = brain.BlackBoard.NeckAngles?.Invoke() ?? Vector2.zero;   // and where the head pointed
+            detector.Detect(d => OnDetections(detector, d, takenAt, neckAt));
         }
 
-        void OnDetections(IObjectDetector detector, IReadOnlyList<Detection> detections, Pose2D takenAt)
+        void OnDetections(IObjectDetector detector, IReadOnlyList<Detection> detections, Pose2D takenAt, Vector2 neckAt)
         {
             if (detector != Current) return;   // switched while it was thinking
             Latest = detections;
@@ -88,6 +89,7 @@ namespace DeskBuddy.Perception
             bb.Detections = detections;
             bb.DetectionsTime = SimClock.Now;
             bb.DetectionsPose = takenAt;
+            bb.DetectionsNeck = neckAt;
             _objectMemory.Update(bb, detections);
             Detected?.Invoke(detections);
         }

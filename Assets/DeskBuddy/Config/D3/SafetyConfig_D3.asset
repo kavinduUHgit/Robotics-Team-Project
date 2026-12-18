@@ -39,5 +39,7 @@ MonoBehaviour:
   tiltLimitDeg: 25
   batteryWarnVolts: 6.6
   socTempLimitC: 85
-  brainHeartbeatTimeout: 1
+  brainHeartbeatTimeout: 0.5
+  watchdogStopS: 0.2
+  watchdogPlugPwm: 0.6
   eventLogSize: 32

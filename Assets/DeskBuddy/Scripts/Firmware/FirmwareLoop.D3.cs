@@ -41,6 +41,17 @@ namespace DeskBuddy.Firmware
         /// <summary>The brain is alive (called by the bridge for every heartbeat/message).</summary>
         public void BrainHeartbeat() => _lastHeartbeat = SimClock.Now;
 
+        /// <summary>
+        /// Pi + Hailo + peripherals at the battery (A). D3: the compute state's battery-side power (spec 4.5, already
+        /// through the 5 V buck) at the pack's terminal voltage, so an LLM chat drains it twice as fast as idling;
+        /// without the Pi model (D2): the fixed idle current.
+        /// </summary>
+        float BaseLoadCurrent(BatteryConfig b)
+        {
+            if (thermal == null) return b.idleCurrent;
+            return thermal.ComputeW / Mathf.Max(b.vCutoff, Battery.TerminalVoltage);
+        }
+
         /// <summary>Nearest obstacle the ToF sees in the robot's path (m), or +∞.</summary>
         public float TofObstacleRange => _tofObstacle;
 

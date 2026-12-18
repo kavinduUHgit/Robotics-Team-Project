@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using DeskBuddy.Core;
+using UnityEngine;
 
 namespace DeskBuddy.Brain
 {
@@ -19,6 +20,15 @@ namespace DeskBuddy.Brain
         /// the robot the wrong way.
         /// </summary>
         public Pose2D? DetectionsPose;
+
+        /// <summary>
+        /// The neck's own commanded (pan, tilt) in degrees when that frame was taken: the camera rides on the neck (D3),
+        /// so a box's bearing and its angle below the horizon depend on where the head was pointing.
+        /// </summary>
+        public Vector2 DetectionsNeck;
+
+        /// <summary>The neck firmware's current commanded (pan, tilt) in degrees; null on robots without a neck (D2).</summary>
+        public System.Func<Vector2> NeckAngles;
 
         /// <summary>Best current detection of a class (confidence ≥ minimum), if any.</summary>
         public bool TrySee(string label, float minConfidence, out Detection best)

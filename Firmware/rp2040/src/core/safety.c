@@ -35,7 +35,7 @@ safety_out_t safety_step(safety_state_t *s, const safety_in_t *in) {
     /* 2. Watchdog: motion stack silent, or the brain owns motion and its heartbeat is late. */
     if (in->motion_ticks_missed >= MOTION_MISSED_TICKS || (in->brain_owns_motion && in->brain_hb_age_ms > BRAIN_TIMEOUT_MS)) {
         o.flags |= SF_WATCHDOG;
-        lin = ang = 0.0f;   /* the motor layer ramps to 0 within STOP_DECEL_S */
+        lin = ang = 0.0f;   /* the motor layer ramps to 0 within STOP_DECEL_S (motor_pi_stop_step) */
     }
     /* 3. Cliffs: stop towards the hazard; forced 30 mm away only if the other side is clear; lock until turned > 60°. */
     bool front = in->cliffs & (CLIFF_FL | CLIFF_FR), back = in->cliffs & (CLIFF_RL | CLIFF_RR);

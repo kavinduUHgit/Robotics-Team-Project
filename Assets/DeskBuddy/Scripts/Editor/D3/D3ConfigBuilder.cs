@@ -59,6 +59,7 @@ namespace DeskBuddy.EditorTools
             c.nav.markerYawSigmaPerM2 = 6.3f;
             EditorUtility.SetDirty(c.nav);
             c.perception.markerCornerNoisePx = 1.5f;
+            c.perception.findNeckTiltDeg = -10f;   // D3 head camera: frame bottom meets the desk ~0.2 m out (final test pass, T7)
             EditorUtility.SetDirty(c.perception);
             c.behaviour.moveStopLead = MoveStopLead;
             EditorUtility.SetDirty(c.behaviour);
@@ -136,6 +137,10 @@ namespace DeskBuddy.EditorTools
             r.cameraForward = 0.0514f;
             r.cameraHeight = 0.1152f;
             r.cameraPitchUpDeg = 0f;
+            // The camera rides on the neck: pivots from the D3 model (measured in the built rig).
+            r.neckPanAxisForward = 0.026f;
+            r.neckTiltPivotForward = 0.036f;
+            r.neckTiltPivotHeight = 0.0862f;
             r.hasLidar = false;                       // D3 has no LiDAR
             r.hasIrReceiver = false;                  // nor an IR beacon receiver
             r.hasTof = true;
@@ -213,7 +218,11 @@ namespace DeskBuddy.EditorTools
             f.stallCurrentFraction = 0.65f;
             f.batteryWarnVolts = 6.6f;
             f.socTempLimitC = 85f;
-            f.brainHeartbeatTimeout = 1.0f;
+            // Spec 7 config says 1.0 s, but T16 wants the wheels stopped < 1.0 s after the last heartbeat and the ramp-down
+            // takes ~0.35 s: 0.5 s (2.5 missed heartbeats at 5 Hz) meets it with margin. Deviation (final test pass).
+            f.brainHeartbeatTimeout = 0.5f;
+            f.watchdogStopS = 0.2f;   // = STOP_DECEL_S in percy_config.h
+            f.watchdogPlugPwm = 0.6f; // = STOP_PLUG_PWM
             f.stopDistance = 0.06f;
             f.slowDistance = 0.12f;
             f.slowSpeed = 0.05f;

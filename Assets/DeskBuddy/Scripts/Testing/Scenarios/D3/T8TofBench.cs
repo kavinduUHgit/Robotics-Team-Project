@@ -57,6 +57,9 @@ namespace DeskBuddy.Testing.Scenarios.D3
                     for (int z = 0; z < fr.RangeMm.Length; z++)
                     {
                         // True range along the zone's centre ray (ground truth: scoring only).
+                        // A zone "sees the board" only if all its sub-rays do: at 80 cm the lower zones' cones also take in
+                        // the desk in front, and a real VL53L8CX zone then reports that nearer return (not a ranging error).
+                        if (!WholeZoneOnBoard(tof, floor, z, board)) continue;
                         var dir = tof.transform.TransformDirection(ZoneDir(floor, z));
                         if (!Physics.Raycast(tof.transform.position, dir, out var hit, 2f) || hit.collider.gameObject != board) continue;
                         onBoard++;
@@ -70,8 +73,19 @@ namespace DeskBuddy.Testing.Scenarios.D3
             Object.Destroy(board);
             if (props != null) RandomDesk.SetAllActive(props.transform, true);
             csv.Flush();
-            s.Note(Id, "Each zone that sees the board is compared with the true range along that zone's centre ray. The error is the " +
+            s.Note(Id, "Only zones whose whole cone (every sub-ray) is on the board are scored. Each zone that sees the board is compared with the true range along that zone's centre ray. The error is the " +
                        "modelled noise (3 mm + 1.5 % of range) plus the spread of the zone's sub-rays.");
+        }
+
+        static bool WholeZoneOnBoard(Tof8x8 tof, TofFloorModel floor, int zone, GameObject board)
+        {
+            int k = floor.SubRays * floor.SubRays;
+            for (int i = 0; i < k; i++)
+            {
+                var dir = tof.transform.TransformDirection(floor.Directions[zone * k + i]);   // ground truth: scoring only
+                if (!Physics.Raycast(tof.transform.position, dir, out var hit, 2f) || hit.collider.gameObject != board) return false;
+            }
+            return true;
         }
 
         static Vector3 ZoneDir(TofFloorModel floor, int zone)

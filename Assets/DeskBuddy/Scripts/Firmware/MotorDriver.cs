@@ -18,6 +18,8 @@ namespace DeskBuddy.Firmware
         float _setLeft, _setRight;      // accel-limited wheel speed set-points (m/s)
         float _intLeft, _intRight;      // integral terms (PWM)
         float _accLeft, _accRight;      // set-point acceleration (m/s²), jerk-limited
+        bool _fastStop;                 // a watchdog stop is ramping the set-points down
+        float _stopRateLeft, _stopRateRight;   // its fixed deceleration per wheel (m/s²)
 
         /// <summary>Create a driver.</summary>
         public MotorDriver(RobotConfig cfg) => _cfg = cfg;
@@ -51,8 +53,12 @@ namespace DeskBuddy.Firmware
         /// <param name="measuredLeft">Left encoder speed (m/s).</param>
         /// <param name="measuredRight">Right encoder speed (m/s).</param>
         /// <param name="dt">Tick length (s).</param>
+        /// <param name="stopWithinS">&gt; 0: a watchdog stop: ramp both set-points linearly to 0 within this time
+        /// (like the RP2040's STOP_DECEL_S), however fast the normal acceleration limit is. 0 = normal ramp.</param>
+        /// <param name="plugPwm">Watchdog stop only: once the ramp is done, drive against any remaining wheel motion with
+        /// at most this PWM (active braking; the shorted-winding brake alone fades with speed). 0 = brake only.</param>
         public void Update(MotorRequest request, bool brake, float batteryVolts,
-                           float measuredLeft, float measuredRight, float dt)
+                           float measuredLeft, float measuredRight, float dt, float stopWithinS = 0f, float plugPwm = 0f)
         {
             if (brake)
             {
@@ -65,6 +71,28 @@ namespace DeskBuddy.Firmware
             }
 
             Kinematics(request.Linear, request.Angular, _cfg.effectiveTrackWidth, out float wantLeft, out float wantRight);
+
+            if (stopWithinS > 0f)
+            {
+                if (!_fastStop)
+                {
+                    // Fix the deceleration at onset so both wheels reach 0 together within stopWithinS.
+                    _fastStop = true;
+                    _stopRateLeft = Mathf.Max(_cfg.accelLimit, Mathf.Abs(_setLeft) / stopWithinS);
+                    _stopRateRight = Mathf.Max(_cfg.accelLimit, Mathf.Abs(_setRight) / stopWithinS);
+                    _accLeft = _accRight = 0f;
+                }
+                _setLeft = Mathf.MoveTowards(_setLeft, 0f, _stopRateLeft * dt);
+                _setRight = Mathf.MoveTowards(_setRight, 0f, _stopRateRight * dt);
+                // Feed-forward only: the integral was built up to push the robot along, and kept on pushing it through
+                // the stop (wind-up). Without it the motor's back-EMF brakes the wheels down the ramp.
+                _intLeft = _intRight = 0f;
+                float vMaxStop = Mathf.Max(0.05f, _cfg.MaxWheelSpeed(batteryVolts));
+                PwmLeft = StopPwm(_setLeft, measuredLeft, vMaxStop, plugPwm);
+                PwmRight = StopPwm(_setRight, measuredRight, vMaxStop, plugPwm);
+                return;
+            }
+            _fastStop = false;
 
             // Acceleration limit: wheels cannot change speed faster than accelLimit (avoids slip and tipping).
             _setLeft = Ramp(_setLeft, wantLeft, ref _accLeft, dt);
@@ -91,6 +119,21 @@ namespace DeskBuddy.Firmware
             if ((want - next) * err <= 0f) { acc = 0f; return want; }
             return next;
         }
+
+        /// <summary>
+        /// Watchdog-stop PWM: feed-forward down the ramp; at 0, push against what the encoder still sees, proportional
+        /// to it and capped, until it is below <see cref="PlugStopMps"/> (then 0, and the driver brakes and parks).
+        /// </summary>
+        float StopPwm(float setPoint, float measured, float vMax, float plugPwm)
+        {
+            if (Mathf.Abs(setPoint) >= 1e-4f) return CompensateDeadband(Mathf.Clamp(setPoint / vMax, -1f, 1f), _cfg.pwmDeadband);
+            if (plugPwm <= 0f || Mathf.Abs(measured) < PlugStopMps) return 0f;
+            float u = Mathf.Clamp(-measured / vMax * PlugGain, -plugPwm, plugPwm);
+            return CompensateDeadband(u, _cfg.pwmDeadband);
+        }
+
+        const float PlugStopMps = 0.008f;   // below one encoder count per window-ish: let the brake and gearbox finish
+        const float PlugGain = 4f;          // PWM per (m/s ÷ max speed): full plug at a quarter of top speed
 
         float WheelPwm(float setPoint, float measured, float vMax, float dt, ref float integral)
         {
@@ -123,6 +166,7 @@ namespace DeskBuddy.Firmware
         {
             _setLeft = _setRight = _intLeft = _intRight = 0f;
             _accLeft = _accRight = 0f;
+            _fastStop = false;
             PwmLeft = PwmRight = 0f;
         }
     }
