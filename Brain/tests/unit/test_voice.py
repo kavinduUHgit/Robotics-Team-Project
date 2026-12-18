@@ -45,6 +45,29 @@ def test_intent_slots_and_misses() -> None:
     assert normalise("Hey Percy, um, could you dock?") == "dock"
 
 
+@pytest.mark.parametrize(
+    ("text", "name", "args"),
+    [
+        # "go back to <something>" is not a drive command (it used to reverse the robot).
+        ("go back to speaking normally", "whisper_off", None),
+        ("go back to sleep", None, None),
+        ("quit whispering", "whisper_off", None),
+        ("you don't have to whisper", "whisper_off", None),
+        ("rotate right", "turn", {"degrees": 90.0}),
+        ("rotate 30 degrees left", "turn", {"degrees": -30.0}),
+        ("drive off the charging station", "undock", None),
+    ],
+)
+def test_intent_rule_fixes(text: str, name: str | None, args: dict[str, float] | None) -> None:
+    i = match(text)
+    if name is None:
+        assert i is None or i.name != "move", i
+        return
+    assert i is not None and i.name == name, i
+    if args is not None:
+        assert i.actions[0].args == args
+
+
 def _tone(seconds: float, amp: float, hz: float = 220.0) -> np.ndarray:
     t = np.arange(int(seconds * RATE)) / RATE
     return (amp * np.sin(2 * np.pi * hz * t)).astype(np.float32)

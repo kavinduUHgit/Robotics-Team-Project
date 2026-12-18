@@ -83,24 +83,39 @@ def match(text: str) -> Intent | None:
         return Intent("stop", actions=[Action("stop", priority=90)], reply="Stopping.", control="cancel")
     if has(r"\bstop listening\b", r"\b(mute|go deaf)\b"):
         return Intent("mute", reply="Okay, I'll stop listening.", control="mute")
+    # whisper_off first: "stop whispering" / "no need to whisper" mention whispering too.
+    if has(
+        r"\bspeak (normally|up|louder)\b",
+        r"\bnormal (speaking )?voice\b",
+        r"\b(stop|quit|no more|no need to|don't have to) whisper(ing)?\b",
+        r"\b(speak|speaking|talk|talking) normally\b",
+    ):
+        return Intent("whisper_off", reply="Back to my normal voice.", control="whisper_off")
     if has(r"\bspeak (quietly|softly)\b", r"\bwhisper\b", r"\bquiet mode\b"):
         return Intent("whisper_on", reply="I'll keep my voice down.", control="whisper_on")
-    if has(r"\bspeak (normally|up|louder)\b", r"\bnormal voice\b"):
-        return Intent("whisper_off", reply="Back to my normal voice.", control="whisper_off")
     # Before "dock": "get off the dock" contains the word dock.
-    if has(r"\b(get|come|drive|roll) (off|out of) (the|your) (dock|charger|base)\b", r"\bundock\b", r"\bleave (the|your) (dock|charger)\b"):
+    if has(
+        r"\b(get|come|drive|roll) (off|out of) (the|your) (dock|charger|base|charging (base|station|dock))\b",
+        r"\bundock\b",
+        r"\bleave (the|your) (dock|charger)\b",
+    ):
         return Intent("undock", actions=[Action("undock")], reply="Off we go.")
     if has(r"\b(go|get) (home|back to (your|the) (dock|charger|base))\b", r"\b(dock|charge yourself|go charge|recharge)\b"):
         return Intent("dock", actions=[Action("dock")], reply="Heading home to charge.", face={"op": "clip", "name": "going_home"})
     if has(r"\bcome (here|over|to me)\b"):
         return Intent("come_here", actions=[Action("come_here")], reply="Coming!", emotion="happy")
-    if m := re.search(rf"\bturn (left|right|around)(?: {NUM} degrees?)?", t):
+    if m := re.search(rf"\b(?:turn|rotate) (left|right|around)(?: {NUM} degrees?)?", t):
         deg = 180.0 if m.group(1) == "around" else number(m.group(2), 90.0)
         sign = 1.0 if m.group(1) == "right" else -1.0 if m.group(1) == "left" else 1.0
         return Intent("turn", slots={"degrees": sign * deg}, actions=[Action("turn_angle", {"degrees": sign * deg})], reply="")
+    if m := re.search(rf"\b(?:turn|rotate) {NUM} degrees? (?:to the )?(left|right)\b", t):
+        deg = number(m.group(1), 90.0) * (1.0 if m.group(2) == "right" else -1.0)
+        return Intent("turn", slots={"degrees": deg}, actions=[Action("turn_angle", {"degrees": deg})], reply="")
     if has(r"\b(spin|do a spin|twirl)\b"):
         return Intent("spin", actions=[Action("spin", {"degrees": 360})], reply="Wheee!", emotion="excited")
-    if m := re.search(rf"\b(go|move|drive) (forward|ahead|back|backwards?)(?: {NUM} (cm|centimet(?:er|re)s?|mm|m|met(?:er|re)s?))?", t):
+    # "back" but not "go back to ..." (to sleep, to talking normally): that's not a drive command.
+    move_re = rf"\b(go|move|drive) (forward|ahead|back(?!\s+to\b)|backwards?)(?: {NUM} (cm|centimet(?:er|re)s?|mm|m|met(?:er|re)s?))?"
+    if m := re.search(move_re, t):
         dist = number(m.group(3), 10.0)
         unit = m.group(4) or "cm"
         metres = dist / 100.0 if unit.startswith("c") else dist / 1000.0 if unit == "mm" else dist

@@ -21,6 +21,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, confusion_matrix, recall_score
 from sklearn.model_selection import train_test_split
 
+from percy.dialogue.intent_clf import TRAINED_MIN_PROB
 from percy.memory.vectors import Embedder
 from training.common import MODELS, out_dir, register, write_metrics
 from training.intent.build_data import HERE, build, norm
@@ -76,11 +77,18 @@ def main(seed: int = 7, paraphrase: bool = False) -> dict[str, float]:
     def oos_recall(y: list[str], p: list[str]) -> float:
         return float(recall_score([v == "llm" for v in y], [v == "llm" for v in p]))
 
+    # What the brain actually does: below TRAINED_MIN_PROB the classifier abstains and the LLM answers.
+    routed = [p if c >= TRAINED_MIN_PROB else "llm" for p, c in zip(pt, proba, strict=True)]
+
     m = {
         "heldout_accuracy": round(accuracy_score(yte, pte), 4),
         "heldout_oos_recall": round(oos_recall(yte, pte), 4),
         "test_accuracy": round(accuracy_score(tlabels, pt), 4),
         "test_oos_recall": round(oos_recall(tlabels, pt), 4),
+        "routed_min_prob": TRAINED_MIN_PROB,
+        "routed_accuracy": round(accuracy_score(tlabels, routed), 4),
+        "routed_oos_recall": round(oos_recall(tlabels, routed), 4),
+        "routed_wrong_tool": int(sum(r != "llm" and r != y for r, y in zip(routed, tlabels, strict=True))),
         "n_train": len(ytr),
         "n_heldout": len(yte),
         "n_test": len(tlabels),
@@ -89,7 +97,9 @@ def main(seed: int = 7, paraphrase: bool = False) -> dict[str, float]:
         "target_accuracy": TARGET_ACC,
         "target_oos_recall": TARGET_OOS,
     }
-    m["passed"] = bool(m["test_accuracy"] >= TARGET_ACC and m["test_oos_recall"] >= TARGET_OOS)
+    # Targets apply to the routed behaviour (the classifier is only trusted above its threshold); the raw argmax
+    # numbers are kept for comparison.
+    m["passed"] = bool(m["routed_accuracy"] >= TARGET_ACC and m["routed_oos_recall"] >= TARGET_OOS)
 
     # Final model on all data.
     final = CalibratedClassifierCV(LogisticRegression(C=8.0, max_iter=3000), method="isotonic", cv=3).fit(x, labels)

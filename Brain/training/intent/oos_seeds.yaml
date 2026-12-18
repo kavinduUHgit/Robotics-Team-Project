@@ -39,6 +39,15 @@ templates:
   - "what do you think about {topic}"
   - "explain {topic} to me"
   - "is {thing} better than {thing2}"
+  # Added after the first trained run's error review (see data_card.md): chat about the robot itself, the user's
+  # news and feelings, sums and recommendations were pulled towards look-alike tool intents.
+  - "what's your favourite {pref}"
+  - "do you like {pref_pl}"
+  - "i {news} today"
+  - "i'm feeling {mood}"
+  - "what's {n} {op} {m}"
+  - "what should i {activity}"
+  - "do you ever {robot_verb}"
 fills:
   country: [france, spain, japan, kenya, canada, peru, norway, india, egypt, chile, italy, vietnam]
   topic: [black holes, the roman empire, climate change, volcanoes, dinosaurs, the internet, football, jazz, quantum physics, the tudors, coffee, chess]
@@ -46,3 +55,12 @@ fills:
   thing2: [a kettle, a torch, a radio, a bicycle, a tablet, a printer]
   animals: [dogs, cats, birds, bees, owls, frogs, whales, dolphins]
   verb: [sleep so much, sing, dance, hunt at night, migrate, fight, purr, play]
+  pref: [animal, season, book, planet, number, dinosaur, sport, word, smell, place]
+  pref_pl: [rainy days, robots, pizza, mondays, cartoons, puzzles, the seaside, thunderstorms]
+  news: [passed my driving test, finished my essay, broke my phone, met an old friend, started a new course, lost my keys, ran five kilometres]
+  mood: [nervous, really happy, a bit lonely, worried about exams, tired, excited, bored]
+  n: ["7", "15", "100", "three", "nine"]
+  op: [plus, minus, times, divided by]
+  m: ["4", "8", "25", "six", "eleven"]
+  activity: [cook for lunch, read next, do this weekend, name my cat, learn first, wear to the party]
+  robot_verb: [get bored, feel lonely, think about the future, get tired, wonder about space, laugh]
