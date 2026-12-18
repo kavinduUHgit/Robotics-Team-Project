@@ -1,0 +1,48 @@
+# Out-of-scope (label "llm"): open questions and chat the LLM handles. Templates expand these to ~300.
+seeds:
+  - why is the sky blue
+  - tell me a joke
+  - what's the meaning of life
+  - who won the world cup in 2018
+  - how do magnets work
+  - can you explain photosynthesis
+  - what should i have for dinner
+  - i'm feeling a bit sad today
+  - do you like music
+  - what's your favourite film
+  - how far away is the moon
+  - write me a short poem about rain
+  - what is machine learning
+  - how do i boil an egg
+  - who was isaac newton
+  - i had a rubbish day at work
+  - what's two plus two
+  - are you alive
+  - do you have feelings
+  - tell me something interesting
+  - how many legs does a spider have
+  - what's the tallest mountain
+  - give me a fun fact
+  - what does a robot dream about
+  - can you help me with my homework
+  - how do planes stay in the air
+  - what's the best way to learn coding
+  - recommend a good book
+  - why do cats purr
+  - what language do they speak in brazil
+templates:
+  - "what is the capital of {country}"
+  - "tell me about {topic}"
+  - "how does {thing} work"
+  - "why do {animals} {verb}"
+  - "who invented the {thing}"
+  - "what do you think about {topic}"
+  - "explain {topic} to me"
+  - "is {thing} better than {thing2}"
+fills:
+  country: [france, spain, japan, kenya, canada, peru, norway, india, egypt, chile, italy, vietnam]
+  topic: [black holes, the roman empire, climate change, volcanoes, dinosaurs, the internet, football, jazz, quantum physics, the tudors, coffee, chess]
+  thing: [a fridge, a battery, the internet, a rainbow, a microwave, a compass, gps, a telescope, wifi, a jet engine, a camera, a piano]
+  thing2: [a kettle, a torch, a radio, a bicycle, a tablet, a printer]
+  animals: [dogs, cats, birds, bees, owls, frogs, whales, dolphins]
+  verb: [sleep so much, sing, dance, hunt at night, migrate, fight, purr, play]

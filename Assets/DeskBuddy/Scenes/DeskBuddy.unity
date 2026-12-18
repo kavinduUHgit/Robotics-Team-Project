@@ -3076,6 +3076,7 @@ GameObject:
   - component: {fileID: 776870215}
   - component: {fileID: 776870214}
   - component: {fileID: 776870216}
+  - component: {fileID: 776870217}
   m_Layer: 0
   m_Name: CompanionApp
   m_TagString: Untagged
@@ -3491,6 +3492,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b6564a6fe18a43b08481e22a4888045, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Bridge.PbpBridge
+  dashboardUrl: http://localhost:8081
+  hotkeyEmotionSeconds: 3
   frameQuality: 80
   photoQuality: 92
   maxFps: 15
@@ -3565,6 +3568,40 @@ MonoBehaviour:
   darkLux: 5
   sleepAfterS: 120
   lowBatteryPct: 20
+--- !u!114 &776870217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 776870190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 413d7ecfa858a47468b530e18d3a6846, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Training.SyntheticDataCapture
+  config: {fileID: 11400000, guid: 653b0c62e663b44f1a3a9c47e04d45da, type: 2}
+  settings:
+    outDir: Brain/training/vision/datasets/desk_synth_v1
+    trainCount: 2000
+    valCount: 300
+    size: {x: 640, y: 480}
+    vFovDeg: 48.8
+    minBoxPx: 40
+    minVisible: 0.3
+    camHeight: {x: 0.1, y: 0.16}
+    tiltDeg: {x: -19, y: 29}
+    distractors: {x: 0, y: 6}
+    blurPx: {x: 0, y: 2}
+    exposure: {x: 0.7, y: 1.3}
+    noiseSigma: 0.02
+    colourJitter: 0.15
+    sunFactor: {x: 0.2, y: 1.4}
+    seed: 1701
+    jpegQuality: 92
+  lights: {fileID: 702003058}
+  deskTopY: 0.75
+  perFrame: 4
 --- !u!114 &777236418 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 463058488146331867, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}

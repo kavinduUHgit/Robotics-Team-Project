@@ -18,7 +18,7 @@ DESKBUDDY history (phases 0–9 and the add-ons that followed) is in `PROGRESS.m
 | P10 | Vision + photos + webcam mode | done (unit tests run; live vision pending) |
 | P11 | Companion layer + games + comfort + notifications | done (unit tests run; live pending) |
 | P12 | Control panel v2 + web dashboard | done (compile + brain tests; screenshots/fps pending Play) |
-| P13 | Training pipelines | |
+| P13 | Training pipelines | done (pipelines + data builders; training runs pending) |
 | P14 | Testing + evals + report pack | |
 | P15 | Demo Director v2 + runbook + docs + project skills | |
 | P16 | Real-robot bring-up kit | |
@@ -490,3 +490,28 @@ dance on a real song, `/drive` from a phone on the LAN, notifications via `curl 
 
 **Verify at the end:** Play → panels live, ≥ 60 fps in Full, screenshots `docs/screenshots/p12_panel_{full,debug}.png`;
 face mirror PNG reaches the dashboard (R8 → RGB24 readback); palette autocomplete; neck sliders; F9/F10; phone on LAN.
+
+## P13: Training pipelines (done; data builders tested, training runs pending)
+
+- `Brain/training/` (README per pipeline + data cards; outputs `Brain/models/<name>/<ts>/` + `metrics.json` +
+  `models/registry.yaml`, which the brain reads):
+  - **Intent** (`make train-intent`): 40 intents × 15 hand seeds (British, typos) → 60/intent + 300 out-of-scope (`llm`),
+    optional local qwen2.5:3b paraphrases; bge-small + logistic regression + isotonic calibration; 20 % hold-out + a
+    150-phrase never-trained test set with a leak check; confusion PNG, errors CSV, pass/fail against 95 % / 90 %.
+    `IntentClassifier` loads the registered model (no-arg tools only, p ≥ 0.6), else the old nearest-neighbour.
+  - **LLM LoRA** (`make train-llm`): 1,200 synthetic chats (300 gold persona/refusals, 600 tool calls validated against
+    the real schemas, 300 multi-turn), 80/10/10; mlx-lm LoRA (rank 8, alpha 16, lr 1e-4, batch 4, 800 iters, prompt
+    masking) → fuse → GGUF → Q4_K_M → Ollama `percy-qwen2.5-1.5b` (Qwen2.5 tool template) → A/B eval (tool accuracy,
+    length, tags, qwen2.5:3b judge, latency) → `REPORT.md`. Each step stops with a message if its tool is missing.
+  - **Vision**: Unity `Training/SyntheticCapturer` (+ `SyntheticDataCapture` on F6, menu DeskBuddy/D3/Synthetic Data
+    Capture): RandomDesk, lighting preset + sun factor + lamp, prop colour jitter, 0–6 distractors, camera = robot pose
+    + neck tilt, exposure/noise/blur; flat-colour ID pass → boxes ≥ 40 px and ≥ 30 % visible (vs the object rendered
+    alone) → YOLO txt + `data.yaml` (10 classes). `make train-vision`: yolo11n 640 / 50 epochs / mps / patience 10 →
+    ONNX to the brain registry and `Assets/DeskBuddy/Models/ML/YOLO/desk_yolo11n.onnx`; `ObjectEngine` prefers it.
+    `sim2real.py` for 40 labelled real photos.
+  - Wake word: documented Colab training; `hey_jarvis` fallback stays. Face enrolment: embeddings only, documented.
+- **Ran:** Unity compile OK, installer wired F6 capture; brain pytest 93 passed (intent set balanced and leak-free, LLM
+  set 960/120/120 with 600 schema-valid tool calls).
+
+**Run at the end:** `make train-intent` (targets 95 % / 90 %), a 4-image smoke capture then the full 2,300, `make
+train-vision` (needs `uv sync --extra yolo`), `make train-llm` (needs `mlx-lm`, `LLAMA_CPP_DIR`, Ollama), sim-to-real.

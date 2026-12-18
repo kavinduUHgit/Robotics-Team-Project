@@ -54,7 +54,7 @@ class Brain:
     def refresh_classifier(self) -> None:
         """Rebuild the fast tool-intent classifier after skills are added at runtime (companion module)."""
         if self.clf is not None:
-            self.clf = IntentClassifier(self.store.emb, list(self.skills.tools.values()))
+            self.clf = IntentClassifier(self.store.emb, list(self.skills.tools.values()), models_dir=self.p.cfg.models_dir)
 
     def __init__(self, dialogue: DialogueModule, percy: Percy) -> None:
         self.d, self.p = dialogue, percy
@@ -79,7 +79,7 @@ class Brain:
     async def start(self) -> None:
         p, cfg = self.p, self.p.cfg
         await self.skills.start()
-        self.clf = IntentClassifier(self.store.emb, list(self.skills.tools.values()))
+        self.clf = IntentClassifier(self.store.emb, list(self.skills.tools.values()), models_dir=self.p.cfg.models_dir)
         p.modules.set("memory", "available" if self.store.emb.name != "hash" else "degraded", self.store.emb.name)
         if cfg.llm.provider == "ollama":
             lc = cfg.llm

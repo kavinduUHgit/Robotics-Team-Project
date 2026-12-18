@@ -1,0 +1,5 @@
+# Generated data (rebuilt deterministically by the make targets); personal photos never committed.
+intent/data/
+vision/datasets/
+llm/data/
+wakeword/data/

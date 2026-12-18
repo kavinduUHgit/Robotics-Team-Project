@@ -39,10 +39,12 @@ class ObjectEngine:
     def __init__(self, models_dir: Path, conf: float = 0.35) -> None:
         import onnxruntime as ort
 
-        model = models_dir / "vision" / "yolov8n.onnx"
-        if not model.exists():
-            model = UNITY_YOLO / "yolov8n.onnx"
-        names = (UNITY_YOLO / "classes.txt") if (UNITY_YOLO / "classes.txt").exists() else None
+        model, names = self._trained(models_dir)   # P13 desk_yolo (synthetic desk classes) when trained
+        if model is None:
+            model = models_dir / "vision" / "yolov8n.onnx"
+            if not model.exists():
+                model = UNITY_YOLO / "yolov8n.onnx"
+            names = (UNITY_YOLO / "classes.txt") if (UNITY_YOLO / "classes.txt").exists() else None
         if not model.exists():
             raise FileNotFoundError("yolov8n.onnx")
         self.sess = ort.InferenceSession(str(model), providers=["CPUExecutionProvider"])
@@ -51,6 +53,18 @@ class ObjectEngine:
         self.names = names.read_text().split("\n") if names else [str(i) for i in range(80)]
         self.conf = conf
         self.memory: dict[str, Sighting] = {}
+
+    @staticmethod
+    def _trained(models_dir: Path) -> tuple[Path | None, Path | None]:
+        import yaml
+
+        reg = models_dir / "registry.yaml"
+        entry = (yaml.safe_load(reg.read_text()) or {}).get("desk_yolo") if reg.exists() else None
+        if not entry:
+            return None, None
+        d = models_dir / entry["path"]
+        onnx, names = d / entry["files"]["onnx"], d / entry["files"]["names"]
+        return (onnx, names) if onnx.exists() and names.exists() else (None, None)
 
     def detect(self, bgr: np.ndarray, neck_pan: float = 0.0, neck_tilt: float = 0.0) -> list[Obj]:
         import cv2

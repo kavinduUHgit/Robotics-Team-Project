@@ -67,6 +67,12 @@ namespace DeskBuddy.EditorTools
             if (console != null) { console.enabled = false; EditorUtility.SetDirty(console); }
             EditorUtility.SetDirty(p);
             EditorUtility.SetDirty(doc);
+
+            // P13: F6 synthetic detector data.
+            var synth = Ensure<DeskBuddy.Training.SyntheticDataCapture>(app);
+            synth.config = p.brain != null ? p.brain.config : AssetDatabase.LoadAssetAtPath<DeskBuddy.Core.DeskBuddyConfig>("Assets/DeskBuddy/Config/DeskBuddyConfig.asset");
+            synth.lights = Object.FindFirstObjectByType<LightingPresets>();
+            EditorUtility.SetDirty(synth);
         }
     }
 }
