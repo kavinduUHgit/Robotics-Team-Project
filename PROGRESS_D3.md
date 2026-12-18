@@ -15,7 +15,7 @@ DESKBUDDY history (phases 0–9 and the add-ons that followed) is in `PROGRESS.m
 | P7 | Brain skeleton | done (brain tests run; Unity link pending) |
 | P8 | Voice pipeline | done (unit tests run; live voice pending) |
 | P9 | LLM + persona + tools + memory + emotion tags | done (unit tests run; golden convos need Ollama) |
-| P10 | Vision + photos + webcam mode | |
+| P10 | Vision + photos + webcam mode | done (unit tests run; live vision pending) |
 | P11 | Companion layer + games + comfort + notifications | |
 | P12 | Control panel v2 + web dashboard | |
 | P13 | Training pipelines | |
@@ -405,3 +405,27 @@ end of speech → first TTS audio < 2.5 s (T13, 30 trials); barge-in with the wa
 
 **Verify at the end:** `ollama serve` + `ollama pull qwen2.5:1.5b`; golden conversations; T14 intent accuracy
 (150), T15 tool-call accuracy (60); F1–F9 + F27 checks with Unity.
+
+## P10: Vision, photos, webcam (done; unit tests ran, live vision pending models + Unity)
+
+- `percy.vision`: `sources` (robot camera over PBP via `subscribe`, JPEG decode; laptop webcam thread 15 fps,
+  mirrored), `geometry` (pinhole bearings for the 62.2° × 48.8° head camera, +az right, +el up), `faces` (YuNet +
+  SFace, cosine ≥ 0.36, 5-capture guided enrolment), `tracker` (IoU + embedding, names stick to tracks),
+  `gestures` (MediaPipe recogniser: thumbs up/down, open palm, victory, pointing, fist; wave from wrist
+  oscillation; RPS from landmarks; nod/shake from the nose track; blink from EAR), `objects` (the Unity twin's
+  YOLOv8n ONNX, fp16 input, NMS, COCO → robot vocab, last-seen memory), `vlm` (Ollama moondream / qwen2.5vl:3b on
+  demand), `ocr` (RapidOCR), `tags` (pupil-apriltags in webcam mode), `pipeline` (VisionModule).
+- VisionModule: per frame faces → tracker → greeting by name (once per 30 min, `greet_welcome_back`), gestures →
+  palm = stop (priority 90 + cancel all), thumbs → emotion, wave → greet, nod/shake → `vision.yesno`; objects every
+  3rd frame; `vision.results` to Unity (faces with bearings → attention face source); webcam mode sends `user_head`
+  so the avatar's head follows the real user (protocol change committed separately); camera icon overlay while
+  analysing; nothing processed when privacy.camera is off. `/api/vision_source` switches robotcam/webcam.
+- Skills: `take_photo` (track face during the countdown, full-res `photo.request`, saved to `data/photos`, QR on the
+  face → `http://<lan-ip>:8081/photos/<id>` for 15 s; 8081 not 8080, ADR 009), `find_object` (last-seen memory,
+  else Unity `scan_for` with the COCO name + watch detections 15 s), `describe_view` / `read_text` (results wrapped
+  in `<untrusted_text>`), `enrol_face`. Gallery: `/photos`, `/photos/<id>` (path checked inside data/).
+- `percy models` now also fetches YuNet, SFace, the gesture recogniser and the face landmarker. `docs/hailo_port.md`.
+- **Ran:** brain pytest 84 passed (bearings, tracker, wave vs drift, RPS, untrusted escaping, YOLO on a blank frame).
+
+**Verify at the end:** `percy models`; F11 photo + F12 QR scan with a phone; F13 greet by name (5 people, webcam);
+F15 gestures (40 samples, palm stop < 500 ms); F16 find my things (10 trials); F17 VLM ≤ 6 s; F18 OCR cards.

@@ -17,6 +17,14 @@ _log = structlog.get_logger("models")
 HF_PIPER = "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_GB"
 VOICES = {"en_GB-alba-medium": "alba/medium", "en_GB-alan-medium": "alan/medium", "en_GB-jenny_dioco-medium": "jenny_dioco/medium"}
 SILERO = "https://github.com/snakers4/silero-vad/raw/master/src/silero_vad/data/silero_vad.onnx"
+ZOO = "https://github.com/opencv/opencv_zoo/raw/main/models"
+MP = "https://storage.googleapis.com/mediapipe-models"
+VISION = {
+    "face_detection_yunet_2023mar.onnx": f"{ZOO}/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+    "face_recognition_sface_2021dec.onnx": f"{ZOO}/face_recognition_sface/face_recognition_sface_2021dec.onnx",
+    "gesture_recognizer.task": f"{MP}/gesture_recognizer/gesture_recognizer/float16/latest/gesture_recognizer.task",
+    "face_landmarker.task": f"{MP}/face_landmarker/face_landmarker/float16/latest/face_landmarker.task",
+}
 
 
 def _get(url: str, dest: Path) -> None:
@@ -40,6 +48,12 @@ def fetch_all(models_dir: Path, llm_model: str | None = None, voices: list[str] 
         done.append(f"piper:{v}")
     _get(SILERO, models_dir / "silero_vad.onnx")
     done.append("silero_vad")
+    for name, url in VISION.items():
+        try:
+            _get(url, models_dir / "vision" / name)
+            done.append(f"vision:{name}")
+        except Exception as e:
+            _log.warning("model.vision_failed", file=name, error=str(e)[:100])
     try:
         from openwakeword.utils import download_models
 

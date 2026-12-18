@@ -37,3 +37,15 @@ Installed with `uv` from PyPI (versions pinned in `uv.lock`). Optional extras ar
 | Ollama (user's existing install) + qwen2.5:1.5b / llama3.2 | MIT (Ollama); Apache-2.0 (Qwen2.5 1.5B); Llama 3.2 Community Licence | local LLM |
 | ollama (Python client, optional) / httpx | MIT / BSD-3-Clause | Ollama HTTP API |
 | fastembed + BAAI/bge-small-en-v1.5 | Apache-2.0 / MIT | memory embeddings, tool selection, intent classifier |
+
+## Vision (Phase 10)
+
+| Package / model | Licence | Used for |
+|---|---|---|
+| opencv-python (+ YuNet, SFace from opencv_zoo) | Apache-2.0 (code and both models) | face detection + recognition, JPEG |
+| mediapipe (+ gesture_recognizer.task, face_landmarker.task) | Apache-2.0 | gestures, nod/shake, blink |
+| YOLOv8n ONNX (reused from `Assets/DeskBuddy/Models/ML/YOLO`) | GPL-3.0 (Ultralytics) — coursework use | objects |
+| rapidocr-onnxruntime | Apache-2.0 | OCR |
+| pupil-apriltags | BSD-2-Clause (AprilTag 3: BSD) | AprilTags in webcam/real mode |
+| qrcode | BSD | QR helpers |
+| Ollama VLM moondream / qwen2.5vl:3b (optional, pulled by the user) | Apache-2.0 / Qwen licence | "what is this?" |

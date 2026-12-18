@@ -27,6 +27,10 @@ from percy.memory.people import People
 from percy.memory.store import Store
 from percy.memory.vectors import Embedder
 from percy.skills.alarms import AlarmsSkill
+from percy.skills.faces_skill import FacesSkill
+from percy.skills.find_object import FindObjectSkill
+from percy.skills.photo import PhotoSkill
+from percy.skills.what_is_this import WhatIsThisSkill
 from percy.skills.memory_skill import MemorySkill
 from percy.skills.registry import Registry
 from percy.skills.reminders import ReminderSkill
@@ -55,7 +59,8 @@ class Brain:
         percy.people = People(self.store)
         self.skills = Registry(percy)
         percy.skills = self.skills
-        for s in (TimersSkill(), AlarmsSkill(), ReminderSkill(), TodoSkill(), RobotControlSkill(), StatusSkill(), MemorySkill()):
+        for s in (TimersSkill(), AlarmsSkill(), ReminderSkill(), TodoSkill(), RobotControlSkill(), StatusSkill(), MemorySkill(),
+                  PhotoSkill(), FindObjectSkill(), WhatIsThisSkill(), FacesSkill()):
             self.skills.add(s)
         self.alarms = next(s for s in self.skills.skills if isinstance(s, AlarmsSkill))
         self.llm: Llm | None = None

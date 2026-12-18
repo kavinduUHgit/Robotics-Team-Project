@@ -70,6 +70,31 @@ def create_app(percy: Percy) -> FastAPI:
         await percy.bus.publish("audio.transcript", {"text": body.text, "source": "typed"})
         return {"ok": True}
 
+    @app.post("/api/vision_source")
+    async def vision_source(source: str = "robotcam") -> dict[str, str]:
+        """Switch frames between the robot camera and the laptop webcam (webcam drives the avatar's head)."""
+        if percy.vision is None or source not in ("robotcam", "webcam"):
+            return {"error": "vision not running or bad source"}
+        await percy.vision.set_source(source)
+        return {"source": source}
+
+    @app.get("/photos")
+    async def photos() -> list[dict[str, Any]]:
+        if percy.store is None:
+            return []
+        return [dict(r) for r in percy.store.q("SELECT id, w, h, created, people FROM photos ORDER BY created DESC LIMIT 200")]
+
+    @app.get("/photos/{photo_id}", response_model=None)
+    async def photo(photo_id: str) -> FileResponse | JSONResponse:
+        """Gallery link from the QR code on the robot's face (F12)."""
+        if percy.store is None or not photo_id.replace("-", "").isalnum():
+            return JSONResponse({"error": "not found"}, status_code=404)
+        rows = percy.store.q("SELECT path FROM photos WHERE id=?", (photo_id,))
+        path = Path(rows[0]["path"]) if rows else None
+        if path is None or not path.exists() or percy.cfg.data_dir not in path.resolve().parents:
+            return JSONResponse({"error": "not found"}, status_code=404)
+        return FileResponse(path, media_type="image/jpeg")
+
     @app.websocket("/ws")
     async def ws(sock: WebSocket) -> None:
         await sock.accept()

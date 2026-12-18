@@ -57,6 +57,7 @@ class Percy:
         self.people: Any = None
         self.skills: Any = None
         self.brain: Any = None
+        self.vision: Any = None
         self.bus.on("robot.event", self._on_event)
         self.bus.on("robot.link", self._on_link)
 
