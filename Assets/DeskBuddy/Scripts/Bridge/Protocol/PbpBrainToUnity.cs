@@ -11,6 +11,8 @@ namespace DeskBuddy.Bridge.Protocol
     public class PbpFace { public string Op { get; set; } public string Name { get; set; } public double? Intensity { get; set; } public double? DurationS { get; set; } public string Mode { get; set; } public string Args { get; set; } public string Text { get; set; } public double? Seconds { get; set; } public List<double> Gaze { get; set; } }
     public class PbpLed { public string Pattern { get; set; } public string Colour { get; set; } = "#33aaff"; public double Speed { get; set; } = 1.0; public double Brightness { get; set; } = 1.0; public double Seconds { get; set; } public double? Progress { get; set; } }
     public class PbpHeadlights { public double Level { get; set; } }
+    /// <summary>Simulation only: change the simulated world (phone_ring / phone_silence); the robot senses the result.</summary>
+    public class PbpSimWorld { public string Event { get; set; } public double Seconds { get; set; } = 15.0; }
     public class PbpSpeakHeader { public string UtteranceId { get; set; } public string Text { get; set; } public string Emotion { get; set; } = "neutral"; public int SampleRate { get; set; } = 22050; public bool Interruptible { get; set; } = true; public string Format { get; set; } = "wav"; }
     public class PbpSpeakStop { public string UtteranceId { get; set; } }
     public class PbpSound { public string Name { get; set; } public double Volume { get; set; } = 1.0; }

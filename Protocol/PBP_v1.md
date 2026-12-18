@@ -53,6 +53,7 @@ Everything in `telemetry`/`sensors` is the robot's own reading or estimate (pose
 | `face` | op emotion/clip/mode/overlay/caption/gaze + fields | `FaceController` |
 | `led` | pattern solid/breathe/chase/rainbow/progress/off, colour, speed, brightness, seconds | LED override |
 | `headlights` | level 0–1 | `LedBar.SetHeadlights` |
+| `sim.world` | event phone_ring/phone_silence, seconds 0–120 | **simulation only**: the desk phone rings (`PhoneRinger`); the robot has to hear/see it like anything else. RealHAL never sends it |
 | `speak` (binary) | utterance_id, text, emotion, sample_rate, interruptible + WAV PCM16 | plays on the robot speaker, lip sync |
 | `speak.stop` / `sound` | utterance_id / chirp name, volume | stop / chirp |
 | `subscribe` | stream, enabled, fps ≤ 15, w, h | starts/stops `frame` |

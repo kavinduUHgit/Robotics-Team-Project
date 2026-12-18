@@ -1,0 +1,26 @@
+{
+ "$id": "pbp/v1/sim.world",
+ "description": "Simulation only: change the simulated world (the robot has to sense the result like anything else).\n\nphone_ring: the user's phone on the desk rings for `seconds` (on the real robot a real phone rings by itself, so\nRealHAL never sends this). phone_silence: it stops.",
+ "properties": {
+  "event": {
+   "enum": [
+    "phone_ring",
+    "phone_silence"
+   ],
+   "title": "Event",
+   "type": "string"
+  },
+  "seconds": {
+   "default": 15.0,
+   "maximum": 120.0,
+   "minimum": 0.0,
+   "title": "Seconds",
+   "type": "number"
+  }
+ },
+ "required": [
+  "event"
+ ],
+ "title": "sim.world",
+ "type": "object"
+}

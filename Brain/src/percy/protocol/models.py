@@ -320,6 +320,17 @@ class Headlights(Msg):
     level: float = Field(ge=0.0, le=1.0)
 
 
+class SimWorld(Msg):
+    """Simulation only: change the simulated world (the robot has to sense the result like anything else).
+
+    phone_ring: the user's phone on the desk rings for `seconds` (on the real robot a real phone rings by itself, so
+    RealHAL never sends this). phone_silence: it stops.
+    """
+
+    event: Literal["phone_ring", "phone_silence"]
+    seconds: float = Field(15.0, ge=0.0, le=120.0)
+
+
 class SpeakHeader(Msg):
     """Binary: TTS audio (WAV, 16-bit mono)."""
 
@@ -447,6 +458,7 @@ PAYLOADS: dict[str, type[Msg]] = {
     "face": Face,
     "led": Led,
     "headlights": Headlights,
+    "sim.world": SimWorld,
     "speak": SpeakHeader,
     "speak.stop": SpeakStop,
     "sound": Sound,

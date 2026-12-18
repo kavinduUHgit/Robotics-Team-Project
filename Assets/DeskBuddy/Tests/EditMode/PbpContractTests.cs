@@ -48,6 +48,14 @@ namespace DeskBuddy.Tests
         }
 
         [Test]
+        public void SimWorld_RingsThePhone()
+        {
+            var w = (PbpSimWorld)PbpCodec.PayloadOf(PbpCodec.Decode(File.ReadAllText(Path.Combine(Dir, "sim.world.json"))));
+            Assert.That(w.Event, Is.EqualTo("phone_ring"));
+            Assert.That(w.Seconds, Is.EqualTo(15.0));
+        }
+
+        [Test]
         public void UiPanel_CarriesTodos()
         {
             var ui = (PbpUi)PbpCodec.PayloadOf(PbpCodec.Decode(File.ReadAllText(Path.Combine(Dir, "ui.json"))));

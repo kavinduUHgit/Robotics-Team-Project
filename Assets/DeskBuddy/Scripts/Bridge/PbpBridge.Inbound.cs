@@ -42,6 +42,7 @@ namespace DeskBuddy.Bridge
                 case "face": OnFace(PbpCodec.PayloadOf<PbpFace>(e)); break;
                 case "led": OnLed(PbpCodec.PayloadOf<PbpLed>(e)); break;
                 case "headlights": ledBar?.SetHeadlights(Mathf.Clamp01((float)PbpCodec.PayloadOf<PbpHeadlights>(e).Level)); break;
+                case "sim.world": OnSimWorld(PbpCodec.PayloadOf<PbpSimWorld>(e)); break;
                 case "speak.stop": StopSpeech(true); break;
                 case "sound": OnSound(PbpCodec.PayloadOf<PbpSound>(e)); break;
                 case "subscribe": OnSubscribe(PbpCodec.PayloadOf<PbpSubscribe>(e)); break;
@@ -54,6 +55,15 @@ namespace DeskBuddy.Bridge
                     if (_unknownLogged.Add(e.T)) Debug.Log($"[PBP] ignoring unknown message type '{e.T}'");
                     break;
             }
+        }
+
+        /// <summary>Simulation only: the world changes (a phone rings); nothing here touches the robot itself.</summary>
+        void OnSimWorld(PbpSimWorld w)
+        {
+            var phone = DeskBuddy.World.PhoneNotifier.Active;
+            if (phone == null) { Debug.Log("[PBP] sim.world: no phone in this scene"); return; }
+            if (w.Event == "phone_ring") phone.Ring((float)w.Seconds);
+            else if (w.Event == "phone_silence") phone.Silence();
         }
 
         void OnReceivedBinary(PbpEnvelope h, byte[] data)

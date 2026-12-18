@@ -35,7 +35,7 @@ namespace DeskBuddy.Bridge.Protocol
             ["action.feedback"] = typeof(PbpActionFeedback), ["action.result"] = typeof(PbpActionResult), ["frame"] = typeof(PbpFrameHeader),
             ["photo"] = typeof(PbpPhotoHeader), ["speak.state"] = typeof(PbpSpeakState), ["ui.input"] = typeof(PbpUiInput),
             ["hello.ack"] = typeof(PbpHelloAck), ["heartbeat"] = typeof(PbpHeartbeat), ["action.request"] = typeof(PbpActionRequest),
-            ["action.cancel"] = typeof(PbpActionCancel), ["face"] = typeof(PbpFace), ["led"] = typeof(PbpLed), ["headlights"] = typeof(PbpHeadlights),
+            ["action.cancel"] = typeof(PbpActionCancel), ["face"] = typeof(PbpFace), ["led"] = typeof(PbpLed), ["headlights"] = typeof(PbpHeadlights), ["sim.world"] = typeof(PbpSimWorld),
             ["speak"] = typeof(PbpSpeakHeader), ["speak.stop"] = typeof(PbpSpeakStop), ["sound"] = typeof(PbpSound), ["subscribe"] = typeof(PbpSubscribe),
             ["photo.request"] = typeof(PbpPhotoRequest), ["mood.nudge"] = typeof(PbpMoodNudge), ["config.set"] = typeof(PbpConfigSet), ["ui"] = typeof(PbpUi),
             ["vision.results"] = typeof(PbpVisionResults),

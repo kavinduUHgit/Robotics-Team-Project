@@ -1,0 +1,11 @@
+{
+ "v": 1,
+ "t": "sim.world",
+ "id": "b-000031",
+ "ts": 1765966800456,
+ "src": "brain",
+ "p": {
+  "event": "phone_ring",
+  "seconds": 15.0
+ }
+}
