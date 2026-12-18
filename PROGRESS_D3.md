@@ -11,7 +11,7 @@ DESKBUDDY history (phases 0–9 and the add-ons that followed) is in `PROGRESS.m
 | P3 | Firmware + safety v2 + watchdog + UART codec | done (compile-checked; tests pending) |
 | P4 | Motion + attention + docking v2 + primitives | done (compile-checked; tests pending) |
 | P5 | Face + expressions + clips + Expression Studio | done (compile-checked; tests pending) |
-| P6 | World updates + PBP v1 + Unity bridge + Offline mode | |
+| P6 | World updates + PBP v1 + Unity bridge + Offline mode | done (compile-checked; tests pending) |
 | P7 | Brain skeleton | |
 | P8 | Voice pipeline | |
 | P9 | LLM + persona + tools + memory + emotion tags | |
@@ -304,3 +304,29 @@ with the ICM-42688 estimator).
 
 **Verify at the end:** the face on the OLED in Play (blinks, gaze follows attention, talking squash); T12 latency
 < 50 ms; QR decodes with a phone; clip neck/body keys; LED patterns visible.
+
+## P6: World + PBP v1 + Unity bridge + Offline (done; compile-checked, test pass pending)
+
+- **World:** `UserAvatar` (low-poly seated person on the `Avatar` layer, culled from PersonView; `U` present/away,
+  follows the `,`/`.` talker offset, webcam head offset hook), `ToyCube` (40 mm orange, `DetectableObject` "toy",
+  albedo), existing props already labelled (P-DESKBUDDY), `RoomEnvironment` (temperature/RH/CO₂/lux/noise models
+  with datasheet noise; `Y` window, `Shift+B` desk lamp because `B` is "take a break"), `LightingPresets` (`F7`:
+  Morning, Day, Evening lamp, Night). The face clock reads the room sensor.
+- **PBP v1:** Python models are the source of truth (`Brain/src/percy/protocol/models.py`); 27 JSON schemas generated
+  into `Protocol/schemas`, 26 golden examples in `Protocol/examples`, codec (text + binary framing) on both sides,
+  C# DTOs (`Bridge/Protocol`, Newtonsoft snake_case), docs `Protocol/PBP_v1.md`.
+- **Bridge:** `PbpClient` (NativeWebSocket, backoff 0.5 → 5 s, text/binary sniffing) + `PbpBridge` (hello with caps,
+  telemetry + sensors at 10 Hz from the robot's own estimates, events from touch/IMU/SafetyVeto/EventBus/state
+  changes, action feedback/results, inbound: heartbeat → firmware watchdog, action.request → ActionServer, face, led,
+  headlights, speak WAV → speaker + speak.state, sound, subscribe → JPEG frames ≤ 15 fps, photo.request with
+  countdown, bounded mood.nudge, whitelisted config.set (`ConfigWhitelist`, refuses anything safety-like), ui panel,
+  vision.results → attention face source). Console: `pbp`, `pbp connect`, `pbp disconnect`.
+- **Offline mode:** no link or heartbeat older than 1 s → brain actions cancelled, speech stopped, stream stopped,
+  attention target cleared, Wi-Fi-off overlay; the robot carries on with its own behaviours (WASD, edge stop, dock).
+- Packages: NativeWebSocket, Newtonsoft (credits in `ThirdParty/CREDITS.md`). Brain uv project (Python 3.11) started
+  (`Brain/pyproject.toml`, `uv.lock`, `THIRD_PARTY.md`); UART codec test moved to `Brain/tests/unit/`.
+- Tests: Python contract tests **ran: 41 passed** (examples round-trip, schemas up to date, unknown fields/types,
+  whitelist). C# `PbpContractTests` written (not run).
+
+**Verify at the end:** C# contract tests; connect to the brain (P7) and see hello/heartbeat; kill the brain → Offline
+within 1 s and the robot still drives/stops/docks; restart → clean reconnect; frames and photos decode; speak plays.

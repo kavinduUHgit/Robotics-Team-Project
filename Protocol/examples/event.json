@@ -1,0 +1,15 @@
+{
+ "v": 1,
+ "t": "event",
+ "id": "u-000004",
+ "ts": 1765966800123,
+ "src": "unity",
+ "p": {
+  "kind": "touch.pat",
+  "detail": "head pad",
+  "data": {
+   "pad": "head",
+   "duration_s": 0.21
+  }
+ }
+}

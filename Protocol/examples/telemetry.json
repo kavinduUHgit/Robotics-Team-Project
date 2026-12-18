@@ -1,0 +1,75 @@
+{
+ "v": 1,
+ "t": "telemetry",
+ "id": "u-000002",
+ "ts": 1765966800123,
+ "src": "unity",
+ "p": {
+  "pose": {
+   "x": 0.42,
+   "z": -0.1,
+   "yaw": 1.57,
+   "cov": [
+    0.0004,
+    0.0004,
+    0.0012
+   ]
+  },
+  "vel": {
+   "v": 0.08,
+   "w": 0.0
+  },
+  "neck": {
+   "pan_cmd": 12.5,
+   "tilt_cmd": -3.0
+  },
+  "battery": {
+   "v": 7.86,
+   "pct": 81.5,
+   "ma": 1120.0,
+   "charging": false,
+   "docked": false
+  },
+  "soc_temp": 52.4,
+  "fan": 1,
+  "throttle": false,
+  "mood": {
+   "energy": 0.8,
+   "curiosity": 0.4,
+   "social": 0.6,
+   "label": "happy"
+  },
+  "safety": {
+   "estop": false,
+   "active_vetoes": [
+    "SpeedCapped"
+   ]
+  },
+  "mode": "BrainAction",
+  "active_action": "a-000042",
+  "attention_target": "voice",
+  "user": {
+   "present": true,
+   "speaking": true,
+   "doa": [
+    {
+     "az": -20.0,
+     "conf": 0.55
+    },
+    {
+     "az": -160.0,
+     "conf": 0.37
+    }
+   ]
+  },
+  "room": {
+   "temp_c": 21.3,
+   "rh": 46.0,
+   "co2": 640.0,
+   "lux": 320.0,
+   "noise_db": 38.5
+  },
+  "sim_time_scale": 1.0,
+  "emotion": "listening"
+ }
+}

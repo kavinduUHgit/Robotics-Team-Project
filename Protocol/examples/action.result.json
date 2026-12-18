@@ -1,0 +1,16 @@
+{
+ "v": 1,
+ "t": "action.result",
+ "id": "u-000006",
+ "ts": 1765966800123,
+ "src": "unity",
+ "p": {
+  "action_id": "a-000042",
+  "status": "succeeded",
+  "detail": "docked",
+  "metrics": {
+   "duration_s": 23.4,
+   "retries": 0.0
+  }
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "$defs": {
+  "Neck": {
+   "properties": {
+    "pan_cmd": {
+     "title": "Pan Cmd",
+     "type": "number"
+    },
+    "tilt_cmd": {
+     "title": "Tilt Cmd",
+     "type": "number"
+    }
+   },
+   "required": [
+    "pan_cmd",
+    "tilt_cmd"
+   ],
+   "title": "Neck",
+   "type": "object"
+  }
+ },
+ "$id": "pbp/v1/frame",
+ "description": "Binary: robot camera frame (JPEG q80).",
+ "properties": {
+  "cam_pose": {
+   "items": {
+    "type": "number"
+   },
+   "title": "Cam Pose",
+   "type": "array"
+  },
+  "format": {
+   "const": "jpeg",
+   "default": "jpeg",
+   "title": "Format",
+   "type": "string"
+  },
+  "h": {
+   "title": "H",
+   "type": "integer"
+  },
+  "neck": {
+   "$ref": "#/$defs/Neck"
+  },
+  "q": {
+   "default": 80,
+   "title": "Q",
+   "type": "integer"
+  },
+  "seq": {
+   "title": "Seq",
+   "type": "integer"
+  },
+  "stream": {
+   "default": "robotcam",
+   "title": "Stream",
+   "type": "string"
+  },
+  "ts": {
+   "title": "Ts",
+   "type": "integer"
+  },
+  "w": {
+   "title": "W",
+   "type": "integer"
+  }
+ },
+ "required": [
+  "w",
+  "h",
+  "seq",
+  "ts",
+  "neck"
+ ],
+ "title": "frame",
+ "type": "object"
+}

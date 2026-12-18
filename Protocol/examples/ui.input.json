@@ -1,0 +1,12 @@
+{
+ "v": 1,
+ "t": "ui.input",
+ "id": "u-000010",
+ "ts": 1765966800123,
+ "src": "unity",
+ "p": {
+  "kind": "button",
+  "panel": "control",
+  "value": "dock"
+ }
+}

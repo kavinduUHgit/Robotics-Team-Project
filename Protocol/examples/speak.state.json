@@ -1,0 +1,11 @@
+{
+ "v": 1,
+ "t": "speak.state",
+ "id": "u-000009",
+ "ts": 1765966800123,
+ "src": "unity",
+ "p": {
+  "utterance_id": "utt-19",
+  "state": "started"
+ }
+}

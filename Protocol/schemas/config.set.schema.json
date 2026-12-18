@@ -1,0 +1,19 @@
+{
+ "$id": "pbp/v1/config.set",
+ "description": "Only whitelisted keys; safety settings are never settable (Unity rejects anything else).",
+ "properties": {
+  "key": {
+   "title": "Key",
+   "type": "string"
+  },
+  "value": {
+   "title": "Value"
+  }
+ },
+ "required": [
+  "key",
+  "value"
+ ],
+ "title": "config.set",
+ "type": "object"
+}

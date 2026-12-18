@@ -1,0 +1,13 @@
+{
+ "v": 1,
+ "t": "hello.ack",
+ "id": "b-000011",
+ "ts": 1765966800123,
+ "src": "brain",
+ "p": {
+  "brain_version": "percy 0.1.0",
+  "session_id": "s-20261218-1",
+  "accepted": true,
+  "reason": ""
+ }
+}

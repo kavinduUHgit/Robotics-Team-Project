@@ -1,0 +1,33 @@
+{
+ "$id": "pbp/v1/photo.request",
+ "properties": {
+  "countdown_s": {
+   "default": 0.0,
+   "title": "Countdown S",
+   "type": "number"
+  },
+  "flash": {
+   "default": false,
+   "title": "Flash",
+   "type": "boolean"
+  },
+  "request_id": {
+   "title": "Request Id",
+   "type": "string"
+  },
+  "res": {
+   "default": "full",
+   "enum": [
+    "stream",
+    "full"
+   ],
+   "title": "Res",
+   "type": "string"
+  }
+ },
+ "required": [
+  "request_id"
+ ],
+ "title": "photo.request",
+ "type": "object"
+}

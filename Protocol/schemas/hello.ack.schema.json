@@ -1,0 +1,29 @@
+{
+ "$id": "pbp/v1/hello.ack",
+ "properties": {
+  "accepted": {
+   "default": true,
+   "title": "Accepted",
+   "type": "boolean"
+  },
+  "brain_version": {
+   "title": "Brain Version",
+   "type": "string"
+  },
+  "reason": {
+   "default": "",
+   "title": "Reason",
+   "type": "string"
+  },
+  "session_id": {
+   "title": "Session Id",
+   "type": "string"
+  }
+ },
+ "required": [
+  "brain_version",
+  "session_id"
+ ],
+ "title": "hello.ack",
+ "type": "object"
+}

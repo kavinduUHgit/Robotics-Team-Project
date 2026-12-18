@@ -1,0 +1,15 @@
+{
+ "v": 1,
+ "t": "speak",
+ "id": "b-000018",
+ "ts": 1765966800123,
+ "src": "brain",
+ "p": {
+  "utterance_id": "utt-19",
+  "text": "Your timer is done!",
+  "emotion": "happy",
+  "sample_rate": 22050,
+  "interruptible": true,
+  "format": "wav"
+ }
+}

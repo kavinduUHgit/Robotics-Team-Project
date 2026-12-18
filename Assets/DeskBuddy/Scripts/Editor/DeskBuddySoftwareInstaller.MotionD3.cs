@@ -39,6 +39,7 @@ namespace DeskBuddy.EditorTools
 
             Ensure<ActionConsole>(app).server = server;
             InstallFaceD3(app, robot);
+            InstallWorldD3(app, robot);
             EditorUtility.SetDirty(app);
         }
     }

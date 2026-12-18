@@ -51,7 +51,13 @@ namespace DeskBuddy.Face
         {
             _rng = SimRandom.CreateStream("face");
             var e = new FaceEngine(emotions, _rng);
-            e.LedRequested = (c, p) => { _ledColour = c; _ledPattern = p; };
+            e.LedRequested = (c, p) =>
+            {
+                // A timed brain override wins until it expires; an open-ended one lasts until the next emotion.
+                if (Time.time < _ledOverrideUntil && !float.IsPositiveInfinity(_ledOverrideUntil)) return;
+                _ledOverrideUntil = float.NegativeInfinity;
+                _ledColour = c; _ledPattern = p;
+            };
             e.SoundRequested = (ch, v) => { if (sound && chirps != null) chirps.Play(ch, v); };
             e.PrimitiveRequested = name => actions?.Submit(RobotAction.Make("play_clip", ActionPriority.Brain).With("name", name), out _);
             e.NeckRequested = OnClipNeck;
@@ -63,6 +69,8 @@ namespace DeskBuddy.Face
         void Start()
         {
             if (actions != null) actions.PlayFaceClip = PlayClip;
+            // The clock shows the robot's own room sensor (SHT45) reading.
+            if (RoomTemperature == null) RoomTemperature = () => DeskBuddy.World.RoomEnvironment.Active != null ? DeskBuddy.World.RoomEnvironment.Active.Read().TempC : float.NaN;
         }
 
         // ------------------------------------------------------------------ API
@@ -85,6 +93,16 @@ namespace DeskBuddy.Face
         public void SetGaze(Vector2? gaze) { MarkCommand(); Engine.SetGaze(gaze); }
         /// <summary>Caption at the bottom of the face.</summary>
         public void Caption(string text, float seconds) { MarkCommand(); Engine.Caption(text, seconds); }
+
+        /// <summary>Brain LED override (PBP led) for some seconds (≤ 0 = until the next emotion sets its own colour).</summary>
+        public void OverrideLeds(Color c, LedPattern p, float seconds)
+        {
+            _ledColour = c;
+            _ledPattern = p;
+            _ledOverrideUntil = seconds > 0f ? Time.time + seconds : float.PositiveInfinity;
+        }
+
+        float _ledOverrideUntil = float.NegativeInfinity;
 
         /// <summary>Mode name → enum (accepts snake_case).</summary>
         public static bool TryParseMode(string s, out FaceMode m) =>

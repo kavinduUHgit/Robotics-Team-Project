@@ -1,0 +1,27 @@
+{
+ "$id": "pbp/v1/mood.nudge",
+ "properties": {
+  "curiosity": {
+   "default": 0.0,
+   "title": "Curiosity",
+   "type": "number"
+  },
+  "energy": {
+   "default": 0.0,
+   "title": "Energy",
+   "type": "number"
+  },
+  "reason": {
+   "default": "",
+   "title": "Reason",
+   "type": "string"
+  },
+  "social": {
+   "default": 0.0,
+   "title": "Social",
+   "type": "number"
+  }
+ },
+ "title": "mood.nudge",
+ "type": "object"
+}

@@ -10486,7 +10486,7 @@ MonoBehaviour:
   hardware: {fileID: 11400000, guid: cd6734ab9ea5e4b209a063840742536a, type: 2}
   faceRT: {fileID: 8400000, guid: 126447806cac74693913d3c679ebbea9, type: 2}
   quad: {fileID: 7004303221471280268}
-  testPatternUntilDrawn: 1
+  testPatternUntilDrawn: 0
 --- !u!114 &5757414087035666825
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10520,6 +10520,11 @@ MonoBehaviour:
   lidar: {fileID: 0}
   tof: {fileID: 482047016458706531}
   gyro: {fileID: 3019096264010036962}
+  tof8x8: {fileID: 7281275126282558334}
+  irLeft: {fileID: 1013863740445366429}
+  irRight: {fileID: 463058488146331867}
+  imu: {fileID: 7324707862289442441}
+  thermal: {fileID: 5891574212141293271}
   wheelLeft: {fileID: 7973929088803400831}
   wheelRight: {fileID: 5838036067916197692}
   trackLinksLeft:

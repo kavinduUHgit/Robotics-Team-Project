@@ -1,0 +1,41 @@
+{
+ "$id": "pbp/v1/speak",
+ "description": "Binary: TTS audio (WAV, 16-bit mono).",
+ "properties": {
+  "emotion": {
+   "default": "neutral",
+   "title": "Emotion",
+   "type": "string"
+  },
+  "format": {
+   "const": "wav",
+   "default": "wav",
+   "title": "Format",
+   "type": "string"
+  },
+  "interruptible": {
+   "default": true,
+   "title": "Interruptible",
+   "type": "boolean"
+  },
+  "sample_rate": {
+   "default": 22050,
+   "title": "Sample Rate",
+   "type": "integer"
+  },
+  "text": {
+   "title": "Text",
+   "type": "string"
+  },
+  "utterance_id": {
+   "title": "Utterance Id",
+   "type": "string"
+  }
+ },
+ "required": [
+  "utterance_id",
+  "text"
+ ],
+ "title": "speak",
+ "type": "object"
+}

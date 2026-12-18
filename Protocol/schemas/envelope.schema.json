@@ -1,0 +1,44 @@
+{
+ "description": "`{\"v\":1,\"t\":\"telemetry\",\"id\":\"u-000123\",\"ts\":1765966800123,\"src\":\"unity\",\"p\":{}}` (ts = sim ms).",
+ "properties": {
+  "id": {
+   "title": "Id",
+   "type": "string"
+  },
+  "p": {
+   "additionalProperties": true,
+   "title": "P",
+   "type": "object"
+  },
+  "src": {
+   "enum": [
+    "unity",
+    "brain",
+    "robot"
+   ],
+   "title": "Src",
+   "type": "string"
+  },
+  "t": {
+   "title": "T",
+   "type": "string"
+  },
+  "ts": {
+   "title": "Ts",
+   "type": "integer"
+  },
+  "v": {
+   "default": 1,
+   "title": "V",
+   "type": "integer"
+  }
+ },
+ "required": [
+  "t",
+  "id",
+  "ts",
+  "src"
+ ],
+ "title": "Envelope",
+ "type": "object"
+}

@@ -1,0 +1,13 @@
+{
+ "v": 1,
+ "t": "mood.nudge",
+ "id": "b-000023",
+ "ts": 1765966800123,
+ "src": "brain",
+ "p": {
+  "energy": 0.0,
+  "curiosity": 0.0,
+  "social": 0.1,
+  "reason": "user said thanks"
+ }
+}

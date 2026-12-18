@@ -1,0 +1,36 @@
+{
+ "$id": "pbp/v1/photo",
+ "description": "Binary: a photo (JPEG q92).",
+ "properties": {
+  "format": {
+   "const": "jpeg",
+   "default": "jpeg",
+   "title": "Format",
+   "type": "string"
+  },
+  "h": {
+   "title": "H",
+   "type": "integer"
+  },
+  "q": {
+   "default": 92,
+   "title": "Q",
+   "type": "integer"
+  },
+  "request_id": {
+   "title": "Request Id",
+   "type": "string"
+  },
+  "w": {
+   "title": "W",
+   "type": "integer"
+  }
+ },
+ "required": [
+  "request_id",
+  "w",
+  "h"
+ ],
+ "title": "photo",
+ "type": "object"
+}

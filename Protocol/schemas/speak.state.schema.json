@@ -1,0 +1,39 @@
+{
+ "$id": "pbp/v1/speak.state",
+ "properties": {
+  "amp_env": {
+   "anyOf": [
+    {
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Amp Env"
+  },
+  "state": {
+   "enum": [
+    "started",
+    "finished",
+    "interrupted"
+   ],
+   "title": "State",
+   "type": "string"
+  },
+  "utterance_id": {
+   "title": "Utterance Id",
+   "type": "string"
+  }
+ },
+ "required": [
+  "utterance_id",
+  "state"
+ ],
+ "title": "speak.state",
+ "type": "object"
+}

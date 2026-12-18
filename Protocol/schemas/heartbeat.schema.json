@@ -1,0 +1,30 @@
+{
+ "$id": "pbp/v1/heartbeat",
+ "properties": {
+  "brain_state": {
+   "default": "ok",
+   "enum": [
+    "ok",
+    "degraded"
+   ],
+   "title": "Brain State",
+   "type": "string"
+  },
+  "modules": {
+   "additionalProperties": {
+    "type": "string"
+   },
+   "title": "Modules",
+   "type": "object"
+  },
+  "seq": {
+   "title": "Seq",
+   "type": "integer"
+  }
+ },
+ "required": [
+  "seq"
+ ],
+ "title": "heartbeat",
+ "type": "object"
+}

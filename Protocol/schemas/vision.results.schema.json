@@ -1,0 +1,155 @@
+{
+ "$defs": {
+  "Detection": {
+   "properties": {
+    "az": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Az"
+    },
+    "bbox": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Bbox",
+     "type": "array"
+    },
+    "conf": {
+     "title": "Conf",
+     "type": "number"
+    },
+    "el": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "El"
+    },
+    "label": {
+     "title": "Label",
+     "type": "string"
+    },
+    "name": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Name"
+    },
+    "track_id": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Track Id"
+    }
+   },
+   "required": [
+    "label",
+    "conf",
+    "bbox"
+   ],
+   "title": "Detection",
+   "type": "object"
+  },
+  "Gesture": {
+   "properties": {
+    "conf": {
+     "title": "Conf",
+     "type": "number"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "conf"
+   ],
+   "title": "Gesture",
+   "type": "object"
+  },
+  "TagPose": {
+   "properties": {
+    "bearing": {
+     "title": "Bearing",
+     "type": "number"
+    },
+    "id": {
+     "title": "Id",
+     "type": "integer"
+    },
+    "range": {
+     "title": "Range",
+     "type": "number"
+    },
+    "yaw": {
+     "title": "Yaw",
+     "type": "number"
+    }
+   },
+   "required": [
+    "id",
+    "range",
+    "bearing",
+    "yaw"
+   ],
+   "title": "TagPose",
+   "type": "object"
+  }
+ },
+ "$id": "pbp/v1/vision.results",
+ "properties": {
+  "detections": {
+   "items": {
+    "$ref": "#/$defs/Detection"
+   },
+   "title": "Detections",
+   "type": "array"
+  },
+  "frame_seq": {
+   "default": 0,
+   "title": "Frame Seq",
+   "type": "integer"
+  },
+  "gestures": {
+   "items": {
+    "$ref": "#/$defs/Gesture"
+   },
+   "title": "Gestures",
+   "type": "array"
+  },
+  "tag_poses": {
+   "items": {
+    "$ref": "#/$defs/TagPose"
+   },
+   "title": "Tag Poses",
+   "type": "array"
+  }
+ },
+ "title": "vision.results",
+ "type": "object"
+}

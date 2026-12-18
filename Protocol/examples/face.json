@@ -1,0 +1,13 @@
+{
+ "v": 1,
+ "t": "face",
+ "id": "b-000015",
+ "ts": 1765966800123,
+ "src": "brain",
+ "p": {
+  "op": "emotion",
+  "name": "happy",
+  "intensity": 0.8,
+  "duration_s": 3.0
+ }
+}

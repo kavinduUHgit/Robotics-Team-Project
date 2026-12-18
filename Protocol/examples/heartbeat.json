@@ -1,0 +1,16 @@
+{
+ "v": 1,
+ "t": "heartbeat",
+ "id": "b-000012",
+ "ts": 1765966800123,
+ "src": "brain",
+ "p": {
+  "seq": 5521,
+  "brain_state": "ok",
+  "modules": {
+   "stt": "available",
+   "llm": "degraded",
+   "vision": "off"
+  }
+ }
+}

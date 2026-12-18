@@ -1,0 +1,121 @@
+{
+ "$id": "pbp/v1/face",
+ "properties": {
+  "args": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Args"
+  },
+  "duration_s": {
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Duration S"
+  },
+  "gaze": {
+   "anyOf": [
+    {
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Gaze"
+  },
+  "intensity": {
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Intensity"
+  },
+  "mode": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Mode"
+  },
+  "name": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Name"
+  },
+  "op": {
+   "enum": [
+    "emotion",
+    "clip",
+    "mode",
+    "overlay",
+    "caption",
+    "gaze"
+   ],
+   "title": "Op",
+   "type": "string"
+  },
+  "seconds": {
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Seconds"
+  },
+  "text": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Text"
+  }
+ },
+ "required": [
+  "op"
+ ],
+ "title": "face",
+ "type": "object"
+}

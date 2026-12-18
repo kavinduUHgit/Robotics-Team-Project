@@ -1,0 +1,19 @@
+{
+ "$id": "pbp/v1/sound",
+ "properties": {
+  "name": {
+   "title": "Name",
+   "type": "string"
+  },
+  "volume": {
+   "default": 1.0,
+   "title": "Volume",
+   "type": "number"
+  }
+ },
+ "required": [
+  "name"
+ ],
+ "title": "sound",
+ "type": "object"
+}

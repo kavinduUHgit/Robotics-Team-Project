@@ -1,0 +1,40 @@
+{
+ "v": 1,
+ "t": "vision.results",
+ "id": "b-000026",
+ "ts": 1765966800123,
+ "src": "brain",
+ "p": {
+  "frame_seq": 1201,
+  "detections": [
+   {
+    "label": "face",
+    "conf": 0.93,
+    "bbox": [
+     0.41,
+     0.22,
+     0.18,
+     0.24
+    ],
+    "track_id": 3,
+    "name": "Sam",
+    "az": -8.5,
+    "el": 12.0
+   }
+  ],
+  "gestures": [
+   {
+    "name": "wave",
+    "conf": 0.81
+   }
+  ],
+  "tag_poses": [
+   {
+    "id": 0,
+    "range": 0.24,
+    "bearing": 0.05,
+    "yaw": -0.02
+   }
+  ]
+ }
+}

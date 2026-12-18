@@ -1,0 +1,14 @@
+{
+ "v": 1,
+ "t": "subscribe",
+ "id": "b-000021",
+ "ts": 1765966800123,
+ "src": "brain",
+ "p": {
+  "stream": "robotcam",
+  "enabled": true,
+  "fps": 5.0,
+  "w": 320,
+  "h": 240
+ }
+}

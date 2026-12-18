@@ -1,0 +1,342 @@
+{
+ "$defs": {
+  "Battery": {
+   "properties": {
+    "charging": {
+     "title": "Charging",
+     "type": "boolean"
+    },
+    "docked": {
+     "title": "Docked",
+     "type": "boolean"
+    },
+    "ma": {
+     "title": "Ma",
+     "type": "number"
+    },
+    "pct": {
+     "title": "Pct",
+     "type": "number"
+    },
+    "v": {
+     "title": "V",
+     "type": "number"
+    }
+   },
+   "required": [
+    "v",
+    "pct",
+    "ma",
+    "charging",
+    "docked"
+   ],
+   "title": "Battery",
+   "type": "object"
+  },
+  "Doa": {
+   "properties": {
+    "az": {
+     "title": "Az",
+     "type": "number"
+    },
+    "conf": {
+     "title": "Conf",
+     "type": "number"
+    }
+   },
+   "required": [
+    "az",
+    "conf"
+   ],
+   "title": "Doa",
+   "type": "object"
+  },
+  "MoodState": {
+   "properties": {
+    "curiosity": {
+     "title": "Curiosity",
+     "type": "number"
+    },
+    "energy": {
+     "title": "Energy",
+     "type": "number"
+    },
+    "label": {
+     "title": "Label",
+     "type": "string"
+    },
+    "social": {
+     "title": "Social",
+     "type": "number"
+    }
+   },
+   "required": [
+    "energy",
+    "curiosity",
+    "social",
+    "label"
+   ],
+   "title": "MoodState",
+   "type": "object"
+  },
+  "Neck": {
+   "properties": {
+    "pan_cmd": {
+     "title": "Pan Cmd",
+     "type": "number"
+    },
+    "tilt_cmd": {
+     "title": "Tilt Cmd",
+     "type": "number"
+    }
+   },
+   "required": [
+    "pan_cmd",
+    "tilt_cmd"
+   ],
+   "title": "Neck",
+   "type": "object"
+  },
+  "Pose": {
+   "properties": {
+    "cov": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Cov",
+     "type": "array"
+    },
+    "x": {
+     "title": "X",
+     "type": "number"
+    },
+    "yaw": {
+     "title": "Yaw",
+     "type": "number"
+    },
+    "z": {
+     "title": "Z",
+     "type": "number"
+    }
+   },
+   "required": [
+    "x",
+    "z",
+    "yaw"
+   ],
+   "title": "Pose",
+   "type": "object"
+  },
+  "Room": {
+   "properties": {
+    "co2": {
+     "title": "Co2",
+     "type": "number"
+    },
+    "lux": {
+     "title": "Lux",
+     "type": "number"
+    },
+    "noise_db": {
+     "title": "Noise Db",
+     "type": "number"
+    },
+    "rh": {
+     "title": "Rh",
+     "type": "number"
+    },
+    "temp_c": {
+     "title": "Temp C",
+     "type": "number"
+    }
+   },
+   "required": [
+    "temp_c",
+    "rh",
+    "co2",
+    "lux",
+    "noise_db"
+   ],
+   "title": "Room",
+   "type": "object"
+  },
+  "SafetyState": {
+   "properties": {
+    "active_vetoes": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Active Vetoes",
+     "type": "array"
+    },
+    "estop": {
+     "title": "Estop",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "estop"
+   ],
+   "title": "SafetyState",
+   "type": "object"
+  },
+  "UserState": {
+   "properties": {
+    "doa": {
+     "items": {
+      "$ref": "#/$defs/Doa"
+     },
+     "title": "Doa",
+     "type": "array"
+    },
+    "head_pos": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "number"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Head Pos"
+    },
+    "present": {
+     "title": "Present",
+     "type": "boolean"
+    },
+    "speaking": {
+     "default": false,
+     "title": "Speaking",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "present"
+   ],
+   "title": "UserState",
+   "type": "object"
+  },
+  "Vel": {
+   "properties": {
+    "v": {
+     "title": "V",
+     "type": "number"
+    },
+    "w": {
+     "title": "W",
+     "type": "number"
+    }
+   },
+   "required": [
+    "v",
+    "w"
+   ],
+   "title": "Vel",
+   "type": "object"
+  }
+ },
+ "$id": "pbp/v1/telemetry",
+ "properties": {
+  "active_action": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Active Action"
+  },
+  "attention_target": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Attention Target"
+  },
+  "battery": {
+   "$ref": "#/$defs/Battery"
+  },
+  "emotion": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Emotion"
+  },
+  "fan": {
+   "title": "Fan",
+   "type": "integer"
+  },
+  "mode": {
+   "title": "Mode",
+   "type": "string"
+  },
+  "mood": {
+   "$ref": "#/$defs/MoodState"
+  },
+  "neck": {
+   "$ref": "#/$defs/Neck"
+  },
+  "pose": {
+   "$ref": "#/$defs/Pose"
+  },
+  "room": {
+   "$ref": "#/$defs/Room"
+  },
+  "safety": {
+   "$ref": "#/$defs/SafetyState"
+  },
+  "sim_time_scale": {
+   "default": 1.0,
+   "title": "Sim Time Scale",
+   "type": "number"
+  },
+  "soc_temp": {
+   "title": "Soc Temp",
+   "type": "number"
+  },
+  "throttle": {
+   "title": "Throttle",
+   "type": "boolean"
+  },
+  "user": {
+   "$ref": "#/$defs/UserState"
+  },
+  "vel": {
+   "$ref": "#/$defs/Vel"
+  }
+ },
+ "required": [
+  "pose",
+  "vel",
+  "neck",
+  "battery",
+  "soc_temp",
+  "fan",
+  "throttle",
+  "mood",
+  "safety",
+  "mode",
+  "user",
+  "room"
+ ],
+ "title": "telemetry",
+ "type": "object"
+}

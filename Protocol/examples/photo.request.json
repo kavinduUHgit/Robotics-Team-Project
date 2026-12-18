@@ -1,0 +1,13 @@
+{
+ "v": 1,
+ "t": "photo.request",
+ "id": "b-000022",
+ "ts": 1765966800123,
+ "src": "brain",
+ "p": {
+  "request_id": "ph-7",
+  "res": "full",
+  "flash": false,
+  "countdown_s": 3.0
+ }
+}

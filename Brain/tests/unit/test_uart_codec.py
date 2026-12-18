@@ -7,7 +7,7 @@ import pytest
 
 from percy.hal import uart_codec as u
 
-VECTORS = json.loads((Path(__file__).resolve().parents[2] / "Protocol" / "uart_vectors.json").read_text())
+VECTORS = json.loads((Path(__file__).resolve().parents[3] / "Protocol" / "uart_vectors.json").read_text())
 
 
 def test_crc_known_value() -> None:

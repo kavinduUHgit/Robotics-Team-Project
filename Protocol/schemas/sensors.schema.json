@@ -1,0 +1,211 @@
+{
+ "$defs": {
+  "Cliff": {
+   "properties": {
+    "fl": {
+     "title": "Fl",
+     "type": "integer"
+    },
+    "fr": {
+     "title": "Fr",
+     "type": "integer"
+    },
+    "rl": {
+     "title": "Rl",
+     "type": "integer"
+    },
+    "rr": {
+     "title": "Rr",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "fl",
+    "fr",
+    "rl",
+    "rr"
+   ],
+   "title": "Cliff",
+   "type": "object"
+  },
+  "Enc": {
+   "properties": {
+    "l": {
+     "title": "L",
+     "type": "integer"
+    },
+    "r": {
+     "title": "R",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "l",
+    "r"
+   ],
+   "title": "Enc",
+   "type": "object"
+  },
+  "Imu": {
+   "properties": {
+    "ax": {
+     "title": "Ax",
+     "type": "number"
+    },
+    "ay": {
+     "title": "Ay",
+     "type": "number"
+    },
+    "az": {
+     "title": "Az",
+     "type": "number"
+    },
+    "gx": {
+     "title": "Gx",
+     "type": "number"
+    },
+    "gy": {
+     "title": "Gy",
+     "type": "number"
+    },
+    "gz": {
+     "title": "Gz",
+     "type": "number"
+    },
+    "tilt": {
+     "title": "Tilt",
+     "type": "number"
+    }
+   },
+   "required": [
+    "ax",
+    "ay",
+    "az",
+    "gx",
+    "gy",
+    "gz",
+    "tilt"
+   ],
+   "title": "Imu",
+   "type": "object"
+  },
+  "Ir": {
+   "properties": {
+    "l": {
+     "title": "L",
+     "type": "integer"
+    },
+    "r": {
+     "title": "R",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "l",
+    "r"
+   ],
+   "title": "Ir",
+   "type": "object"
+  },
+  "Tof": {
+   "properties": {
+    "delta": {
+     "items": {
+      "type": "integer"
+     },
+     "title": "Delta",
+     "type": "array"
+    },
+    "mm": {
+     "items": {
+      "type": "integer"
+     },
+     "title": "Mm",
+     "type": "array"
+    },
+    "mode": {
+     "enum": [
+      "8x8",
+      "4x4"
+     ],
+     "title": "Mode",
+     "type": "string"
+    },
+    "status": {
+     "items": {
+      "type": "integer"
+     },
+     "title": "Status",
+     "type": "array"
+    }
+   },
+   "required": [
+    "mode",
+    "mm",
+    "status",
+    "delta"
+   ],
+   "title": "Tof",
+   "type": "object"
+  },
+  "Touch": {
+   "properties": {
+    "head": {
+     "title": "Head",
+     "type": "boolean"
+    },
+    "left": {
+     "title": "Left",
+     "type": "boolean"
+    },
+    "right": {
+     "title": "Right",
+     "type": "boolean"
+    },
+    "top": {
+     "title": "Top",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "head",
+    "top",
+    "left",
+    "right"
+   ],
+   "title": "Touch",
+   "type": "object"
+  }
+ },
+ "$id": "pbp/v1/sensors",
+ "properties": {
+  "cliff": {
+   "$ref": "#/$defs/Cliff"
+  },
+  "enc": {
+   "$ref": "#/$defs/Enc"
+  },
+  "imu": {
+   "$ref": "#/$defs/Imu"
+  },
+  "ir": {
+   "$ref": "#/$defs/Ir"
+  },
+  "tof": {
+   "$ref": "#/$defs/Tof"
+  },
+  "touch": {
+   "$ref": "#/$defs/Touch"
+  }
+ },
+ "required": [
+  "tof",
+  "ir",
+  "cliff",
+  "imu",
+  "enc",
+  "touch"
+ ],
+ "title": "sensors",
+ "type": "object"
+}

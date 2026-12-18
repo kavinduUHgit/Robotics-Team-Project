@@ -1,0 +1,41 @@
+{
+ "$id": "pbp/v1/action.result",
+ "properties": {
+  "action_id": {
+   "title": "Action Id",
+   "type": "string"
+  },
+  "detail": {
+   "default": "",
+   "title": "Detail",
+   "type": "string"
+  },
+  "metrics": {
+   "additionalProperties": {
+    "type": "number"
+   },
+   "title": "Metrics",
+   "type": "object"
+  },
+  "status": {
+   "enum": [
+    "accepted",
+    "running",
+    "succeeded",
+    "failed",
+    "cancelled",
+    "preempted",
+    "rejected",
+    "timed_out"
+   ],
+   "title": "Status",
+   "type": "string"
+  }
+ },
+ "required": [
+  "action_id",
+  "status"
+ ],
+ "title": "action.result",
+ "type": "object"
+}

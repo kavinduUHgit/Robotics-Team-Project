@@ -1,0 +1,13 @@
+{
+ "v": 1,
+ "t": "action.feedback",
+ "id": "u-000005",
+ "ts": 1765966800123,
+ "src": "unity",
+ "p": {
+  "action_id": "a-000042",
+  "status": "running",
+  "progress": 0.4,
+  "detail": "approach, 9 cm to go"
+ }
+}

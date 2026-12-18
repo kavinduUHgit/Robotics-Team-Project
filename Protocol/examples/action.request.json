@@ -1,0 +1,15 @@
+{
+ "v": 1,
+ "t": "action.request",
+ "id": "b-000013",
+ "ts": 1765966800123,
+ "src": "brain",
+ "p": {
+  "action_id": "a-000042",
+  "type": "dock",
+  "args": {},
+  "priority": 60,
+  "timeout_s": 90.0,
+  "source": "voice"
+ }
+}

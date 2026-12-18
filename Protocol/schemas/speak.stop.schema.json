@@ -1,0 +1,19 @@
+{
+ "$id": "pbp/v1/speak.stop",
+ "properties": {
+  "utterance_id": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Utterance Id"
+  }
+ },
+ "title": "speak.stop",
+ "type": "object"
+}

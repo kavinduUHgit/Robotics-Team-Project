@@ -1,0 +1,19 @@
+{
+ "$id": "pbp/v1/action.cancel",
+ "properties": {
+  "action_id": {
+   "title": "Action Id",
+   "type": "string"
+  },
+  "reason": {
+   "default": "",
+   "title": "Reason",
+   "type": "string"
+  }
+ },
+ "required": [
+  "action_id"
+ ],
+ "title": "action.cancel",
+ "type": "object"
+}

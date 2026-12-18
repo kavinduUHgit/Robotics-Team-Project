@@ -1,0 +1,43 @@
+{
+ "v": 1,
+ "t": "hello",
+ "id": "u-000001",
+ "ts": 1765966800123,
+ "src": "unity",
+ "p": {
+  "robot": "perceptbot-d3",
+  "sim": true,
+  "fw_version": "d3-p06",
+  "caps": {
+   "sensors": [
+    "tof8x8",
+    "cliff4",
+    "ir2",
+    "imu",
+    "touch4",
+    "mic2",
+    "camera"
+   ],
+   "actions": [
+    "move_distance",
+    "turn_angle",
+    "dock",
+    "look_at"
+   ],
+   "emotions": [
+    "happy",
+    "curious"
+   ],
+   "clips": [
+    "greet_hello",
+    "answer_yes"
+   ],
+   "face_modes": [
+    "eyes",
+    "clock",
+    "qr"
+   ]
+  },
+  "config_hash": "3f9a1c"
+ }
+}

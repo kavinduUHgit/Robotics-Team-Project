@@ -1,0 +1,88 @@
+{
+ "$defs": {
+  "Caps": {
+   "properties": {
+    "actions": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Actions",
+     "type": "array"
+    },
+    "clips": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Clips",
+     "type": "array"
+    },
+    "emotions": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Emotions",
+     "type": "array"
+    },
+    "face_modes": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Face Modes",
+     "type": "array"
+    },
+    "sensors": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Sensors",
+     "type": "array"
+    }
+   },
+   "title": "Caps",
+   "type": "object"
+  }
+ },
+ "$id": "pbp/v1/hello",
+ "properties": {
+  "caps": {
+   "$ref": "#/$defs/Caps"
+  },
+  "config_hash": {
+   "title": "Config Hash",
+   "type": "string"
+  },
+  "fw_version": {
+   "title": "Fw Version",
+   "type": "string"
+  },
+  "robot": {
+   "title": "Robot",
+   "type": "string"
+  },
+  "sim": {
+   "title": "Sim",
+   "type": "boolean"
+  },
+  "token": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Token"
+  }
+ },
+ "required": [
+  "robot",
+  "sim",
+  "fw_version",
+  "caps",
+  "config_hash"
+ ],
+ "title": "hello",
+ "type": "object"
+}

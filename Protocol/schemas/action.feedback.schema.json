@@ -1,0 +1,39 @@
+{
+ "$id": "pbp/v1/action.feedback",
+ "properties": {
+  "action_id": {
+   "title": "Action Id",
+   "type": "string"
+  },
+  "detail": {
+   "default": "",
+   "title": "Detail",
+   "type": "string"
+  },
+  "progress": {
+   "default": 0.0,
+   "title": "Progress",
+   "type": "number"
+  },
+  "status": {
+   "enum": [
+    "accepted",
+    "running",
+    "succeeded",
+    "failed",
+    "cancelled",
+    "preempted",
+    "rejected",
+    "timed_out"
+   ],
+   "title": "Status",
+   "type": "string"
+  }
+ },
+ "required": [
+  "action_id",
+  "status"
+ ],
+ "title": "action.feedback",
+ "type": "object"
+}

@@ -1,0 +1,10 @@
+{
+ "v": 1,
+ "t": "speak.stop",
+ "id": "b-000019",
+ "ts": 1765966800123,
+ "src": "brain",
+ "p": {
+  "utterance_id": "utt-19"
+ }
+}

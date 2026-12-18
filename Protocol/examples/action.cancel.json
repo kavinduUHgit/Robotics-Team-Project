@@ -1,0 +1,11 @@
+{
+ "v": 1,
+ "t": "action.cancel",
+ "id": "b-000014",
+ "ts": 1765966800123,
+ "src": "brain",
+ "p": {
+  "action_id": "a-000042",
+  "reason": "user said stop"
+ }
+}

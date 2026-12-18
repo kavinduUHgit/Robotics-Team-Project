@@ -1,0 +1,54 @@
+{
+ "$id": "pbp/v1/led",
+ "properties": {
+  "brightness": {
+   "default": 1.0,
+   "title": "Brightness",
+   "type": "number"
+  },
+  "colour": {
+   "default": "#33aaff",
+   "title": "Colour",
+   "type": "string"
+  },
+  "pattern": {
+   "enum": [
+    "solid",
+    "breathe",
+    "chase",
+    "rainbow",
+    "progress",
+    "off"
+   ],
+   "title": "Pattern",
+   "type": "string"
+  },
+  "progress": {
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Progress"
+  },
+  "seconds": {
+   "default": 0.0,
+   "title": "Seconds",
+   "type": "number"
+  },
+  "speed": {
+   "default": 1.0,
+   "title": "Speed",
+   "type": "number"
+  }
+ },
+ "required": [
+  "pattern"
+ ],
+ "title": "led",
+ "type": "object"
+}

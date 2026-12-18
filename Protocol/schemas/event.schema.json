@@ -1,0 +1,24 @@
+{
+ "$id": "pbp/v1/event",
+ "properties": {
+  "data": {
+   "additionalProperties": true,
+   "title": "Data",
+   "type": "object"
+  },
+  "detail": {
+   "default": "",
+   "title": "Detail",
+   "type": "string"
+  },
+  "kind": {
+   "title": "Kind",
+   "type": "string"
+  }
+ },
+ "required": [
+  "kind"
+ ],
+ "title": "event",
+ "type": "object"
+}

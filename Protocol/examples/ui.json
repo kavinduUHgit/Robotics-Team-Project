@@ -1,0 +1,27 @@
+{
+ "v": 1,
+ "t": "ui",
+ "id": "b-000025",
+ "ts": 1765966800123,
+ "src": "brain",
+ "p": {
+  "kind": "panel",
+  "panel": {
+   "timers": [
+    {
+     "id": "t1",
+     "label": "tea",
+     "remaining_s": 95.0
+    }
+   ],
+   "alarms": [],
+   "reminders": [],
+   "transcript": "set a timer for two minutes",
+   "intent": "timer.set",
+   "latency": {
+    "stt_ms": 310.0,
+    "llm_first_token_ms": 640.0
+   }
+  }
+ }
+}

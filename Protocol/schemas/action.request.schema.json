@@ -1,0 +1,48 @@
+{
+ "$id": "pbp/v1/action.request",
+ "properties": {
+  "action_id": {
+   "title": "Action Id",
+   "type": "string"
+  },
+  "args": {
+   "additionalProperties": true,
+   "title": "Args",
+   "type": "object"
+  },
+  "priority": {
+   "default": 50,
+   "maximum": 100,
+   "minimum": 0,
+   "title": "Priority",
+   "type": "integer"
+  },
+  "source": {
+   "default": "skill",
+   "enum": [
+    "voice",
+    "llm",
+    "skill",
+    "ui",
+    "schedule"
+   ],
+   "title": "Source",
+   "type": "string"
+  },
+  "timeout_s": {
+   "default": 30.0,
+   "title": "Timeout S",
+   "type": "number"
+  },
+  "type": {
+   "title": "Type",
+   "type": "string"
+  }
+ },
+ "required": [
+  "action_id",
+  "type"
+ ],
+ "title": "action.request",
+ "type": "object"
+}

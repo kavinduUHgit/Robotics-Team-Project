@@ -1,0 +1,33 @@
+{
+ "$id": "pbp/v1/subscribe",
+ "properties": {
+  "enabled": {
+   "default": true,
+   "title": "Enabled",
+   "type": "boolean"
+  },
+  "fps": {
+   "default": 5.0,
+   "maximum": 15.0,
+   "title": "Fps",
+   "type": "number"
+  },
+  "h": {
+   "default": 480,
+   "title": "H",
+   "type": "integer"
+  },
+  "stream": {
+   "default": "robotcam",
+   "title": "Stream",
+   "type": "string"
+  },
+  "w": {
+   "default": 640,
+   "title": "W",
+   "type": "integer"
+  }
+ },
+ "title": "subscribe",
+ "type": "object"
+}

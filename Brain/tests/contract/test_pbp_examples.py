@@ -1,0 +1,52 @@
+"""PBP v1 contract: every golden example parses, round-trips and matches its schema file."""
+
+import json
+from pathlib import Path
+
+import pytest
+
+from percy.protocol import codec
+from percy.protocol.gen_schemas import SCHEMAS, render
+from percy.protocol.models import BINARY_TYPES, PAYLOADS
+
+EXAMPLES = Path(__file__).resolve().parents[3] / "Protocol" / "examples"
+FILES = sorted(EXAMPLES.glob("*.json"))
+
+
+def test_every_type_has_an_example() -> None:
+    assert {f.stem for f in FILES} == set(PAYLOADS)
+
+
+@pytest.mark.parametrize("path", FILES, ids=lambda p: p.stem)
+def test_example_round_trips(path: Path) -> None:
+    raw = path.read_text()
+    env = codec.decode_text(raw)
+    assert env.t == path.stem
+    payload = codec.payload_of(env)
+    assert payload is not None
+    assert payload.model_dump(mode="json", exclude_none=True) == env.p
+    again = codec.decode_text(codec.encode_text(env))
+    assert again.model_dump() == env.model_dump()
+    if env.t in BINARY_TYPES:
+        blob = codec.encode_binary(env, b"\xff\xd8 payload \xff\xd9")
+        env2, data = codec.decode_binary(blob)
+        assert env2.p == env.p and data == b"\xff\xd8 payload \xff\xd9"
+    assert json.loads(raw)["v"] == 1
+
+
+def test_schemas_up_to_date() -> None:
+    for name, text in render().items():
+        assert (SCHEMAS / name).read_text() == text, f"{name} is stale: run python -m percy.protocol.gen_schemas"
+
+
+def test_unknown_fields_ignored_and_unknown_type_tolerated() -> None:
+    env = codec.decode_text('{"v":1,"t":"face","id":"b-1","ts":1,"src":"brain","p":{"op":"clip","name":"love","future":1}}')
+    face = codec.payload_of(env)
+    assert face is not None and not hasattr(face, "future")
+    assert codec.payload_of(codec.decode_text('{"v":1,"t":"warp.drive","id":"b-2","ts":1,"src":"brain","p":{}}')) is None
+
+
+def test_config_set_whitelist_has_no_safety_keys() -> None:
+    from percy.protocol.models import CONFIG_WHITELIST
+
+    assert not any(k for k in CONFIG_WHITELIST if "safety" in k or "veto" in k or "cliff" in k or "watchdog" in k)

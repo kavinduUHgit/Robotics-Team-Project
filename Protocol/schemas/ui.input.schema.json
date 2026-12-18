@@ -1,0 +1,29 @@
+{
+ "$id": "pbp/v1/ui.input",
+ "properties": {
+  "kind": {
+   "enum": [
+    "button",
+    "text",
+    "slider"
+   ],
+   "title": "Kind",
+   "type": "string"
+  },
+  "panel": {
+   "title": "Panel",
+   "type": "string"
+  },
+  "value": {
+   "title": "Value",
+   "type": "string"
+  }
+ },
+ "required": [
+  "kind",
+  "panel",
+  "value"
+ ],
+ "title": "ui.input",
+ "type": "object"
+}

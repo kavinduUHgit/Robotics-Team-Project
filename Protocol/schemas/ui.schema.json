@@ -1,0 +1,133 @@
+{
+ "$defs": {
+  "PanelData": {
+   "properties": {
+    "alarms": {
+     "items": {
+      "additionalProperties": true,
+      "type": "object"
+     },
+     "title": "Alarms",
+     "type": "array"
+    },
+    "chat_line": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Chat Line"
+    },
+    "intent": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Intent"
+    },
+    "latency": {
+     "additionalProperties": {
+      "type": "number"
+     },
+     "title": "Latency",
+     "type": "object"
+    },
+    "reminders": {
+     "items": {
+      "additionalProperties": true,
+      "type": "object"
+     },
+     "title": "Reminders",
+     "type": "array"
+    },
+    "timers": {
+     "items": {
+      "additionalProperties": true,
+      "type": "object"
+     },
+     "title": "Timers",
+     "type": "array"
+    },
+    "transcript": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Transcript"
+    }
+   },
+   "title": "PanelData",
+   "type": "object"
+  },
+  "Toast": {
+   "properties": {
+    "seconds": {
+     "default": 3.0,
+     "title": "Seconds",
+     "type": "number"
+    },
+    "text": {
+     "title": "Text",
+     "type": "string"
+    }
+   },
+   "required": [
+    "text"
+   ],
+   "title": "Toast",
+   "type": "object"
+  }
+ },
+ "$id": "pbp/v1/ui",
+ "properties": {
+  "kind": {
+   "enum": [
+    "toast",
+    "panel"
+   ],
+   "title": "Kind",
+   "type": "string"
+  },
+  "panel": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/PanelData"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null
+  },
+  "toast": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/Toast"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null
+  }
+ },
+ "required": [
+  "kind"
+ ],
+ "title": "ui",
+ "type": "object"
+}
