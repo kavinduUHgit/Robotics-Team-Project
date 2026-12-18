@@ -395,6 +395,10 @@ class TagPose(Msg):
 
 class VisionResults(Msg):
     frame_seq: int = 0
+    source: Literal["robotcam", "webcam"] = "robotcam"
+    # Webcam mode only: the real user's head in the webcam image (x, y in −1..1, +x right, +y up), which drives the
+    # avatar's head in the simulated world. Never used by robot logic.
+    user_head: list[float] | None = None
     detections: list[Detection] = Field(default_factory=list)
     gestures: list[Gesture] = Field(default_factory=list)
     tag_poses: list[TagPose] = Field(default_factory=list)

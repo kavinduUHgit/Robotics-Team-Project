@@ -43,6 +43,7 @@ namespace DeskBuddy.Bridge
         public Tof8x8 tof;
         public ThermalDevice thermal;
         public RoomEnvironment room;
+        [Tooltip("The simulated user (webcam mode moves its head).")] public UserAvatar avatar;
         [Tooltip("Telemetry and sensors rate (Hz).")] public float telemetryHz = 10f;
         [Tooltip("Offline if no heartbeat for this long (s).")] public float heartbeatTimeout = 1f;
         [Tooltip("Robot name in hello.")] public string robotName = "perceptbot-d3";

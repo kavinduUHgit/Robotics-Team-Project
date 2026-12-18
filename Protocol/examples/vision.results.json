@@ -35,6 +35,7 @@
     "bearing": 0.05,
     "yaw": -0.02
    }
-  ]
+  ],
+  "source": "robotcam"
  }
 }

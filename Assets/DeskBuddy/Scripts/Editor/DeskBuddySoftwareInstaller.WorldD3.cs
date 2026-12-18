@@ -74,6 +74,7 @@ namespace DeskBuddy.EditorTools
             b.tof = robot.GetComponentInChildren<Tof8x8>(true);
             b.thermal = robot.GetComponentInChildren<ThermalDevice>(true);
             b.room = room;
+            b.avatar = room != null ? room.user : null;
             EditorUtility.SetDirty(b);
             EditorUtility.SetDirty(client);
         }

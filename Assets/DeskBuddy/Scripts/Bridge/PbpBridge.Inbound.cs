@@ -150,6 +150,9 @@ namespace DeskBuddy.Bridge
 
         void OnVision(PbpVisionResults v)
         {
+            // Webcam mode: the real user's head drives the avatar (world side, never robot logic).
+            if (v.Source == "webcam" && v.UserHead != null && v.UserHead.Count >= 2 && avatar != null)
+                avatar.WebcamHeadOffset = new Vector2((float)v.UserHead[0] * 0.12f, (float)v.UserHead[1] * 0.06f);
             if (attention == null) return;
             var faceDet = v.Detections.Where(d => d.Label == "face" && d.Az.HasValue).OrderByDescending(d => d.Conf).FirstOrDefault();
             _lastFace = faceDet;

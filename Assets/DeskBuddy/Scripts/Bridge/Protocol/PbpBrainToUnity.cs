@@ -24,5 +24,5 @@ namespace DeskBuddy.Bridge.Protocol
     public class PbpDetection { public string Label { get; set; } public double Conf { get; set; } public List<double> Bbox { get; set; } = new List<double>(); public int? TrackId { get; set; } public string Name { get; set; } public double? Az { get; set; } public double? El { get; set; } }
     public class PbpGesture { public string Name { get; set; } public double Conf { get; set; } }
     public class PbpTagPose { public int Id { get; set; } public double Range { get; set; } public double Bearing { get; set; } public double Yaw { get; set; } }
-    public class PbpVisionResults { public long FrameSeq { get; set; } public List<PbpDetection> Detections { get; set; } = new List<PbpDetection>(); public List<PbpGesture> Gestures { get; set; } = new List<PbpGesture>(); public List<PbpTagPose> TagPoses { get; set; } = new List<PbpTagPose>(); }
+    public class PbpVisionResults { public long FrameSeq { get; set; } public string Source { get; set; } = "robotcam"; public List<double> UserHead { get; set; } public List<PbpDetection> Detections { get; set; } = new List<PbpDetection>(); public List<PbpGesture> Gestures { get; set; } = new List<PbpGesture>(); public List<PbpTagPose> TagPoses { get; set; } = new List<PbpTagPose>(); }
 }

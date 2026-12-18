@@ -142,12 +142,36 @@
    "title": "Gestures",
    "type": "array"
   },
+  "source": {
+   "default": "robotcam",
+   "enum": [
+    "robotcam",
+    "webcam"
+   ],
+   "title": "Source",
+   "type": "string"
+  },
   "tag_poses": {
    "items": {
     "$ref": "#/$defs/TagPose"
    },
    "title": "Tag Poses",
    "type": "array"
+  },
+  "user_head": {
+   "anyOf": [
+    {
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "User Head"
   }
  },
  "title": "vision.results",
