@@ -9706,7 +9706,7 @@ MonoBehaviour:
   room: {fileID: 702003057}
   legacyHud: {fileID: 1810959404}
   refreshHz: 15
-  mode: 0
+  mode: 4
   irFullScaleCounts: 4000
 --- !u!114 &2106070947
 MonoBehaviour:

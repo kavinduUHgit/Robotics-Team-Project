@@ -49,7 +49,8 @@ namespace DeskBuddy.UI.V2
                  "section, which it would otherwise cover; back in Minimal and Off. Found in the scene if not set.")]
         public ControlPanel controlPad;
         [Tooltip("Text refresh rate (Hz, spec ≤ 15).")] public float refreshHz = 15f;
-        [Tooltip("Start mode.")] public PanelMode mode = PanelMode.Full;
+        [Tooltip("Start mode (Hud: the slim HUD; the web control panel does the rest).")] public PanelMode mode = PanelMode.Hud;
+        [Tooltip("Where the full control panel lives (the brain's web app), shown on the HUD.")] public string webPanelUrl = "http://localhost:8081";
         [Tooltip("IR counts shown as a full bar (VCNL4040 counts at 2 cm on white).")] public float irFullScaleCounts = 4000f;
 
         /// <summary>Current mode.</summary>
@@ -64,6 +65,7 @@ namespace DeskBuddy.UI.V2
         BottomView _bottomView;
         CommandPalette _palette;
         CommandBarView _commandBar;
+        HudView _hud;
         readonly float[] _due = new float[Views];
         int _slot;
         float _frameMs = 16.7f;
@@ -88,6 +90,7 @@ namespace DeskBuddy.UI.V2
             _commandBar = new CommandBarView(this, _root.Q("right"));
             _bottomView = new BottomView(this, _bottom);
             _palette = new CommandPalette(_root.Q("palette"));
+            _hud = new HudView(this, _root.Q("hud"));
             if (controlPad == null) controlPad = FindFirstObjectByType<ControlPanel>(FindObjectsInactive.Include);   // once, at enable
             Apply(false);
         }
@@ -100,7 +103,7 @@ namespace DeskBuddy.UI.V2
             var kb = Keyboard.current;
             if (kb != null && !InputGate.TextInputActive)
             {
-                if (kb.tabKey.wasPressedThisFrame) { mode = (PanelMode)(((int)mode + 1) % 4); Apply(); }
+                if (kb.tabKey.wasPressedThisFrame) { mode = Next(mode); Apply(); }
                 if (kb.backquoteKey.wasPressedThisFrame) _palette.Toggle();
             }
             else if (kb != null && _palette.IsOpen && kb.escapeKey.wasPressedThisFrame) _palette.Close();
@@ -109,6 +112,11 @@ namespace DeskBuddy.UI.V2
             if (mode == PanelMode.Off) return;
             // One due view per frame, round-robin; each view refreshes at refreshHz.
             float now = Time.unscaledTime, period = 1f / Mathf.Max(1f, refreshHz);
+            if (mode == PanelMode.Hud)
+            {
+                if (now >= _due[0]) { _due[0] = now + period; _hud.Refresh(); }
+                return;
+            }
             int views = mode == PanelMode.Minimal ? 1 : Views;
             for (int k = 0; k < views; k++)
             {
@@ -135,16 +143,35 @@ namespace DeskBuddy.UI.V2
             }
         }
 
+        /// <summary>Tab order: HUD → Full → Debug → Minimal → Off → HUD.</summary>
+        static PanelMode Next(PanelMode m) => m switch
+        {
+            PanelMode.Hud => PanelMode.Full,
+            PanelMode.Full => PanelMode.Debug,
+            PanelMode.Debug => PanelMode.Minimal,
+            PanelMode.Minimal => PanelMode.Off,
+            _ => PanelMode.Hud,
+        };
+
         /// <summary>Show / hide regions for the current mode.</summary>
+        CameraSwitcher _cameras;
+
         public void Apply(bool toast = true)
         {
             if (_root == null) return;
-            bool full = mode == PanelMode.Full || mode == PanelMode.Debug;
+            bool full = mode == PanelMode.Full || mode == PanelMode.Debug, hud = mode == PanelMode.Hud;
             _root.style.display = mode == PanelMode.Off ? DisplayStyle.None : DisplayStyle.Flex;
+            _root.Q("top-bar").style.display = hud ? DisplayStyle.None : DisplayStyle.Flex;
+            _hud.SetVisible(hud);
             _columns.style.display = full ? DisplayStyle.Flex : DisplayStyle.None;
             _bottom.style.display = full ? DisplayStyle.Flex : DisplayStyle.None;
-            if (legacyHud != null) legacyHud.SetVisible(!full);
-            if (controlPad != null) controlPad.gameObject.SetActive(!full);
+            // The old uGUI HUD and pad only come back in Minimal and Off (the slim HUD replaces them).
+            if (legacyHud != null) legacyHud.SetVisible(!full && !hud);
+            if (controlPad != null) controlPad.gameObject.SetActive(!full && !hud);
+            // The corner debug labels (attention target, camera keys) belong to the developer views, not the clean HUD.
+            if (attention != null) attention.showHud = !hud;
+            if (_cameras == null) _cameras = FindFirstObjectByType<CameraSwitcher>();   // once, on a mode change: not a hot path
+            if (_cameras != null) _cameras.showHint = !hud;
             if (toast) Core.Toasts.Show($"Panel: {mode}", Core.ToastKind.Info);
         }
     }

@@ -73,6 +73,7 @@ class Percy:
         self.skills: Any = None
         self.brain: Any = None
         self.vision: Any = None
+        self.voice: Any = None
         self.bus.on("robot.event", self._on_event)
         self.bus.on("robot.link", self._on_link)
 
@@ -126,6 +127,15 @@ class Percy:
             "events": list(self.events)[-30:],
             "latency": self.latency.summary(),
             "panel": self.bus.last.get("ui.panel"),
+            "brain": {
+                "version": __version__,
+                "profile": self.cfg.profile,
+                "uptime_s": round(time.time() - self.started, 1),
+                "llm": self.cfg.llm.model,
+                "voice": getattr(self.voice, "state", "off") if self.voice is not None else "off",
+                "online": bool(self.cfg.online.enabled),
+                "sim": self.hal.__class__.__name__ == "SimHAL",
+            },
         }
 
 

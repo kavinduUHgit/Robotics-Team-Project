@@ -59,6 +59,7 @@ class VoiceModule:
     # ------------------------------------------------------------------ lifecycle
     async def start(self, percy: Percy) -> None:
         self.percy = percy
+        percy.voice = self
         cfg = percy.cfg
         pi = cfg.profile == "pi_realistic" or bool(getattr(cfg.audio, "pi_realistic", False))
         self.stt = Stt(cfg.audio.stt, cfg.audio.stt_model, cfg.models_dir, pi_realistic=pi) if cfg.audio.stt != "off" else None
@@ -117,6 +118,24 @@ class VoiceModule:
             await self._utterance(audio)
         elif u.value in ("mute", "unmute"):
             await self.on_control(u.value)
+
+    async def web_utterance(self, audio: np.ndarray) -> dict[str, Any]:
+        """Push-to-talk from the web panel (a laptop or phone browser): the same path as the robot mic from STT on.
+
+        The audio is transcribed locally and dropped (written only with `debug.record_audio: true`, like the robot mic).
+        """
+        assert self.percy is not None
+        if self.stt is None or not self.stt.available:
+            return {"error": "speech recognition is off on this brain: type instead"}
+        if self.muted or not self.percy.cfg.privacy.mic:
+            return {"error": "the microphone is off (privacy)"}
+        await self._begin_listening(Trace(kind="web"))
+        text = await self._utterance(audio)
+        return {"text": text or ""}
+
+    async def robot_ptt(self, down: bool) -> None:
+        """Push-to-talk on the robot's own microphone, held from the web panel (phones without browser mic access)."""
+        await self.on_ui_input(m.UiInput(kind="button", panel="voice", value="ptt_down" if down else "ptt_up"))
 
     async def on_control(self, c: str) -> None:
         assert self.percy is not None
@@ -200,7 +219,7 @@ class VoiceModule:
             await hal.request_action("look_at", {"pan_deg": best.az, "tilt_deg": 8.0, "seconds": 4.0}, priority=60, source="voice")
         await self.percy.bus.publish("voice.state", "listening")
 
-    async def _utterance(self, audio: np.ndarray) -> None:
+    async def _utterance(self, audio: np.ndarray) -> str | None:
         assert self.percy is not None and self.stt is not None
         hal = self.percy.hal
         self.state = "thinking"
@@ -210,7 +229,7 @@ class VoiceModule:
         if len(audio) < RATE * 0.25:
             self.state = "idle"
             await hal.led("off")
-            return
+            return None
         self._record(audio)
         await hal.face("clip", name="think_loop")
         tr = await self.stt.transcribe(audio)
@@ -224,10 +243,11 @@ class VoiceModule:
             await hal.face("clip", name="confused_repeat")
             await hal.led("off")
             self._finish_trace()
-            return
+            return None
         await self.percy.bus.publish(
             "audio.transcript", {"text": tr.text, "source": "voice", "trace": self._trace, "whisper": self.whisper_mode}
         )
+        return tr.text
 
     def _record(self, audio: np.ndarray) -> None:
         """Debug only (`debug.record_audio: true`): keep the utterance in data/recordings/."""

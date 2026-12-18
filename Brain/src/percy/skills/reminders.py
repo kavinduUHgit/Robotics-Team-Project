@@ -18,6 +18,11 @@ class SetReminder(BaseModel):
     on_return: bool = Field(False, description="remind when the user is next back at the desk")
 
 
+class CancelReminder(BaseModel):
+    id: int | None = Field(None, description="reminder number from the list")
+    text: str | None = Field(None, description="words from the reminder, e.g. 'call mum'")
+
+
 class ReminderSkill(Skill):
     name = "reminders"
 
@@ -36,6 +41,7 @@ class ReminderSkill(Skill):
                 ["remind me to call mum at 6", "remind me to drink water in an hour", "when I get back remind me to"],
             ),
             Tool("list_reminders", "List pending reminders", NoArgs, self.list_reminders, ["what are my reminders"]),
+            Tool("cancel_reminder", "Cancel a pending reminder", CancelReminder, self.cancel_reminder, ["cancel the reminder to call mum"]),
         ]
 
     async def start(self, percy: Any) -> None:
@@ -58,6 +64,16 @@ class ReminderSkill(Skill):
             (a.text, d.timestamp(), time.time()),
         )
         return f"ok: reminder at {d:%a %H:%M}: {a.text}"
+
+    async def cancel_reminder(self, a: CancelReminder) -> str:
+        rows = self.store.q("SELECT * FROM reminders WHERE state='pending' ORDER BY due")
+        hit = next((r for r in rows if a.id is not None and r["id"] == a.id), None)
+        if hit is None and a.text:
+            hit = next((r for r in rows if a.text.lower() in r["text"].lower()), None)
+        if hit is None:
+            return "error: no such reminder"
+        self.store.x("UPDATE reminders SET state='cancelled' WHERE id=?", (hit["id"],))
+        return f"ok: cancelled the reminder to {hit['text']}"
 
     async def list_reminders(self, _: NoArgs) -> str:
         rows = self.store.q("SELECT * FROM reminders WHERE state='pending' ORDER BY due")

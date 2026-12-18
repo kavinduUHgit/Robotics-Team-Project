@@ -40,3 +40,40 @@ async def test_lan_token(tmp_path) -> None:  # type: ignore[no-untyped-def]
     _, local = await _client(tmp_path / "b", token="s3cret")
     async with local:
         assert (await local.get("/api/skills")).status_code == 200  # loopback is trusted
+
+
+class _Voice:
+    def __init__(self) -> None:
+        self.got: list[int] = []
+        self.ptt: list[bool] = []
+
+    async def web_utterance(self, audio):  # type: ignore[no-untyped-def]
+        self.got.append(len(audio))
+        return {"text": "hello percy"}
+
+    async def robot_ptt(self, down: bool) -> None:
+        self.ptt.append(down)
+
+
+async def test_control_panel_page_voice_phone_and_reminders(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    p, c = await _client(tmp_path)
+    async with c:
+        page = (await c.get("/")).text
+        assert "Hold to talk" in page and "Ring my phone" in page
+        assert "error" in (await c.post("/api/voice", content=b"\x00\x00" * 1600)).json()  # no voice module yet
+        p.voice = _Voice()
+        r = (await c.post("/api/voice", content=b"\x00\x00" * 8000)).json()
+        assert r == {"text": "hello percy"} and p.voice.got == [8000]
+        assert "error" in (await c.post("/api/voice", content=b"")).json()
+        assert (await c.post("/api/voice/ptt?down=true")).json()["ok"] and p.voice.ptt == [True]
+        # The fake HAL isn't the simulator: ringing a real phone is the user's job.
+        assert "real robot" in (await c.post("/api/phone/ring")).json()["error"]
+        assert "error" in (await c.post("/api/phone/explode")).json()
+        await c.post("/api/tool", json={"name": "set_reminder", "args": {"text": "call mum", "on_return": True}})
+        rid = p.store.q("SELECT id FROM reminders")[0]["id"]
+        r = (await c.post("/api/tool", json={"name": "cancel_reminder", "args": {"id": rid}})).json()
+        assert r["result"].startswith("ok") and p.store.q("SELECT state FROM reminders")[0]["state"] == "cancelled"
+        for k, v in {"hello": None, "stats": {}, "telemetry": None, "connected": False}.items():
+            setattr(p.hal, k, v)
+        st = (await c.get("/api/state")).json()
+        assert st["brain"]["llm"] and st["brain"]["sim"] is False

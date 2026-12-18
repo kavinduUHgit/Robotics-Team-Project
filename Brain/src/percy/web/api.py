@@ -10,7 +10,8 @@ import asyncio
 import time
 from typing import TYPE_CHECKING, Any
 
-from fastapi import FastAPI
+import numpy as np
+from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel
 
@@ -55,6 +56,10 @@ class CancelBody(BaseModel):
     label: str | None = None
 
 
+VOICE_RATE = 16000
+VOICE_MAX_S = 30
+
+
 def _get(cfg: Any, key: str) -> Any:
     sec, name = key.split(".", 1)
     return getattr(getattr(cfg, sec), name)
@@ -78,6 +83,38 @@ def register(app: FastAPI, percy: Percy) -> None:
         if percy.skills is None or b.name not in percy.skills.tools:
             return {"error": f"no tool {b.name}"}
         return {"result": await percy.skills.call(b.name, b.args)}
+
+    @app.post("/api/voice")
+    async def voice(request: Request) -> dict[str, Any]:
+        """Push-to-talk from a browser: the body is 16 kHz mono PCM16. Transcribed here, locally; never stored."""
+        v = percy.voice
+        if v is None:
+            return {"error": "the voice module isn't running"}
+        body = await request.body()
+        if len(body) < 2 or len(body) > VOICE_RATE * 2 * VOICE_MAX_S:
+            return {"error": f"no audio, or longer than {VOICE_MAX_S} s"}
+        audio = np.frombuffer(body[: len(body) // 2 * 2], dtype="<i2").astype(np.float32) / 32768.0
+        return await v.web_utterance(audio)  # type: ignore[no-any-return]
+
+    @app.post("/api/voice/ptt")
+    async def voice_ptt(down: bool = True) -> dict[str, Any]:
+        """Hold-to-talk on the robot's own microphone (for phones whose browser can't use the mic over plain http)."""
+        if percy.voice is None:
+            return {"error": "the voice module isn't running"}
+        await percy.voice.robot_ptt(down)
+        return {"ok": True, "down": down}
+
+    @app.post("/api/phone/{what}")
+    async def phone(what: str, seconds: float = 15.0) -> dict[str, Any]:
+        """Simulation: ring (or silence) the phone on the desk. Percy isn't told: it has to hear and find it."""
+        if what not in ("ring", "silence"):
+            return {"error": "ring or silence"}
+        if percy.hal.__class__.__name__ != "SimHAL":
+            return {"error": "on the real robot just call your phone: Percy listens for the ringtone"}
+        if not percy.hal.connected:
+            return {"error": "the robot (Unity) isn't connected"}
+        msg = m.SimWorld(event="phone_ring" if what == "ring" else "phone_silence", seconds=max(1.0, min(seconds, 120.0)))
+        return {"ok": await percy.hal.send("sim.world", msg), "event": msg.event}
 
     @app.get("/api/schedule")
     async def schedule() -> dict[str, Any]:

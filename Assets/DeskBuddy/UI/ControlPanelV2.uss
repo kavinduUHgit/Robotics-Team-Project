@@ -71,3 +71,26 @@ Button.btn-stop { background-color: #FF5A5F; color: #0E1116; -unity-font-style: 
 Button.btn-stop:hover { background-color: #FF7A7E; }
 #right TextField { margin: 2px; min-width: 120px; }
 #right TextField > .unity-base-text-field__input { background-color: #161B22; color: #E9EEF5; border-color: #2A3440; border-radius: 6px; }
+
+/* Slim HUD (default mode): a glass status card top-left and an action dock bottom-centre; the web app does the rest. */
+#hud { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.hud-card { position: absolute; left: 14px; top: 14px; width: 290px; padding: 12px 14px; border-radius: 14px;
+            background-color: rgba(14, 17, 22, 0.78); border-width: 1px; border-color: rgba(255, 255, 255, 0.08); }
+.hud-title { font-size: 14px; -unity-font-style: bold; color: #E9EEF5; }
+.hud-sub { color: #8FA3B8; font-size: 11px; margin-top: 2px; }
+.hud-line { color: #E9EEF5; font-size: 12px; margin-top: 6px; white-space: normal; }
+.hud-alert { color: #FF7A1A; -unity-font-style: bold; margin-top: 8px; }
+.hud-bar { height: 6px; flex-grow: 1; margin: 6px 0 0 10px; border-radius: 3px; background-color: #1C232C; }
+.hud-bar-fill { height: 6px; border-radius: 3px; background-color: #3DDC97; width: 0; }
+.hud-dock { position: absolute; left: 0; right: 0; bottom: 16px; align-items: center; }
+.hud-dock > .row { padding: 8px; border-radius: 16px; background-color: rgba(14, 17, 22, 0.82);
+                   border-width: 1px; border-color: rgba(255, 255, 255, 0.08); }
+.hud-btn { height: 34px; min-width: 92px; margin: 0 4px; padding: 0 14px; border-radius: 10px; border-width: 0;
+           background-color: #1C232C; color: #E9EEF5; -unity-font-style: bold; font-size: 12px; }
+.hud-btn:hover { background-color: #26303B; }
+.hud-btn:active { background-color: #FF7A1A; color: #0E1116; }
+.hud-btn-stop { background-color: #3A1618; color: #FF8A8E; }
+.hud-btn-stop:hover { background-color: #4A1C1F; }
+.hud-btn-accent { background-color: #FF7A1A; color: #0E1116; }
+.hud-btn-accent:hover { background-color: #FF9446; }
+.hud-hint { color: #8FA3B8; font-size: 11px; margin-top: 6px; }

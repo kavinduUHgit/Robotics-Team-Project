@@ -10,6 +10,8 @@ namespace DeskBuddy.UI.V2
         /// <summary>Top bar only.</summary>
         Minimal,
         /// <summary>Nothing (clean view for recording).</summary>
-        Off
+        Off,
+        /// <summary>Slim HUD: status card + action dock; the web control panel does the rest (default).</summary>
+        Hud
     }
 }
