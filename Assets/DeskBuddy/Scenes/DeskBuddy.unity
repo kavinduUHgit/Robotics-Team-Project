@@ -1334,6 +1334,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1fef387439d9f4c89bf6f6c7e8543d16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Personality.ChirpSynth
+--- !u!114 &418615704 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3008745709123480862, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+  m_PrefabInstance: {fileID: 4065018539209371860}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d80c4371ffff44e6a0a2726119a101d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Hardware.SpeakerDevice
 --- !u!23 &460161515 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 3203420021384049467, guid: 288c7502e3f8740c39cc4b0e3ba19c57, type: 3}
@@ -2379,6 +2390,7 @@ GameObject:
   - component: {fileID: 776870211}
   - component: {fileID: 776870210}
   - component: {fileID: 776870209}
+  - component: {fileID: 776870213}
   m_Layer: 0
   m_Name: CompanionApp
   m_TagString: Untagged
@@ -2742,6 +2754,46 @@ MonoBehaviour:
   m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Attention.LookAtController
   config: {fileID: 11400000, guid: 9736556779fd3489585ee3133321e3f1, type: 2}
   neck: {fileID: 4065018539209371861}
+--- !u!114 &776870213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 776870190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82d57924fe2194de3bef411cbfff2bc8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Face.FaceController
+  oled: {fileID: 7050239053813484696}
+  ledBar: {fileID: 4065018539209371864}
+  chirps: {fileID: 418615702}
+  speaker: {fileID: 418615704}
+  lookAt: {fileID: 776870212}
+  actions: {fileID: 776870211}
+  brain: {fileID: 776870194}
+  emotions:
+  - {fileID: 11400000, guid: b0455f6bc609b4fb8930aad14b56c937, type: 2}
+  - {fileID: 11400000, guid: 8e2908d14aff5466d9eb17d80764dd65, type: 2}
+  - {fileID: 11400000, guid: 8e0b7d219e259499fb23f97794102d51, type: 2}
+  - {fileID: 11400000, guid: 42bc216de6c1c423b89f79a3fff97f63, type: 2}
+  - {fileID: 11400000, guid: 7214181939c22408ca37d5b3e3266e88, type: 2}
+  - {fileID: 11400000, guid: f2180580ab21c4743b6100ccd8c23819, type: 2}
+  - {fileID: 11400000, guid: a0ff3e33faaba4ea2a83d5dd06b0ff58, type: 2}
+  - {fileID: 11400000, guid: 0ce795545891c4154848b4cdd2435fc8, type: 2}
+  - {fileID: 11400000, guid: d0c09d20f07ea44dbb28c1c0a7894f1e, type: 2}
+  - {fileID: 11400000, guid: dcbccf6dd087146f6b3bcf4152b37ea7, type: 2}
+  - {fileID: 11400000, guid: eedc3a5483f654833a61903edf6730c5, type: 2}
+  - {fileID: 11400000, guid: 4e0105716c7f64898a583972537ba6a3, type: 2}
+  - {fileID: 11400000, guid: d2f05fe16eb024c2db4d1a96bd81814e, type: 2}
+  - {fileID: 11400000, guid: 69eb2a3fe813e4097a42ac647e24b47c, type: 2}
+  - {fileID: 11400000, guid: b85e7613f9bfd4267845844a70a49f1b, type: 2}
+  - {fileID: 11400000, guid: 9fbf648705a6d48b7a9a9b814557c524, type: 2}
+  - {fileID: 11400000, guid: 56995010d3f7e49c3a2d068d4cd0580e, type: 2}
+  - {fileID: 11400000, guid: 21b61ecddc7d1470dbd6453b9fcaeedf, type: 2}
+  sound: 1
+  talkFullScale: 0.25
 --- !u!1 &787075223 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 305422611020631584, guid: a0f7156e9870b4cceaa32d7429c58f5c, type: 3}
@@ -9022,6 +9074,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7568076102786609751, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+      propertyPath: testPatternUntilDrawn
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9162434981405742963, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
       propertyPath: m_Name
       value: PerceptBot_D3
@@ -9378,6 +9434,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb869462ee1b442c0be86cd01fe2155c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Hardware.TouchPads
+--- !u!114 &7050239053813484696 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7568076102786609751, guid: 8b996f5b7876d43a68d7c5305048ee99, type: 3}
+  m_PrefabInstance: {fileID: 4065018539209371860}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b9af3c869134c5bbfc55ce407164b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Hardware.OledDisplay
 --- !u!1001 &8582805080081534884
 PrefabInstance:
   m_ObjectHideFlags: 0

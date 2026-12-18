@@ -27,6 +27,9 @@ namespace DeskBuddy.Attention
         bool _bodyTurnAsked;
         System.Random _rng;
 
+        /// <summary>Additive neck offset (deg) layered on top of whatever the neck is doing (expression clips).</summary>
+        public Vector2 Additive { get; set; }
+
         /// <summary>Raised when the target is too far round for the neck: degrees the body should turn (+ = right).</summary>
         public event Action<float> BodyTurnRequested;
 
@@ -100,7 +103,7 @@ namespace DeskBuddy.Attention
             var c = C;
             if (Overridden)
             {
-                neck.RequestPose(_override.x, _override.y, c.neckSpeedDps);
+                neck.RequestPose(_override.x + Additive.x, _override.y + Additive.y, c.neckSpeedDps);
                 _pos = _override;
                 _vel = Vector2.zero;
                 _eyes = Vector2.Lerp(_eyes, Vector2.zero, 10f * dt);
@@ -120,7 +123,7 @@ namespace DeskBuddy.Attention
             var acc = w * w * (_neckGoal - _pos) - 2f * w * _vel;
             _vel += acc * dt;
             _pos += _vel * dt;
-            neck.RequestPose(_pos.x, _pos.y, c.neckSpeedDps);
+            neck.RequestPose(_pos.x + Additive.x, _pos.y + Additive.y, c.neckSpeedDps);
 
             // Eyes cover what the neck has not reached yet (they lead), within their range.
             var actual = new Vector2(neck.PanCommand, neck.TiltCommand);

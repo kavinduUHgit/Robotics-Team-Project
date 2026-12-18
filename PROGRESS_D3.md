@@ -10,7 +10,7 @@ DESKBUDDY history (phases 0–9 and the add-ons that followed) is in `PROGRESS.m
 | P2 | Hardware simulation | done (untested items listed) |
 | P3 | Firmware + safety v2 + watchdog + UART codec | done (compile-checked; tests pending) |
 | P4 | Motion + attention + docking v2 + primitives | done (compile-checked; tests pending) |
-| P5 | Face + expressions + clips + Expression Studio | |
+| P5 | Face + expressions + clips + Expression Studio | done (compile-checked; tests pending) |
 | P6 | World updates + PBP v1 + Unity bridge + Offline mode | |
 | P7 | Brain skeleton | |
 | P8 | Voice pipeline | |
@@ -272,3 +272,35 @@ with the ICM-42688 estimator).
 **Verify at the end:** quick T3 (dock from 20 random poses ≥ 95 %) with docking v2; `T` + `,`/`.` head follows the talker;
 `action play_clip name=nod_yes` / `shake_no` frame capture; brain-action pre-emption; the gyro sign of `ImuHeading`
 (turning right must increase the heading); `Tof8x8Mapper` marks on the minimap.
+
+## P5: Face, expression, choreography (done; compile-checked, test pass pending)
+
+- **Engine** (`Face/FaceEngine` + `.Render`, pure C#): emotion blends (0.25 s, cubic ease), Poisson blinks
+  (`BlinkModel`: mean 4 s, 10 % doubles, slower when sleepy), gaze from `LookAtController.EyeOffset` (or a
+  `SetGaze` override), talking squash 2–6 % + bounce from the speaker envelope, idle animations (bob, bounce, pulse,
+  droop, jitter, sway, wander scaled by curiosity), overlays (top-right, bobbing) and captions (bottom band, marquee).
+- **Eyes** (`EyePose`/`EyeRenderer`): per eye offset, size, corner radius, upper lid height + angle, lower lid, happy
+  arc, pupil, squash, slant, brightness; global spacing, tilt, rise, shape (rounded, heart, cross, closed), scanlines.
+  Per-pixel tests over each eye's box only. Canvas: `FaceCanvas` (128×64), font `FaceFont` (5×7, ×2/×3 for big
+  digits), icons `FaceIcons` (12×12, programmatic: hearts, Zzz, sweat, ?, !, rain, sparkles, music, thermometer,
+  battery 0–4, mic-off, camera, Wi-Fi off, arrows, timer ring, thinking dots).
+- **Modes:** eyes, clock (time, date, room temperature hook), timer (`remaining/total`, ring), icon+caption
+  (`icon|text`), text (2 scrolling lines), photo countdown (digits + flash), QR (`QrCode`: version 2-L, byte mode,
+  mask 0, 2 px/module with quiet zone), game (attract loop), disconnected, sleeping, error.
+- **Emotions:** 18 (`EmotionLibrary` → `Data/Emotions/*.asset` via menu `DeskBuddy/D3/Build Emotion Assets`); each has
+  eye pose, idle animation, LED colour/pattern, chirp, overlay, OLED tint. Grid: `docs/screenshots/p05_emotions_grid.png`
+  (rendered in Edit mode, checked by eye).
+- **Clips:** 42 (`Choreography/ClipLibrary`; `ExpressionClip` tracks: face, overlay, caption, neck abs/rel (additive
+  layer on `LookAtController.Additive`), body primitive triggers (via the action server), LED, sound, markers to the
+  brain); `ClipPlayer`: equal/higher priority interrupts, lower waits for an interruptible marker.
+- **FaceController** (on CompanionApp): API `SetEmotion`, `PlayClip`, `SetMode`, `ShowOverlay`, `SetGaze`, `Caption`;
+  mood baseline from `MoodModel` (emotion + intensity, gaze wander from curiosity); LED patterns (solid, breathe,
+  pulse, chase, sparkle) on the LED bar (the DESKBUDDY mood LED steps aside on D3); `ActionServer.PlayFaceClip` hook;
+  T12 latency measurement (`LastLatencyMs`, console `face latency`). Console: `face emotion|clip|mode|overlay|caption|gaze|list`.
+- **Expression Studio:** Window ▸ DeskBuddy ▸ Expression Studio (play/scrub in Edit mode, edit emotion assets, export
+  4 s PNG frames + contact sheet to `docs/expressions/<name>/`, emotion grid). GIF export is not done (PNG frames
+  and a sheet instead).
+- Tests written (not run): `D3FaceTests`.
+
+**Verify at the end:** the face on the OLED in Play (blinks, gaze follows attention, talking squash); T12 latency
+< 50 ms; QR decodes with a phone; clip neck/body keys; LED patterns visible.
