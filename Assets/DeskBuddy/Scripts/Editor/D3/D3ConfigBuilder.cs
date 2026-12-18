@@ -50,9 +50,13 @@ namespace DeskBuddy.EditorTools
         /// <summary>P4: navigation and perception numbers of spec section 8.</summary>
         public static void ApplyMotionValues(DeskBuddyConfig c)
         {
-            c.nav.robotRadius = 0.065f;
+            // Spec 8: 0.065 m. The D3 body is 122 × 108 mm (half-width 61 mm, corners 76-82 mm from the centre), so 0.065
+            // left 4 mm beside the body and less than the turning circle: T2 side-swipes and spin-in-place hits. Deviation.
+            c.nav.robotRadius = 0.078f;
             c.nav.edgeMargin = 0.05f;
             c.nav.lookahead = 0.06f;
+            // 30 mm AprilTag, 640×480 camera (f ≈ 529 px), 1.5 px corners: facing σ ≈ 2·n/(f·s²)·r² (final test pass, T6).
+            c.nav.markerYawSigmaPerM2 = 6.3f;
             EditorUtility.SetDirty(c.nav);
             c.perception.markerCornerNoisePx = 1.5f;
             EditorUtility.SetDirty(c.perception);
@@ -204,6 +208,9 @@ namespace DeskBuddy.EditorTools
             f.rearCliffRawWhileReversing = true;
             f.dropOffSlowSpeed = 0.05f;
             f.tiltLimitDeg = 25f;
+            // D3 tracks draw 35-50 % of stall current to accelerate and more to climb the dock ramp, so D2's 25 % flagged
+            // ordinary driving as a stall (final test pass). A real stall still trips on the encoder-speed condition.
+            f.stallCurrentFraction = 0.65f;
             f.batteryWarnVolts = 6.6f;
             f.socTempLimitC = 85f;
             f.brainHeartbeatTimeout = 1.0f;

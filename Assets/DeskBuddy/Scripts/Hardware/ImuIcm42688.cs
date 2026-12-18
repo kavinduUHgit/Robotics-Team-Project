@@ -85,7 +85,7 @@ namespace DeskBuddy.Hardware
             Vector3 w = inv * body.angularVelocity * Mathf.Rad2Deg + _bias + Vector3.one * drift
                         + new Vector3(Rng.NextGaussian(0f, gn), Rng.NextGaussian(0f, gn), Rng.NextGaussian(0f, gn));
 
-            var ev = _events.Step(f, dt, AllCliffsFar());
+            var ev = _events.Step(f, dt, AllCliffsFar(), w);
             var s = new ImuSample { AccelG = f, GyroDps = w, TempC = temp, TiltDeg = _events.TiltDeg, Time = SimClock.Now };
             Latest = s;
             Timestamp = s.Time;

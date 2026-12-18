@@ -64,7 +64,7 @@ MonoBehaviour:
     finalTimeoutS: 6
     backoff: 0.08
     retries: 3
-    stateTimeouts: {x: 40, y: 5, z: 25, w: 15}
+    stateTimeouts: {x: 60, y: 5, z: 25, w: 15}
   primitives:
     nod: {x: 12, y: 2, z: 0.45}
     shake: {x: 20, y: 2, z: 0.5}

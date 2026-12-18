@@ -119,6 +119,9 @@ namespace DeskBuddy.Core
         [Tooltip("Assumed marker bearing noise (deg).")] public float markerBearingSigmaDeg = 0.6f;
         [Tooltip("Assumed marker yaw noise: a + b × range (deg). A small marker's tilt is the least certain part of the fix.")]
         public Vector2 markerYawSigmaDeg = new Vector2(1.5f, 4f);
+        [Tooltip("Extra yaw σ that grows with range² (rad per m²): a small tag's facing comes from perspective across a few pixels, " +
+                 "σ ≈ 2·n / (f·s²) for corner noise n px, focal length f px and tag size s m. D3 (30 mm tag, f ≈ 529 px, n 1.5 px): 6.3. 0 = off.")]
+        public float markerYawSigmaPerM2 = 0f;
         [Tooltip("Odometry uncertainty growth per metre driven: position (m) and heading (deg). From T6 (about 6 cm/m).")]
         public Vector2 odometryDriftPerMetre = new Vector2(0.06f, 5f);
         [Tooltip("Uncertainty added by each stall (position m, heading deg): wheels slip when pushing.")]

@@ -25,7 +25,7 @@ MonoBehaviour:
   assumeDeskBoundsKnown: 0
   deskMin: {x: -0.7, y: -0.35}
   deskMax: {x: 0.7, y: 0.35}
-  robotRadius: 0.065
+  robotRadius: 0.078
   inscribedRadius: 0.046
   tightCost: 15
   edgeMargin: 0.05
@@ -72,6 +72,7 @@ MonoBehaviour:
   markerRangeSigma: {x: 0.003, y: 0.015}
   markerBearingSigmaDeg: 0.6
   markerYawSigmaDeg: {x: 1.5, y: 4}
+  markerYawSigmaPerM2: 6.3
   odometryDriftPerMetre: {x: 0.06, y: 5}
   odometryDriftPerStall: {x: 0.02, y: 8}
   gyroDriftPerMinuteDeg: 2

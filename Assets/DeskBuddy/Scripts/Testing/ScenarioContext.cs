@@ -146,6 +146,9 @@ namespace DeskBuddy.Testing
         {
             Manual.Injected = null;
             Brain.Router.CancelActive("test set-up");
+            // A reaction clip from the last trial (its body move is a brain action) must not carry into this one.
+            var actions = Object.FindFirstObjectByType<DeskBuddy.Motion.ActionServer>();   // set-up only, not a hot path
+            if (actions != null) actions.CancelAll("test set-up");
             var ab = Firmware.GetComponent<ArticulationBody>();
             ab.TeleportRoot(new Vector3(pos.x, RestY, pos.y), Quaternion.Euler(0f, headingDeg, 0f));
             ab.linearVelocity = Vector3.zero;

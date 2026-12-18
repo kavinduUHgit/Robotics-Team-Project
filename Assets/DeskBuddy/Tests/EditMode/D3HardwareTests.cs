@@ -135,7 +135,36 @@ namespace DeskBuddy.Tests
             var d = new ImuEventDetector(_hw.imu);
             for (int i = 0; i < 100; i++) Assert.That(d.Step(Vector3.up, 0.005f, false), Is.EqualTo(ImuEvent.None));
             Assert.That(d.Step(new Vector3(6f, 1f, 0f), 0.005f, false), Is.EqualTo(ImuEvent.Bump));
-            Assert.That(d.TiltDeg, Is.GreaterThan(0f));
+            // A jolt is not a tilt (it used to read as one and cut the motors).
+            Assert.That(d.TiltDeg, Is.LessThan(5f));
+        }
+
+        [Test]
+        public void Imu_Tilt_IgnoresBrakingJolts_SeesRealTips()
+        {
+            var d = new ImuEventDetector(_hw.imu);
+            for (int i = 0; i < 100; i++) d.Step(Vector3.up, 0.005f, false, Vector3.zero);
+            // Hard braking / a collision: 0.6 g sideways for 60 ms, no rotation.
+            for (int i = 0; i < 12; i++) d.Step(new Vector3(0f, 1f, -0.6f), 0.005f, false, Vector3.zero);
+            Assert.That(d.TiltDeg, Is.LessThan(10f), "braking read as tilt");
+            // A real tip: 30° about the body X axis in 0.3 s; the gyro sees it at once.
+            var g = new Vector3(100f, 0f, 0f);
+            var rot = Quaternion.identity;
+            for (int i = 0; i < 60; i++)
+            {
+                rot *= Quaternion.AngleAxis(100f * 0.005f, Vector3.right);
+                d.Step(Quaternion.Inverse(rot) * Vector3.up, 0.005f, false, g);
+            }
+            Assert.That(d.TiltDeg, Is.EqualTo(30f).Within(2f));
+        }
+
+        [Test]
+        public void Imu_Tilt_StaticSlopeFromAccelerometerAlone()
+        {
+            var d = new ImuEventDetector(_hw.imu);
+            var leaning = Quaternion.Inverse(Quaternion.AngleAxis(20f, Vector3.forward)) * Vector3.up;
+            for (int i = 0; i < 600; i++) d.Step(leaning, 0.005f, false, Vector3.zero);   // 3 s at rest on a slope
+            Assert.That(d.TiltDeg, Is.EqualTo(20f).Within(1f));
         }
 
         // ---------------------------------------------------------------- touch

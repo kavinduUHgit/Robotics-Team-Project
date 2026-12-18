@@ -25,6 +25,8 @@ namespace DeskBuddy.Testing.Scenarios
         public IEnumerator Run(ScenarioContext ctx)
         {
             var csv = ctx.Csv(FileName, "trial", "x", "z", "heading_deg", "tall_collisions", "low_bumps", "min_clearance_mm", "area_pct", "distance_m", "falls", "completed");
+            // Where each contact happened on the body and what the robot was doing (diagnosis; ground truth).
+            var hits = ctx.Csv(FileName + "_contacts", "trial", "t_s", "prop", "part", "tall", "local_x_mm", "local_y_mm", "local_z_mm", "side", "speed_mps", "yaw_dps");
             var s = ctx.Summary;
             s.Get(Id, "collisions with tall props per run", "mean ≤ 1", m => m.Mean <= 1);
             s.Get(Id, "bumps into low props per run");
@@ -64,12 +66,18 @@ namespace DeskBuddy.Testing.Scenarios
                 float driven = ctx.Oracle.TotalDistance - d0;
                 s.Add(Id, "distance driven (m)", driven);
                 s.Add(Id, "falls", falls);
+                foreach (var e in ctx.Probe.Episodes)
+                {
+                    string side = Mathf.Abs(e.Local.z) >= Mathf.Abs(e.Local.x) ? (e.Local.z > 0f ? "front" : "rear") : (e.Local.x > 0f ? "right" : "left");
+                    hits.Row(t + 1, e.Time - ctx.TrialStart, e.Prop, e.Part, e.Tall, e.Local.x * 1000f, e.Local.y * 1000f, e.Local.z * 1000f, side, e.Speed, e.YawRate);
+                }
                 csv.Row(t + 1, start.x, start.y, start.z, ctx.Probe.TallCollisions, ctx.Probe.Collisions - ctx.Probe.TallCollisions, clearance * 1000f, area, driven, falls,
                         cmd.Status == Commands.CommandStatus.Completed);
                 ctx.EndTrial(t + 1);
             }
             ctx.Desk.Restore();
             csv.Flush();
+            hits.Flush();
             s.Note(Id, "A collision is one contact episode with a prop taller than 4 mm (paper and the mouse pad are driven over). " +
                        "Props under 3 cm (keyboard, phone, mouse pad) are below the sonar beam, so the robot finds them by bumping (stall) and marks them on its map: " +
                        "those bumps are expected and counted separately; only collisions with taller props count against the target.");

@@ -110,6 +110,9 @@ namespace DeskBuddy.Navigation
         {
             float bearingSigma = _nav.markerBearingSigmaDeg * Mathf.Deg2Rad;
             float yawSigma = (_nav.markerYawSigmaDeg.x + _nav.markerYawSigmaDeg.y * s.Range) * Mathf.Deg2Rad;
+            // A small tag's facing is poorly known at range (perspective across few pixels): don't let it swing the heading.
+            float yawPerspective = _nav.markerYawSigmaPerM2 * s.Range * s.Range;
+            yawSigma = Mathf.Sqrt(yawSigma * yawSigma + yawPerspective * yawPerspective);
             float rangeSigma = _nav.markerRangeSigma.x + _nav.markerRangeSigma.y * s.Range;
 
             // Heading: odometry vs the marker's tilt.

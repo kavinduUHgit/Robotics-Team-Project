@@ -8,7 +8,7 @@ namespace DeskBuddy.Firmware
     /// refuse forward until the robot has turned <c>forwardUnlockTurnDeg</c>. Rear edge (D3, when
     /// <c>forwardOnRearCliff</c> &gt; 0): brake, roll forward that far if the fronts see desk, then refuse reversing
     /// until turned away. D2 (one back sensor, forwardOnRearCliff 0): a back edge only blocks reversing.
-    /// While reversing, the rear sensors may trigger on their first raw sample (<c>rearCliffRawWhileReversing</c>):
+    /// While reversing, the rear sensors may trigger on two raw samples in a row (<c>rearCliffRawWhileReversing</c>):
     /// D3's rear sensors sit only ~1 cm behind the rear track contact, so the debounce delay alone could drop it.
     /// </summary>
     public partial class SafetyVeto

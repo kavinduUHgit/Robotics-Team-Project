@@ -112,6 +112,8 @@ MonoBehaviour:
     bumpJerk: 150
     eventLpfHz: 15
     unsafeTiltDeg: 25
+    tiltFilterTauS: 0.5
+    tiltAccelTrustG: 0.1
   touch:
     patMaxS: 0.3
     holdMinS: 1

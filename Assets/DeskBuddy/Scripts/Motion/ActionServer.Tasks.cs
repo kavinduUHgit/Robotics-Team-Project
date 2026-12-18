@@ -41,6 +41,8 @@ namespace DeskBuddy.Motion
                 case "dance":
                     return f.WithUndock(bb, new DanceBehaviour());
                 case "play_clip":
+                    // On the dock a body move would drive it off the charger (the face part of a clip still plays).
+                    if (bb.OnDock) { error = "on the dock: body moves are skipped"; return null; }
                     if (Primitives.TryGetValue(a.Text("name", ""), out var p) && p.UsesBody) return new PrimitiveBehaviour(p);
                     error = $"unknown clip '{a.Text("name", "")}'";
                     return null;

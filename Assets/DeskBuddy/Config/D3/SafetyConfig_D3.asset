@@ -21,7 +21,7 @@ MonoBehaviour:
   reverseTimeout: 1.5
   stallPwm: 0.4
   stallSpeedFraction: 0.1
-  stallCurrentFraction: 0.25
+  stallCurrentFraction: 0.65
   stallTime: 0.4
   stallHoldTime: 0.5
   pathMargin: 0.01

@@ -92,6 +92,8 @@ namespace DeskBuddy.Face
         {
             var rising = t.Safety & ~_prevFlags;
             _prevFlags = t.Safety;
+            // The dock sits at the desk edge: a rear "edge" while charging is expected, not scary.
+            if (t.Charging) return;
             if ((rising & (SafetyFlags.CliffFront | SafetyFlags.CliffBack | SafetyFlags.DropOffAhead)) != 0) { Activity(); face.PlayClip("react_edge_scared"); }
         }
 

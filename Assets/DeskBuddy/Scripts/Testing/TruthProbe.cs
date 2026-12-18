@@ -60,9 +60,30 @@ namespace DeskBuddy.Testing
             return probe;
         }
 
+        /// <summary>One contact episode, for diagnosis (ground truth, test reports only).</summary>
+        public struct Episode
+        {
+            /// <summary>Sim time (s).</summary>
+            public float Time;
+            /// <summary>Prop name.</summary>
+            public string Prop;
+            /// <summary>The prop's collider that was touched (e.g. a monitor's panel or its stand).</summary>
+            public string Part;
+            /// <summary>Taller than <see cref="LowHeight"/>.</summary>
+            public bool Tall;
+            /// <summary>First contact point in the robot frame (m; x right, z forward).</summary>
+            public Vector3 Local;
+            /// <summary>Forward speed (m/s) and yaw rate (deg/s) at contact.</summary>
+            public float Speed, YawRate;
+        }
+
+        /// <summary>Contact episodes since <see cref="ResetCounts"/>.</summary>
+        public readonly System.Collections.Generic.List<Episode> Episodes = new System.Collections.Generic.List<Episode>();
+
         /// <summary>Zero the counters.</summary>
         public void ResetCounts()
         {
+            Episodes.Clear();
             Collisions = 0;
             TallCollisions = 0;
             FirstContactTime = float.NaN;
@@ -89,11 +110,30 @@ namespace DeskBuddy.Testing
             if (now - LastContactTime > EpisodeGap)
             {
                 Collisions++;
-                if (c.collider.bounds.max.y - _floorY > LowHeight) TallCollisions++;
+                bool tall = c.collider.bounds.max.y - _floorY > LowHeight;
+                if (tall) TallCollisions++;
+                var ab = GetComponent<ArticulationBody>();
+                Episodes.Add(new Episode
+                {
+                    Time = now,
+                    Prop = PropName(c.collider.transform),
+                    Part = c.collider.name,
+                    Tall = tall,
+                    Local = c.contactCount > 0 ? transform.InverseTransformPoint(c.GetContact(0).point) : Vector3.zero,
+                    Speed = ab != null ? Vector3.Dot(ab.linearVelocity, transform.forward) : 0f,
+                    YawRate = ab != null ? ab.angularVelocity.y * Mathf.Rad2Deg : 0f,
+                });
             }
             if (float.IsNaN(FirstContactTime)) FirstContactTime = now;
             LastContactTime = now;
             LastContactName = c.collider.transform.parent != null ? c.collider.transform.parent.name : c.collider.name;
+        }
+
+        /// <summary>The prop's own name: the child of "Props" (or of the environment root) the collider belongs to.</summary>
+        static string PropName(Transform t)
+        {
+            while (t.parent != null && t.parent.name != "Props" && t.parent.parent != null) t = t.parent;
+            return t.name;
         }
 
         /// <summary>

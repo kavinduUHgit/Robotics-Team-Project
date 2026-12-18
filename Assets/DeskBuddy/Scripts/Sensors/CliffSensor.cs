@@ -18,6 +18,12 @@ namespace DeskBuddy.Sensors
         /// <summary>This sample saw no surface (before debouncing, including noise).</summary>
         public bool RawCliff { get; private set; }
 
+        /// <summary>
+        /// The last two raw readings both said "no desk". Glitches are single samples, so this is the fastest signal
+        /// that a glitch can't fake (one sample later than <see cref="RawCliff"/>).
+        /// </summary>
+        public bool RawCliffTwice { get; private set; }
+
         /// <summary>Debounced result the firmware uses.</summary>
         public bool Cliff { get; private set; }
 
@@ -73,7 +79,7 @@ namespace DeskBuddy.Sensors
         {
             _rng = SimRandom.CreateStream("cliff-" + label);
             _history = _historyCount = 0;
-            Cliff = RawCliff = false;
+            Cliff = RawCliff = RawCliffTwice = false;
         }
 
         /// <inheritdoc/>
@@ -91,6 +97,7 @@ namespace DeskBuddy.Sensors
             {
                 // A dead sensor returns nothing: no echo reads as "no desk", so the firmware fails safe.
                 Range = float.PositiveInfinity;
+                RawCliffTwice = RawCliff;
                 RawCliff = true;
                 Push(true, c);
                 return;
@@ -109,7 +116,9 @@ namespace DeskBuddy.Sensors
             int window = Mathf.Max(c.cliffDebounceWindow, c.cliffDebounceSamples);
             bool glitch = _sinceGlitch >= window && _rng.Chance(c.cliffFalsePositive);
             _sinceGlitch = glitch ? 0 : _sinceGlitch + 1;
-            RawCliff = Range > c.cliffThreshold || glitch;
+            bool raw = Range > c.cliffThreshold || glitch;
+            RawCliffTwice = raw && RawCliff;
+            RawCliff = raw;
             Push(RawCliff, c);
         }
 

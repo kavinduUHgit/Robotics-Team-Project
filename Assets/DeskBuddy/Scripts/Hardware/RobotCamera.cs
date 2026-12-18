@@ -38,6 +38,8 @@ namespace DeskBuddy.Hardware
         protected override void Awake()
         {
             base.Awake();
+            // Work on a copy: setting the seed on the shared asset rewrote M_CameraNoise.mat on every Play.
+            if (noise != null) noise = new Material(noise) { name = noise.name + " (runtime)" };
             if (cam == null) cam = GetComponentInChildren<Camera>();
             if (cam != null && stream != null)
             {
@@ -49,6 +51,7 @@ namespace DeskBuddy.Hardware
         void OnDestroy()
         {
             if (_scratch != null) _scratch.Release();
+            if (noise != null) Destroy(noise);
         }
 
         void LateUpdate()

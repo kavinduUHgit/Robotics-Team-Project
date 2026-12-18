@@ -24,7 +24,7 @@ namespace DeskBuddy.Firmware
         public ThermalDevice thermal;
 
         float _lastHeartbeat = float.NegativeInfinity;
-        float _imuHeading;
+        float _imuHeading, _gyroBiasY, _stillTime;
         float _tofObstacle = float.PositiveInfinity;
         bool _tofDropOff;
         int _lastTof8Sequence = -1;
@@ -86,8 +86,23 @@ namespace DeskBuddy.Firmware
         void UpdateImuHeading(float dt)
         {
             if (imu == null) return;
-            _imuHeading = Pose2D.WrapAngle(_imuHeading + imu.Latest.GyroDps.y * Mathf.Deg2Rad * dt);
+            float rate = imu.Latest.GyroDps.y;
+            // Zero-velocity update: motors off and encoders at rest → the body isn't turning, so the reading is bias
+            // (mostly temperature drift). The firmware's own signals only.
+            if (imu.hardware == null) { _imuHeading = Pose2D.WrapAngle(_imuHeading + rate * Mathf.Deg2Rad * dt); return; }
+            var hw = imu.hardware.imu;
+            bool still = _driver.PwmLeft == 0f && _driver.PwmRight == 0f &&
+                         Mathf.Abs(_encLeft.Speed) < StillSpeed && Mathf.Abs(_encRight.Speed) < StillSpeed;
+            _stillTime = still ? _stillTime + dt : 0f;
+            if (_stillTime > hw.gyroBiasStillS && hw.gyroBiasTauS > 0f)
+                _gyroBiasY += (rate - _gyroBiasY) * Mathf.Clamp01(dt / hw.gyroBiasTauS);
+            _imuHeading = Pose2D.WrapAngle(_imuHeading + (rate - _gyroBiasY) * Mathf.Deg2Rad * dt);
         }
+
+        const float StillSpeed = 1e-4f;   // m/s: encoder speed counted as stopped (one count per tick is ~0.4 mm/s)
+
+        /// <summary>Current gyro yaw-rate bias estimate (deg/s), from the zero-velocity updates.</summary>
+        public float GyroBiasY => _gyroBiasY;
 
         /// <summary>Add the D3 readings to this tick's safety inputs.</summary>
         void FillD3Inputs(ref SafetyInputs s)
@@ -99,7 +114,8 @@ namespace DeskBuddy.Firmware
                 s.SonarEcho = true;
             }
             s.DropOffAhead = _tofDropOff;
-            s.CliffBackRaw = cliffBack != null && cliffBack.RawCliff || cliffBackRight != null && cliffBackRight.RawCliff;
+            // Two raw samples in a row: a single-sample glitch used to stop every reverse (and send docking into recovery).
+            s.CliffBackRaw = cliffBack != null && cliffBack.RawCliffTwice || cliffBackRight != null && cliffBackRight.RawCliffTwice;
             s.ProximityNear = irLeft != null && irLeft.Near || irRight != null && irRight.Near;
             if (imu != null)
             {

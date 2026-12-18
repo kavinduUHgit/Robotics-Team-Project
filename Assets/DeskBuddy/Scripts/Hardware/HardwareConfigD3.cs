@@ -175,6 +175,16 @@ namespace DeskBuddy.Hardware
             [Tooltip("Bump: jerk above this (g/s), on the low-passed acceleration. Normal driving peaks at 50-75 g/s (measured).")] public float bumpJerk = 150f;
             [Tooltip("Low-pass corner of the acceleration the event detector uses (Hz): track vibration is not a bump.")] public float eventLpfHz = 15f;
             [Tooltip("Tilt above this = unsafe (deg).")] public float unsafeTiltDeg = 25f;
+            [Tooltip("Tilt estimate: complementary filter; the accelerometer corrects the gyro-propagated 'up' with this time constant (s). " +
+                     "Bumps and braking (short |a| transients) then don't read as tilt; a real tip shows at once through the gyro.")]
+            public float tiltFilterTauS = 0.5f;
+            [Tooltip("…and only while |a| is within this of 1 g (g): a jolting accelerometer says little about gravity.")]
+            public float tiltAccelTrustG = 0.1f;
+            [Tooltip("Firmware gyro-bias tracking (zero-velocity update): the robot counts as still after this long with the motors " +
+                     "off and both encoders at rest (s). Temperature drift (0.01 °/s/°C) is ~0.35 °/s on a warm SoC otherwise.")]
+            public float gyroBiasStillS = 0.25f;
+            [Tooltip("…then the yaw-rate bias estimate follows the reading with this time constant (s).")]
+            public float gyroBiasTauS = 1.0f;
         }
 
         /// <summary>MPR121 numbers.</summary>

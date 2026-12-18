@@ -27,7 +27,7 @@ namespace DeskBuddy.Firmware
         public float EncoderDistance;
 
         // ---- D3 inputs (defaults are "nothing to report", so D2 behaves exactly as before) ----
-        /// <summary>Any rear cliff sensor's raw (undebounced) reading this tick: used only while reversing.</summary>
+        /// <summary>A rear cliff sensor saw no desk on its last two raw samples (undebounced otherwise): used only while reversing.</summary>
         public bool CliffBackRaw;
         /// <summary>The ToF bottom row sees a drop-off ahead.</summary>
         public bool DropOffAhead;

@@ -86,6 +86,15 @@ namespace DeskBuddy.Motion
             [Tooltip("Body turns before SEARCH gives up.")] public int searchTurns = 4;
             [Tooltip("Body turn per search step (deg).")] public float searchTurnDeg = 90f;
             [Tooltip("Sightings needed to ACQUIRE.")] public int acquireSightings = 3;
+            [Tooltip("Viewpoint on the dock axis (m out) the robot drives to first when, by its own estimate, the tag would be too " +
+                     "side-on or too far to read from where it is (or a search found nothing).")]
+            public float viewpointDistance = 0.32f;
+            [Tooltip("Viewpoints are on an arc at that range, at these angles off the tag's axis (deg); the nearest free one " +
+                     "is tried first. Straight out from the dock is the keyboard and mouse on the default desk.")]
+            public float[] viewpointAnglesDeg = { 0f, -35f, 35f };
+            [Tooltip("…go there first when the estimated view angle onto the tag exceeds this (deg; the detector reads up to 65°).")]
+            public float viewpointMaxAngleDeg = 50f;
+            [Tooltip("…or the estimated range exceeds this (m).")] public float viewpointMaxRange = 0.6f;
             [Tooltip("Align point distance out on the dock axis (m).")] public float alignDistance = 0.18f;
             [Tooltip("Align point tolerance (m).")] public float alignTolerance = 0.015f;
             [Tooltip("Align heading tolerance (deg).")] public float alignHeadingDeg = 4f;
@@ -98,7 +107,7 @@ namespace DeskBuddy.Motion
             [Tooltip("FINAL gives up after this long without contact (s).")] public float finalTimeoutS = 6f;
             [Tooltip("Back off this far before a retry (m).")] public float backoff = 0.08f;
             [Tooltip("Retries before failing.")] public int retries = 3;
-            [Tooltip("Timeout per state (s): search, acquire, align, approach.")] public Vector4 stateTimeouts = new Vector4(40f, 5f, 25f, 15f);
+            [Tooltip("Timeout per state (s): search, acquire, align, approach.")] public Vector4 stateTimeouts = new Vector4(60f, 5f, 25f, 15f);   // search: 4 sweeps + 4 turns take ~45 s
         }
     }
 

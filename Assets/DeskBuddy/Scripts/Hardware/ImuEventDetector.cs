@@ -29,12 +29,36 @@ namespace DeskBuddy.Hardware
         float _clock;
         bool _pickedUp;
         Vector3 _lp = Vector3.up;
+        Vector3 _up = Vector3.up;
 
-        /// <summary>Tilt from vertical (deg) from the latest sample.</summary>
+        /// <summary>
+        /// Tilt from vertical (deg): gyro-propagated gravity direction, corrected by the accelerometer while it reads
+        /// close to 1 g (complementary filter, <see cref="HardwareConfigD3.ImuSection.tiltFilterTauS"/>). Without a gyro
+        /// (unit tests) it follows the accelerometer through the same slow correction.
+        /// </summary>
         public float TiltDeg { get; private set; }
 
         /// <summary>Largest jerk seen since the last <see cref="ResetPeak"/> (g/s), for tuning.</summary>
         public float PeakJerk { get; private set; }
+
+        void UpdateTilt(Vector3 accelG, float dt, Vector3? gyroDps)
+        {
+            if (gyroDps.HasValue)
+            {
+                // The body turned by ω·dt: a world-fixed direction turns the other way in the body frame.
+                var w = gyroDps.Value;
+                float deg = w.magnitude * dt;
+                if (deg > 1e-6f) _up = Quaternion.Inverse(Quaternion.AngleAxis(deg, w / w.magnitude)) * _up;
+            }
+            float a = accelG.magnitude;
+            if (a > 1e-3f && Mathf.Abs(a - 1f) < _cfg.tiltAccelTrustG)
+            {
+                float k = _cfg.tiltFilterTauS > 0f ? Mathf.Clamp01(dt / _cfg.tiltFilterTauS) : 1f;
+                _up = Vector3.Lerp(_up, accelG / a, k);
+            }
+            _up = _up.sqrMagnitude > 1e-8f ? _up.normalized : Vector3.up;
+            TiltDeg = Vector3.Angle(_up, Vector3.up);
+        }
 
         /// <summary>Clear <see cref="PeakJerk"/>.</summary>
         public void ResetPeak() => PeakJerk = 0f;
@@ -49,15 +73,16 @@ namespace DeskBuddy.Hardware
         /// <param name="accelG">Specific force (g), body frame, +Y up (1 g at rest).</param>
         /// <param name="dt">Sample period (s).</param>
         /// <param name="allCliffsFar">Every cliff sensor reads no desk below.</param>
-        public ImuEvent Step(Vector3 accelG, float dt, bool allCliffsFar)
+        /// <param name="gyroDps">Angular rate (deg/s, body frame), if the gyro is available.</param>
+        public ImuEvent Step(Vector3 accelG, float dt, bool allCliffsFar, Vector3? gyroDps = null)
         {
             _clock += dt;
             // Track vibration is high-frequency: events use a first-order low-pass of the acceleration.
             float alpha = _cfg.eventLpfHz > 0f ? 1f - Mathf.Exp(-2f * Mathf.PI * _cfg.eventLpfHz * dt) : 1f;
             _lp += (accelG - _lp) * alpha;
             accelG = _lp;
+            UpdateTilt(accelG, dt, gyroDps);
             float a = accelG.magnitude;
-            TiltDeg = a > 1e-3f ? Vector3.Angle(accelG, Vector3.up) : 0f;
             var result = ImuEvent.None;
 
             // Picked up: lifting shows as |a| away from 1 g; the cliffs confirm (no desk under any of them).
