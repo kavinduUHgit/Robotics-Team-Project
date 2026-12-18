@@ -57,3 +57,17 @@ async def test_focus_and_games_tools_registered(tmp_path) -> None:  # type: igno
     assert r.startswith("ok") and p.bus.last["focus.active"] is True
     assert ("dock", {}) in p.hal.actions  # type: ignore[attr-defined]
     assert (await p.skills.call("stop_focus", {})).startswith("ok")
+
+
+async def test_says_when_it_hears_and_finds_the_phone(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    from percy.protocol import models as m
+
+    p, d, replies = await _percy(tmp_path)
+    c = CompanionModule()
+    await c.start(p)
+    await p.bus.publish("robot.event", m.Event(kind="phone.heard", detail="I hear your phone ringing on my left"))
+    await p.bus.publish("robot.event", m.Event(kind="phone.heard", detail="again"))  # once per ring, not per burst
+    await p.bus.publish("robot.event", m.Event(kind="phone.alert", detail="Your phone is ringing"))
+    texts = [r["text"] for r in replies]
+    assert texts[0].startswith("I hear your phone ringing on my left") and "again" not in " ".join(texts)
+    assert texts[-1].startswith("Found it")

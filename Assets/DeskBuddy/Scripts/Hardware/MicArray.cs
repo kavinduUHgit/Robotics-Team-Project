@@ -30,6 +30,12 @@ namespace DeskBuddy.Hardware
         /// <inheritdoc/>
         public event Action<DoaReading> OnReading;
 
+        /// <summary>Latest sound-event classification (non-speech sounds, e.g. a ringing phone).</summary>
+        public SoundReading LatestSound { get; private set; }
+
+        /// <summary>Raised when the sound classifier hears something.</summary>
+        public event Action<SoundReading> OnSound;
+
         /// <summary>Muted (privacy): reports silence.</summary>
         public bool Muted { get; set; }
 
@@ -62,6 +68,34 @@ namespace DeskBuddy.Hardware
             Latest = r;
             Timestamp = Time.time;
             OnReading?.Invoke(r);
+            SampleSounds();
+        }
+
+        /// <summary>
+        /// Sound-event classifier (simulated): a ringing phone in earshot is labelled "ringtone" with its direction.
+        /// Sensor simulator: the phone's true position and ringing state are the acoustic physics; the robot only gets
+        /// the noisy direction and a score, and misses some readings, like a small on-device audio model.
+        /// </summary>
+        void SampleSounds()
+        {
+            var phone = DeskBuddy.World.PhoneNotifier.Active;
+            SoundReading s = default;
+            if (phone != null && phone.AudibleNow && !Muted)
+            {
+                var local = transform.InverseTransformPoint(phone.transform.position);   // ground truth: sensor simulator
+                float az = Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg;
+                var d = DoaEstimator.Estimate(az, local.magnitude, Rng.NextGaussian(), Hw.mics, phone.RingDbAt1m);
+                float score = Mathf.Clamp01(Hw.mics.soundScoreMean + Hw.mics.soundScoreSigma * Rng.NextGaussian());
+                s = new SoundReading
+                {
+                    Active = true, Label = SoundReading.Ringtone, Theta = d.Theta, Mirror = d.Mirror,
+                    Confidence = score * d.Confidence / Mathf.Max(1e-3f, d.Confidence + d.MirrorConfidence),
+                    MirrorConfidence = score * d.MirrorConfidence / Mathf.Max(1e-3f, d.Confidence + d.MirrorConfidence),
+                    LevelDb = d.LevelDb,
+                };
+            }
+            LatestSound = s;
+            if (s.Active) OnSound?.Invoke(s);
         }
 
         void OnDrawGizmos()

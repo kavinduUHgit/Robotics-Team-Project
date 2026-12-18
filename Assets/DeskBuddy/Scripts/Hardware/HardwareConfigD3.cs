@@ -206,6 +206,8 @@ namespace DeskBuddy.Hardware
             [Tooltip("DoA noise σ (deg).")] public float doaNoiseDeg = 8f;
             [Tooltip("Room noise floor (dB SPL).")] public float noiseFloorDb = 35f;
             [Tooltip("Speech level at 1 m (dB SPL).")] public float speechDbAt1m = 60f;
+            [Tooltip("Sound-event classifier: mean score for a clear ringtone (0-1).")] public float soundScoreMean = 0.75f;
+            [Tooltip("Sound-event classifier: score spread (σ).")] public float soundScoreSigma = 0.15f;
         }
 
         /// <summary>IMX219 numbers.</summary>

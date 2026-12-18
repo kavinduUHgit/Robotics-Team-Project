@@ -60,6 +60,14 @@ namespace DeskBuddy.Core
         [Tooltip("Phone shake amplitude (m).")] public float phoneShake = 0.002f;
         [Tooltip("Phone screen glow colour.")] public Color phoneGlow = new Color(0.6f, 0.8f, 1f);
         [Tooltip("Phone screen glow intensity.")] public float phoneGlowIntensity = 2f;
+        [Tooltip("A call (panel/brain 'ring my phone', or Shift+N): how long it rings out loud (s).")] public float phoneCallSeconds = 15f;
+        [Tooltip("Ringtone volume (0-1, 3D sound at the phone).")] public float phoneRingVolume = 0.5f;
+        [Tooltip("Ringtone: the two tones of its trill (Hz).")] public Vector2 phoneRingToneHz = new Vector2(1320f, 1760f);
+        [Tooltip("Ringtone level at 1 m (dB SPL), for the robot's mics.")] public float phoneRingDbAt1m = 72f;
+        [Tooltip("Hearing a ring: the sound classifier's score needed (0-1).")] public float phoneHearMinConfidence = 0.35f;
+        [Tooltip("Hearing a ring: this many detections in a row before reacting.")] public int phoneHearHits = 3;
+        [Tooltip("Hearing a ring: detections further apart than this start the count again (s).")] public float phoneHearGapS = 1.5f;
+        [Tooltip("After reacting to a ring, ignore more ringing for this long (s).")] public float phoneReactCooldownS = 30f;
         [Header("Gestures")]
         [Tooltip("Nod distance (m).")] public float nodDistance = 0.01f;
         [Tooltip("Nods.")] public int nodCount = 2;

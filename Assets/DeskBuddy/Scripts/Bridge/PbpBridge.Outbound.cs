@@ -153,6 +153,9 @@ namespace DeskBuddy.Bridge
         {
             if (e.Type == RobotEventType.Battery && e.Code != null && e.Code.Contains("CRITICAL")) SendEvent("battery.critical", e.Message);
             else if (e.Type == RobotEventType.System && e.Code != null && e.Code.Contains("FAULT")) SendEvent("fault", e.Message, new JObject { ["code"] = e.Code });
+            else if (e.Code == "PHONE_HEARD") SendEvent("phone.heard", e.Message);      // the mics heard a ringtone
+            else if (e.Code == "PHONE_ALERT") SendEvent("phone.alert", e.Message);      // found it and told the user
+            else if (e.Code == "FOUND") SendEvent("object.found", e.Message);
         }
 
         void OnActionFeedback(RobotAction a)

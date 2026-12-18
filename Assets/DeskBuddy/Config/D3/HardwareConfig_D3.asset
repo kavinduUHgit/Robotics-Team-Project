@@ -125,6 +125,8 @@ MonoBehaviour:
     doaNoiseDeg: 8
     noiseFloorDb: 35
     speechDbAt1m: 60
+    soundScoreMean: 0.75
+    soundScoreSigma: 0.15
   camera:
     hFovDeg: 62.2
     vFovDeg: 48.8

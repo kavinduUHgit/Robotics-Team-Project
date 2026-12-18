@@ -31,9 +31,12 @@ namespace DeskBuddy.Hardware
         /// <param name="distanceM">Distance talker → head (m).</param>
         /// <param name="gaussian">A standard normal draw.</param>
         /// <param name="m">Mic config.</param>
-        public static DoaReading Estimate(float trueAzimuthDeg, float distanceM, float gaussian, HardwareConfigD3.MicSection m)
+        /// <param name="levelDbAt1m">Source level at 1 m (dB SPL); NaN = speech (the config's speech level).</param>
+        public static DoaReading Estimate(float trueAzimuthDeg, float distanceM, float gaussian, HardwareConfigD3.MicSection m,
+                                          float levelDbAt1m = float.NaN)
         {
-            float level = m.speechDbAt1m - 20f * Mathf.Log10(Mathf.Max(distanceM, 0.1f));
+            float at1m = float.IsNaN(levelDbAt1m) ? m.speechDbAt1m : levelDbAt1m;
+            float level = at1m - 20f * Mathf.Log10(Mathf.Max(distanceM, 0.1f));
             float snr = level - m.noiseFloorDb;
             float theta = Mathf.DeltaAngle(0f, trueAzimuthDeg + gaussian * m.doaNoiseDeg);
             // Two mics measure sin(θ): fold to the front half-plane, then the mirror is 180° − θ.

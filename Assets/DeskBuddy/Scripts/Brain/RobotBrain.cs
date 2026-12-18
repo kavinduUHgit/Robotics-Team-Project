@@ -112,6 +112,7 @@ namespace DeskBuddy.Brain
             // From now on manual driving goes through the brain (and so through the arbiter).
             if (manualDrive != null) manualDrive.sendDirectlyToRobot = false;
             EventBus.Published += OnRobotEvent;
+            SetupHearing();
         }
 
         void OnDisable()
@@ -119,6 +120,7 @@ namespace DeskBuddy.Brain
             if (robot != null) robot.TelemetryReceived -= OnTelemetry;
             if (manualDrive != null) manualDrive.sendDirectlyToRobot = true;
             EventBus.Published -= OnRobotEvent;
+            TeardownHearing();
             SaveMemory("brain stopped");
         }
 

@@ -45,7 +45,13 @@ namespace DeskBuddy.Commands
             Bind(Key.Q, "dance", () => Send(CommandType.Dance));
             Bind(Key.Z, "sleep / wake", () =>
                 Send(brain != null && brain.Ready && brain.BlackBoard.Sleeping ? CommandType.Wake : CommandType.Sleep));
-            Bind(Key.N, "simulate a phone notification", () => Send(CommandType.PhoneNotify));
+            Bind(Key.N, "phone notification (Shift+N: the phone rings, the robot has to hear it)", () =>
+            {
+                // Shift+N changes only the world (a call rings out loud); plain N is the companion-app notification.
+                var phone = DeskBuddy.World.PhoneNotifier.Active;
+                if (Keyboard.current.shiftKey.isPressed && phone != null) phone.Ring(0f);
+                else Send(CommandType.PhoneNotify);
+            });
             Bind(Key.U, "toggle user present / away", () => Send(CommandType.PresenceToggle));
         }
 

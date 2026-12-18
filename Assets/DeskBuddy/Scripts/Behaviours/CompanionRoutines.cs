@@ -15,7 +15,7 @@ namespace DeskBuddy.Behaviours
                             Attention = "attention", Phone = "phone";
 
         /// <summary>Build a routine by name (null if unknown).</summary>
-        public static IBehaviour Make(BlackBoard bb, TaskFactory f, string name)
+        public static IBehaviour Make(BlackBoard bb, TaskFactory f, string name, float hintHeadingDeg = float.NaN)
         {
             var p = bb.Config.personality;
             switch (name)
@@ -43,7 +43,8 @@ namespace DeskBuddy.Behaviours
                         new AnnounceBehaviour(RobotEventType.Personality, "ATTENTION", "Hi! Got a minute?"));
                 case Phone:
                     // Go to the phone (from memory, or look for it), then face the user and alert.
-                    return new SequenceBehaviour("PhoneAlert", new FindBehaviour("cell phone", f) { Quiet = true },
+                    // A hint (heard the ringtone from that way) makes the first look-around start facing it.
+                    return new SequenceBehaviour("PhoneAlert", new FindBehaviour("cell phone", f) { Quiet = true, HintHeadingDeg = hintHeadingDeg },
                         new AnnounceBehaviour(RobotEventType.Personality, "PHONE_ALERT", "Your phone is ringing", ToastKind.Alert));
             }
             return null;

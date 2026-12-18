@@ -124,6 +124,11 @@ class CompanionModule:
             vis = getattr(self.p, "vision", None)
             if vis is not None:
                 self.p.cfg.vision.fps = max(2.0, self.p.cfg.vision.fps / 2)  # thinking lighter while hot
+        elif e.kind == "phone.heard" and not self.busy and self._due("phone", 20):
+            # The robot heard a ringtone itself (mic array): the detail says which side ("… on my left").
+            await self.say(f"{e.detail or 'I hear your phone'}. I'll find it!", "surprised")
+        elif e.kind == "phone.alert":
+            await self.say("Found it! Your phone is ringing, right here.", "excited")
         elif e.kind in ("touch.pat", "touch.stroke"):
             await self._nudge_mood(social=0.05, reason="petting")
 

@@ -71,7 +71,7 @@ namespace DeskBuddy.Behaviours
                 case CommandType.Sleep:
                     return new SleepBehaviour();
                 case CommandType.Routine:
-                    task = CompanionRoutines.Make(bb, this, c.Target);
+                    task = CompanionRoutines.Make(bb, this, c.Target, c.Value);
                     // Routines that go home must not be wrapped in an undock; the rest are.
                     if (c.Target == CompanionRoutines.FocusRest || c.Target == CompanionRoutines.Nap || c.Target == CompanionRoutines.Greet)
                         return task;
