@@ -66,6 +66,13 @@ namespace DeskBuddy.Bridge
         void OnActionRequest(PbpActionRequest r)
         {
             if (actions == null) { Reject(r.ActionId, "no action server"); return; }
+            // Remote drive (F43): repeating the same drive_velocity id refreshes its deadman instead of pre-empting.
+            if (r.Type == "drive_velocity" && actions.CurrentMotion != null && actions.CurrentMotion.Id == r.ActionId && !actions.CurrentMotion.Done)
+            {
+                float lin = r.Args?["linear"]?.Value<float>() ?? 0f, ang = r.Args?["angular"]?.Value<float>() ?? 0f;
+                actions.RefreshVelocity(r.ActionId, lin, ang);
+                return;
+            }
             var a = RobotAction.Make(r.Type, Mathf.Clamp(r.Priority, 0, 100));
             a.Id = string.IsNullOrEmpty(r.ActionId) ? a.Id : r.ActionId;
             a.TimeoutS = (float)r.TimeoutS;

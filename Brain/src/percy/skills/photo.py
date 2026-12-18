@@ -55,7 +55,7 @@ class PhotoSkill(Skill):
         try:
             await p.hal.send("photo.request", m.PhotoRequest(request_id=rid, res="full", countdown_s=a.countdown_s))
             hdr, jpg = await asyncio.wait_for(fut, a.countdown_s + 8)
-        except asyncio.TimeoutError:
+        except TimeoutError:
             return "error: the photo didn't arrive"
         finally:
             off()

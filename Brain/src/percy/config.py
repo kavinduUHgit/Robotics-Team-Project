@@ -82,6 +82,16 @@ class DebugConfig(Section):
     record_audio: bool = False
 
 
+class OnlineConfig(Section):
+    enabled: bool = False
+    latitude: float | None = None
+    longitude: float | None = None
+
+
+class MusicConfig(Section):
+    dir: str = "data/music"
+
+
 class Config(BaseModel):
     model_config = ConfigDict(extra="allow")
 
@@ -96,6 +106,8 @@ class Config(BaseModel):
     memory: MemoryConfig = Field(default_factory=MemoryConfig)
     privacy: PrivacyConfig = Field(default_factory=PrivacyConfig)
     debug: DebugConfig = Field(default_factory=DebugConfig)
+    online: OnlineConfig = Field(default_factory=OnlineConfig)
+    music: MusicConfig = Field(default_factory=MusicConfig)
 
     @property
     def data_dir(self) -> Path:

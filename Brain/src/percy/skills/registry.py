@@ -36,6 +36,13 @@ class Registry:
             self.tools[t.name] = t
         self._vecs = None
 
+    async def add_live(self, skill: Skill) -> None:
+        """Register and start a skill after the registry is running (companion module)."""
+        self.add(skill)
+        await skill.start(self.p)
+        if getattr(self.p, "brain", None) is not None and hasattr(self.p.brain, "refresh_classifier"):
+            self.p.brain.refresh_classifier()
+
     async def start(self) -> None:
         for s in self.skills:
             await s.start(self.p)

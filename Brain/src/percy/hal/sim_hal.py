@@ -40,6 +40,7 @@ class SimHAL(HAL):
         self._hb_task: asyncio.Task[None] | None = None
         self._seq = 0
         self._hb_paused_until = 0.0
+        self._drive: ActionHandle | None = None
         self.stats: dict[str, int] = {"rx": 0, "tx": 0, "bad": 0, "connects": 0}
 
     # ------------------------------------------------------------------ lifecycle
@@ -200,6 +201,19 @@ class SimHAL(HAL):
                                                           priority=priority, timeout_s=timeout_s, source=source))
         asyncio.create_task(self._ack_watch(h))
         return h
+
+    async def drive(self, linear: float, angular: float, priority: int = 70) -> str:
+        """Remote drive (F43): one drive_velocity action whose deadman is refreshed by re-sending the same id.
+        Speeds are clamped here and capped again by the robot's own limits and SafetyVeto."""
+        linear, angular = max(-0.12, min(0.12, linear)), max(-2.5, min(2.5, angular))
+        h = self._drive
+        if h is None or h.done:
+            h = await self.request_action("drive_velocity", {"linear": linear, "angular": angular}, priority=priority, timeout_s=0, source="ui")
+            self._drive = h
+        else:
+            await self.send("action.request", m.ActionRequest(action_id=h.action_id, type="drive_velocity",
+                                                              args={"linear": linear, "angular": angular}, priority=priority, source="ui"))
+        return h.action_id
 
     async def _ack_watch(self, h: ActionHandle) -> None:
         await asyncio.sleep(self.ack_timeout_s)

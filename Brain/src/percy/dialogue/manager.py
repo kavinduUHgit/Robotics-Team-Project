@@ -27,6 +27,8 @@ class DialogueModule:
     def __init__(self) -> None:
         self.percy: Percy | None = None
         self.slow_path: SlowPath | None = None   # set by the LLM layer (P9)
+        # An active game or guided flow may take the user's words first (returns True when it handled them).
+        self.interceptor: Callable[[str], Awaitable[bool]] | None = None
         self.history: list[dict[str, str]] = []
 
     async def start(self, percy: Percy) -> None:
@@ -51,6 +53,10 @@ class DialogueModule:
         intent = match(text)
         if trace is not None:
             trace.mark("intent")
+        if self.interceptor is not None and (intent is None or intent.name not in ("stop", "mute")) and await self.interceptor(text):
+            if trace is not None:
+                await self.percy.bus.publish("dialogue.done", {"trace": trace})
+            return
         await self.percy.bus.publish("dialogue.intent", {"text": text, "intent": intent.name if intent else None})
         self.history.append({"role": "user", "content": text})
         if intent is not None:

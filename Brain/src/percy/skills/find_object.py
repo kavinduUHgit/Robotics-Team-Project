@@ -41,7 +41,7 @@ class FindObjectSkill(Skill):
         await p.hal.request_action("scan_for", {"label": COCO.get(label, label), "seconds": 15}, priority=60, source="skill")
         try:
             await p.bus.wait_for("vision.detections", lambda d: any(o.label == label for o in d["objects"]), timeout=15)
-        except asyncio.TimeoutError:
+        except TimeoutError:
             await p.hal.face("clip", name="confused_repeat")
             return f"not found: no {label} in sight after looking around"
         seen = vis.find_label(label)

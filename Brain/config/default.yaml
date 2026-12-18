@@ -46,3 +46,9 @@ privacy:
   memory: true
 debug:
   record_audio: false  # raw audio is never written to disk unless this is true
+online:
+  enabled: false       # opt-in: weather (Open-Meteo) and web search; nothing leaves the machine otherwise
+  latitude: null       # for weather; set your own
+  longitude: null
+music:
+  dir: data/music      # WAV files played on the brain's speaker (the robot's speaker on the real robot)

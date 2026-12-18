@@ -288,7 +288,7 @@ class VoiceModule:
             await hal.speak(self._utt, sentences[i], to_wav(audio, rate), emotion=emotion if i == 0 else "neutral", sample_rate=rate)
             try:
                 await asyncio.wait_for(self._speak_done.wait(), timeout=len(audio) / rate + 3.0)
-            except asyncio.TimeoutError:
+            except TimeoutError:
                 pass
             if self.state != "speaking":   # interrupted
                 if nxt:

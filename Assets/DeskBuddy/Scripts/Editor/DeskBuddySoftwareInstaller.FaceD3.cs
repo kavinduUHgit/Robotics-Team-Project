@@ -30,6 +30,14 @@ namespace DeskBuddy.EditorTools
             if (expr != null) { expr.ledBar = null; EditorUtility.SetDirty(expr); }
             if (face.oled != null) { face.oled.testPatternUntilDrawn = false; EditorUtility.SetDirty(face.oled); }
             EditorUtility.SetDirty(face);
+            var life = Ensure<FaceLife>(app);
+            life.face = face;
+            life.firmware = robot.GetComponentInChildren<DeskBuddy.Firmware.FirmwareLoop>(true) ?? Object.FindFirstObjectByType<DeskBuddy.Firmware.FirmwareLoop>();
+            life.touch = robot.GetComponentInChildren<TouchPads>(true);
+            life.imu = robot.GetComponentInChildren<ImuIcm42688>(true);
+            life.robotCamera = robot.GetComponentInChildren<RobotCamera>(true);
+            life.thermal = robot.GetComponentInChildren<ThermalDevice>(true);
+            EditorUtility.SetDirty(life);
         }
     }
 }

@@ -63,6 +63,10 @@ class FakeHal:
         self.sent.append((t, payload))
         return True
 
+    async def led(self, pattern: str, color: str = "#ffffff", **kw: Any) -> bool:
+        self.sent.append(("led", pattern))
+        return True
+
     async def request_action(self, type_: str, args: dict[str, Any] | None = None, **kw: Any) -> Any:
         self.actions.append((type_, dict(args or {})))
 

@@ -29,15 +29,15 @@ from percy.memory.vectors import Embedder
 from percy.skills.alarms import AlarmsSkill
 from percy.skills.faces_skill import FacesSkill
 from percy.skills.find_object import FindObjectSkill
-from percy.skills.photo import PhotoSkill
-from percy.skills.what_is_this import WhatIsThisSkill
 from percy.skills.memory_skill import MemorySkill
+from percy.skills.photo import PhotoSkill
 from percy.skills.registry import Registry
 from percy.skills.reminders import ReminderSkill
 from percy.skills.robot_control import RobotControlSkill
 from percy.skills.status import StatusSkill
 from percy.skills.timers import TimersSkill
 from percy.skills.todo import TodoSkill
+from percy.skills.what_is_this import WhatIsThisSkill
 
 if TYPE_CHECKING:
     from percy.app import Percy
@@ -51,6 +51,11 @@ QUIET_S = 60.0
 
 
 class Brain:
+    def refresh_classifier(self) -> None:
+        """Rebuild the fast tool-intent classifier after skills are added at runtime (companion module)."""
+        if self.clf is not None:
+            self.clf = IntentClassifier(self.store.emb, list(self.skills.tools.values()))
+
     def __init__(self, dialogue: DialogueModule, percy: Percy) -> None:
         self.d, self.p = dialogue, percy
         cfg = percy.cfg

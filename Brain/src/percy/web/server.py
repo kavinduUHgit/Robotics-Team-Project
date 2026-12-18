@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -29,6 +29,12 @@ class ActionBody(BaseModel):
 
 class SayBody(BaseModel):
     text: str
+
+
+class NotifyBody(BaseModel):
+    app: str = "phone"
+    title: str = ""
+    body: str = ""
 
 
 def create_app(percy: Percy) -> FastAPI:
@@ -69,6 +75,44 @@ def create_app(percy: Percy) -> FastAPI:
         """Typed input (the fallback when STT is down): goes through the same dialogue path as speech."""
         await percy.bus.publish("audio.transcript", {"text": body.text, "source": "typed"})
         return {"ok": True}
+
+    @app.post("/notify")
+    async def notify(n: NotifyBody) -> dict[str, Any]:
+        """F26 notifications bridge: the robot turns to you and says who it's from; content only when asked."""
+        comp = getattr(percy, "companion", None)
+        if comp is None:
+            return {"error": "companion module not running"}
+        return await comp.notify(n.app, n.title, n.body)  # type: ignore[no-any-return]
+
+    @app.get("/drive")
+    async def drive_page() -> FileResponse:
+        return FileResponse(STATIC / "drive.html")
+
+    @app.get("/drive/stream")
+    async def drive_stream() -> StreamingResponse:
+        """MJPEG of the robot camera (the frames vision already receives)."""
+        async def gen():  # type: ignore[no-untyped-def]
+            last = -1
+            while True:
+                vis = percy.vision
+                f = vis.latest_frame if vis else None
+                if f is not None and f.seq != last:
+                    last = f.seq
+                    jpg = vis.jpeg(70)
+                    if jpg:
+                        yield b"--frame\r\nContent-Type: image/jpeg\r\n\r\n" + jpg + b"\r\n"
+                await asyncio.sleep(0.07)
+        return StreamingResponse(gen(), media_type="multipart/x-mixed-replace; boundary=frame")
+
+    @app.websocket("/ws/drive")
+    async def ws_drive(sock: WebSocket) -> None:
+        await sock.accept()
+        try:
+            while True:
+                msg = await asyncio.wait_for(sock.receive_json(), timeout=0.5)
+                await percy.hal.drive(float(msg.get("linear", 0)), float(msg.get("angular", 0)))   # type: ignore[attr-defined]
+        except (TimeoutError, WebSocketDisconnect, RuntimeError):
+            await percy.hal.drive(0.0, 0.0)   # type: ignore[attr-defined]  # let go = stop (the deadman would anyway)
 
     @app.post("/api/vision_source")
     async def vision_source(source: str = "robotcam") -> dict[str, str]:

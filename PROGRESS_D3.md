@@ -16,7 +16,7 @@ DESKBUDDY history (phases 0–9 and the add-ons that followed) is in `PROGRESS.m
 | P8 | Voice pipeline | done (unit tests run; live voice pending) |
 | P9 | LLM + persona + tools + memory + emotion tags | done (unit tests run; golden convos need Ollama) |
 | P10 | Vision + photos + webcam mode | done (unit tests run; live vision pending) |
-| P11 | Companion layer + games + comfort + notifications | |
+| P11 | Companion layer + games + comfort + notifications | done (unit tests run; live pending) |
 | P12 | Control panel v2 + web dashboard | |
 | P13 | Training pipelines | |
 | P14 | Testing + evals + report pack | |
@@ -429,3 +429,33 @@ end of speech → first TTS audio < 2.5 s (T13, 30 trials); barge-in with the wa
 
 **Verify at the end:** `percy models`; F11 photo + F12 QR scan with a phone; F13 greet by name (5 people, webcam);
 F15 gestures (40 samples, palm stop < 500 ms); F16 find my things (10 trials); F17 VLM ≤ 6 s; F18 OCR cards.
+
+## P11: Companion, games, comfort, notifications (done; unit tests ran, live behaviour pending)
+
+- Unity `Face/FaceLife` (+ `.Ambient`): pet reactions within one frame of the touch/IMU event (pat, stroke purr,
+  double-tap annoyed, hold love, pick-up "wee", shake dizzy, bump surprised), edge-scared on a rising cliff/drop flag,
+  low-battery / charging / overheat cues, standby clock after 60 s docked and idle (F10), lux auto-brightness and
+  sleep after 2 min of darkness (F21), camera icon while the shutter is closed (F29). Sensors only: touch, IMU,
+  firmware telemetry, the room sensor reading.
+- Unity bridge: re-sending the same `drive_velocity` id refreshes its deadman (remote drive) instead of pre-empting.
+- `percy.companion.CompanionModule`: CO₂ > 1200 ppm / < 18 °C nudges at most every 30 min (F20), a break after
+  50 min of presence with snooze (F23), morning briefing (alarms, reminders, room, battery, weather if online)
+  (F24), do not disturb: mute, LEDs off, sleeping face, reminders held until "I'm back" (F25), notifications
+  announced by sender only, content on "read it", held in DND/focus (F26), battery/charging/thermal lines and
+  lighter vision while hot (F38/F39), mood nudges from talking and petting (F28; Unity owns mood).
+- Skills registered live by the companion (the intent classifier is rebuilt): `start_focus`/`stop_focus` (dock,
+  timer face, dim breathe LEDs, proud ending) (F22); `play_game`/`stop_game`: rock-paper-scissors (robot picks before
+  looking, vision reads the hand), Simon says (vision checks nod/shake/wave/thumbs), staring contest (EAR blinks;
+  the robot can lose), reaction tap (ms, best of 3, high score), trivia, riddles, 20 questions (LLM judges yes/no
+  about the secret), hide and seek with the orange cube (scan 90 s) (F30–F35); scores in SQLite. Games take the
+  user's words first through `DialogueManager.interceptor` (stop/mute still win). `play_music` / `music_control`
+  play WAVs from `Brain/data/music`; `dance: true` runs a numpy beat tracker (spectral flux → tempo → phase) and a
+  dance step on every other beat (F36/F37). `get_weather` (Open-Meteo) and `web_search` (DuckDuckGo instant answers),
+  online-only and opt-in (`online.enabled`, off by default), results untrusted (F41).
+- Web: `POST /notify` (F26), `/drive` phone page with joystick + MJPEG robot camera over `/ws/drive`: speeds clamped
+  in the brain, then capped again by the robot's own limits and SafetyVeto; disconnect = stop (F43).
+- **Ran:** brain pytest 88 passed (beat tracker within ±80 ms at 120 BPM, quiz flow, DND holds notifications and
+  never reads content unasked, focus docks). Unity: compile only.
+
+**Verify at the end:** pet reactions timing (< 1 frame), standby clock, dark sleep, each game once with webcam,
+dance on a real song, `/drive` from a phone on the LAN, notifications via `curl -X POST :8081/notify`.
