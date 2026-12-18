@@ -1,4 +1,8 @@
-# Raspberry Pi 5 + Hailo-10H (real robot, P16). Smaller models; the robot is the PBP client over localhost.
+# Raspberry Pi 5 + Hailo-10H (real robot, P16). Smaller models; RealHAL talks to the RP2040 over UART (ADR 001).
+hal:
+  kind: real
+  serial_port: /dev/ttyAMA0
+  baud: 1000000
 llm:
   model: qwen2.5:1.5b
 audio:

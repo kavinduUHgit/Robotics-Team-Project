@@ -582,3 +582,33 @@ train-vision` (needs `uv sync --extra yolo`), `make train-llm` (needs `mlx-lm`, 
 
 **Run at the end:** F1 three times in a row with the brain and Ollama up (target 12/12 each, CSVs in `TestResults/demo/`),
 and once without the brain (steps 5, 6 and 11 skipped, the rest ok).
+
+## P16: Real-robot bring-up kit (implemented; host-tested, not yet on hardware)
+- **Pin map and power.** `docs/hardware/pinmap.md` (Pi 5 + RP2040) and `docs/hardware/power.md` (tree, star ground,
+  spec 4.5 budget, first power-up checks).
+  - The RP2040 pin plan was checked for conflicts: every GPIO is used once, on a valid peripheral function.
+  - VL6180X: 3 XSHUT lines, with RR readdressed last.
+- **Firmware skeleton.** `Firmware/rp2040/`:
+  - A portable C core: codec, SafetyVeto v2 in the spec's order, motor PI, servo guard, sensors, CONFIG_SET whitelist.
+  - The 200 Hz loop on a `hw.h` interface; Pico SDK glue (`hw_pico.c`, WS2812 PIO); CMake with SDK and host modes;
+    `Makefile.host`.
+  - **Host tests ran:** 28 codec checks (the C codec matches `Protocol/uart_vectors.json` byte for byte, so
+    C, C# and Python now share the golden vectors), 122 veto/guard/sensor checks (26 table-driven veto cases), and a
+    3-check loop smoke test (drive → cliff veto → stream loss stop).
+  - `hw_pico.c` is not compiled (no Pico SDK here).
+- **Protocol doc.** The cliffs byte is 4 bits (matching the Python codec); clarified heartbeat and drive-stream
+  watchdog semantics. Doc only: no wire change.
+- **RealHAL.**
+  - A working UART link layer: pyserial (`robot` extra), heartbeat 10 Hz, telemetry and safety events onto the
+    bus, `drive` / `neck` / `estop`, cancel → zero drive.
+  - High-level actions are rejected with the reason (the Pi motion stack isn't ported yet).
+  - `hal.kind: real` in profile `pi5`. Two integration tests against a fake MCU.
+- **`docs/deploy_pi.md`.**
+  - Bookworm setup with the overlays for UART/SPI/I2C/I2S/camera/PCIe.
+  - uv, Ollama ARM64, STT options, systemd `percy.service` + `ollama.service`, log rotation.
+  - The bring-up order, and an honest "what is not ported yet" list.
+- **Ran:** brain 110 passed, 12 skipped; ruff clean; firmware host tests all pass.
+
+**Run at the end:**
+- Pico SDK build of `percy_fw.uf2`.
+- On hardware: the bring-up order in `docs/deploy_pi.md`.

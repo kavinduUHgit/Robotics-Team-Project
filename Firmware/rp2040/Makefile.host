@@ -1,0 +1,24 @@
+# Host-side tests without CMake or the Pico SDK:  make -f Makefile.host test
+CC ?= cc
+CFLAGS ?= -std=c11 -Wall -Wextra -Werror -O1 -Iinclude
+CORE := src/core/uart_codec.c src/core/safety.c src/core/motor_pi.c src/core/servo_guard.c src/core/config_table.c src/core/sensors.c
+BUILD := build-host
+
+test: $(BUILD)/test_uart_codec $(BUILD)/test_safety $(BUILD)/test_loop
+	$(BUILD)/test_uart_codec ../../Protocol/uart_vectors.json
+	$(BUILD)/test_safety
+	$(BUILD)/test_loop
+
+$(BUILD)/test_loop: tests/test_loop.c tests/hw_fake.c src/loop.c $(CORE) | $(BUILD)
+	$(CC) $(CFLAGS) -Isrc -o $@ tests/test_loop.c tests/hw_fake.c src/loop.c $(CORE) -lm
+
+$(BUILD)/%: tests/%.c $(CORE) | $(BUILD)
+	$(CC) $(CFLAGS) -o $@ $< $(CORE) -lm
+
+$(BUILD):
+	mkdir -p $(BUILD)
+
+clean:
+	rm -rf $(BUILD)
+
+.PHONY: test clean

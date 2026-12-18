@@ -46,17 +46,23 @@ class Percy:
         self.cfg = cfg
         self.bus = Bus()
         self.modules = Modules()
-        self.hal = SimHAL(
-            self.bus,
-            self.modules,
-            cfg.pbp.host,
-            cfg.pbp.port,
-            cfg.pbp.path,
-            cfg.pbp.token,
-            cfg.pbp.heartbeat_hz,
-            cfg.pbp.action_ack_timeout_s,
-            f"percy {__version__}",
-        )
+        self.hal: Any
+        if cfg.hal.kind == "real":
+            from percy.hal.real_hal import RealHAL
+
+            self.hal = RealHAL(self.bus, self.modules, cfg.hal.serial_port, cfg.hal.baud)
+        else:
+            self.hal = SimHAL(
+                self.bus,
+                self.modules,
+                cfg.pbp.host,
+                cfg.pbp.port,
+                cfg.pbp.path,
+                cfg.pbp.token,
+                cfg.pbp.heartbeat_hz,
+                cfg.pbp.action_ack_timeout_s,
+                f"percy {__version__}",
+            )
         self.latency = LatencyRecorder(cfg.data_dir)
         self.events: deque[dict[str, Any]] = deque(maxlen=60)
         self.started = time.time()

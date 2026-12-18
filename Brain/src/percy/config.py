@@ -25,6 +25,12 @@ class PbpConfig(Section):
     action_ack_timeout_s: float = 2.0
 
 
+class HalConfig(Section):
+    kind: str = "sim"  # sim = Unity over PBP (SimHAL); real = RP2040 over UART on the Pi 5 (RealHAL)
+    serial_port: str = "/dev/ttyAMA0"
+    baud: int = 1_000_000
+
+
 class WebConfig(Section):
     host: str = "127.0.0.1"  # 0.0.0.0 to reach the dashboard / photos from a phone on the LAN (then set token)
     port: int = 8081
@@ -99,6 +105,7 @@ class Config(BaseModel):
     profile: str = "laptop"
     robot_name: str = "perceptbot-d3"
     pbp: PbpConfig = Field(default_factory=PbpConfig)
+    hal: HalConfig = Field(default_factory=HalConfig)
     web: WebConfig = Field(default_factory=WebConfig)
     paths: PathsConfig = Field(default_factory=PathsConfig)
     llm: LlmConfig = Field(default_factory=LlmConfig)
