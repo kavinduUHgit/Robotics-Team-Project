@@ -56,3 +56,8 @@ def test_face_frame_variant() -> None:
     raw = (EXAMPLES / "variants" / "frame.face.json").read_text()
     p = codec.payload_of(codec.decode_text(raw))
     assert p.stream == "face" and p.format == "png" and (p.w, p.h) == (128, 64)
+
+
+def test_ui_panel_carries_todos() -> None:
+    p = codec.payload_of(codec.decode_text((EXAMPLES / "ui.json").read_text()))
+    assert p.panel is not None and p.panel.todos == [{"id": 3, "text": "buy stamps", "done": False}]

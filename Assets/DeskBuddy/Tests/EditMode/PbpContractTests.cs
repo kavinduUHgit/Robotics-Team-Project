@@ -48,6 +48,14 @@ namespace DeskBuddy.Tests
         }
 
         [Test]
+        public void UiPanel_CarriesTodos()
+        {
+            var ui = (PbpUi)PbpCodec.PayloadOf(PbpCodec.Decode(File.ReadAllText(Path.Combine(Dir, "ui.json"))));
+            Assert.That(ui.Panel.Todos.Count, Is.EqualTo(1));
+            Assert.That((string)ui.Panel.Todos[0]["text"], Is.EqualTo("buy stamps"));
+        }
+
+        [Test]
         public void Binary_RoundTrips()
         {
             var env = PbpCodec.Make("photo", new PbpPhotoHeader { RequestId = "x", W = 2, H = 1 }, 5);

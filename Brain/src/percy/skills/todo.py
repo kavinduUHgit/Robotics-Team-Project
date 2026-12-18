@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import time
+from typing import Any
 
 from pydantic import BaseModel, Field
 
@@ -35,6 +36,10 @@ class TodoSkill(Skill):
     async def add(self, a: TodoAdd) -> str:
         self.store.x("INSERT INTO todos(text, done, created) VALUES (?,0,?)", (a.text.strip(), time.time()))
         return f"ok: added '{a.text}'"
+
+    def panel(self) -> dict[str, Any]:
+        rows = self.store.q("SELECT id, text FROM todos WHERE done=0 ORDER BY created LIMIT 20")
+        return {"todos": [{"id": r["id"], "text": r["text"], "done": False} for r in rows]}
 
     def open_items(self) -> list[str]:
         return [r["text"] for r in self.store.q("SELECT text FROM todos WHERE done=0 ORDER BY created")]

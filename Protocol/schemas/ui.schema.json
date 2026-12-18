@@ -57,6 +57,14 @@
      "title": "Timers",
      "type": "array"
     },
+    "todos": {
+     "items": {
+      "additionalProperties": true,
+      "type": "object"
+     },
+     "title": "Todos",
+     "type": "array"
+    },
     "transcript": {
      "anyOf": [
       {

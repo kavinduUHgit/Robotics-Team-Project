@@ -16,6 +16,13 @@
    ],
    "alarms": [],
    "reminders": [],
+   "todos": [
+    {
+     "id": 3,
+     "text": "buy stamps",
+     "done": false
+    }
+   ],
    "transcript": "set a timer for two minutes",
    "intent": "timer.set",
    "latency": {

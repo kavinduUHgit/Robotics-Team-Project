@@ -381,6 +381,7 @@ class PanelData(Msg):
     timers: list[dict[str, Any]] = Field(default_factory=list)
     alarms: list[dict[str, Any]] = Field(default_factory=list)
     reminders: list[dict[str, Any]] = Field(default_factory=list)
+    todos: list[dict[str, Any]] = Field(default_factory=list)  # open to-do items: {id, text, done}
     chat_line: str | None = None
     transcript: str | None = None
     intent: str | None = None

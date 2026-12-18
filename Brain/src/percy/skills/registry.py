@@ -106,6 +106,7 @@ class Registry:
             timers=merged.get("timers", []),
             alarms=merged.get("alarms", []),
             reminders=merged.get("reminders", []),
+            todos=merged.get("todos", []),
             transcript=conv.get("transcript"),
             intent=conv.get("intent"),
             chat_line=conv.get("chat_line"),
