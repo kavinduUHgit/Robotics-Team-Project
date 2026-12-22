@@ -7,14 +7,19 @@ namespace DeskBuddy.Training
     public class SyntheticSettings
     {
         [Tooltip("Output folder relative to the project root.")] public string outDir = "Brain/training/vision/datasets/desk_synth_v1";
-        [Tooltip("Training images.")] public int trainCount = 2000;
-        [Tooltip("Validation images.")] public int valCount = 300;
+        [Tooltip("Training images.")] public int trainCount = 1200;
+        [Tooltip("Validation images.")] public int valCount = 200;
         [Tooltip("Image size (the robot camera stream).")] public Vector2Int size = new Vector2Int(640, 480);
         [Tooltip("Vertical FOV of the IMX708 head camera (deg).")] public float vFovDeg = 48.8f;
-        [Tooltip("Smallest box side kept (px).")] public int minBoxPx = 40;
+        [Tooltip("Smallest box side kept (px). A phone lying flat half a metre away is only ~20 px high: with 40 it stayed in " +
+                 "the picture without a label, which teaches the detector to ignore phones.")] public int minBoxPx = 12;
         [Tooltip("Smallest visible fraction kept.")] public float minVisible = 0.30f;
         [Tooltip("Camera height above the desk (m): head camera range over neck tilt and track bounce.")] public Vector2 camHeight = new Vector2(0.10f, 0.16f);
         [Tooltip("Neck tilt range (deg, + = up).")] public Vector2 tiltDeg = new Vector2(-19f, 29f);
+        [Tooltip("Share of pictures that look towards an object (the rest look anywhere).")] public float aimShare = 0.85f;
+        [Tooltip("Distance to that object (m).")] public Vector2 aimDistance = new Vector2(0.18f, 0.75f);
+        [Tooltip("Aim error (± deg), so objects aren't always in the middle.")] public float aimJitterDeg = 25f;
+        [Tooltip("Highest neck tilt when looking at something on the desk (deg).")] public float aimMaxTiltDeg = 6f;
         [Tooltip("Distractor primitives per image.")] public Vector2Int distractors = new Vector2Int(0, 6);
         [Tooltip("Gaussian blur radius range (px).")] public Vector2 blurPx = new Vector2(0f, 2f);
         [Tooltip("Exposure gain range.")] public Vector2 exposure = new Vector2(0.7f, 1.3f);

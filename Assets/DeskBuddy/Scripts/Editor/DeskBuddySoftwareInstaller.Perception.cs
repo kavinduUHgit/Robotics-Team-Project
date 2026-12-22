@@ -41,8 +41,10 @@ namespace DeskBuddy.EditorTools
             sim.robotCamera = cam;
             var yolo = Ensure<YoloDetector>(app);
             yolo.config = cfg;
-            yolo.model = AssetDatabase.LoadAssetAtPath<ModelAsset>(YoloFolder + "yolov8n.onnx");
-            yolo.classes = AssetDatabase.LoadAssetAtPath<TextAsset>(YoloFolder + "classes.txt");
+            // The detector trained on this desk (make train-vision) when there is one, else the stock COCO model.
+            var desk = AssetDatabase.LoadAssetAtPath<ModelAsset>(YoloFolder + "desk_yolo11n.onnx");
+            yolo.model = desk != null ? desk : AssetDatabase.LoadAssetAtPath<ModelAsset>(YoloFolder + "yolov8n.onnx");
+            yolo.classes = AssetDatabase.LoadAssetAtPath<TextAsset>(YoloFolder + (desk != null ? "desk_classes.txt" : "classes.txt"));
             yolo.source = rt;
             var perception = Ensure<PerceptionSystem>(app);
             perception.config = cfg;

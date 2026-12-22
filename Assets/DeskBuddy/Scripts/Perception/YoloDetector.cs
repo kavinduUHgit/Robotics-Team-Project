@@ -27,13 +27,26 @@ namespace DeskBuddy.Perception
         string _status = "not loaded";
 
         /// <inheritdoc/>
-        public string DetectorName => "YOLOv8n";
+        public string DetectorName => model != null && model.name.StartsWith("desk") ? "Desk YOLO11n" : "YOLOv8n";
         /// <inheritdoc/>
         public bool Available { get; private set; }
         /// <inheritdoc/>
         public int Frames { get; private set; }
         /// <summary>Load status.</summary>
         public string Status => _status;
+
+        /// <summary>A model's class name → the label the robot uses (COCO's), so its own desk model and YOLOv8n are interchangeable.</summary>
+        public static string RobotLabel(string name)
+        {
+            switch (name)
+            {
+                case "mug": return "cup";
+                case "phone": return "cell phone";
+                case "plant": return "potted plant";
+                case "tv monitor": case "tvmonitor": return "tv";
+                default: return name;
+            }
+        }
 
         /// <summary>Load the model. Returns false (Status says why) on failure.</summary>
         public bool Load()
@@ -46,7 +59,7 @@ namespace DeskBuddy.Perception
                 for (int i = 0; i < _labels.Length; i++)
                 {
                     _labels[i] = _labels[i].Trim();
-                    if (_labels[i].StartsWith("tv")) _labels[i] = "tv";   // "tv monitor" in this list, "tv" in COCO
+                    _labels[i] = RobotLabel(_labels[i]);
                 }
                 var p = Cfg.perception;
                 var net = ModelLoader.Load(model);
@@ -60,9 +73,9 @@ namespace DeskBuddy.Perception
                 });
                 var graph = new FunctionalGraph();
                 var inputs = graph.AddInputs(net);
-                var output = Functional.Forward(net, inputs)[0];                 // (1, 84, 8400)
+                var output = Functional.Forward(net, inputs)[0];                 // (1, 4 + classes, 8400)
                 var boxes = output[0, 0..4, ..].Transpose(0, 1);                 // (8400, 4) cx, cy, w, h
-                var classScores = output[0, 4.., ..];                            // (80, 8400)
+                var classScores = output[0, 4.., ..];                            // (classes, 8400)
                 var scores = Functional.ReduceMax(classScores, 0);               // (8400)
                 var classIds = Functional.ArgMax(classScores, 0);                // (8400)
                 var corners = Functional.MatMul(boxes, Functional.Constant(toCorners));

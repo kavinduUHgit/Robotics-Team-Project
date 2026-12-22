@@ -66,7 +66,9 @@ namespace DeskBuddy.Training
         void CollectTargets()
         {
             // Ground truth by design: the labeller knows which renderers belong to which object.
-            foreach (var d in DetectableObject.All)
+            // Found by search, not DetectableObject.All: that list fills up in OnEnable, so in edit mode it is empty and
+            // every mug and keyboard went into the data set without a label.
+            foreach (var d in Object.FindObjectsByType<DetectableObject>(FindObjectsSortMode.InstanceID))
             {
                 string cls = SyntheticSettings.Map(d.label);
                 if (cls != null) Add(cls, d.GetComponentsInChildren<Renderer>());
@@ -81,10 +83,22 @@ namespace DeskBuddy.Training
         {
             if (rs.Length == 0) return;
             int id = System.Array.IndexOf(SyntheticSettings.Classes, cls);
-            int n = _targets.Count + 1;
-            // Distinct flat ID colour per object (3 × 6 bits).
-            var c = new Color(((n * 37) % 64) / 63f, ((n * 17) % 64) / 63f, ((n * 53) % 64) / 63f);
-            _targets.Add(new Target { Cls = cls, ClassId = id, Renderers = rs, Id = c });
+            _targets.Add(new Target { Cls = cls, ClassId = id, Renderers = rs, Id = IdColour(_targets.Count).gamma });
+        }
+
+        /// <summary>
+        /// The n-th ID colour (linear light): channels 0, ½ or 1 with the brightest at 1, so every ID has its own hue. Matched
+        /// by hue, because ambient occlusion still darkens the flat pass where an object meets the desk: exact matching
+        /// cut the bottom off boxes and dropped the keyboard altogether.
+        /// </summary>
+        static Color IdColour(int n)
+        {
+            for (int k = 1; k < 27; k++)
+            {
+                int r = k % 3, g = k / 3 % 3, b = k / 9;
+                if (Mathf.Max(r, Mathf.Max(g, b)) == 2 && n-- == 0) return new Color(r / 2f, g / 2f, b / 2f);
+            }
+            throw new System.InvalidOperationException("more labelled objects than ID colours (19)");
         }
 
         /// <summary>Make one image + label file (split "train" or "val"). Returns the number of boxes.</summary>

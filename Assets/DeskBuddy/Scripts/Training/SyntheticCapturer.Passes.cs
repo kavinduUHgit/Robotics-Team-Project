@@ -8,12 +8,11 @@ namespace DeskBuddy.Training
     public partial class SyntheticCapturer
     {
         static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
-        const float IdTolerance = 4f / 255f;
+        const int IdMinBrightness = 20;   // of 255
         Renderer[] _all;
         RenderTexture _idRt;
         Texture2D _idRead;
         Color32[] _px;
-        Color[] _idPx;
 
         void Randomise()
         {
@@ -56,7 +55,22 @@ namespace DeskBuddy.Training
             // Robot pose on the desk + neck pose = camera pose.
             var margin = 0.05f;
             var pos = new Vector3(R(_deskMin.x + margin, _deskMax.x - margin), _deskY + R(_s.camHeight), R(_deskMin.y + margin, _deskMax.y - margin));
-            _cam.transform.SetPositionAndRotation(pos, Quaternion.Euler(-R(_s.tiltDeg), R(0f, 360f), 0f));
+            float yaw = R(0f, 360f), tilt = R(_s.tiltDeg);
+            if (_targets.Count > 0 && _rng.NextDouble() < _s.aimShare)
+            {
+                // Most pictures look towards an object from a useful distance; the rest (walls, the user) are background.
+                var target = _targets[_rng.Next(_targets.Count)].Renderers[0].bounds.center;
+                for (int i = 0; i < 20; i++)
+                {
+                    float d = new Vector2(target.x - pos.x, target.z - pos.z).magnitude;
+                    if (d >= _s.aimDistance.x && d <= _s.aimDistance.y) break;
+                    pos.x = R(_deskMin.x + margin, _deskMax.x - margin);
+                    pos.z = R(_deskMin.y + margin, _deskMax.y - margin);
+                }
+                yaw = Mathf.Atan2(target.x - pos.x, target.z - pos.z) * Mathf.Rad2Deg + R(-_s.aimJitterDeg, _s.aimJitterDeg);
+                tilt = R(_s.tiltDeg.x, _s.aimMaxTiltDeg);
+            }
+            _cam.transform.SetPositionAndRotation(pos, Quaternion.Euler(-tilt, yaw, 0f));
             _all = Object.FindObjectsByType<Renderer>(FindObjectsInactive.Exclude);
         }
 
@@ -153,29 +167,39 @@ namespace DeskBuddy.Training
             RenderTexture.active = _idRt;
             _idRead.ReadPixels(new Rect(0, 0, _idRt.width, _idRt.height), 0, 0, false);
             RenderTexture.active = prev;
-            _idPx = _idRead.GetPixels();
-            var res = new Dictionary<Target, int>();
-            var mins = new Dictionary<Target, Vector4>();
+            // Hue key (each channel to the nearest 0, ½, 1 of the brightest) → target.
+            var byKey = new Target[27];
+            foreach (var t in only != null ? new List<Target> { only } : _targets) byKey[HueKey(t.Id.linear)] = t;
+            var n = new int[27];
+            var x0 = new int[27]; var y0 = new int[27]; var x1 = new int[27]; var y1 = new int[27];
             int w = _idRt.width;
-            var list = only != null ? new List<Target> { only } : _targets;
-            for (int i = 0; i < _idPx.Length; i++)
+            var px = _idRead.GetPixelData<Color32>(0);   // no copy: this runs several times per picture
+            for (int i = 0; i < px.Length; i++)
             {
-                var c = _idPx[i];
-                if (c.r + c.g + c.b < IdTolerance) continue;
-                foreach (var t in list)
-                {
-                    var id = t.Id.linear;
-                    if (Mathf.Abs(c.r - id.r) > IdTolerance || Mathf.Abs(c.g - id.g) > IdTolerance || Mathf.Abs(c.b - id.b) > IdTolerance) continue;
-                    res[t] = res.TryGetValue(t, out int n) ? n + 1 : 1;
-                    int x = i % w, y = i / w;
-                    var m = mins.TryGetValue(t, out var v) ? v : new Vector4(x, y, x, y);
-                    mins[t] = new Vector4(Mathf.Min(m.x, x), Mathf.Min(m.y, y), Mathf.Max(m.z, x), Mathf.Max(m.w, y));
-                    break;
-                }
+                var c = px[i];
+                if (Mathf.Max(c.r, Mathf.Max(c.g, c.b)) < IdMinBrightness) continue;
+                int k = HueKey(c);
+                if (byKey[k] == null) continue;
+                int x = i % w, y = i / w;
+                if (n[k]++ == 0) { x0[k] = x1[k] = x; y0[k] = y1[k] = y; continue; }
+                if (x < x0[k]) x0[k] = x;
+                if (x > x1[k]) x1[k] = x;
+                if (y > y1[k]) y1[k] = y;   // rows only go up
             }
-            if (boxes != null)
-                foreach (var kv in mins) boxes[kv.Key] = new RectInt((int)kv.Value.x, (int)kv.Value.y, (int)(kv.Value.z - kv.Value.x + 1), (int)(kv.Value.w - kv.Value.y + 1));
+            var res = new Dictionary<Target, int>();
+            for (int k = 0; k < n.Length; k++)
+            {
+                if (n[k] == 0) continue;
+                res[byKey[k]] = n[k];
+                if (boxes != null) boxes[byKey[k]] = new RectInt(x0[k], y0[k], x1[k] - x0[k] + 1, y1[k] - y0[k] + 1);
+            }
             return res;
+        }
+
+        static int HueKey(Color32 c)
+        {
+            int peak = Mathf.Max(1, Mathf.Max(c.r, Mathf.Max(c.g, c.b))), half = peak / 2;
+            return (2 * c.r + half) / peak + 3 * ((2 * c.g + half) / peak) + 9 * ((2 * c.b + half) / peak);
         }
 
         static byte B(float v) => (byte)Mathf.Clamp(Mathf.RoundToInt(v), 0, 255);

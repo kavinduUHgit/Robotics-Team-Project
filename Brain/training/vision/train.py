@@ -20,6 +20,21 @@ DATASET = Path(__file__).parent / "datasets" / "desk_synth_v1"
 UNITY = BRAIN.parent / "Assets" / "DeskBuddy" / "Models" / "ML" / "YOLO"
 
 
+def squash(root: Path, size: int) -> int:
+    """Stretch the 4:3 pictures to size × size, as YoloDetector does with the camera image (labels are normalised, so they
+    stay right). Trained on letterboxed pictures, the model would meet objects a third taller than it learnt."""
+    import cv2
+
+    done = 0
+    for f in root.glob("images/*/*.jpg"):
+        im = cv2.imread(str(f))
+        if im is None or im.shape[:2] == (size, size):
+            continue
+        cv2.imwrite(str(f), cv2.resize(im, (size, size), interpolation=cv2.INTER_AREA))
+        done += 1
+    return done
+
+
 def main(epochs: int = 50, imgsz: int = 640, device: str = "mps", batch: int = 16) -> dict[str, object]:
     data = DATASET / "data.yaml"
     if not data.exists():
@@ -32,6 +47,7 @@ def main(epochs: int = 50, imgsz: int = 640, device: str = "mps", batch: int = 1
 
     if device == "mps" and not torch.backends.mps.is_available():
         device = "cpu"
+    print(f"{squash(DATASET, imgsz)} pictures stretched to {imgsz} × {imgsz}")
     d = out_dir("desk_yolo")
     model = YOLO("yolo11n.pt")
     model.train(
@@ -41,6 +57,7 @@ def main(epochs: int = 50, imgsz: int = 640, device: str = "mps", batch: int = 1
         device=device,
         batch=batch,
         patience=10,
+        workers=2,
         seed=0,
         deterministic=True,
         project=str(d),
@@ -77,7 +94,8 @@ def main(epochs: int = 50, imgsz: int = 640, device: str = "mps", batch: int = 1
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--epochs", type=int, default=50)
+    ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--device", default="mps")
     ap.add_argument("--batch", type=int, default=16)
     a = ap.parse_args()
-    main(a.epochs, device=a.device, batch=a.batch)
+    main(a.epochs, a.imgsz, device=a.device, batch=a.batch)
