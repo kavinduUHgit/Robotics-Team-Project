@@ -60,7 +60,8 @@ This repository is the complete software stack, built as a **digital twin**:
 
 ## The web control panel
 
-Start the brain and open **http://localhost:8081**. To use it from a phone or tablet on the same Wi-Fi, choose
+In Unity, press Play and click **Turn on control panel** (top left), or use the menu
+**DeskBuddy > Control Panel > Turn On And Open**. From a terminal: `make brain`, then open **http://localhost:8081**. To use it from a phone or tablet on the same Wi-Fi, choose
 **Connect a phone** and scan the code (once per device).
 
 - **Status bar:** Brain and Robot online/offline (reconnects by itself), battery, and a global **Stop**.

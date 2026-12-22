@@ -11,7 +11,7 @@ Each step has a timeout; a step that doesn't happen in time is skipped and the d
 | 1 | Laptop on mains, Do Not Disturb on, notifications off | macOS Focus |
 | 2 | Unity open on `Assets/DeskBuddy/Scenes/DeskBuddy.unity`, no console errors | Console window |
 | 3 | Ollama running with the persona model | `ollama list` shows `qwen2.5:1.5b` (or the tuned `percy-*`) |
-| 4 | Brain up | `make demo` (or `make brain`); dashboard `http://localhost:8081` shows *robot connected* after Play |
+| 4 | Brain up | `make demo` (or `make brain`, or *Turn on control panel* in Unity); dashboard `http://localhost:8081` shows *robot connected* after Play |
 | 5 | Mic permission granted, input level moves | dashboard Live tab, voice meter |
 | 6 | Play, then `H`: key map shows; `Tab` cycles the panel | Unity Game view |
 | 7 | Robot on the dock, battery > 60 %, top bar shows the brain linked (green) | control panel top bar |

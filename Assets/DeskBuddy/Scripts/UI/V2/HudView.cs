@@ -1,3 +1,4 @@
+using DeskBuddy.Bridge;
 using DeskBuddy.Commands;
 using DeskBuddy.Core;
 using UnityEngine;
@@ -16,6 +17,7 @@ namespace DeskBuddy.UI.V2
         readonly VisualElement _root;
         readonly Label _chip, _link, _battery, _doing, _mood, _safety, _heard;
         readonly VisualElement _batteryFill;
+        readonly Button _panel, _panelOff;
 
         /// <summary>Build into the "hud" element.</summary>
         public HudView(ControlPanelV2 p, VisualElement root)
@@ -45,6 +47,15 @@ namespace DeskBuddy.UI.V2
             _safety = UiKit.Label(card, "", "hud-line");
             _heard = UiKit.Label(card, "", "hud-alert");
 
+            var web = UiKit.Row(card);
+            web.style.marginTop = 10;
+            _link.style.whiteSpace = WhiteSpace.Normal;
+            _panel = Btn(web, "", BrainLauncher.TurnOn, "hud-btn-accent");
+            _panel.style.flexGrow = 1;
+            _panel.style.marginLeft = 0;
+            _panelOff = Btn(web, "Turn off", BrainLauncher.TurnOff);
+            _panelOff.style.marginRight = 0;
+
             var dock = new VisualElement();
             dock.AddToClassList("hud-dock");
             root.Add(dock);
@@ -69,7 +80,8 @@ namespace DeskBuddy.UI.V2
             _chip.text = online ? "BRAIN ONLINE" : "OFFLINE MODE";
             _chip.EnableInClassList("chip-online", online);
             _chip.EnableInClassList("chip-offline", !online);
-            _link.text = b == null ? "no brain link in this scene" : online ? $"heartbeat {b.HeartbeatAgeMs:0} ms" : b.Linked ? "linked, no heartbeat" : "runs on its own (start the brain: make brain)";
+            _link.text = b == null ? "no brain link in this scene" : online ? $"heartbeat {b.HeartbeatAgeMs:0} ms" : b.Linked ? "linked, no heartbeat" : "runs on its own";
+            RefreshPanelButton();
 
             if (_p.firmware != null)
             {
@@ -96,6 +108,15 @@ namespace DeskBuddy.UI.V2
             _heard.style.display = _heard.text.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
+        void RefreshPanelButton()
+        {
+            var s = BrainLauncher.Poll();
+            _panel.text = s == BrainLauncher.Status.On ? "Open control panel" : s == BrainLauncher.Status.Starting ? "Starting…" : "Turn on control panel";
+            _panel.SetEnabled(s != BrainLauncher.Status.Starting);
+            _panelOff.style.display = s == BrainLauncher.Status.On && BrainLauncher.Owned ? DisplayStyle.Flex : DisplayStyle.None;
+            if (s == BrainLauncher.Status.Failed) _link.text = BrainLauncher.Error;
+        }
+
         void RingPhone()
         {
             var phone = World.PhoneNotifier.Active;
@@ -104,12 +125,13 @@ namespace DeskBuddy.UI.V2
             else phone.Ring(0f);   // the world rings; the robot has to hear it
         }
 
-        void Btn(VisualElement row, string text, System.Action onClick, string cls = null)
+        Button Btn(VisualElement row, string text, System.Action onClick, string cls = null)
         {
             var b = new Button(onClick) { text = text };
             b.AddToClassList("hud-btn");
             if (cls != null) b.AddToClassList(cls);
             row.Add(b);
+            return b;
         }
 
         void Command(CommandType type, float value = float.NaN, string target = null)
