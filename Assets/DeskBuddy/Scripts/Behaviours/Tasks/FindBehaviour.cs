@@ -28,6 +28,8 @@ namespace DeskBuddy.Behaviours
         float _approachTurnDeg;
         bool _seen;
         Vector2 _seenAt;
+        float _startedAt, _lastSightFrame, _firstSightAt;
+        int _sightFrames;
 
         /// <param name="label">COCO class to find.</param>
         /// <param name="factory">Builds trips and explore runs.</param>
@@ -60,6 +62,10 @@ namespace DeskBuddy.Behaviours
             _approachTurnDeg = 0f;
             _seen = false;
             _hintUsed = false;
+            _exploreUntil = 0f;
+            _startedAt = bb.Time;
+            _lastSightFrame = float.NegativeInfinity;
+            _sightFrames = 0;
             var p = bb.Config.perception;
             if (bb.Memory.TryRecall(_label, out var o) && bb.Memory.AgeSeconds(o) < p.recallMaxAge)
             {
@@ -88,8 +94,21 @@ namespace DeskBuddy.Behaviours
             if (_step < Step.FaceUser && Elapsed(bb) > p.findTimeout) return GiveUp($"after {p.findTimeout:0} s");
 
             // Seen it? (Not while already heading for it or celebrating.)
-            if (_step <= Step.Centre && bb.TrySee(_label, p.findConfidence, out var det))
+            if (_step <= Step.Centre && Sighted(bb, p, out var det, out bool sure))
             {
+                if (!sure)
+                {
+                    // Once can be a false alarm (a real detector has them): stand still for a second look before acting on it.
+                    if (_step == Step.ScanPause) _pauseUntil = Mathf.Max(_pauseUntil, bb.Time + p.findConfirmPause);
+                    else
+                    {
+                        StopChild(bb);
+                        _step = Step.ScanPause;
+                        _pauseUntil = bb.Time + p.findConfirmPause;
+                    }
+                    Reason = $"is that the {Friendly(_label)}? looking again";
+                    return MotorRequest.Stop;
+                }
                 if (ObjectMemory.Estimate(bb, det, out var where, out _))
                 {
                     _seen = true;
@@ -147,6 +166,17 @@ namespace DeskBuddy.Behaviours
             var r = TickChild(bb, dt);
             if (ChildRunning) return r;
             return NextStep(bb, p);
+        }
+
+        // A new camera frame, taken after the command, shows it. Sure once enough separate frames have within the window.
+        bool Sighted(BlackBoard bb, PerceptionConfig p, out Detection det, out bool sure)
+        {
+            sure = false;
+            if (!bb.TrySee(_label, p.findConfidence, out det) || bb.DetectionsTime <= _startedAt || bb.DetectionsTime <= _lastSightFrame) return false;
+            if (_sightFrames == 0 || bb.DetectionsTime - _firstSightAt > p.findConfirmWindow) { _sightFrames = 0; _firstSightAt = bb.DetectionsTime; }
+            _lastSightFrame = bb.DetectionsTime;
+            sure = ++_sightFrames >= p.findConfirmFrames;
+            return true;
         }
 
         MotorRequest NextStep(BlackBoard bb, PerceptionConfig p)
@@ -233,7 +263,7 @@ namespace DeskBuddy.Behaviours
         {
             var p = bb.Config.perception;
             _step = Step.Explore;
-            _exploreUntil = bb.Time + p.findExploreTime;
+            if (_exploreUntil <= 0f) _exploreUntil = bb.Time + p.findExploreTime;   // a second look on the way doesn't restart the clock
             StartChild(_factory.MakeExploreRun(p.findExploreTime), bb);
             Reason = $"not in sight: exploring for up to {p.findExploreTime:0} s";
             return MotorRequest.Stop;

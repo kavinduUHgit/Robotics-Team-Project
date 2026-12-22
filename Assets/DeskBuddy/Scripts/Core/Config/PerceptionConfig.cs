@@ -101,6 +101,9 @@ namespace DeskBuddy.Core
         public int findApproachAttempts = 3;
         [Tooltip("Each new attempt comes at the object this much further round (deg), alternating sides.")] public float findApproachTurnDeg = 60f;
         [Tooltip("A detection must reach this confidence to count as found.")] public float findConfidence = 0.5f;
+        [Tooltip("Separate camera frames that must show it before the robot acts on it (one can be a false alarm).")] public int findConfirmFrames = 2;
+        [Tooltip("...within this time (s).")] public float findConfirmWindow = 2.5f;
+        [Tooltip("After a first glimpse it stands still this long for a second look (s; the real detector runs at about 2 Hz).")] public float findConfirmPause = 1.2f;
         [Tooltip("Re-aim the approach if a new sighting moves the object by more than this (m).")] public float retargetDistance = 0.04f;
         [Tooltip("At most one re-aim per this many seconds.")] public float retargetInterval = 1f;
         [Tooltip("A box cut off at the bottom within this distance of the image centre (fraction) means the object is right in front.")] public float rightInFrontHalfWidth = 0.2f;

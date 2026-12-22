@@ -3225,8 +3225,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DeskBuddy.Runtime::DeskBuddy.Perception.YoloDetector
   config: {fileID: 11400000, guid: 653b0c62e663b44f1a3a9c47e04d45da, type: 2}
-  model: {fileID: 5022602860645237092, guid: 4e923bef647a148429b76d1bf9534f84, type: 3}
-  classes: {fileID: 4900000, guid: 8c5e35ea1647c456fb6de277000b382e, type: 3}
+  model: {fileID: 5022602860645237092, guid: 336ac0e84d8074139a96549a15eb8c8b, type: 3}
+  classes: {fileID: 4900000, guid: 7c1bcd8e8813846d9b81ba302ddaec7d, type: 3}
   source: {fileID: 8400000, guid: 94d92427c58bb4cddbb2d57392c861b4, type: 2}
   backend: 256
 --- !u!114 &776870200

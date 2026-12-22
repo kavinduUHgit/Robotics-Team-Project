@@ -1,0 +1,10 @@
+mug
+phone
+keyboard
+mouse
+laptop
+book
+plant
+toy
+dock
+person_head

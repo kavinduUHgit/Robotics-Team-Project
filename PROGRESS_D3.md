@@ -619,3 +619,30 @@ and once without the brain (steps 5, 6 and 11 skipped, the rest ok).
   snooze; queue.
 - **Panel:** redesigned (light and dark, phone tabs, one agenda, one add/edit sheet, undo). Items are edited by id.
 - **Fixed:** cyan face preview; the face stream stopping for everyone when one viewer left.
+
+## Improvement round (22 December 2026)
+
+What was measured, what was wrong, and what changed. Numbers are from the scenario runs named in brackets
+(`TestResults/<run>/`).
+
+- **Position drift (T6):** 252 → 43.7 → **11.9 mm per metre** driven [`2026-12-22_1053`].
+  - The simulated gyro was fed the physics engine's turn rate, which stays non-zero when contact has cancelled the turn.
+    A robot caught on something "turned" by up to 4°/s while standing still, and the map was drawn rotated.
+    It now measures the rotation that happened, as a real gyro does.
+  - Tracks turning while the gyro sees no turn is treated as slip: the pose is held, and after 0.6 s it counts as jammed.
+- **Docking (T3):** **13 / 13**, no retries, sideways error ≤ 7 mm (limit 14) [`2026-12-22_1053`].
+  - The path follower could rock between two objects for ever before a turn. The easing now has a time limit.
+  - Things that hang over the desk (monitor, laptop) are marked from the 8×8 ToF, and nothing is marked at the dock itself.
+  - **The test changed too, so this number is not directly comparable with the 92 % of 18 December.** Three of the old starts
+    put the robot's head inside the monitor or the laptop, which threw it over. Those objects now get the nearest start
+    where the head fits, and the mug (left out before) has one as well.
+- **Undocking:** a command given while it is backing out first finishes backing out.
+- **Test runner:** it slows down when the computer is busy. The camera, marker and neck loops run once per frame, and at
+  a fixed ×4 they starved.
+- **Face following (T11):** a faster neck (5 Hz, 0.15 s lead) gave the same error and more lag, so it was put back.
+  Most of the error is in the half second after the person turns round (120 ms camera delay plus 125 ms between frames).
+- **Finding things (T7):** the robot acts on an object only after two separate camera frames show it, and ignores pictures
+  taken before the command.
+- **Understanding (T14):** wider training data. 0.973 on the original 150 phrases, but those were consulted while tuning;
+  on 96 fresh phrases it is **0.906** (target 0.95), up from 0.813.
+- **Language model:** golden conversations 25 / 25 with `qwen2.5:0.5b`. Right tool in 70 % of cases after the rules.

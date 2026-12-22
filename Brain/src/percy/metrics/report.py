@@ -133,8 +133,9 @@ def build() -> str:
         md.append(f"From `Brain/data/evals/latest.json` ({evals.get('date')}).\n")
         md.append("| Eval | Result | Note |\n|---|---|---|")
         for key, label, metric in (
-            ("intent", "T14 intent routing", "accuracy"),
-            ("tool_calls", "T15 tool calls", "tool_accuracy"),
+            ("intent_fresh", "T14 intent routing, fresh phrases (quote this one)", "accuracy"),
+            ("intent", "T14 intent routing, original set (consulted while tuning)", "accuracy"),
+            ("tool_calls", "T15 tool calls, rules then LLM", "routed_tool_accuracy"),
             ("persona", "Golden conversations", "pass_rate"),
             ("voice_latency", "T13 end of speech → first audio (p50/p95 ms)", "eos_to_first_audio_ms_p50"),
         ):
@@ -142,7 +143,7 @@ def build() -> str:
             v = b.get(metric)
             if key == "voice_latency" and v is not None:
                 v = f"{v} / {b.get('eos_to_first_audio_ms_p95')}"
-            if key == "intent" and v is not None:
+            if key.startswith("intent") and v is not None:
                 v = f"{v} (OOS recall {b.get('oos_recall')})"
             md.append(f"| {label} | {v if v is not None else '—'} | {b.get('note', b.get('error', ''))} |")
     else:
