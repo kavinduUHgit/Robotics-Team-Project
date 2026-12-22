@@ -97,6 +97,9 @@ namespace DeskBuddy.Navigation
         /// </summary>
         public bool LineSafe(Vector2 a, Vector2 b) => LineClear(a, b, _cfg.bumpCost - 0.01f);
 
+        /// <summary>True if the whole body fits along the line with room to turn (no wall, bump or tight cell).</summary>
+        public bool LineRoomy(Vector2 a, Vector2 b) => LineClear(a, b, _cfg.tightCost - 0.01f);
+
         /// <summary>
         /// The nearest thing within <paramref name="radius"/> of <paramref name="p"/> that the robot must not
         /// touch: an obstacle, bump or low-object mark, an edge, or a keep-out box (the box itself, not

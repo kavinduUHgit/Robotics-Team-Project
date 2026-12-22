@@ -185,6 +185,9 @@ namespace DeskBuddy.Hardware
             public float gyroBiasStillS = 0.25f;
             [Tooltip("…then the yaw-rate bias estimate follows the reading with this time constant (s).")]
             public float gyroBiasTauS = 1.0f;
+            [Tooltip("Largest reading that can be bias (deg/s; datasheet ±0.5 plus temperature drift). Anything faster with the motors off " +
+                     "is the body really moving (sliding off something, being handled) and must not be learnt as bias.")]
+            public float gyroBiasMaxDps = 1.0f;
         }
 
         /// <summary>MPR121 numbers.</summary>

@@ -30,7 +30,7 @@ namespace DeskBuddy.Core
         [Header("Planner")]
         [Tooltip("Robot radius used to inflate obstacles (m): the planner keeps the centre this far from them when it can.")]
         public float robotRadius = 0.06f;
-        [Tooltip("Half the robot's width at the tyres (m). Closer than this to an obstacle the robot overlaps it even driving " +
+        [Tooltip("Half the robot's width (m): D2 91 mm at the tyres, D3 122 mm over the track pods. Closer than this to an obstacle the robot overlaps it even driving " +
                  "straight: the hard limit. Between this and robotRadius it fits going straight but could touch if it turned " +
                  "there (the ROS inscribed / circumscribed costmap idea), so those cells cost tightCost instead of being walls.")]
         public float inscribedRadius = 0.046f;
@@ -69,10 +69,26 @@ namespace DeskBuddy.Core
         public float tofEdgeConfirmWindow = 3f;
         [Tooltip("Turn on the spot first if the path heading error is larger than this (deg).")]
         public float turnInPlaceAngle = 50f;
-        [Tooltip("Radius swept by the robot's corners when it turns on the spot (m): the 91 × 108 mm footprint. Before turning " +
+        [Tooltip("Radius swept by the robot's corners when it turns on the spot (m): half the footprint's diagonal (D2 91 × 108 mm, D3 122 × 108 mm). Before turning " +
                  "on the spot the follower checks the map within this radius, and if something is there it eases straight " +
                  "away from it first, so the turn doesn't swing a corner into it.")]
         public float turnClearRadius = 0.072f;
+        [Tooltip("Longest it eases away before a turn (s of easing, at the minimum drive speed); after that it turns where it is. Between two " +
+                 "things it eased forward, then back, then forward again, until the trip gave up.")]
+        public float turnEaseMaxTime = 1.2f;
+        [Tooltip("Overhangs (a low monitor): the head's height (m) plus a margin. The ToF marks what it sees between bodyHeight and " +
+                 "this with clear space under it. 0 = off (a robot without a raised head).")]
+        public float headClearHeight = 0f;
+        [Tooltip("A beam passing within this below headClearHeight (m) without a return clears an overhang mark.")]
+        public float headTopBand = 0.015f;
+        [Tooltip("Top of the body, under the head (m).")] public float bodyHeight = 0.07f;
+        [Tooltip("Clear space under an overhang: a lower zone of the same column sees this much further (m).")]
+        public float overhangGap = 0.05f;
+        [Tooltip("Tracks slipping while turning: the encoders turn at least this much in one brain tick (deg)...")]
+        public float slipMinTurnDeg = 1.2f;
+        [Tooltip("...while the gyro sees less than this share of it. The pose is then held instead of creeping away.")]
+        public float slipGyroShare = 0.3f;
+        [Tooltip("Slipping like that for this long (s) = jammed: back off and try another way.")] public float jamTime = 0.6f;
         [Tooltip("Replan if no progress along the path for this long (s).")] public float replanAfterStuck = 2.5f;
         [Tooltip("Replan when the map shows the path blocked within this distance ahead (m).")]
         public float replanLookahead = 0.15f;
@@ -103,6 +119,10 @@ namespace DeskBuddy.Core
         [Tooltip("Point in front of the dock to aim for before IR homing.")] public Vector2 dockApproach = new Vector2(0.56f, 0.05f);
         [Tooltip("Pose of the robot when docked (x, z). Used to re-localise odometry on the dock.")]
         public Vector2 dockPose = new Vector2(0.56f, 0.195f);
+        [Tooltip("Between the dock's rails: within this of its centre line (m) and facing it to within dockLaneMaxTurnDeg. " +
+                 "There the robot must finish backing out before it turns.")]
+        public float dockLaneHalfWidth = 0.03f;
+        [Tooltip("See dockLaneHalfWidth (deg).")] public float dockLaneMaxTurnDeg = 25f;
         [Tooltip("Heading when docked (deg). 0 = facing +Z into the dock.")] public float dockHeadingDeg = 0f;
 
         [Header("Dock marker (camera re-localisation)")]

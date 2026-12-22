@@ -7,7 +7,7 @@ namespace DeskBuddy.Hardware
 {
     /// <summary>
     /// ICM-42688 6-axis IMU at Mount_IMU (spec 6.7): accelerometer from the mount point's velocity derivative minus gravity,
-    /// gyro from the root's angular velocity, white noise, a bias random walk and temperature drift. Raises picked-up,
+    /// gyro from how far the body really turned since the last sample, white noise, a bias random walk and temperature drift. Raises picked-up,
     /// shake and bump events (the RP2040 does this in firmware; the maths is in <see cref="ImuEventDetector"/>).
     /// </summary>
     /// <remarks>Ground truth (the body's motion) is allowed here: this is the sensor's physics.</remarks>
@@ -19,7 +19,10 @@ namespace DeskBuddy.Hardware
 
         ImuEventDetector _events;
         Vector3 _lastVel, _bias;
+        Quaternion _lastRot;
         bool _hasLast;
+        int _skip;   // samples to sit out after a teleport
+        const int TeleportSkip = 3;
         float _accum;
 
         /// <inheritdoc/>
@@ -70,9 +73,15 @@ namespace DeskBuddy.Hardware
             // Ground truth: this IS the sensor's measurement physics.
             var vel = body.GetPointVelocity(transform.position);
             var accel = _hasLast ? (vel - _lastVel) / dt : Vector3.zero;
+            var rot = transform.rotation;
+            // Not body.angularVelocity: with the tracks turning against something, the physics engine keeps reporting the
+            // turn that contact has just cancelled, so the gyro "turned" by up to 4°/s on a robot standing still.
+            var turned = _hasLast && _skip <= 0 ? MeasuredRate(_lastRot, rot, dt) : Vector3.zero;
+            if (_skip > 0) _skip--;
             _lastVel = vel;
+            _lastRot = rot;
             _hasLast = true;
-            var inv = Quaternion.Inverse(transform.rotation);
+            var inv = Quaternion.Inverse(rot);
             Vector3 f = inv * ((accel - Physics.gravity) / -Physics.gravity.y);
             float an = c.accelNoiseDensity * Mathf.Sqrt(c.hz);
             f += new Vector3(Rng.NextGaussian(0f, an), Rng.NextGaussian(0f, an), Rng.NextGaussian(0f, an));
@@ -82,7 +91,7 @@ namespace DeskBuddy.Hardware
             float temp = thermal != null ? thermal.Model.TempC : Hw.thermal.ambientC;
             float drift = c.tempDrift * (temp - Hw.thermal.ambientC);
             float gn = c.gyroNoiseDensity * Mathf.Sqrt(c.hz);
-            Vector3 w = inv * body.angularVelocity * Mathf.Rad2Deg + _bias + Vector3.one * drift
+            Vector3 w = turned * Mathf.Rad2Deg + _bias + Vector3.one * drift
                         + new Vector3(Rng.NextGaussian(0f, gn), Rng.NextGaussian(0f, gn), Rng.NextGaussian(0f, gn));
 
             var ev = _events.Step(f, dt, AllCliffsFar(), w);
@@ -95,6 +104,24 @@ namespace DeskBuddy.Hardware
                 OnEvent?.Invoke(ev);
                 EventBus.Publish(RobotEventType.System, "IMU", "IMU event: " + ev);
             }
+        }
+
+        /// <summary>Angular rate (rad/s, body frame) that turns <paramref name="from"/> into <paramref name="to"/> in <paramref name="dt"/>.</summary>
+        public static Vector3 MeasuredRate(Quaternion from, Quaternion to, float dt)
+        {
+            var d = Quaternion.Inverse(from) * to;
+            // Small steps: the vector part is half the angle (an arccos of w would lose them to rounding).
+            float sign = d.w < 0f ? -1f : 1f;
+            var v = new Vector3(d.x, d.y, d.z) * sign;
+            float s = v.magnitude;
+            return s < 1e-9f ? Vector3.zero : v * (2f * Mathf.Asin(Mathf.Min(1f, s)) / (s * dt));
+        }
+
+        /// <summary>The body was put somewhere else (test set-up): that jump is not a motion to measure.</summary>
+        public void ResetMotion()
+        {
+            _hasLast = false;
+            _skip = TeleportSkip;
         }
 
         bool AllCliffsFar()

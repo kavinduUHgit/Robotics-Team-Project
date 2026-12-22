@@ -40,7 +40,7 @@ namespace DeskBuddy.Motion
         {
             [Tooltip("Eyes lead the neck by this much (s).")] public float eyeLeadS = 0.08f;
             [Tooltip("Largest eye offset on the face (deg of gaze).")] public float eyeRangeDeg = 25f;
-            [Tooltip("Neck natural frequency (Hz), critically damped.")] public float neckHz = 4f;
+            [Tooltip("Neck natural frequency (Hz), critically damped.")] public float neckHz = 5f;
             [Tooltip("Ignore target changes smaller than this (deg).")] public float hysteresisDeg = 2f;
             [Tooltip("|pan| beyond this → turn the body (deg).")] public float bodyTurnPanDeg = 70f;
             [Tooltip("The body turns until the target is within this of straight ahead (deg).")] public float bodyTurnKeepDeg = 30f;
@@ -49,7 +49,7 @@ namespace DeskBuddy.Motion
             [Tooltip("Neck speed limit for look-at moves (deg/s).")] public float neckSpeedDps = 180f;
             [Tooltip("Tracking a moving target: aim this far ahead along its estimated angular velocity (s). Covers the camera " +
                      "pipeline (~0.12 s), half a detection frame and the spring's ramp lag (2/ω).")]
-            public float trackLeadS = 0.2f;
+            public float trackLeadS = 0.15f;
             [Tooltip("A same-name target update bigger than this is a jump (new eye lead, velocity reset), not tracking (deg).")]
             public float trackJumpDeg = 15f;
             [Tooltip("Velocity estimate smoothing: weight of the newest update (0-1).")] public float trackVelocityGain = 0.5f;

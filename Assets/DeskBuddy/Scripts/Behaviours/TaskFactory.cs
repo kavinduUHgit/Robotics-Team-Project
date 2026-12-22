@@ -105,11 +105,12 @@ namespace DeskBuddy.Behaviours
         /// <summary>D3: makes the docking behaviour (docking v2 with the AprilTag); null = the DESKBUDDY dock behaviour.</summary>
         public System.Func<IBehaviour> MakeDock;
 
-        /// <summary>If the robot is on the dock, reverse off it first (it faces the dock wall).</summary>
+        /// <summary>If the robot is on the dock, or still between its rails, reverse off it first (it faces the dock wall).</summary>
         public IBehaviour WithUndock(BlackBoard bb, IBehaviour task)
         {
-            if (!bb.OnDock) return task;
-            var undock = new UndockBehaviour();
+            float left = UndockBehaviour.DistanceLeft(bb);
+            if (left <= 0f) return task;
+            var undock = new UndockBehaviour(left);
             return new SequenceBehaviour(task.Name, undock, task);
         }
     }

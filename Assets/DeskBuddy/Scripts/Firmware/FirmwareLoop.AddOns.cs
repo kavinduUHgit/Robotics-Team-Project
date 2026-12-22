@@ -120,6 +120,7 @@ namespace DeskBuddy.Firmware
             lidar?.ResetSensor();
             tof?.ResetSensor();
             gyro?.ResetSensor();
+            if (imu != null) imu.ResetMotion();
         }
     }
 }

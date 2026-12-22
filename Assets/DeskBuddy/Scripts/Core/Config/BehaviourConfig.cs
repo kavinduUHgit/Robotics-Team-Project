@@ -41,6 +41,10 @@ namespace DeskBuddy.Core
         [Header("Explore")]
         public float exploreSpeed = 0.12f;
         [Tooltip("Sonar distance where the robot starts avoiding (m).")] public float avoidDistance = 0.20f;
+        [Tooltip("Look this far ahead of the robot's centre on the map for room for its whole body (m).")] public float exploreRoomAhead = 0.16f;
+        [Tooltip("Before turning next to something, ease this far away from it (m).")] public float exploreEaseStep = 0.03f;
+        [Tooltip("Turns in a row without room ahead before it drives on carefully anyway.")] public int exploreMaxTurns = 1;
+        [Tooltip("...at most this many times before one turn.")] public int exploreMaxEases = 3;
         [Tooltip("Look left/right this far to find the open side (deg).")] public float lookAngle = 30f;
         [Tooltip("How far ahead to score unvisited cells (m).")] public float exploreGoalRange = 0.35f;
         [Tooltip("Pick a new exploration goal after this long (s).")] public float exploreGoalTimeout = 8f;

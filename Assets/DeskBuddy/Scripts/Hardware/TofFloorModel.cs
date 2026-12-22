@@ -33,6 +33,9 @@ namespace DeskBuddy.Hardware
 
         readonly float _height, _maxRange;
 
+        /// <summary>Sensor height above the desk (m).</summary>
+        public float MountHeight => _height;
+
         /// <summary>Build the model.</summary>
         /// <param name="zones">Zones per side.</param>
         /// <param name="subRays">Sub-rays per zone side.</param>

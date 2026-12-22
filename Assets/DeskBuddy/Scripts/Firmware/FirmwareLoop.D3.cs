@@ -105,7 +105,7 @@ namespace DeskBuddy.Firmware
             bool still = _driver.PwmLeft == 0f && _driver.PwmRight == 0f &&
                          Mathf.Abs(_encLeft.Speed) < StillSpeed && Mathf.Abs(_encRight.Speed) < StillSpeed;
             _stillTime = still ? _stillTime + dt : 0f;
-            if (_stillTime > hw.gyroBiasStillS && hw.gyroBiasTauS > 0f)
+            if (_stillTime > hw.gyroBiasStillS && hw.gyroBiasTauS > 0f && Mathf.Abs(rate) < hw.gyroBiasMaxDps)
                 _gyroBiasY += (rate - _gyroBiasY) * Mathf.Clamp01(dt / hw.gyroBiasTauS);
             _imuHeading = Pose2D.WrapAngle(_imuHeading + (rate - _gyroBiasY) * Mathf.Deg2Rad * dt);
         }

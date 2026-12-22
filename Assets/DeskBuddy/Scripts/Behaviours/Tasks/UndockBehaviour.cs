@@ -17,8 +17,30 @@ namespace DeskBuddy.Behaviours
         int _attempt;
         bool _nudging, _wasStalled;
 
-        /// <summary>Create the behaviour.</summary>
-        public UndockBehaviour() : base("Undock") { }
+        readonly float _distance;   // m to back off; NaN = the configured undock distance
+
+        /// <summary>Create the behaviour (<paramref name="distance"/>: only this far, when it is already part of the way out).</summary>
+        public UndockBehaviour(float distance = float.NaN) : base("Undock") => _distance = distance;
+
+        /// <summary>
+        /// How far the robot still has to back off before it may turn or drive elsewhere (m), 0 = clear of the dock.
+        /// The charge contacts open after the first centimetre, so "not charging" isn't "off the dock": a command given
+        /// in the middle of undocking used to skip the rest of it and wedge the robot between the rails.
+        /// </summary>
+        public static float DistanceLeft(BlackBoard bb)
+        {
+            float full = bb.Config.behaviour.undockDistance;
+            if (bb.OnDock) return full;
+            var toDock = bb.DockPose.Position - bb.Pose.Position;
+            var fwd = bb.DockPose.Forward;
+            float ahead = Vector2.Dot(toDock, fwd), side = Mathf.Abs(toDock.x * fwd.y - toDock.y * fwd.x);
+            float turned = Mathf.Abs(Pose2D.WrapAngle(bb.Pose.Heading - bb.DockPose.Heading)) * Mathf.Rad2Deg;
+            bool between = side < bb.Config.nav.dockLaneHalfWidth && turned < bb.Config.nav.dockLaneMaxTurnDeg;
+            return between && ahead > -bb.Config.nav.dockLaneHalfWidth && ahead < full - bb.Config.nav.goalTolerance
+                ? full - Mathf.Max(0f, ahead) : 0f;
+        }
+
+        float Distance(BlackBoard bb) => float.IsNaN(_distance) ? bb.Config.behaviour.undockDistance : _distance;
 
         /// <inheritdoc/>
         public override void OnEnter(BlackBoard bb)
@@ -65,7 +87,7 @@ namespace DeskBuddy.Behaviours
             var r = TickChild(bb, dt);
             if (ChildRunning) return r;
             if (_nudging) { Reverse(bb); return MotorRequest.Stop; }
-            if (Child.Status == BehaviourStatus.Succeeded || moved >= c.undockDistance - c.moveTolerance)
+            if (Child.Status == BehaviourStatus.Succeeded || moved >= Distance(bb) - c.moveTolerance)
                 return Succeed($"off the dock ({moved * 100f:F0} cm)");
             if (_attempt >= c.undockAttempts) return Fail($"couldn't get off the dock: {Child.Reason}");
             Reverse(bb);
@@ -77,7 +99,7 @@ namespace DeskBuddy.Behaviours
         {
             var c = bb.Config.behaviour;
             float moved = _startDist - bb.Odometry.SignedDistance;
-            float left = Mathf.Max(c.moveTolerance * 2f, c.undockDistance - moved);
+            float left = Mathf.Max(c.moveTolerance * 2f, Distance(bb) - moved);
             _nudging = false;
             StartChild(new MoveExactBehaviour(-left, _attempt == 0 ? DriveMode.Careful : DriveMode.Normal, "UndockReverse"), bb);
             _attempt++;

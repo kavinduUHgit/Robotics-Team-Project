@@ -21,5 +21,8 @@ namespace DeskBuddy.Core
 
         [Header("Tests")]
         [Tooltip("Largest Time.timeScale the test runner may use.")] public float maxTestTimeScale = 4f;
+        [Tooltip("The runner slows down (never below ×1) so one frame covers at most this much simulated time (s). Camera, marker " +
+                 "and neck loops run once per frame: on a busy computer ×4 starved them and docking failed for that reason alone.")]
+        public float maxTestFrameTime = 0.045f;
     }
 }

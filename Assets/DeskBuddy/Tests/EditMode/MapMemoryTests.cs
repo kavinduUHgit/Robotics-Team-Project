@@ -263,5 +263,68 @@ namespace DeskBuddy.Tests
             costs.SetKeepOuts(new System.Collections.Generic.List<Vector4>());
             Assert.That(costs.IsBlocked(r.x, r.y), Is.True, "clearing the object keep-outs leaves the dock's");
         }
+
+        [Test]
+        public void Overhang_SurvivesBeamsThatPassUnderIt()
+        {
+            var g = new OccupancyGrid(Nav());
+            var at = new Vector2(0f, 0.2f);
+            g.MarkOverhang(at);
+            for (int i = 0; i < 50; i++) g.UpdateBeam(Vector2.zero, 0f, 0.4f, 0.4f, false);
+            var c = g.ToCell(at);
+            Assert.That(g.Get(c.x, c.y), Is.EqualTo(CellState.Occupied));
+            g.ClearOverhang(Vector2.zero, new Vector2(0f, 0.4f));
+            Assert.That(g.Get(c.x, c.y), Is.Not.EqualTo(CellState.Occupied), "a beam at head height went through");
+            g.MarkOverhang(at);
+            g.StartNewSession();
+            Assert.That(g.Get(c.x, c.y), Is.Not.EqualTo(CellState.Occupied), "furniture may move between sessions");
+        }
+
+        [Test]
+        public void LowObject_SurvivesBeamsOverIt_ButGoesWhenTheDeskIsSeen()
+        {
+            var g = new OccupancyGrid(Nav());
+            var at = new Vector2(0f, 0.2f);
+            var c = g.ToCell(at);
+            for (int i = 0; i < 5; i++) g.UpdateBeam(Vector2.zero, 0f, 0.2f, 0.2f);
+            Assert.That(g.Get(c.x, c.y), Is.EqualTo(CellState.Occupied));
+            for (int i = 0; i < 50; i++) g.UpdateBeam(Vector2.zero, 0f, 0.4f, 0.4f, true, 0.19f);   // looks over it at a wall
+            Assert.That(g.Get(c.x, c.y), Is.EqualTo(CellState.Occupied));
+            for (int i = 0; i < 20; i++) g.ClearSeenDesk(at);
+            Assert.That(g.Get(c.x, c.y), Is.Not.EqualTo(CellState.Occupied), "bare desk seen: a mark from a drifted pose must go");
+        }
+
+        [Test]
+        public void TurnOnTheSpot_EasesAwayFirst_ButNotForEver()
+        {
+            var n = Nav();
+            var g = new OccupancyGrid(n);
+            g.MarkLow(new Vector2(0f, 0.06f));   // right in front, inside the circle the corners sweep
+            var costs = new CostMap(g, n);
+            var follower = new PathFollower();
+            var here = new Pose2D(0f, 0f, 0f);
+            follower.SetPath(here.Position, new[] { new Vector2(0.3f, 0f) }, 0f);   // the way on is to the side
+            var first = follower.Tick(here, 0.1f, n, 0.1f, 0f, DriveMode.Normal, costs);
+            Assert.That(first.Linear, Is.LessThan(0f), "backs away from it");
+            MotorRequest last = first;
+            for (float t = 0.1f; t < n.turnEaseMaxTime + 0.3f; t += 0.1f)
+            {
+                if (t > 0.5f && t < 0.65f) follower.SetPath(here.Position, new[] { new Vector2(0.3f, 0f) }, t);   // a replan is no fresh start
+                last = follower.Tick(here, 0.1f, n, 0.1f, t, DriveMode.Normal, costs);
+            }
+            Assert.That(last.Linear, Is.EqualTo(0f));
+            Assert.That(last.Angular, Is.GreaterThan(0f), "held in place: turn anyway");
+        }
+
+        [Test]
+        public void ClearestHeading_PointsAwayFromAWall()
+        {
+            var n = Nav();
+            var g = new OccupancyGrid(n);
+            for (float x = -0.3f; x <= 0.3f; x += 0.01f) g.MarkLow(new Vector2(x, 0.15f));
+            float? h = FrontierPicker.ClearestHeading(new Pose2D(0f, 0f, 0f), new CostMap(g, n), n);
+            Assert.That(h.HasValue, Is.True);
+            Assert.That(Mathf.Cos(h.Value), Is.LessThan(0.3f), "not towards the wall ahead");
+        }
     }
 }

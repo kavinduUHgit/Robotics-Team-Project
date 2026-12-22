@@ -40,6 +40,8 @@ namespace DeskBuddy.Testing
         public float RestY;
         /// <summary>Trials per scenario are multiplied by this (1 = the spec's counts).</summary>
         public float TrialScale = 1f;
+        /// <summary>Largest time scale the running scenario allows (T11 needs real time).</summary>
+        public float TimeScaleCap = float.PositiveInfinity;
         /// <summary>Ground-truth contacts and clearance (scoring only).</summary>
         public TruthProbe Probe;
         /// <summary>Event log of the current scenario.</summary>
@@ -107,7 +109,9 @@ namespace DeskBuddy.Testing
             for (int i = 0; i < attempts; i++)
             {
                 var p = new Vector2(Range(d.deskMin.x + edgeMargin, d.deskMax.x - edgeMargin), Range(d.deskMin.y + edgeMargin, d.deskMax.y - edgeMargin));
-                if (IsClear(p, radius) && !NearDock(p, radius)) return new Vector3(p.x, p.y, Range(0f, 360f));
+                if (!IsClear(p, radius) || NearDock(p, radius)) continue;
+                float heading = Range(0f, 360f);
+                if (HeadClear(p, heading)) return new Vector3(p.x, p.y, heading);
             }
             return new Vector3(0f, 0f, 180f);
         }
@@ -215,6 +219,23 @@ namespace DeskBuddy.Testing
 
         /// <summary>Random float in [a, b).</summary>
         public float Range(float a, float b) => a + (float)Rng.NextDouble() * (b - a);
+
+        /// <summary>
+        /// Is the raised head clear of props at this pose (set-up check, ground truth)? <see cref="IsClear"/> looks at body
+        /// height only: the monitor's lower edge hangs 1 mm below the top of the head, and a start with the head inside it
+        /// threw the robot over.
+        /// </summary>
+        public bool HeadClear(Vector2 p, float headingDeg)
+        {
+            var turn = Quaternion.Euler(0f, headingDeg, 0f);
+            var centre = new Vector3(p.x, RestY + HeadCentre.y, p.y) + turn * new Vector3(0f, 0f, HeadCentre.z);
+            foreach (var c in Physics.OverlapBox(centre, HeadHalf, turn, ~0, QueryTriggerInteraction.Ignore))
+                if (c.CompareTag("Obstacle")) return false;
+            return true;
+        }
+
+        // The D3 head seen from the resting root, with a few millimetres to spare (m).
+        static readonly Vector3 HeadCentre = new Vector3(0f, 0.082f, 0.027f), HeadHalf = new Vector3(0.045f, 0.032f, 0.05f);
 
         /// <summary>
         /// Is a disc on the desk free of props (set-up check, ground truth)? Flat paper doesn't

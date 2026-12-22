@@ -69,6 +69,35 @@ namespace DeskBuddy.Tests
             Assert.That(Mathf.Abs(at.x), Is.LessThan(0.02f), "not where the robot points now");
         }
 
+        [Test]
+        public void Undock_KnowsHowFarIsLeft_EvenOnceTheContactsAreOpen()
+        {
+            var cfg = ScriptableObject.CreateInstance<DeskBuddyConfig>();
+            cfg.robot = ScriptableObject.CreateInstance<RobotConfig>();
+            cfg.nav = ScriptableObject.CreateInstance<NavConfig>();
+            cfg.behaviour = ScriptableObject.CreateInstance<BehaviourConfig>();
+            var bb = new BlackBoard { Config = cfg, Odometry = new Odometry(cfg.robot) };
+            var dock = bb.DockPose = new Pose2D(0.56f, 0.2f, 0f);
+            float full = cfg.behaviour.undockDistance;
+
+            Pose2D Back(float m) => new Pose2D(dock.X - dock.Forward.x * m, dock.Z - dock.Forward.y * m, dock.Heading);
+            bb.Odometry.SetPose(Back(0.02f));   // 2 cm out: off the contacts, still between the rails
+            Assert.That(UndockBehaviour.DistanceLeft(bb), Is.EqualTo(full - 0.02f).Within(0.002f));
+            bb.Odometry.SetPose(Back(full));
+            Assert.That(UndockBehaviour.DistanceLeft(bb), Is.EqualTo(0f), "undocked");
+            bb.Odometry.SetPose(new Pose2D(dock.X + 0.15f, dock.Z - 0.05f, dock.Heading));
+            Assert.That(UndockBehaviour.DistanceLeft(bb), Is.EqualTo(0f), "beside the dock, not in it");
+        }
+
+        [Test]
+        public void DeskDetectorNames_BecomeTheRobotsLabels()
+        {
+            Assert.That(Perception.YoloDetector.RobotLabel("phone"), Is.EqualTo("cell phone"));
+            Assert.That(Perception.YoloDetector.RobotLabel("mug"), Is.EqualTo("cup"));
+            Assert.That(Perception.YoloDetector.RobotLabel("tv monitor"), Is.EqualTo("tv"));
+            Assert.That(Perception.YoloDetector.RobotLabel("keyboard"), Is.EqualTo("keyboard"));
+        }
+
         // A trip that fails at once, or moves the robot to its goal.
         class FakeTrip : BehaviourBase
         {

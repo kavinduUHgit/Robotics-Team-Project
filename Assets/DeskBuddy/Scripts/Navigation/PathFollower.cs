@@ -21,7 +21,7 @@ namespace DeskBuddy.Navigation
         // escape from beside something. Driving through them is the plan, not a reason to replan.
         readonly HashSet<int> _plannedThrough = new HashSet<int>();
         int _segment;
-        float _integral, _lastError, _bestProgress, _lastProgressTime;
+        float _integral, _lastError, _bestProgress, _lastProgressTime, _easedFor;
         bool _hasLastError;
 
         /// <summary>The path being followed (start first).</summary>
@@ -80,7 +80,8 @@ namespace DeskBuddy.Navigation
             _integral = Mathf.Clamp(_integral + err * dt, -1f, 1f);
             float w = Mathf.Clamp(nav.headingKp * err + nav.headingKi * _integral + nav.headingKd * deriv,
                 -nav.maxTurnRate, nav.maxTurnRate);
-            if (Mathf.Abs(err) * Mathf.Rad2Deg > nav.turnInPlaceAngle) return TurnOnTheSpot(pose, w, nav, mode, map);
+            if (Mathf.Abs(err) * Mathf.Rad2Deg > nav.turnInPlaceAngle) return TurnOnTheSpot(pose, w, nav, dt, mode, map);
+            _easedFor = 0f;
 
             float distGoal = Vector2.Distance(pose.Position, Goal);
             float speed = Mathf.Min(maxSpeed, nav.minDriveSpeed + distGoal * nav.approachSlowGain) * Mathf.Cos(err);
@@ -90,15 +91,24 @@ namespace DeskBuddy.Navigation
         // Turning on the spot swings the corners out to turnClearRadius. With something on the map inside
         // that circle (the robot has just squeezed past it), first ease straight away from it, so a
         // corner doesn't catch it. Something both ahead and behind: nowhere better to go, turn here.
-        static MotorRequest TurnOnTheSpot(Pose2D pose, float w, NavConfig nav, DriveMode mode, CostMap map)
+        // The easing budget survives a replan: only driving on refills it.
+        MotorRequest TurnOnTheSpot(Pose2D pose, float w, NavConfig nav, float dt, DriveMode mode, CostMap map)
         {
-            if (map == null || !map.NearestHazard(pose.Position, nav.turnClearRadius, out var hazard))
-                return new MotorRequest(0f, w, mode);
-            float ahead = Vector2.Dot(hazard - pose.Position, pose.Forward);
-            float away = ahead >= 0f ? -1f : 1f;
+            float away = _easedFor < nav.turnEaseMaxTime ? EaseDirection(pose, nav, map) : 0f;
+            if (away != 0f) _easedFor += dt;
+            return away == 0f ? new MotorRequest(0f, w, mode) : new MotorRequest(away * nav.minDriveSpeed, 0f, mode);
+        }
+
+        /// <summary>
+        /// Which way to ease before turning on the spot so no corner catches: +1 forward, -1 back, 0 = turn here (nothing
+        /// close, or something at both ends).
+        /// </summary>
+        public static float EaseDirection(Pose2D pose, NavConfig nav, CostMap map)
+        {
+            if (map == null || !map.NearestHazard(pose.Position, nav.turnClearRadius, out var hazard)) return 0f;
+            float away = Vector2.Dot(hazard - pose.Position, pose.Forward) >= 0f ? -1f : 1f;
             var probe = pose.Position + pose.Forward * (away * nav.turnClearRadius);
-            if (map.NearestHazard(probe, nav.turnClearRadius * 0.5f, out _)) return new MotorRequest(0f, w, mode);
-            return new MotorRequest(away * nav.minDriveSpeed, 0f, mode);
+            return map.NearestHazard(probe, nav.turnClearRadius * 0.5f, out _) ? 0f : away;
         }
 
         /// <summary>Remember which costly cells the new path crosses (call right after <see cref="SetPath"/>).</summary>

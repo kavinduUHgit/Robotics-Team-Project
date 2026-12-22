@@ -76,7 +76,8 @@ namespace DeskBuddy.Behaviours
                 if (Elapsed(bb) > c.motionTimeout)
                     return Fail($"timed out after {turned * Mathf.Rad2Deg:F0}° of {TargetDeg:F0}°");
                 // Total time the veto (stall, E-STOP...) has held the turn back.
-                if (bb.Telemetry.Requested.Angular != 0f && Mathf.Abs(bb.Telemetry.Applied.Angular) < 1e-4f) _blockedTime += dt;
+                // So does slipping in place against something.
+                if (bb.Odometry.Slipping || (bb.Telemetry.Requested.Angular != 0f && Mathf.Abs(bb.Telemetry.Applied.Angular) < 1e-4f)) _blockedTime += dt;
                 if (_blockedTime > c.moveBlockedTimeout)
                     return Fail($"blocked after {turned * Mathf.Rad2Deg:F0}° of {TargetDeg:F0}°");
 

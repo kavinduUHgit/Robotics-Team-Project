@@ -81,5 +81,26 @@ namespace DeskBuddy.Tests
             o.Integrate(0.01f, -0.01f, 0.1f);    // encoders say 0.2 rad, gyro 0.1 rad
             Assert.That(o.Pose.Heading, Is.EqualTo(0.15f).Within(1e-4f));
         }
+
+        [Test]
+        public void Odometry_SlippingTracks_HoldThePose()
+        {
+            var o = new Odometry(0.015f, 1200, 0.1f) { GyroWeight = 0.98f, SlipMinTurn = 0.02f, SlipGyroShare = 0.3f };
+            o.Integrate(0.01f, 0f, 0.001f);      // one track runs, the gyro sees no turn
+            Assert.That(o.Slipping, Is.True);
+            Assert.That(o.Pose.Position.magnitude, Is.LessThan(1e-5f), "a slipping track moves nothing");
+            Assert.That(o.Pose.Heading, Is.EqualTo(0.001f).Within(1e-5f), "the gyro has the last word");
+            o.Integrate(0.01f, -0.01f, 0.19f);   // a real turn
+            Assert.That(o.Slipping, Is.False);
+        }
+
+        [Test]
+        public void Odometry_StraightDrive_IsNotSlip()
+        {
+            var o = new Odometry(0.015f, 1200, 0.1f) { GyroWeight = 0.98f, SlipMinTurn = 0.02f };
+            o.Integrate(0.01f, 0.01f, 0f);
+            Assert.That(o.Slipping, Is.False);
+            Assert.That(o.Pose.Z, Is.EqualTo(0.01f).Within(1e-5f));
+        }
     }
 }

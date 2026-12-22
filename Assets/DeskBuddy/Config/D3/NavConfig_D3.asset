@@ -25,8 +25,8 @@ MonoBehaviour:
   assumeDeskBoundsKnown: 0
   deskMin: {x: -0.7, y: -0.35}
   deskMax: {x: 0.7, y: 0.35}
-  robotRadius: 0.078
-  inscribedRadius: 0.046
+  robotRadius: 0.083
+  inscribedRadius: 0.063
   tightCost: 15
   edgeMargin: 0.05
   clearanceMargin: 0.04
@@ -46,7 +46,14 @@ MonoBehaviour:
   tofEdgeConfirmTime: 0.3
   tofEdgeConfirmWindow: 3
   turnInPlaceAngle: 50
-  turnClearRadius: 0.072
+  turnClearRadius: 0.084
+  headClearHeight: 0.135
+  headTopBand: 0.015
+  bodyHeight: 0.07
+  overhangGap: 0.05
+  slipMinTurnDeg: 1.2
+  slipGyroShare: 0.3
+  jamTime: 0.6
   replanAfterStuck: 2.5
   replanLookahead: 0.15
   maxReplans: 12

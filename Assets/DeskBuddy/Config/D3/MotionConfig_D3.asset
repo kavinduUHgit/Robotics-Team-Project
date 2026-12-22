@@ -21,7 +21,7 @@ MonoBehaviour:
   lookAt:
     eyeLeadS: 0.08
     eyeRangeDeg: 25
-    neckHz: 4
+    neckHz: 5
     hysteresisDeg: 2
     bodyTurnPanDeg: 70
     bodyTurnKeepDeg: 30

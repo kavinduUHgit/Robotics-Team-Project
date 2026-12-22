@@ -35,6 +35,10 @@ MonoBehaviour:
   motionTimeout: 15
   exploreSpeed: 0.12
   avoidDistance: 0.2
+  exploreRoomAhead: 0.16
+  exploreEaseStep: 0.03
+  exploreMaxTurns: 1
+  exploreMaxEases: 3
   lookAngle: 30
   exploreGoalRange: 0.35
   exploreGoalTimeout: 8

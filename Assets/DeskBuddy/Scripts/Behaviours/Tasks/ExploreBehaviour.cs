@@ -1,5 +1,6 @@
 using DeskBuddy.Brain;
 using DeskBuddy.Core;
+using DeskBuddy.Navigation;
 using UnityEngine;
 
 namespace DeskBuddy.Behaviours
@@ -12,12 +13,14 @@ namespace DeskBuddy.Behaviours
     /// </summary>
     public class ExploreBehaviour : BehaviourBase
     {
-        enum Phase { Cruise, LookLeft, SettleLeft, LookRight, SettleRight, Turn }
+        enum Phase { Cruise, Ease, LookLeft, SettleLeft, LookRight, SettleRight, Turn }
 
         readonly float _duration;
         float _runStart = float.NaN;
         Phase _phase;
-        bool _mapTurnReady = true;     // one map-based turn, then drive clear before the next
+        Phase _afterEase;
+        IBehaviour _nextTurn;
+        int _turnsWithoutRoom, _eases;
         float _phaseStart;
         float _leftRange;
         float _nextWander;
@@ -68,25 +71,34 @@ namespace DeskBuddy.Behaviours
                     if (d < c.avoidDistance)
                     {
                         Reason = $"obstacle at {d * 100f:F0} cm: looking for the open side";
-                        StartChild(SpinBehaviour.By(-c.lookAngle, "LookLeft"), bb);
-                        SetPhase(Phase.LookLeft, bb);
+                        StartTurn(SpinBehaviour.By(-c.lookAngle, "LookLeft"), Phase.LookLeft, bb);
                         return MotorRequest.Stop;
                     }
-                    // A desk edge or a bumped obstacle already on the map just ahead: turn away now
-                    // rather than meet it again (the cliff sensors would stop us, but that is the last resort).
-                    if (bb.Costs != null && !bb.Costs.LineSafe(bb.Pose.Position,
-                            bb.RobotToMap(bb.Config.nav.robotRadius + bb.Config.nav.edgeMargin, 0f)) && _mapTurnReady)
+                    // Something on the map leaves no room for the whole body just ahead: turn away now rather than
+                    // meet it again (the cliff sensors and the ToF would stop us, but a corner outside the ToF's
+                    // view would not). If a few turns find no room, drive on carefully: the map may be wrong.
+                    bool roomy = RoomAhead(bb);
+                    if (roomy) _turnsWithoutRoom = 0;
+                    else if (_turnsWithoutRoom < c.exploreMaxTurns && !LeavingTightSpot(bb))
                     {
-                        _mapTurnReady = false;
-                        float? away = PickWanderHeading?.Invoke(bb);
+                        _turnsWithoutRoom++;
+                        float? away = PickWanderHeading?.Invoke(bb) ?? FrontierPicker.ClearestHeading(bb.Pose, bb.Costs, bb.Config.nav);
                         Reason = "known edge or obstacle ahead on the map: turning away";
-                        StartChild(away.HasValue ? SpinBehaviour.ToHeading(away.Value, "AvoidMapped")
-                                                 : SpinBehaviour.By(c.exploreTurnMaxDeg, "AvoidMapped"), bb);
-                        SetPhase(Phase.Turn, bb);
+                        StartTurn(away.HasValue ? SpinBehaviour.ToHeading(away.Value, "AvoidMapped")
+                                                : SpinBehaviour.By(c.exploreTurnMaxDeg, "AvoidMapped"), Phase.Turn, bb);
                         return MotorRequest.Stop;
                     }
-                    if (bb.Costs != null && bb.Costs.LineSafe(bb.Pose.Position, bb.RobotToMap(bb.Config.nav.robotRadius, 0f)))
-                        _mapTurnReady = true;
+                    // Still no room after turning. Creep on only where the map has nothing solid; else back out and look again.
+                    if (!roomy && !bb.Costs.LineSafe(AheadFrom(bb), AheadTo(bb)))
+                    {
+                        _turnsWithoutRoom = 0;
+                        _nextTurn = SpinBehaviour.By((bb.Random.Chance(0.5f) ? 1f : -1f) * c.exploreTurnMaxDeg, "TurnAway");
+                        _afterEase = Phase.Turn;
+                        Reason = "no room ahead: backing out";
+                        StartChild(new MoveExactBehaviour(-c.recoverBackoff, DriveMode.Careful, "BackOut"), bb);
+                        SetPhase(Phase.Ease, bb);
+                        return MotorRequest.Stop;
+                    }
                     if (bb.Time >= _nextWander)
                     {
                         _nextWander = bb.Time + c.exploreGoalTimeout;
@@ -95,12 +107,11 @@ namespace DeskBuddy.Behaviours
                             ? SpinBehaviour.ToHeading(heading.Value, "Wander")
                             : SpinBehaviour.By(bb.Random.Range(-c.exploreWanderDeg, c.exploreWanderDeg), "Wander");
                         Reason = "wandering";
-                        StartChild(turn, bb);
-                        SetPhase(Phase.Turn, bb);
+                        StartTurn(turn, Phase.Turn, bb);
                         return MotorRequest.Stop;
                     }
                     Reason = "exploring";
-                    return new MotorRequest(c.exploreSpeed, 0f);
+                    return roomy ? new MotorRequest(c.exploreSpeed, 0f) : new MotorRequest(c.exploreSpeed * 0.5f, 0f, DriveMode.Careful);
                 }
                 case Phase.LookLeft:
                     return RunTurn(bb, dt, Phase.SettleLeft);
@@ -133,14 +144,47 @@ namespace DeskBuddy.Behaviours
                         spin = -extra - c.lookAngle;
                         Reason = $"left is more open ({Fmt(_leftRange)} vs {Fmt(right)})";
                     }
-                    StartChild(SpinBehaviour.By(spin, "TurnAway"), bb);
-                    SetPhase(Phase.Turn, bb);
+                    StartTurn(SpinBehaviour.By(spin, "TurnAway"), Phase.Turn, bb);
                     return MotorRequest.Stop;
                 }
                 case Phase.Turn:
                     return RunTurn(bb, dt, Phase.Cruise);
+                case Phase.Ease:
+                {
+                    var r = TickChild(bb, dt);
+                    if (ChildRunning) return r;
+                    if (++_eases < bb.Config.behaviour.exploreMaxEases) StartTurn(_nextTurn, _afterEase, bb);   // clear yet?
+                    else { _eases = 0; StartChild(_nextTurn, bb); SetPhase(_afterEase, bb); }
+                    return MotorRequest.Stop;
+                }
             }
             return MotorRequest.Stop;
+        }
+
+        // Turn on the spot, first easing a little away from anything the corners would catch.
+        void StartTurn(IBehaviour turn, Phase phase, BlackBoard bb)
+        {
+            float away = PathFollower.EaseDirection(bb.Pose, bb.Config.nav, bb.Costs);
+            if (away == 0f) { _eases = 0; StartChild(turn, bb); SetPhase(phase, bb); return; }
+            _nextTurn = turn;
+            _afterEase = phase;
+            StartChild(new MoveExactBehaviour(away * bb.Config.behaviour.exploreEaseStep, DriveMode.Careful, "EaseAway"), bb);
+            SetPhase(Phase.Ease, bb);
+        }
+
+        // Room for the whole body from just ahead of the centre (the centre itself may still be beside something).
+        static bool RoomAhead(BlackBoard bb) => bb.Costs == null ||
+            bb.Costs.LineRoomy(AheadFrom(bb), AheadTo(bb));
+
+        static Vector2 AheadFrom(BlackBoard bb) => bb.RobotToMap(bb.Config.nav.lookahead, 0f);
+        static Vector2 AheadTo(BlackBoard bb) => bb.RobotToMap(bb.Config.behaviour.exploreRoomAhead, 0f);
+
+        // In a tight cell with cheaper ground ahead: driving on is the way out.
+        static bool LeavingTightSpot(BlackBoard bb)
+        {
+            var here = bb.Map.ToCell(bb.Pose.Position);
+            float cost = bb.Costs.Cost(here.x, here.y);
+            return cost >= bb.Config.nav.tightCost && bb.Costs.LineClear(AheadFrom(bb), AheadTo(bb), Mathf.Min(cost, bb.Config.nav.bumpCost) - 0.01f);
         }
 
         MotorRequest RunTurn(BlackBoard bb, float dt, Phase next)

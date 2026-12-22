@@ -143,7 +143,8 @@ namespace DeskBuddy.Brain
             if (!NearDock(bb, p)) bb.Map.MarkEdge(p);
         }
 
-        static bool NearDock(BlackBoard bb, Vector2 p) =>
+        /// <summary>At the robot's own dock: where it goes, not an obstacle (its rails are fixed keep-outs already).</summary>
+        internal static bool NearDock(BlackBoard bb, Vector2 p) =>
             Vector2.Distance(p, bb.DockPose.Position) < bb.Config.nav.dockClearRadius;
     }
 }

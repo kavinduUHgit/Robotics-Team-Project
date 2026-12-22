@@ -37,7 +37,7 @@ namespace DeskBuddy.Motion
                 case "dock":
                     return f.DockAndCharge(true);
                 case "undock":
-                    return bb.OnDock ? new UndockBehaviour() : (IBehaviour)new PauseBehaviourShim("already off the dock");
+                    return UndockBehaviour.DistanceLeft(bb) > 0f ? new UndockBehaviour(UndockBehaviour.DistanceLeft(bb)) : (IBehaviour)new PauseBehaviourShim("already off the dock");
                 case "dance":
                     return f.WithUndock(bb, new DanceBehaviour());
                 case "play_clip":

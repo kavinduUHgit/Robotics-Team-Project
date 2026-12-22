@@ -33,6 +33,19 @@ namespace DeskBuddy.Navigation
         /// </summary>
         public float GyroWeight { get; set; } = 1f;
 
+        /// <summary>
+        /// Slip check (needs a gyro): the encoders turned at least this much in one update (rad) while the gyro saw less than
+        /// <see cref="SlipGyroShare"/> of it. The tracks are then slipping in place (a corner caught on a keyboard, the tail
+        /// up on a monitor stand), so the step moves nothing. Without it the pose crept away by up to a metre. 0 = off.
+        /// </summary>
+        public float SlipMinTurn { get; set; }
+
+        /// <summary>See <see cref="SlipMinTurn"/>.</summary>
+        public float SlipGyroShare { get; set; } = 0.3f;
+
+        /// <summary>The last update was slip: tracks turning, robot not.</summary>
+        public bool Slipping { get; private set; }
+
         /// <summary>Current pose estimate.</summary>
         public Pose2D Pose { get; private set; }
 
@@ -82,6 +95,9 @@ namespace DeskBuddy.Navigation
         {
             float ds = 0.5f * (dl + dr);
             float encoder = (dl - dr) / _track;             // left wheel further = turned right = heading up
+            Slipping = SlipMinTurn > 0f && turn.HasValue && Mathf.Abs(encoder) >= SlipMinTurn
+                       && Mathf.Abs(turn.Value) < SlipGyroShare * Mathf.Abs(encoder);
+            if (Slipping) { ds = 0f; encoder = turn.Value; }
             float dTheta = turn.HasValue ? GyroWeight * turn.Value + (1f - GyroWeight) * encoder : encoder;
             var p = Pose;
             float mid = p.Heading + 0.5f * dTheta;

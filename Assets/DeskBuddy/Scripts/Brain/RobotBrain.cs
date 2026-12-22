@@ -64,6 +64,8 @@ namespace DeskBuddy.Brain
         {
             var cfg = Cfg;
             Odometry = new Odometry(cfg.robot);
+            Odometry.SlipMinTurn = Cfg.nav.slipMinTurnDeg * Mathf.Deg2Rad;
+            Odometry.SlipGyroShare = Cfg.nav.slipGyroShare;
             Router = new CommandRouter();
             Tasks = new TaskFactory();
             BlackBoard = new BlackBoard
@@ -235,6 +237,15 @@ namespace DeskBuddy.Brain
             else if ((rising & SafetyFlags.Stalled) != 0) RaiseHazard(bb, "STALLED", "bumped into something the sonar can't see");
             else if ((rising & SafetyFlags.CliffBack) != 0) RaiseHazard(bb, "CLIFF_BACK", "edge behind");
 
+            // Tracks turning, gyro not: jammed while turning. The firmware's stall check can't see it (the wheels do turn).
+            _jammedFor = Odometry.Slipping ? _jammedFor + bb.Dt : 0f;
+            if (_jammedFor >= Cfg.nav.jamTime && !bb.ManualActive && !bb.Hazard.Pending)
+            {
+                _jammedFor = 0f;
+                EventBus.Publish(RobotEventType.Navigation, "TURN_JAMMED", "Tracks slipping, not turning: caught on something");
+                RaiseHazard(bb, "TURN_JAMMED", "caught on something while turning");
+            }
+
             // Sonar veto holding a forward request for a while: treat as a hazard so we turn away.
             if ((flags & SafetyFlags.SonarBlock) != 0 && !bb.ManualActive)
             {
@@ -251,6 +262,8 @@ namespace DeskBuddy.Brain
                 _sonarHazardRaised = false;
             }
         }
+
+        float _jammedFor;
 
         void RaiseHazard(BlackBoard bb, string code, string message, bool left = false, bool right = false)
         {

@@ -44,6 +44,9 @@ namespace DeskBuddy.Testing.Scenarios.D3
             var body = ctx.Firmware.transform;
             var voiceHome = avatar.voice.transform.position;
             int n = ctx.Trials(SpecTrials);
+            // The look-at loop runs once per frame: at ×4 it would get a quarter of the updates per simulated second that
+            // it gets in use, and the test would measure that instead. So this one runs in real time.
+            ctx.TimeScaleCap = 1f;
             for (int t = 0; t < n; t++)
             {
                 ctx.Progress?.Invoke($"{Id} trial {t + 1}/{n}");
@@ -85,6 +88,7 @@ namespace DeskBuddy.Testing.Scenarios.D3
                 s.Add(Id, "lag (ms)", BestLag(truth, pan) * Time.fixedDeltaTime * 1000f);
                 ctx.EndTrial(t + 1);
             }
+            ctx.TimeScaleCap = float.PositiveInfinity;
             avatar.voice.transform.position = voiceHome;
             att.FaceSource = prevSource;
             csv.Flush();

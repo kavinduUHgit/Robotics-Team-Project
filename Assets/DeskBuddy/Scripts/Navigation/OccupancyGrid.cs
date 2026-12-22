@@ -22,8 +22,10 @@ namespace DeskBuddy.Navigation
         // an edge, but its pose may have been off, so it can be planned through as a last resort and a
         // clear view of desk there erases it.
         // FlagBumpAgain: bumped here a second time this session, so something really is there.
+        // FlagOverhang: something the head would hit with clear desk under it (a low monitor). Seen only from a distance:
+        // close up the ToF looks under it, so neither a free beam nor a view of the desk takes it back.
         const byte FlagEdge = 1, FlagBump = 2, FlagVisited = 4, FlagLow = 8, FlagSeenEdge = 16, FlagOldEdge = 32,
-                   FlagBumpAgain = 64;
+                   FlagBumpAgain = 64, FlagOverhang = 128;
 
         readonly NavConfig _cfg;
         readonly float[] _logOdds;
@@ -68,7 +70,7 @@ namespace DeskBuddy.Navigation
             if (!InBounds(ix, iz)) return CellState.Unknown;
             int i = ix + iz * Width;
             if ((_flags[i] & (FlagEdge | FlagSeenEdge | FlagOldEdge)) != 0) return CellState.Edge;
-            if ((_flags[i] & (FlagBump | FlagLow)) != 0 || _logOdds[i] > _cfg.occupiedThreshold) return CellState.Occupied;
+            if ((_flags[i] & (FlagBump | FlagLow | FlagOverhang)) != 0 || _logOdds[i] > _cfg.occupiedThreshold) return CellState.Occupied;
             if ((_flags[i] & FlagVisited) != 0 || _logOdds[i] < -_cfg.occupiedThreshold) return CellState.Free;
             return CellState.Unknown;
         }
@@ -88,7 +90,7 @@ namespace DeskBuddy.Navigation
         public bool IsConfirmedLow(int ix, int iz)
         {
             if (!InBounds(ix, iz)) return false;
-            return (_flags[ix + iz * Width] & (FlagLow | FlagBumpAgain)) != 0;
+            return (_flags[ix + iz * Width] & (FlagLow | FlagBumpAgain | FlagOverhang)) != 0;
         }
 
         /// <summary>Occupied only because of a bump mark (the sonar hasn't confirmed anything there).</summary>
@@ -96,7 +98,7 @@ namespace DeskBuddy.Navigation
         {
             if (!InBounds(ix, iz)) return false;
             int i = ix + iz * Width;
-            return (_flags[i] & (FlagBump | FlagLow)) != 0 && _logOdds[i] <= _cfg.occupiedThreshold;
+            return (_flags[i] & (FlagBump | FlagLow | FlagOverhang)) != 0 && _logOdds[i] <= _cfg.occupiedThreshold;
         }
 
         /// <summary>True if the robot has driven over this cell.</summary>
@@ -148,13 +150,14 @@ namespace DeskBuddy.Navigation
         /// <paramref name="maxFree"/>), the return cell more occupied. No return: no update, because
         /// a dark or shiny surface also gives none, and "free" through it would be a lie.
         /// <paramref name="markHit"/> false: free space only (a return the caller knows is not an obstacle).
+        /// <paramref name="freeLimit"/>: no free space beyond this, though the return still counts (a beam over something low).
         /// </summary>
-        public void UpdateBeam(Vector2 origin, float angle, float range, float maxFree, bool markHit = true)
+        public void UpdateBeam(Vector2 origin, float angle, float range, float maxFree, bool markHit = true, float freeLimit = float.PositiveInfinity)
         {
             if (range <= 0f) return;
             var dir = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle));
             var hitCell = ToCell(origin + dir * range);
-            float freeTo = Mathf.Min(range, maxFree), step = CellSize * 0.5f;
+            float freeTo = Mathf.Min(Mathf.Min(range, maxFree), freeLimit), step = CellSize * 0.5f;
             int last = -1;
             for (float d = 0f; d < freeTo; d += step)
             {
@@ -172,6 +175,24 @@ namespace DeskBuddy.Navigation
         /// <summary>The ToF saw a low object here (too low for the LiDAR and sonar): avoid, like a bump mark.</summary>
         public void MarkLow(Vector2 p) => SetFlag(p, 0f, FlagLow);
 
+        /// <summary>The ToF saw something here at head height with clear space under it: a wall for the head.</summary>
+        public void MarkOverhang(Vector2 p) => SetFlag(p, 0f, FlagOverhang);
+
+        /// <summary>A beam passed at head height from <paramref name="a"/> to <paramref name="b"/>: no overhang on the way.</summary>
+        public void ClearOverhang(Vector2 a, Vector2 b)
+        {
+            int steps = Mathf.CeilToInt(Vector2.Distance(a, b) / (CellSize * 0.5f));
+            for (int k = 0; k <= steps; k++)
+            {
+                var c = ToCell(steps == 0 ? a : Vector2.Lerp(a, b, k / (float)steps));
+                if (!InBounds(c.x, c.y)) return;
+                int i = c.x + c.y * Width;
+                if ((_flags[i] & FlagOverhang) == 0) continue;
+                _flags[i] &= unchecked((byte)~FlagOverhang);
+                Version++;
+            }
+        }
+
         /// <summary>
         /// The ToF saw bare desk here: a low-object mark, a ToF desk-edge mark or an edge remembered
         /// from an earlier session at this cell was wrong (or the thing moved). This session's
@@ -182,6 +203,9 @@ namespace DeskBuddy.Navigation
             var c = ToCell(p);
             if (!InBounds(c.x, c.y)) return;
             int i = c.x + c.y * Width;
+            // Nothing stands here either: beams passing overhead no longer say so, so without this a mark made from a
+            // drifted pose stayed for good, and after a few trips there was "no path" to the dock.
+            if (_logOdds[i] > 0f) AddLogOdds(i, _cfg.logOddsFree);
             const byte inferred = FlagLow | FlagSeenEdge | FlagOldEdge;
             if ((_flags[i] & inferred) == 0) return;
             _flags[i] &= unchecked((byte)~inferred);
@@ -234,7 +258,7 @@ namespace DeskBuddy.Navigation
                 int ix = c.x + dx, iz = c.y + dz;
                 if (!InBounds(ix, iz) || Vector2.Distance(CellCentre(ix, iz), p) > CellSize) continue;
                 int i = ix + iz * Width;
-                const byte wrong = FlagBump | FlagBumpAgain | FlagLow | FlagSeenEdge | FlagOldEdge;
+                const byte wrong = FlagBump | FlagBumpAgain | FlagLow | FlagSeenEdge | FlagOldEdge | FlagOverhang;
                 if ((_flags[i] & wrong) == 0) continue;
                 _flags[i] &= unchecked((byte)~wrong);
                 Version++;
@@ -274,7 +298,7 @@ namespace DeskBuddy.Navigation
         public Vector2Int StartNewSession(bool dropEdges = false)
         {
             int dropped = 0, edges = 0;
-            const byte obstacle = FlagBump | FlagBumpAgain | FlagLow | FlagSeenEdge, edge = FlagEdge | FlagOldEdge;
+            const byte obstacle = FlagBump | FlagBumpAgain | FlagLow | FlagSeenEdge | FlagOverhang, edge = FlagEdge | FlagOldEdge;
             for (int i = 0; i < _flags.Length; i++)
             {
                 if ((_flags[i] & obstacle) != 0 || _logOdds[i] > 0f) dropped++;

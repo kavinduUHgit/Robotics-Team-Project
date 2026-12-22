@@ -242,6 +242,20 @@ namespace DeskBuddy.Tests
             Assert.That(Ina219Reading.From(8.2f, -1.5f, 0f).Amps, Is.LessThan(0f), "charging reads negative");
         }
 
+        // ---------------------------------------------------------------- IMU gyro
+        [Test]
+        public void ImuGyro_MeasuresTheTurnThatReallyHappened()
+        {
+            const float dt = 0.005f;
+            var from = Quaternion.Euler(-5f, 319f, 2f);   // tail up on a monitor stand
+            Assert.That(ImuIcm42688.MeasuredRate(from, from, dt).magnitude, Is.EqualTo(0f).Within(1e-3f), "not turning reads zero");
+            var rate = ImuIcm42688.MeasuredRate(from, from * Quaternion.AngleAxis(0.3f, Vector3.up), dt);
+            Assert.That(rate.y * Mathf.Rad2Deg, Is.EqualTo(60f).Within(0.5f), "0.3° in 5 ms about the body's own axis");
+            Assert.That(Mathf.Abs(rate.x) + Mathf.Abs(rate.z), Is.LessThan(0.01f));
+            var back = ImuIcm42688.MeasuredRate(Quaternion.Euler(0f, 359.9f, 0f), Quaternion.Euler(0f, 0.1f, 0f), dt);
+            Assert.That(back.y * Mathf.Rad2Deg, Is.EqualTo(40f).Within(0.5f), "across north");
+        }
+
         // ---------------------------------------------------------------- LEDs
         [Test]
         public void Led_GammaAndBrightness()

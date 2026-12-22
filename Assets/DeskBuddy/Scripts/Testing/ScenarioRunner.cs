@@ -79,6 +79,7 @@ namespace DeskBuddy.Testing
 
         void Update()
         {
+            if (_ctx != null) PaceTime();
             var kb = Keyboard.current;
             if (kb == null || InputGate.TextInputActive || !kb.f5Key.wasPressedThisFrame) return;
             if (Running) Debug.Log("[DeskBuddy] Scenarios already running.");
@@ -128,6 +129,8 @@ namespace DeskBuddy.Testing
                 Progress = line => { if (captions != null) captions.Show("Test run", line); },
             };
             LastSummary = ctx.Summary;
+            _ctx = ctx;
+            _frame = Cfg.sim.maxTestFrameTime / Time.timeScale;
             ctx.Attach();
             float realStart = Time.realtimeSinceStartup, simStart = Time.time;
             EventBus.Publish(RobotEventType.Test, "TEST_START", $"Running {scenarios.Count} scenarios (seed {Cfg.sim.seed}) → {folder}");
@@ -152,12 +155,24 @@ namespace DeskBuddy.Testing
             brain.SetPoseEstimate(startEstimate);
             RestoreMemory(bb, memoryBackup);
             bb.AutonomyEnabled = oldAutonomy;
+            _ctx = null;
             Time.timeScale = oldScale;
             EventBus.Publish(RobotEventType.Test, "TEST_END", $"Tests finished: {folder}");
             if (captions != null) captions.Show("Tests finished", $"Results in TestResults/{Path.GetFileName(folder)}");
             Debug.Log($"[DeskBuddy] Scenario results: {folder}");
             _run = null;
             Finished?.Invoke(folder);
+        }
+
+        ScenarioContext _ctx;
+        float _frame;
+
+        // Hold the update rate the robot's per-frame loops need, whatever else the computer is doing.
+        void PaceTime()
+        {
+            _frame = Mathf.Lerp(_frame, Mathf.Clamp(Time.unscaledDeltaTime, 0.002f, 0.2f), 0.1f);
+            float cap = Mathf.Min(Mathf.Min(4f, Cfg.sim.maxTestTimeScale), _ctx.TimeScaleCap);
+            Time.timeScale = Mathf.Clamp(Cfg.sim.maxTestFrameTime / _frame, Mathf.Min(1f, cap), cap);
         }
 
         /// <summary>Step a scenario, catching exceptions so one broken scenario doesn't stop the rest.</summary>
@@ -186,7 +201,7 @@ namespace DeskBuddy.Testing
             string header =
                 "# DeskBuddy test results\n\n" +
                 $"- Date: {DateTime.Now:yyyy-MM-dd HH:mm}\n" +
-                $"- Seed: {Cfg.sim.seed}, time scale ×{Time.timeScale:0.#}, trial scale ×{trialScale:0.##}\n" +
+                $"- Seed: {Cfg.sim.seed}, time scale ≤ ×{Mathf.Min(4f, Cfg.sim.maxTestTimeScale):0.#} (average ×{(Time.time - simStart) / Mathf.Max(1f, Time.realtimeSinceStartup - realStart):0.#}), trial scale ×{trialScale:0.##}\n" +
                 $"- Scenarios: {string.Join(", ", done)}\n" +
                 $"- Simulated time {Time.time - simStart:0} s, wall-clock {Time.realtimeSinceStartup - realStart:0} s\n" +
                 "- Scored with the SimulationOracle (ground truth); the robot itself only had its sensors, odometry and memory.\n" +
