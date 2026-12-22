@@ -123,9 +123,12 @@ function render() {
 }
 
 const words = (s) => { const w = String(s || "").replace(/_/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase(); return w.charAt(0).toUpperCase() + w.slice(1); };
+let sensorHold = 0;  // after a tap, wait for Unity to confirm before following its state again
 const MODE = { BrainAction: "Carrying out a command" };
 function renderHome(t, p) {
   renderUpNext(p);
+  $("sensor-row").hidden = typeof state.sensor_view !== "boolean";
+  if (Date.now() > sensorHold) $("sensor-view").checked = state.sensor_view === true;
   if (!t) { $("h-doing").textContent = "The robot isn't connected"; $("h-safety").hidden = true; return; }
   $("h-doing").textContent = MODE[t.mode] || words(t.mode);
   const veto = t.safety.active_vetoes.join(", "), s = $("h-safety");
@@ -164,6 +167,11 @@ document.addEventListener("click", (e) => {
   if (!b) return;
   const [type, args] = JSON.parse(b.dataset.act);
   api("/api/action", { type, args }).then((r) => said(r, `${b.textContent.trim()}: ${r.status || "sent"}`));
+});
+$("sensor-view").addEventListener("change", (e) => {
+  const on = e.target.checked;
+  sensorHold = Date.now() + 1500;
+  api(`/api/sensor_view?on=${on}`, {}).then((r) => said(r, on ? "Sensors are showing in Unity" : "Sensors are hidden in Unity"));
 });
 $("stop-all").addEventListener("click", () => api("/api/cancel_all", {}).then((r) => said(r, "Stopped everything")));
 

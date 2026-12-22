@@ -77,3 +77,13 @@ async def test_control_panel_page_voice_phone_and_reminders(tmp_path) -> None:  
             setattr(p.hal, k, v)
         st = (await c.get("/api/state")).json()
         assert st["brain"]["llm"] and st["brain"]["sim"] is False
+
+
+async def test_sensor_view_switch(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    from percy.protocol import models as m
+
+    p, c = await _client(tmp_path)
+    async with c:
+        assert "error" in (await c.post("/api/sensor_view?on=true")).json()  # no Unity connected
+    await p.bus.publish("ui.input", m.UiInput(kind="button", panel="sensors", value="on"))
+    assert p.sensor_view is True

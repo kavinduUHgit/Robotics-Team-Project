@@ -167,6 +167,19 @@ def register(app: FastAPI, percy: Percy) -> None:
             return {"error": "bad request"}
         return {"ok": True}
 
+    async def on_ui_input(u: m.UiInput) -> None:
+        if u.panel == "sensors":  # Unity says whether its sensor view is showing
+            percy.sensor_view = u.value == "on"
+
+    percy.bus.on("ui.input", on_ui_input)
+
+    @app.post("/api/sensor_view")
+    async def sensor_view(on: bool) -> dict[str, Any]:
+        """Show or hide the sensor view on the Unity screen (simulation only; display only)."""
+        if percy.hal.__class__.__name__ != "SimHAL" or not percy.hal.connected:
+            return {"error": "the robot (Unity) isn't connected"}
+        return {"ok": await percy.hal.send("config.set", m.ConfigSet(key="ui.sensors", value=on)), "on": on}
+
     @app.get("/api/settings")
     async def settings() -> dict[str, Any]:
         return {k: _get(percy.cfg, k) for k in SETTINGS}

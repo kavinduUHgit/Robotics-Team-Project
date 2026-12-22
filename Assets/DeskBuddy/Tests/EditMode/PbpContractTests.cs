@@ -58,6 +58,14 @@ namespace DeskBuddy.Tests
         }
 
         [Test]
+        public void ConfigSetSensorsVariant_IsAllowed()
+        {
+            var c = (PbpConfigSet)PbpCodec.PayloadOf(PbpCodec.Decode(File.ReadAllText(Path.Combine(Dir, "variants", "config.set.sensors.json"))));
+            Assert.That(DeskBuddy.Bridge.ConfigWhitelist.IsAllowed(c.Key), Is.True);
+            Assert.That((bool)c.Value, Is.True);
+        }
+
+        [Test]
         public void SimWorld_RingsThePhone()
         {
             var w = (PbpSimWorld)PbpCodec.PayloadOf(PbpCodec.Decode(File.ReadAllText(Path.Combine(Dir, "sim.world.json"))));

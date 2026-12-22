@@ -1,0 +1,11 @@
+{
+ "v": 1,
+ "t": "config.set",
+ "id": "b-000024",
+ "ts": 1765966800123,
+ "src": "brain",
+ "p": {
+  "key": "ui.sensors",
+  "value": true
+ }
+}

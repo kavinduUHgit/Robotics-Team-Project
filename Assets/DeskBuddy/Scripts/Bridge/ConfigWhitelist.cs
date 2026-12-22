@@ -8,7 +8,7 @@ namespace DeskBuddy.Bridge
     public static class ConfigWhitelist
     {
         /// <summary>Allowed keys (mirrors percy.protocol.models.CONFIG_WHITELIST).</summary>
-        public static readonly string[] Keys = { "volume", "colour_mode", "sim_time_scale", "privacy.camera", "privacy.mic", "privacy.memory" };
+        public static readonly string[] Keys = { "volume", "colour_mode", "sim_time_scale", "privacy.camera", "privacy.mic", "privacy.memory", "ui.sensors" };
 
         static readonly string[] Forbidden = { "safety", "veto", "cliff", "watchdog", "servo", "limit", "estop", "speed", "heartbeat" };
 

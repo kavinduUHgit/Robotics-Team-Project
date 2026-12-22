@@ -52,6 +52,13 @@ def test_config_set_whitelist_has_no_safety_keys() -> None:
     assert not any(k for k in CONFIG_WHITELIST if "safety" in k or "veto" in k or "cliff" in k or "watchdog" in k)
 
 
+def test_config_set_sensor_view_variant() -> None:
+    from percy.protocol.models import CONFIG_WHITELIST
+
+    p = codec.payload_of(codec.decode_text((EXAMPLES / "variants" / "config.set.sensors.json").read_text()))
+    assert p.key in CONFIG_WHITELIST and p.value is True
+
+
 def test_face_frame_variant() -> None:
     raw = (EXAMPLES / "variants" / "frame.face.json").read_text()
     p = codec.payload_of(codec.decode_text(raw))

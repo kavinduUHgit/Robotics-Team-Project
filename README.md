@@ -61,7 +61,11 @@ This repository is the complete software stack, built as a **digital twin**:
 ## The web control panel
 
 In Unity, press Play and click **Turn on control panel** (top left), or use the menu
-**DeskBuddy > Control Panel > Turn On And Open**. From a terminal: `make brain`, then open **http://localhost:8081**. To use it from a phone or tablet on the same Wi-Fi, choose
+**DeskBuddy > Control Panel > Turn On And Open**. From a terminal: `make brain`, then open **http://localhost:8081**.
+
+Say or type "go near the mug" or "go to the plant and then the book" to send it somewhere. **Show sensors** (top left in Unity,
+or the switch under Actions in the web panel) shows the ToF heatmap, camera with recognised objects, proximity, room and map
+on the Unity screen. To use it from a phone or tablet on the same Wi-Fi, choose
 **Connect a phone** and scan the code (once per device).
 
 - **Status bar:** Brain and Robot online/offline (reconnects by itself), battery, and a global **Stop**.

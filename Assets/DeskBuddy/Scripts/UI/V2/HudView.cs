@@ -17,7 +17,8 @@ namespace DeskBuddy.UI.V2
         readonly VisualElement _root;
         readonly Label _chip, _link, _battery, _doing, _mood, _safety, _heard;
         readonly VisualElement _batteryFill;
-        readonly Button _panel, _panelOff;
+        readonly Button _panel, _panelOff, _sensorsBtn;
+        readonly SensorOverlay _sensors;
 
         /// <summary>Build into the "hud" element.</summary>
         public HudView(ControlPanelV2 p, VisualElement root)
@@ -26,7 +27,10 @@ namespace DeskBuddy.UI.V2
             _root = root;
             var card = new VisualElement();
             card.AddToClassList("hud-card");
-            root.Add(card);
+            var left = new VisualElement();
+            left.AddToClassList("hud-left");
+            root.Add(left);
+            left.Add(card);
             var head = UiKit.Row(card);
             UiKit.Label(head, "PerceptBot D3", "hud-title");
             var grow = new VisualElement();
@@ -56,6 +60,12 @@ namespace DeskBuddy.UI.V2
             _panelOff = Btn(web, "Turn off", BrainLauncher.TurnOff);
             _panelOff.style.marginRight = 0;
 
+            _sensors = new SensorOverlay(p, left, root);
+            _sensorsBtn = Btn(card, "", () => ShowSensors(!_sensors.Visible));
+            _sensorsBtn.style.marginTop = 8;
+            _sensorsBtn.style.marginLeft = _sensorsBtn.style.marginRight = 0;
+            ShowSensors(false);
+
             var dock = new VisualElement();
             dock.AddToClassList("hud-dock");
             root.Add(dock);
@@ -71,6 +81,26 @@ namespace DeskBuddy.UI.V2
 
         /// <summary>Show or hide.</summary>
         public void SetVisible(bool on) => _root.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+
+        /// <summary>Is the sensor view on?</summary>
+        public bool SensorsVisible => _sensors.Visible;
+
+        /// <summary>Show or hide the sensor view, and tell the web panel.</summary>
+        public void ShowSensors(bool on)
+        {
+            _sensors.Show(on);
+            _sensorsBtn.text = on ? "Hide sensors" : "Show sensors";
+            ReportSensors();
+        }
+
+        /// <summary>Tell the brain (so the web panel's switch matches this screen).</summary>
+        public void ReportSensors()
+        {
+            if (_p.bridge != null && _p.bridge.BrainOnline) _p.bridge.SendUi("sensors", _sensors.Visible ? "on" : "off");
+        }
+
+        /// <summary>Update the sensor view (at most one part per frame).</summary>
+        public void RefreshSensors(float now, float period) => _sensors.Refresh(now, period);
 
         /// <summary>Update the labels.</summary>
         public void Refresh()

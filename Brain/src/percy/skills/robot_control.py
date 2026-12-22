@@ -6,6 +6,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
+from percy.dialogue.places import KNOWN, find_place
 from percy.skills.base import Skill, Tool
 
 MOVES = ("move_distance", "turn_angle", "spin", "dock", "undock", "come_here", "explore", "stop")
@@ -46,6 +47,10 @@ class Move(BaseModel):
     action: Literal["move_distance", "turn_angle", "spin", "dock", "undock", "come_here", "explore", "stop"]
     metres: float | None = Field(None, ge=-0.5, le=0.5, description="for move_distance; negative = backwards")
     degrees: float | None = Field(None, ge=-360, le=360, description="for turn_angle/spin; negative = left")
+
+
+class GoTo(BaseModel):
+    place: str = Field(..., description="an object or spot on the desk, e.g. 'mug', 'plant', 'middle'")
 
 
 class LookAt(BaseModel):
@@ -95,6 +100,7 @@ class RobotControlSkill(Skill):
                 self.move,
                 ["drive forward a bit", "turn around", "go back to your charger", "come over here"],
             ),
+            Tool("go_to", "Drive to an object or spot on the desk", GoTo, self.go_to, ["go near the mug", "drive over to the plant"]),
             Tool("look_at", "Point the head and eyes at something", LookAt, self.look_at, ["look at me", "look left", "look at the desk"]),
             Tool(
                 "gesture",
@@ -116,6 +122,15 @@ class RobotControlSkill(Skill):
         if h.status == "rejected":
             return f"error: the robot refused ({h.detail})"
         return f"started {a.action} (it may still be stopped by safety; don't claim it finished)"
+
+    async def go_to(self, a: GoTo) -> str:
+        place = find_place(a.place)
+        if place is None:
+            return f"error: I don't know '{a.place}'; I can go to: {KNOWN}"
+        h = await self.p.hal.request_action(place.action, dict(place.args), priority=65, timeout_s=120.0, source="llm")
+        if h.status == "rejected":
+            return f"error: the robot refused ({h.detail})"
+        return f"started driving to {place.spoken} (it may have to look for it first; don't claim it arrived)"
 
     async def look_at(self, a: LookAt) -> str:
         if a.target == "user":

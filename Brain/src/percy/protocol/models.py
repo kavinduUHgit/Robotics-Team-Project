@@ -373,7 +373,7 @@ class MoodNudge(Msg):
     reason: str = ""
 
 
-CONFIG_WHITELIST = ("volume", "colour_mode", "sim_time_scale", "privacy.camera", "privacy.mic", "privacy.memory")
+CONFIG_WHITELIST = ("volume", "colour_mode", "sim_time_scale", "privacy.camera", "privacy.mic", "privacy.memory", "ui.sensors")
 
 
 class ConfigSet(Msg):

@@ -69,6 +69,59 @@ namespace DeskBuddy.Tests
             Assert.That(Mathf.Abs(at.x), Is.LessThan(0.02f), "not where the robot points now");
         }
 
+        // A trip that fails at once, or moves the robot to its goal.
+        class FakeTrip : BehaviourBase
+        {
+            readonly Vector2 _goal;
+            readonly bool _works;
+            public FakeTrip(Vector2 goal, bool works) : base("Trip") { _goal = goal; _works = works; }
+            public override MotorRequest Tick(BlackBoard bb, float dt)
+            {
+                if (!_works) return Fail("blocked");
+                bb.Odometry.SetPose(new Pose2D(_goal.x, _goal.y, 0f));
+                return Succeed("there");
+            }
+        }
+
+        static GoNearBehaviour GoNear(bool tripsWork, System.Collections.Generic.List<Vector2> goals, out BlackBoard bb)
+        {
+            var cfg = ScriptableObject.CreateInstance<DeskBuddyConfig>();
+            cfg.robot = ScriptableObject.CreateInstance<RobotConfig>();
+            cfg.perception = ScriptableObject.CreateInstance<PerceptionConfig>();
+            bb = new BlackBoard { Config = cfg, Odometry = new Odometry(cfg.robot) };
+            bb.Odometry.SetPose(new Pose2D(0f, 0f, 0f));
+            var f = new TaskFactory { MakeTrip = (b, goal, heading) => { goals.Add(goal); return new FakeTrip(goal, tripsWork); } };
+            var near = new GoNearBehaviour("cup", new Vector2(0.6f, 0f), f);
+            near.OnEnter(bb);
+            for (int i = 0; i < 20 && near.Status == BehaviourStatus.Running && !near.Reason.StartsWith("turning"); i++)
+            {
+                bb.Time += 0.1f;
+                near.Tick(bb, 0.1f);
+            }
+            return near;
+        }
+
+        [Test]
+        public void GoNear_StopsBesideTheObject_OnTheNearSide()
+        {
+            var goals = new System.Collections.Generic.List<Vector2>();
+            var near = GoNear(true, goals, out var bb);
+            Assert.That(goals.Count, Is.EqualTo(1));
+            Assert.That(Vector2.Distance(goals[0], new Vector2(0.6f, 0f)), Is.InRange(0.1f, bb.Config.perception.nearDistance), "beside it, not on it");
+            Assert.That(goals[0].x, Is.LessThan(0.5f), "the side the robot comes from");
+            Assert.That(near.Reason, Does.StartWith("turning to the mug"), "then it faces the object");
+        }
+
+        [Test]
+        public void GoNear_TriesOtherSides_ThenSaysItCouldNot()
+        {
+            var goals = new System.Collections.Generic.List<Vector2>();
+            var near = GoNear(false, goals, out var bb);
+            Assert.That(near.Status, Is.EqualTo(BehaviourStatus.Failed));
+            Assert.That(goals.Count, Is.EqualTo(bb.Config.perception.findApproachAttempts));
+            Assert.That(Vector2.Distance(goals[0], goals[1]), Is.GreaterThan(0.09f), "a different side");
+        }
+
         static NavConfig Nav()
         {
             var n = ScriptableObject.CreateInstance<NavConfig>();

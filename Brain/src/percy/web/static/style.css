@@ -112,7 +112,7 @@ input[type=range] { padding: 0; border: 0; background: none; accent-color: var(-
 .kv { display: grid; grid-template-columns: minmax(90px, 140px) 1fr; gap: 6px 14px; } .kv dt { color: var(--soft); } .kv dd { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .modules { display: flex; flex-wrap: wrap; gap: 6px 18px; } .modules li::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; background: var(--soft); }
 .modules .available::before { background: var(--ok); } .modules .degraded::before { background: var(--warn); } .modules .off::before { background: var(--bad); }
-.setting { display: flex; align-items: center; gap: 16px; min-height: 56px; border-top: 1px solid var(--line); } .setting:first-child { border-top: 0; } .setting span { flex: 1; }
+.setting { display: flex; align-items: center; gap: 16px; min-height: 56px; border-top: 1px solid var(--line); } .setting:first-child { border-top: 0; } .setting span { flex: 1; } .setting[hidden] { display: none; } .actions + .setting { border-top: 0; margin: 8px 0 -8px; }
 .setting input:not([type=checkbox]), .setting select { width: 45%; } #loglevel { width: auto; }
 pre { margin: 0; max-height: 360px; overflow: auto; font: 13px/1.5 ui-monospace, Menlo, monospace; background: var(--bg); border-radius: var(--r-sm); padding: 12px; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; } .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; }

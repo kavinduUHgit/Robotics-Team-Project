@@ -6,6 +6,7 @@ voice module to speak, `dialogue.intent` for the panels, and drives the robot th
 
 from __future__ import annotations
 
+import asyncio
 import time
 from collections.abc import Awaitable, Callable
 from typing import TYPE_CHECKING, Any
@@ -18,6 +19,7 @@ if TYPE_CHECKING:
     from percy.app import Percy
 
 _log = structlog.get_logger("dialogue")
+TRIP_TIMEOUT_S = 120.0  # one place: it may have to look for the object first
 SlowPath = Callable[[str, dict[str, Any]], Awaitable[None]]
 
 
@@ -30,6 +32,7 @@ class DialogueModule:
         # An active game or guided flow may take the user's words first (returns True when it handled them).
         self.interceptor: Callable[[str], Awaitable[bool]] | None = None
         self.history: list[dict[str, str]] = []
+        self._trip: asyncio.Task[None] | None = None
 
     async def start(self, percy: Percy) -> None:
         self.percy = percy
@@ -85,7 +88,9 @@ class DialogueModule:
             await p.hal.cancel_all("user said stop")
         if intent.face:
             await p.hal.face(**intent.face)
-        for a in intent.actions:
+        if intent.trip:
+            self._trip = asyncio.create_task(self._go(intent))
+        for a in [] if intent.trip else intent.actions:
             h = await p.hal.request_action(a.type, a.args, priority=a.priority, source="voice")
             if trace is not None:
                 trace.mark("action_started")
@@ -97,6 +102,20 @@ class DialogueModule:
             await self.reply(reply, intent.emotion, trace)
         elif trace is not None:
             await p.bus.publish("dialogue.done", {"trace": trace})
+
+    async def _go(self, intent: Intent) -> None:
+        """Visit the places one after the other. Stop, or any newer command, ends the trip; a failure is said out loud."""
+        assert self.percy is not None
+        for a, name in zip(intent.actions, intent.trip, strict=True):
+            h = await self.percy.hal.request_action(a.type, a.args, priority=a.priority, timeout_s=TRIP_TIMEOUT_S, source="voice")
+            r = await h.result()
+            _log.info("trip", place=name, status=r.status, detail=r.detail)
+            if r.status in ("cancelled", "preempted"):
+                return
+            if r.status != "succeeded":
+                why = "my body isn't connected" if r.detail == "robot offline" else f"I couldn't get to {name}"
+                await self.reply(f"Sorry, {why}.", "sad")
+                return
 
     async def reply(self, text: str, emotion: str = "neutral", trace: Any = None) -> None:
         assert self.percy is not None

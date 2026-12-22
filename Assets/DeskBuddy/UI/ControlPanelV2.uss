@@ -74,7 +74,14 @@ Button.btn-stop:hover { background-color: #FF7A7E; }
 
 /* Slim HUD (default mode): a glass status card top-left and an action dock bottom-centre; the web app does the rest. */
 #hud { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-.hud-card { position: absolute; left: 14px; top: 14px; width: 290px; padding: 12px 14px; border-radius: 14px;
+.hud-left { position: absolute; left: 14px; top: 14px; width: 290px; }
+.hud-right { position: absolute; right: 14px; top: 14px; width: 340px; }
+.hud-sensors { margin-top: 6px; }
+.hud-sensors .panel, .hud-right .panel { margin: 4px 0; padding: 10px 12px; border-radius: 14px; background-color: rgba(14, 17, 22, 0.78); }
+.hud-right #camera-view { width: 316px; height: 237px; }
+.hud-right #minimap-panel { width: auto; align-items: center; }
+.hud-right #minimap-panel > .title { align-self: flex-start; }
+.hud-card { padding: 12px 14px; border-radius: 14px;
             background-color: rgba(14, 17, 22, 0.78); border-width: 1px; border-color: rgba(255, 255, 255, 0.08); }
 .hud-title { font-size: 14px; -unity-font-style: bold; color: #E9EEF5; }
 .hud-sub { color: #8FA3B8; font-size: 11px; margin-top: 2px; }

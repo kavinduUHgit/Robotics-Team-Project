@@ -77,6 +77,7 @@ class Percy:
         self.vision: Any = None
         self.voice: Any = None
         self.alerts = AlertCenter(self)
+        self.sensor_view: bool | None = None  # is Unity showing its sensor view? (it reports by ui.input)
         self.bus.on("robot.event", self._on_event)
         self.bus.on("robot.link", self._on_link)
 
@@ -131,6 +132,7 @@ class Percy:
             "latency": self.latency.summary(),
             "panel": self.bus.last.get("ui.panel"),
             "alert": self.alerts.view(),
+            "sensor_view": self.sensor_view if self.hal.connected else None,
             "brain": {
                 "version": __version__,
                 "profile": self.cfg.profile,

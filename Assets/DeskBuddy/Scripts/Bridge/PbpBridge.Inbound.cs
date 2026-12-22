@@ -141,6 +141,9 @@ namespace DeskBuddy.Bridge
             mood.Social = Mathf.Clamp01(mood.Social + Mathf.Clamp((float)n.Social, -0.2f, 0.2f));
         }
 
+        /// <summary>The web panel asked to show or hide the sensor view on this screen.</summary>
+        public event System.Action<bool> SensorViewRequested;
+
         void OnConfigSet(PbpConfigSet c)
         {
             if (!ConfigWhitelist.IsAllowed(c.Key))
@@ -155,6 +158,7 @@ namespace DeskBuddy.Bridge
                 case "sim_time_scale": Time.timeScale = Mathf.Clamp(c.Value.Value<float>(), 0.1f, 4f); break;
                 case "privacy.camera": robotCamera?.SetShutter(c.Value.Value<bool>()); break;
                 case "privacy.mic": if (mics != null) mics.Muted = c.Value.Value<bool>(); break;
+                case "ui.sensors": SensorViewRequested?.Invoke(c.Value.Value<bool>()); break;   // display only
                 default: break;   // colour_mode, privacy.memory: brain-side settings, acknowledged
             }
         }
