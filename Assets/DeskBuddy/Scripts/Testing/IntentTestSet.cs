@@ -45,6 +45,8 @@ namespace DeskBuddy.Testing
             C("find my plant", CommandType.Find, float.NaN, "potted plant"), C("find my book", CommandType.Find, float.NaN, "book"),
             C("find my laptop", CommandType.Find, float.NaN, "laptop"), C("find my mouse", CommandType.Find, float.NaN, "mouse"),
             C("where is my fone", CommandType.Find, float.NaN, "cell phone"),
+            C("go near mug", CommandType.GoTo, float.NaN, "cup"), C("go near the plant", CommandType.GoTo, float.NaN, "potted plant"),
+            C("go next to my phone", CommandType.GoTo, float.NaN, "cell phone"), C("go close to the book", CommandType.GoTo, float.NaN, "book"),
             C("go to the mug", CommandType.GoTo, float.NaN, "cup"), C("go to the centre", CommandType.GoTo, float.NaN, "centre"),
             C("go to the center", CommandType.GoTo, float.NaN, "centre"), C("go to the plant", CommandType.GoTo, float.NaN, "potted plant"),
             C("focus for 25 minutes", CommandType.Focus, 25f), C("focus for ten minutes", CommandType.Focus, 10f),

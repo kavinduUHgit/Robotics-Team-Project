@@ -59,9 +59,14 @@ Everything in `telemetry`/`sensors` is the robot's own reading or estimate (pose
 | `subscribe` | stream, enabled, fps ≤ 15, w, h | starts/stops `frame` |
 | `photo.request` | request_id, res stream/full, flash, countdown_s | countdown on the face, then `photo` |
 | `mood.nudge` | energy, curiosity, social (each clamped ±0.2), reason | nudges curiosity/social (energy stays battery-driven) |
-| `config.set` | key, value | **whitelist only**: volume, colour_mode, sim_time_scale, privacy.camera/mic/memory. Safety settings can never be set; anything else is refused and reported as a `veto` event |
+| `config.set` | key, value | **whitelist only**: volume, colour_mode, sim_time_scale, privacy.camera/mic/memory, ui.sensors (sensor view on the Unity screen; Unity reports its state with `ui.input` panel `sensors`, value `on`/`off`). Safety settings can never be set; anything else is refused and reported as a `veto` event |
 | `ui` | kind toast/panel, toast {text}, panel {timers, alarms, reminders, todos (open to-do items {id, text, done}; optional), chat_line, transcript, intent, latency} | toast / control panel |
 | `vision.results` | frame_seq, detections [label, conf, bbox, track_id, name, az, el], gestures, tag_poses | faces become an attention source |
+
+### Alert face
+`face {"op":"mode","mode":"alert","args":"kind|title|detail"}` shows a full-screen animation. `kind` is timer, alarm,
+reminder or message; `detail` may be empty. The brain repeats it every 2 s while the alert is active, and Unity goes back
+to the eyes after 12 s without a repeat. Example: `Protocol/examples/variants/face.alert.json`.
 
 ### Face mirror stream (D3 P12)
 `subscribe {"stream":"face","fps":5}` makes Unity send `frame` binaries with `stream: "face"`, `format: "png"`,

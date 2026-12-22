@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING, Any
 
 import structlog
 
+from percy.alerts import STOP_WORDS
 from percy.dialogue import emotion_tags
 from percy.dialogue.intent_clf import IntentClassifier
 from percy.dialogue.llm import Llm
@@ -83,7 +84,6 @@ class Brain:
             FacesSkill(),
         ):
             self.skills.add(s)
-        self.alarms = next(s for s in self.skills.skills if isinstance(s, AlarmsSkill))
         self.llm: Llm | None = None
         self.clf: IntentClassifier | None = None
         self.turns: list[dict[str, str]] = []
@@ -156,8 +156,11 @@ class Brain:
     async def _commands(self, text: str, trace: Any) -> bool:
         t = text.lower()
         if re.search(r"\bsnooze\b", t):
-            res = await self.alarms.snooze()
-            await self._say("Snoozing for nine minutes." if res.startswith("ok") else "Nothing's ringing.", "sleepy", trace)
+            delay = await self.p.alerts.snooze()
+            await self._say(f"Snoozing for {round(delay / 60)} minutes." if delay else "Nothing's ringing.", "sleepy", trace)
+            return True
+        if STOP_WORDS.search(t) and time.monotonic() - self.p.alerts.last_dismissed < 5:
+            await self._say("Okay.", "happy", trace)  # the alert centre dismissed it when it heard this
             return True
         if re.search(r"\bwhat do you (know|remember) about me\b", t):
             facts = self.store.what_do_you_know("user")

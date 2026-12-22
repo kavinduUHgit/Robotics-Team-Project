@@ -23,6 +23,7 @@ namespace DeskBuddy.Face
                 case FaceMode.PhotoCountdown: DrawCountdown(); break;
                 case FaceMode.Qr: DrawQr(); break;
                 case FaceMode.Game: DrawGame(); break;
+                case FaceMode.Alert: DrawAlert(); break;
                 case FaceMode.Disconnected:
                     DrawEyes(Dim(_emotions["sad"].pose, 0.5f));
                     FaceIcons.Draw(c, "wifi_off", c.Width - 16, 2);

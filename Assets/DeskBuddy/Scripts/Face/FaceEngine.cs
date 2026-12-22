@@ -7,7 +7,7 @@ using UnityEngine;
 namespace DeskBuddy.Face
 {
     /// <summary>Display modes (spec 9.3).</summary>
-    public enum FaceMode { Eyes, Clock, Timer, IconCaption, Text, PhotoCountdown, Qr, Game, Disconnected, Sleeping, Error }
+    public enum FaceMode { Eyes, Clock, Timer, IconCaption, Text, PhotoCountdown, Qr, Game, Disconnected, Sleeping, Error, Alert }
 
     /// <summary>
     /// The face, without Unity objects: emotion blending, blinks, gaze, talking squash, idle animation, overlays,
@@ -124,6 +124,11 @@ namespace DeskBuddy.Face
         /// <summary>Switch the display mode.</summary>
         public void SetMode(FaceMode mode, string args = "")
         {
+            if (mode == FaceMode.Alert)
+            {
+                _alertSeen = _now;
+                if (Mode == mode && ModeArgs == args) return;   // a refresh keeps the animation running
+            }
             Mode = mode;
             ModeArgs = args ?? "";
             _modeStart = _now;

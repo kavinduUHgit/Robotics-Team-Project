@@ -62,7 +62,8 @@ namespace DeskBuddy.Commands
             {"keyboard","keyboard"},{"mouse","mouse"},{"laptop","laptop"},{"computer","laptop"},
             {"book","book"},{"books","book"},{"notebook","book"},
             {"plant","potted plant"},{"flower","potted plant"},{"plants","potted plant"},
-            {"monitor","tv"},{"screen","tv"},{"tv","tv"},{"display","tv"}
+            {"monitor","tv"},{"screen","tv"},{"tv","tv"},{"display","tv"},
+            {"toy","toy"},{"cube","toy"}
         };
 
         /// <summary>Spoken place words → NamedPlaces names.</summary>
@@ -103,6 +104,8 @@ namespace DeskBuddy.Commands
             P(CommandType.Find, "search for @o"),
 
             P(CommandType.GoTo, "go to the @p"), P(CommandType.GoTo, "drive to the @p"), P(CommandType.GoTo, "move to the @p"),
+            P(CommandType.GoTo, "go near the @p"), P(CommandType.GoTo, "go next to the @p"), P(CommandType.GoTo, "go close to the @p"),
+            P(CommandType.GoTo, "go over to the @p"), P(CommandType.GoTo, "approach the @p"),
 
             P(CommandType.Focus, "focus for # minutes"), P(CommandType.Focus, "start focus", 25f), P(CommandType.Focus, "focus mode", 25f),
             P(CommandType.Focus, "pomodoro", 25f), P(CommandType.Focus, "do not disturb", 25f), P(CommandType.Focus, "focus", 25f),

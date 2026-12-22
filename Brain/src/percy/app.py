@@ -21,6 +21,7 @@ import uvicorn
 from percy import __version__
 from percy import config as config_mod
 from percy import logging as plog
+from percy.alerts import AlertCenter
 from percy.bus import Bus
 from percy.hal.sim_hal import SimHAL
 from percy.metrics.latency import LatencyRecorder
@@ -28,6 +29,7 @@ from percy.modules import Modules
 from percy.protocol import models as m
 
 _log = structlog.get_logger("percy")
+SHUTDOWN_S = 2  # open panels hold streams and WebSockets that never end by themselves
 cli = typer.Typer(add_completion=False, help="percy: the PerceptBot D3 brain")
 
 
@@ -74,6 +76,8 @@ class Percy:
         self.brain: Any = None
         self.vision: Any = None
         self.voice: Any = None
+        self.alerts = AlertCenter(self)
+        self.sensor_view: bool | None = None  # is Unity showing its sensor view? (it reports by ui.input)
         self.bus.on("robot.event", self._on_event)
         self.bus.on("robot.link", self._on_link)
 
@@ -127,6 +131,8 @@ class Percy:
             "events": list(self.events)[-30:],
             "latency": self.latency.summary(),
             "panel": self.bus.last.get("ui.panel"),
+            "alert": self.alerts.view(),
+            "sensor_view": self.sensor_view if self.hal.connected else None,
             "brain": {
                 "version": __version__,
                 "profile": self.cfg.profile,
@@ -146,7 +152,14 @@ async def _serve(cfg: config_mod.Config, dev: bool) -> None:
     _install_modules(percy)
     await percy.start()
     server = uvicorn.Server(
-        uvicorn.Config(create_app(percy), host=cfg.web.host, port=cfg.web.port, log_level="info" if dev else "warning", lifespan="off")
+        uvicorn.Config(
+            create_app(percy),
+            host=cfg.web.host,
+            port=cfg.web.port,
+            log_level="info" if dev else "warning",
+            lifespan="off",
+            timeout_graceful_shutdown=SHUTDOWN_S,
+        )
     )
     stop = asyncio.Event()
     loop = asyncio.get_running_loop()

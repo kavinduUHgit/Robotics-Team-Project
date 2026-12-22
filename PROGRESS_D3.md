@@ -612,3 +612,10 @@ and once without the brain (steps 5, 6 and 11 skipped, the rest ok).
 **Run at the end:**
 - Pico SDK build of `percy_fw.uf2`.
 - On hardware: the bring-up order in `docs/deploy_pi.md`.
+
+## Control panel v4, phone access and alerts (ADR 012)
+- **Phone access:** panel on the LAN with QR pairing; HTTP and WebSockets both checked. PBP stays on loopback.
+- **Alerts:** timers, alarms, reminders and messages show a full-screen animation until cleared (panel, voice or pat);
+  snooze; queue.
+- **Panel:** redesigned (light and dark, phone tabs, one agenda, one add/edit sheet, undo). Items are edited by id.
+- **Fixed:** cyan face preview; the face stream stopping for everyone when one viewer left.

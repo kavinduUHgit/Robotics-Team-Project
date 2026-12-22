@@ -6,6 +6,7 @@ using DeskBuddy.Face;
 using DeskBuddy.Firmware;
 using DeskBuddy.Hardware;
 using DeskBuddy.Motion;
+using DeskBuddy.Perception;
 using DeskBuddy.World;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -43,6 +44,8 @@ namespace DeskBuddy.UI.V2
         public RobotCamera robotCamera;
         public ThermalDevice thermal;
         public RoomEnvironment room;
+        [Tooltip("The robot's own object detector (camera boxes while the brain sends none). Found in the scene if not set.")]
+        public PerceptionSystem perception;
         [Header("Panel")]
         [Tooltip("The legacy uGUI HUD, hidden while the full panel is showing.")] public HudToggle legacyHud;
         [Tooltip("The uGUI quick-control pad (E-STOP, talk, action tabs): hidden while the full panel shows its own Control " +
@@ -90,12 +93,32 @@ namespace DeskBuddy.UI.V2
             _commandBar = new CommandBarView(this, _root.Q("right"));
             _bottomView = new BottomView(this, _bottom);
             _palette = new CommandPalette(_root.Q("palette"));
+            if (perception == null) perception = FindFirstObjectByType<PerceptionSystem>();   // once, at enable
             _hud = new HudView(this, _root.Q("hud"));
+            if (bridge != null)
+            {
+                bridge.SensorViewRequested += OnSensorViewRequested;
+                bridge.OnlineChanged += OnBrainOnline;
+            }
             if (controlPad == null) controlPad = FindFirstObjectByType<ControlPanel>(FindObjectsInactive.Include);   // once, at enable
             Apply(false);
         }
 
-        void OnDisable() => _palette?.Close();
+        void OnDisable()
+        {
+            _palette?.Close();
+            if (bridge == null) return;
+            bridge.SensorViewRequested -= OnSensorViewRequested;
+            bridge.OnlineChanged -= OnBrainOnline;
+        }
+
+        void OnBrainOnline(bool online) { if (online) _hud.ReportSensors(); }
+
+        void OnSensorViewRequested(bool on)
+        {
+            if (on && mode != PanelMode.Hud) { mode = PanelMode.Hud; Apply(false); }
+            _hud.ShowSensors(on);
+        }
 
         void Update()
         {
@@ -115,6 +138,7 @@ namespace DeskBuddy.UI.V2
             if (mode == PanelMode.Hud)
             {
                 if (now >= _due[0]) { _due[0] = now + period; _hud.Refresh(); }
+                else _hud.RefreshSensors(now, period);
                 return;
             }
             int views = mode == PanelMode.Minimal ? 1 : Views;

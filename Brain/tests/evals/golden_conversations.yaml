@@ -1,11 +1,11 @@
-# Golden conversations (P9 acceptance, P14: 25 cases).
+# Golden conversations (P9 acceptance, 26 cases).
 # Each turn: what the user says and what must hold.
 #   llm: false  → deterministic (rules / commands); always run against FakeUnity, no LLM needed.
 #   llm: true   → needs the local LLM (Ollama); skipped when it is not running.
 # expect: actions (action.request types FakeUnity must receive, in order), tool (a skill that must be called),
 #         any_of (one of these words in the reply), none_of, max_sentences, control (voice.control value).
 
-# ---------------------------------------------------------------- deterministic (13)
+# ---------------------------------------------------------------- deterministic (14)
 - name: spin
   llm: false
   turns:
@@ -31,6 +31,13 @@
   turns:
     - say: "come here"
       expect: {actions: [come_here]}
+- name: go_near_objects
+  llm: false
+  turns:
+    - say: "go near mug"
+      expect: {actions: [goto_named], any_of: ["mug"]}
+    - say: "go near the fridge"
+      expect: {actions: [], any_of: ["fridge"]}
 - name: stop_cancels
   llm: false
   turns:

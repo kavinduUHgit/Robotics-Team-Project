@@ -203,7 +203,7 @@ class CompanionModule:
         if self.busy:
             return {"held": True}
         await self.p.hal.request_action("track_face", {"seconds": 4}, priority=55, source="skill")
-        await self.p.hal.face("overlay", name="exclaim", seconds=4)
+        await self.p.alerts.add("message", title[:80] or app[:40], app[:40] if title else "")
         await self.say(f"You've got a message from {app[:40]}.", "curious")
         return {"announced": True}
 

@@ -85,9 +85,8 @@ namespace DeskBuddy.Behaviours
                     {
                         case NamedPlaces.Kind.Dock: return DockAndCharge(true);
                         case NamedPlaces.Kind.Spot: task = MakeTrip(bb, place, heading); break;
-                        // An object: the goal cell is the object itself, so the planner stops at the
-                        // nearest free cell next to it.
-                        case NamedPlaces.Kind.Object: task = MakeTrip(bb, place, null); break;
+                        // An object: stop beside it, facing it.
+                        case NamedPlaces.Kind.Object: task = new GoNearBehaviour(c.Target, place, this); break;
                         // An object we have never seen (or can't place): look for it.
                         default: task = IsObjectLabel(c.Target) ? new FindBehaviour(c.Target, this) : MakeExtra?.Invoke(bb, c); break;
                     }

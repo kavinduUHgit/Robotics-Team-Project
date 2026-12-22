@@ -11,12 +11,15 @@ Each step has a timeout; a step that doesn't happen in time is skipped and the d
 | 1 | Laptop on mains, Do Not Disturb on, notifications off | macOS Focus |
 | 2 | Unity open on `Assets/DeskBuddy/Scenes/DeskBuddy.unity`, no console errors | Console window |
 | 3 | Ollama running with the persona model | `ollama list` shows `qwen2.5:1.5b` (or the tuned `percy-*`) |
-| 4 | Brain up | `make demo` (or `make brain`); dashboard `http://localhost:8081` shows *robot connected* after Play |
+| 4 | Brain up | `make demo` (or `make brain`, or *Turn on control panel* in Unity); dashboard `http://localhost:8081` shows *robot connected* after Play |
 | 5 | Mic permission granted, input level moves | dashboard Live tab, voice meter |
 | 6 | Play, then `H`: key map shows; `Tab` cycles the panel | Unity Game view |
 | 7 | Robot on the dock, battery > 60 %, top bar shows the brain linked (green) | control panel top bar |
 | 8 | Dry run: `F1` once, then `F1` again to abort | captions appear |
 | 9 | Backup video ready (see section 3) | `docs/screenshots/demo.mp4` |
+
+**Panel on a phone:** choose *Connect a phone* and scan the code. University Wi-Fi often blocks devices from reaching each
+other: join the Mac to the phone's hotspot first, and allow incoming connections if macOS asks.
 
 Port 8080 belongs to the MCP-for-Unity server on this machine, so the dashboard is on **8081** (ADR 009).
 

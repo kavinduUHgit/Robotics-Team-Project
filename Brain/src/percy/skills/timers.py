@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import time
+from functools import partial
 from typing import Any
 
 from pydantic import BaseModel, Field
 
 from percy.skills.base import NoArgs, Skill, Tool
+
+SNOOZE_S = 5 * 60
 
 
 class SetTimer(BaseModel):
@@ -82,21 +85,29 @@ class TimersSkill(Skill):
     def running(self) -> list[Any]:
         return self.store.q("SELECT * FROM timers WHERE state='running' ORDER BY ends")
 
+    async def _again(self, label: str, seconds: float) -> None:
+        self.store.x("INSERT INTO timers(label, ends, seconds, state) VALUES (?,?,?, 'running')", (label, time.time() + seconds, seconds))
+
     async def tick(self, now: float) -> None:
         t = time.time()
         for r in self.running():
             if r["ends"] <= t:
                 self.store.x("UPDATE timers SET state='done' WHERE id=?", (r["id"],))
-                await self.p.hal.face("clip", name="timer_done")
-                await self.p.hal.sound("Alert", 1.0)
                 label = r["label"]
+                await self.p.alerts.add("timer", "Time's up", label if label != "timer" else "", partial(self._again, label), SNOOZE_S)
                 await self.say(f"Your {label} timer is done!" if label != "timer" else "Time's up!", "excited")
 
     def panel(self) -> dict[str, Any]:
         now = time.time()
         return {
             "timers": [
-                {"id": r["id"], "label": r["label"], "remaining_s": round(max(0, r["ends"] - now)), "total_s": r["seconds"]}
+                {
+                    "id": r["id"],
+                    "label": r["label"],
+                    "remaining_s": round(max(0, r["ends"] - now)),
+                    "total_s": r["seconds"],
+                    "ends": r["ends"],
+                }
                 for r in self.running()
             ]
         }

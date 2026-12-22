@@ -88,7 +88,7 @@ namespace DeskBuddy.EditorTools
             Grid(System.Enum.GetNames(typeof(FaceMode)), n =>
             {
                 FaceController.TryParseMode(n, out var m);
-                _engine.SetMode(m, m == FaceMode.Qr ? "PERCEPTBOT D3" : m == FaceMode.Timer ? "90/120" : m == FaceMode.Text ? "HELLO THERE\nI AM PERCY" : m == FaceMode.IconCaption ? "battery_2|LOW BATTERY, GOING HOME" : "");
+                _engine.SetMode(m, m == FaceMode.Qr ? "PERCEPTBOT D3" : m == FaceMode.Timer ? "90/120" : m == FaceMode.Text ? "HELLO THERE\nI AM PERCY" : m == FaceMode.IconCaption ? "battery_2|LOW BATTERY, GOING HOME" : m == FaceMode.Alert ? "alarm|07:30|WAKE UP" : "");
             });
             if (_selected != null)
             {

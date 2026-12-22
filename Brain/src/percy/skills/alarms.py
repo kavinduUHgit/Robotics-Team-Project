@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+from functools import partial
 from typing import Any
 
 import dateparser
@@ -45,10 +46,6 @@ def next_fire(hhmm: str, repeat: str, after: dt.datetime) -> dt.datetime:
 class AlarmsSkill(Skill):
     name = "alarms"
 
-    def __init__(self) -> None:
-        super().__init__()
-        self.ringing: int | None = None
-
     def tools(self) -> list[Tool]:
         return [
             Tool(
@@ -82,35 +79,27 @@ class AlarmsSkill(Skill):
         rows = self.store.q("SELECT * FROM alarms WHERE enabled=1 ORDER BY next")
         return "; ".join(f"{r['label']} at {r['hhmm']} ({r['repeat']})" for r in rows) or "no alarms set"
 
-    async def snooze(self) -> str:
-        if self.ringing is None:
-            return "nothing is ringing"
-        self.store.x("UPDATE alarms SET next=?, enabled=1 WHERE id=?", (dt.datetime.now().timestamp() + SNOOZE_S, self.ringing))
-        self.ringing = None
-        return "ok: snoozed for 9 minutes"
-
-    async def dismiss(self) -> None:
-        self.ringing = None
+    async def _snooze(self, alarm_id: int, seconds: float) -> None:
+        self.store.x("UPDATE alarms SET next=?, enabled=1 WHERE id=?", (dt.datetime.now().timestamp() + seconds, alarm_id))
 
     async def tick(self, now: float) -> None:
         t = dt.datetime.now()
         for r in self.store.q("SELECT * FROM alarms WHERE enabled=1 AND next <= ?", (t.timestamp(),)):
-            self.ringing = r["id"]
             if r["repeat"] == "none":
                 self.store.x("UPDATE alarms SET enabled=0 WHERE id=?", (r["id"],))
             else:
                 self.store.x("UPDATE alarms SET next=? WHERE id=?", (next_fire(r["hhmm"], r["repeat"], t).timestamp(), r["id"]))
-            await self.p.hal.face("clip", name="alarm_ring")
-            await self.p.hal.sound("Alert", 1.0)
+            label = r["label"] if r["label"] != "alarm" else ""
+            await self.p.alerts.add("alarm", f"{t:%H:%M}", label, partial(self._snooze, r["id"]), SNOOZE_S)
             await self.say(
-                f"It's {r['hhmm']}. {'Your ' + r['label'] + ' alarm!' if r['label'] != 'alarm' else 'Time to get up!'} Say snooze for nine more minutes.",  # noqa: E501
+                f"It's {t:%H:%M}. {'Your ' + r['label'] + ' alarm!' if r['label'] != 'alarm' else 'Time to get up!'} Say snooze for nine more minutes.",  # noqa: E501
                 "excited",
             )
 
     def panel(self) -> dict[str, Any]:
         return {
             "alarms": [
-                {"id": r["id"], "label": r["label"], "time": r["hhmm"], "repeat": r["repeat"]}
-                for r in self.store.q("SELECT * FROM alarms WHERE enabled=1 ORDER BY next LIMIT 5")
+                {"id": r["id"], "label": r["label"], "time": r["hhmm"], "repeat": r["repeat"], "next": r["next"]}
+                for r in self.store.q("SELECT * FROM alarms WHERE enabled=1 ORDER BY next")
             ]
         }

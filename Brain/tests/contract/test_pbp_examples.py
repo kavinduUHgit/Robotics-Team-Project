@@ -52,10 +52,22 @@ def test_config_set_whitelist_has_no_safety_keys() -> None:
     assert not any(k for k in CONFIG_WHITELIST if "safety" in k or "veto" in k or "cliff" in k or "watchdog" in k)
 
 
+def test_config_set_sensor_view_variant() -> None:
+    from percy.protocol.models import CONFIG_WHITELIST
+
+    p = codec.payload_of(codec.decode_text((EXAMPLES / "variants" / "config.set.sensors.json").read_text()))
+    assert p.key in CONFIG_WHITELIST and p.value is True
+
+
 def test_face_frame_variant() -> None:
     raw = (EXAMPLES / "variants" / "frame.face.json").read_text()
     p = codec.payload_of(codec.decode_text(raw))
     assert p.stream == "face" and p.format == "png" and (p.w, p.h) == (128, 64)
+
+
+def test_face_alert_variant() -> None:
+    p = codec.payload_of(codec.decode_text((EXAMPLES / "variants" / "face.alert.json").read_text()))
+    assert p.op == "mode" and p.mode == "alert" and p.args.split("|") == ["alarm", "07:30", "wake up"]
 
 
 def test_sim_world_rings_the_phone() -> None:

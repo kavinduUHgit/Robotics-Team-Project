@@ -10,6 +10,8 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
+from percy.dialogue.places import KNOWN, match_places
+
 _WORDS = {
     "one": 1,
     "two": 2,
@@ -47,6 +49,7 @@ class Intent:
     reply: str = ""
     emotion: str = "neutral"
     face: dict[str, Any] | None = None  # face op for the robot (clip, mode...)
+    trip: list[str] = field(default_factory=list)  # go_to: spoken names, one per action; run one after the other
     control: str | None = None  # voice control (mute, whisper_on, whisper_off, cancel)
 
 
@@ -100,6 +103,25 @@ def match(text: str) -> Intent | None:
         r"\bleave (the|your) (dock|charger)\b",
     ):
         return Intent("undock", actions=[Action("undock")], reply="Off we go.")
+    # Before "dock" and "come_here": "come over to the mug" and "go to the dock and then the plant" name a place.
+    if (go := match_places(t)) is not None:
+        places, unknown = go
+        if unknown:
+            return Intent(
+                "go_to_unknown", slots={"place": unknown}, reply=f"I don't know the {unknown}. I can go to: {KNOWN}.", emotion="confused"
+            )
+        if any(p.action == "goto_named" for p in places):
+            names = [p.spoken for p in places]
+            return Intent(
+                "go_to",
+                slots={"places": names},
+                actions=[Action(p.action, dict(p.args)) for p in places],
+                trip=names,
+                reply=f"Going to {', then '.join(names)}.",
+                emotion="happy",
+            )
+        if len(places) == 1 and places[0].action == "come_here":
+            return Intent("come_here", actions=[Action("come_here")], reply="Coming!", emotion="happy")
     if has(r"\b(go|get) (home|back to (your|the) (dock|charger|base))\b", r"\b(dock|charge yourself|go charge|recharge)\b"):
         return Intent("dock", actions=[Action("dock")], reply="Heading home to charge.", face={"op": "clip", "name": "going_home"})
     if has(r"\bcome (here|over|to me)\b"):

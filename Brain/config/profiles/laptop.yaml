@@ -1,4 +1,7 @@
 # Development laptop (macOS, Apple silicon): MLX Whisper, Ollama on localhost.
+# Reachable from phones on the same Wi-Fi; they must pair with the QR code in the panel (ADR 012). PBP stays local.
+web:
+  host: 0.0.0.0
 audio:
   stt: auto
 # Light LLM: qwen2.5:0.5b (~400 MB, tool calls supported). The intent rules + classifier handle the everyday

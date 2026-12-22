@@ -91,6 +91,8 @@ namespace DeskBuddy.Core
                  "the robot scans from that spot. 7 days.")]
         public float recallMaxAge = 604800f;
         [Tooltip("Stop this far from the object (m).")] public float findStopDistance = 0.08f;
+        [Tooltip("\"Go near the mug\": arrived when the robot's centre is this close to the object's (m).")] public float nearDistance = 0.2f;
+        [Tooltip("If it can't get nearer, this close still counts as near (m).")] public float nearEnoughDistance = 0.28f;
         [Tooltip("Scan turn step (deg).")] public float scanStep = 45f;
         [Tooltip("Pause after each scan step, to let the detector look (s).")] public float scanPause = 0.8f;
         [Tooltip("Explore for at most this long before giving up (s).")] public float findExploreTime = 60f;

@@ -32,9 +32,9 @@ class HalConfig(Section):
 
 
 class WebConfig(Section):
-    host: str = "127.0.0.1"  # 0.0.0.0 to reach the dashboard / photos from a phone on the LAN (then set token)
+    host: str = "127.0.0.1"  # 0.0.0.0 = also from paired devices on the LAN (ADR 012)
     port: int = 8081
-    token: str = ""  # required from non-loopback clients when set (?token=… once, then a cookie)
+    token: str = ""  # pairing token; empty = generated once into data/web_token
 
 
 class PathsConfig(Section):

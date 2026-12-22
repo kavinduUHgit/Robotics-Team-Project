@@ -78,6 +78,8 @@ namespace DeskBuddy.Face
         void Update()
         {
             if (face == null || firmware == null) return;
+            // An alert owns the screen: count it as activity so standby or sleep neither covers it nor resumes stale.
+            if (face.Engine.Mode == FaceMode.Alert) { _lastActivity = Time.time; _standby = _sleeping = false; }
             var t = firmware.Latest;
             EdgeAndSafetyCues(t);
             BatteryAndHeat(t);

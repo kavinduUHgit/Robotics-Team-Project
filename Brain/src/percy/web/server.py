@@ -1,7 +1,7 @@
 """Web dashboard (port 8081): GET /health, GET /api/state, WS /ws (live state at 5 Hz), POST /api/action, static UI.
 
 P12 dashboard v2 (spec 17): Live, Skills, Timers & Alarms, Memory, Photos, Settings, Metrics, Logs (routes in api.py);
-LAN clients need the token (auth.py).
+other devices pair with the token (auth.py, pairing.py); schedule items and alerts are in schedule.py.
 """
 
 from __future__ import annotations
@@ -16,8 +16,8 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from percy.web import api
-from percy.web.auth import make_middleware
+from percy.web import api, pairing, schedule
+from percy.web.auth import PairingMiddleware, PairingToken
 
 if TYPE_CHECKING:
     from percy.app import Percy
@@ -43,9 +43,12 @@ class NotifyBody(BaseModel):
 
 def create_app(percy: Percy) -> FastAPI:
     app = FastAPI(title="percy", docs_url="/api/docs")
-    app.middleware("http")(make_middleware(percy.cfg.web.token))
+    token = PairingToken(percy.cfg.web.token, percy.cfg.data_dir / "web_token")
+    app.add_middleware(PairingMiddleware, token=token)
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
     api.register(app, percy)
+    schedule.register(app, percy)
+    pairing.register(app, percy, token)
 
     @app.get("/")
     async def index() -> FileResponse:
