@@ -98,6 +98,45 @@ namespace DeskBuddy.Tests
             }
         }
 
+        static int Lit(FaceEngine e, int x0, int x1)
+        {
+            int n = 0;
+            for (int y = 0; y < e.Canvas.Height; y++)
+                for (int x = x0; x < x1; x++) if (e.Canvas.Get(x, y) > 0) n++;
+            return n;
+        }
+
+        [TestCase("timer|Time's up|tea")]
+        [TestCase("alarm|07:30|wake up")]
+        [TestCase("reminder|call mum about the birthday dinner on Saturday evening|")]
+        [TestCase("message|Sam|Messages")]
+        public void Alert_DrawsPictureAndText_AndMoves(string args)
+        {
+            var e = Engine();
+            e.Tick(0f);
+            e.SetMode(FaceMode.Alert, args);
+            e.Tick(0.6f);
+            Assert.That(Lit(e, 0, 50), Is.GreaterThan(150), "picture");
+            Assert.That(Lit(e, 53, 128), Is.GreaterThan(40), "text");
+            var before = (byte[])e.Canvas.Pixels.Clone();
+            e.Tick(0.85f);
+            Assert.That(e.Canvas.Pixels, Is.Not.EqualTo(before));
+        }
+
+        [Test]
+        public void Alert_RefreshKeepsIt_AndItEndsWithoutOne()
+        {
+            var e = Engine();
+            e.Tick(0f);
+            e.SetMode(FaceMode.Alert, "alarm|07:30|");
+            e.Tick(10f);
+            e.SetMode(FaceMode.Alert, "alarm|07:30|");
+            e.Tick(20f);
+            Assert.That(e.Mode, Is.EqualTo(FaceMode.Alert));
+            e.Tick(20f + FaceEngine.AlertHoldS);
+            Assert.That(e.Mode, Is.EqualTo(FaceMode.Eyes), "brain gone: back to the eyes");
+        }
+
         [Test]
         public void Qr_FormatBits_AndFinders()
         {

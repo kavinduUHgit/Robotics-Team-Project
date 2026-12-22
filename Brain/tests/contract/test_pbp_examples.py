@@ -58,6 +58,11 @@ def test_face_frame_variant() -> None:
     assert p.stream == "face" and p.format == "png" and (p.w, p.h) == (128, 64)
 
 
+def test_face_alert_variant() -> None:
+    p = codec.payload_of(codec.decode_text((EXAMPLES / "variants" / "face.alert.json").read_text()))
+    assert p.op == "mode" and p.mode == "alert" and p.args.split("|") == ["alarm", "07:30", "wake up"]
+
+
 def test_sim_world_rings_the_phone() -> None:
     p = codec.payload_of(codec.decode_text((EXAMPLES / "sim.world.json").read_text()))
     assert p.event == "phone_ring" and p.seconds == 15.0

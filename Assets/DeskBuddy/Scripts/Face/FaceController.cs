@@ -80,7 +80,7 @@ namespace DeskBuddy.Face
         public bool PlayClip(string name) { MarkCommand(); return Engine.PlayClip(name); }
         /// <summary>Switch the display mode (args: see <see cref="FaceMode"/> renderers).</summary>
         public void SetMode(FaceMode mode, string args = "") { MarkCommand(); Engine.SetMode(mode, args); }
-        /// <summary>Switch the display mode by name (eyes, clock, timer, icon_caption, text, photo_countdown, qr, game, disconnected, sleeping, error).</summary>
+        /// <summary>Switch the display mode by name (eyes, clock, timer, icon_caption, text, photo_countdown, qr, game, disconnected, sleeping, error, alert).</summary>
         public bool SetMode(string mode, string args = "")
         {
             if (!TryParseMode(mode, out var m)) return false;

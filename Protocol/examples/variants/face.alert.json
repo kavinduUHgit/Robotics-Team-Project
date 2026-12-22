@@ -1,0 +1,12 @@
+{
+ "v": 1,
+ "t": "face",
+ "id": "b-000016",
+ "ts": 1765966800123,
+ "src": "brain",
+ "p": {
+  "op": "mode",
+  "mode": "alert",
+  "args": "alarm|07:30|wake up"
+ }
+}

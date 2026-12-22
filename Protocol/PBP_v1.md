@@ -63,6 +63,11 @@ Everything in `telemetry`/`sensors` is the robot's own reading or estimate (pose
 | `ui` | kind toast/panel, toast {text}, panel {timers, alarms, reminders, todos (open to-do items {id, text, done}; optional), chat_line, transcript, intent, latency} | toast / control panel |
 | `vision.results` | frame_seq, detections [label, conf, bbox, track_id, name, az, el], gestures, tag_poses | faces become an attention source |
 
+### Alert face
+`face {"op":"mode","mode":"alert","args":"kind|title|detail"}` shows a full-screen animation. `kind` is timer, alarm,
+reminder or message; `detail` may be empty. The brain repeats it every 2 s while the alert is active, and Unity goes back
+to the eyes after 12 s without a repeat. Example: `Protocol/examples/variants/face.alert.json`.
+
 ### Face mirror stream (D3 P12)
 `subscribe {"stream":"face","fps":5}` makes Unity send `frame` binaries with `stream: "face"`, `format: "png"`,
 128×64: the OLED as the robot shows it, for the web dashboard's Live tab. These frames never reach vision.

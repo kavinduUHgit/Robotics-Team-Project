@@ -48,6 +48,16 @@ namespace DeskBuddy.Tests
         }
 
         [Test]
+        public void FaceAlertVariant_Parses()
+        {
+            var f = (PbpFace)PbpCodec.PayloadOf(PbpCodec.Decode(File.ReadAllText(Path.Combine(Dir, "variants", "face.alert.json"))));
+            Assert.That(f.Op, Is.EqualTo("mode"));
+            Assert.That(DeskBuddy.Face.FaceController.TryParseMode(f.Mode, out var mode), Is.True);
+            Assert.That(mode, Is.EqualTo(DeskBuddy.Face.FaceMode.Alert));
+            Assert.That(f.Args.Split('|').Length, Is.EqualTo(3));
+        }
+
+        [Test]
         public void SimWorld_RingsThePhone()
         {
             var w = (PbpSimWorld)PbpCodec.PayloadOf(PbpCodec.Decode(File.ReadAllText(Path.Combine(Dir, "sim.world.json"))));

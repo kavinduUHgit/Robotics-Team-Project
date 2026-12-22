@@ -15,7 +15,8 @@ namespace DeskBuddy.Bridge
         bool _speaking, _subscribed, _faceSubscribed;
         float _nextFrame, _fps = 5f, _nextFace, _faceFps = 5f;
         long _faceSeq;
-        Texture2D _faceReadback;
+        Texture2D _faceTex;
+        Color32[] _facePixels;
         int _w = 640, _h = 480;
         long _frameSeq;
         RenderTexture _scaled;
@@ -79,21 +80,28 @@ namespace DeskBuddy.Bridge
             client.SendBinary(PbpCodec.Make("frame", header, SimMs), jpg);
         }
 
-        /// <summary>OLED mirror as PNG (128×64, R8 as the panel shows it) for the dashboard's Live tab.</summary>
+        /// <summary>OLED mirror as greyscale PNG (128×64) for the dashboard, from the panel's own frame buffer.</summary>
         void UpdateFaceStream()
         {
-            var rt = face != null && face.oled != null ? face.oled.faceRT : null;
-            if (!_faceSubscribed || rt == null || Time.time < _nextFace) return;
+            var oled = face != null ? face.oled : null;
+            if (!_faceSubscribed || oled == null || oled.Pixels == null || Time.time < _nextFace) return;
             _nextFace = Time.time + 1f / _faceFps;
-            if (_faceReadback == null || _faceReadback.width != rt.width || _faceReadback.height != rt.height)
-                _faceReadback = new Texture2D(rt.width, rt.height, TextureFormat.RGB24, false);
-            var prev = RenderTexture.active;
-            RenderTexture.active = rt;
-            _faceReadback.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0, false);
-            _faceReadback.Apply(false);
-            RenderTexture.active = prev;
-            var header = new PbpFrameHeader { Stream = "face", W = rt.width, H = rt.height, Seq = ++_faceSeq, Ts = SimMs, Q = 100, Format = "png" };
-            client.SendBinary(PbpCodec.Make("frame", header, SimMs), _faceReadback.EncodeToPNG());
+            int w = oled.Width, h = oled.Height;
+            if (_faceTex == null || _faceTex.width != w || _faceTex.height != h)
+            {
+                _faceTex = new Texture2D(w, h, TextureFormat.RGB24, false);
+                _facePixels = new Color32[w * h];
+            }
+            // The panel's buffer starts at the top row, textures at the bottom one.
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    byte v = oled.Pixels[y * w + x];
+                    _facePixels[(h - 1 - y) * w + x] = new Color32(v, v, v, 255);
+                }
+            _faceTex.SetPixels32(_facePixels);
+            var header = new PbpFrameHeader { Stream = "face", W = w, H = h, Seq = ++_faceSeq, Ts = SimMs, Q = 100, Format = "png" };
+            client.SendBinary(PbpCodec.Make("frame", header, SimMs), _faceTex.EncodeToPNG());
         }
 
         byte[] Grab(Texture src, int w, int h, int quality)
