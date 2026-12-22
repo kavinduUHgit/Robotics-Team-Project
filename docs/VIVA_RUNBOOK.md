@@ -18,6 +18,9 @@ Each step has a timeout; a step that doesn't happen in time is skipped and the d
 | 8 | Dry run: `F1` once, then `F1` again to abort | captions appear |
 | 9 | Backup video ready (see section 3) | `docs/screenshots/demo.mp4` |
 
+**Panel on a phone:** choose *Connect a phone* and scan the code. University Wi-Fi often blocks devices from reaching each
+other: join the Mac to the phone's hotspot first, and allow incoming connections if macOS asks.
+
 Port 8080 belongs to the MCP-for-Unity server on this machine, so the dashboard is on **8081** (ADR 009).
 
 ## 2. The 12 steps (what to say while it runs)

@@ -22,7 +22,11 @@ This repository is the complete software stack, built as a **digital twin**:
 
 | Web control panel (laptop) | Web control panel (phone) |
 |---|---|
-| ![Home view of the web control panel](docs/screenshots/web_panel_home.jpg) | ![Phone layout, shown while Unity is closed: the brain is online, the robot is not connected](docs/screenshots/web_panel_mobile.jpg) |
+| ![Home view of the web control panel](docs/screenshots/web_panel_home.jpg) | ![Adding a timer on a phone](docs/screenshots/web_panel_mobile.jpg) |
+
+| Schedule: timers, alarms, reminders and tasks |
+|---|
+| ![Schedule view](docs/screenshots/web_panel_schedule.jpg) |
 
 | Ring the phone: Percy has to hear it | System view: modules and settings |
 |---|---|
@@ -56,7 +60,8 @@ This repository is the complete software stack, built as a **digital twin**:
 
 ## The web control panel
 
-Start the brain and open **http://localhost:8081**.
+Start the brain and open **http://localhost:8081**. To use it from a phone or tablet on the same Wi-Fi, choose
+**Connect a phone** and scan the code (once per device).
 
 - **Status bar:** Brain and Robot online/offline (reconnects by itself), battery, and a global **Stop**.
 - **Push-to-talk:** hold the mic button (or Space). Audio is transcribed locally and never stored.
