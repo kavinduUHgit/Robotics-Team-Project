@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import time
+from functools import partial
 from typing import Any
 
 import dateparser
@@ -10,6 +11,8 @@ from pydantic import BaseModel, Field
 
 from percy.protocol import models as m
 from percy.skills.base import NoArgs, Skill, Tool
+
+SNOOZE_S = 10 * 60
 
 
 class SetReminder(BaseModel):
@@ -85,9 +88,12 @@ class ReminderSkill(Skill):
             or "no reminders"
         )
 
+    async def _snooze(self, reminder_id: int, seconds: float) -> None:
+        self.store.x("UPDATE reminders SET state='pending', trigger='time', due=? WHERE id=?", (time.time() + seconds, reminder_id))
+
     async def _fire(self, r: Any) -> None:
         self.store.x("UPDATE reminders SET state='done' WHERE id=?", (r["id"],))
-        await self.p.hal.face("clip", name="reminder_nudge")
+        await self.p.alerts.add("reminder", r["text"], "", partial(self._snooze, r["id"]), SNOOZE_S)
         await self.say(f"Reminder: {r['text']}.", "curious")
 
     async def tick(self, now: float) -> None:
@@ -115,6 +121,6 @@ class ReminderSkill(Skill):
         return {
             "reminders": [
                 {"id": r["id"], "text": r["text"], "due": r["due"], "trigger": r["trigger"]}
-                for r in self.store.q("SELECT * FROM reminders WHERE state='pending' ORDER BY due LIMIT 5")
+                for r in self.store.q("SELECT * FROM reminders WHERE state='pending' ORDER BY due")
             ]
         }

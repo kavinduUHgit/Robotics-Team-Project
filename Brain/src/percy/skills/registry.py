@@ -17,6 +17,7 @@ if TYPE_CHECKING:
 
 _log = structlog.get_logger("skills")
 ALWAYS = ("express", "remember")
+ROBOT_PANEL_ROWS, ROBOT_PANEL_TODOS = 5, 20  # the Unity HUD is small; the web panel gets everything
 
 
 # F10 pi-realistic timing (matches config/profiles/pi_realistic.yaml).
@@ -87,6 +88,10 @@ class Registry:
                     await s.tick(now)
                 except Exception:
                     _log.exception("skill.tick_failed", skill=s.name)
+            try:
+                await self.p.alerts.tick()
+            except Exception:
+                _log.exception("alerts.tick_failed")
             n += 1
             if n % 4 == 0 or self._panel_dirty:
                 self._panel_dirty = False
@@ -104,9 +109,9 @@ class Registry:
         self._last_panel = key
         panel = m.PanelData(
             timers=merged.get("timers", []),
-            alarms=merged.get("alarms", []),
-            reminders=merged.get("reminders", []),
-            todos=merged.get("todos", []),
+            alarms=merged.get("alarms", [])[:ROBOT_PANEL_ROWS],
+            reminders=merged.get("reminders", [])[:ROBOT_PANEL_ROWS],
+            todos=merged.get("todos", [])[:ROBOT_PANEL_TODOS],
             transcript=conv.get("transcript"),
             intent=conv.get("intent"),
             chat_line=conv.get("chat_line"),
@@ -114,6 +119,10 @@ class Registry:
         )
         self.p.bus.last["ui.panel"] = merged
         await self.p.hal.send("ui", m.Ui(kind="panel", panel=panel))
+
+    def refresh_panel(self) -> None:
+        """Publish the panel on the next loop step (something changed outside the tools)."""
+        self._panel_dirty = True
 
     def select(self, query: str, k: int = 6) -> list[Tool]:
         """Top-k tools by similarity to the query, plus the always-on ones; online-only tools only when online."""

@@ -21,6 +21,7 @@ import uvicorn
 from percy import __version__
 from percy import config as config_mod
 from percy import logging as plog
+from percy.alerts import AlertCenter
 from percy.bus import Bus
 from percy.hal.sim_hal import SimHAL
 from percy.metrics.latency import LatencyRecorder
@@ -74,6 +75,7 @@ class Percy:
         self.brain: Any = None
         self.vision: Any = None
         self.voice: Any = None
+        self.alerts = AlertCenter(self)
         self.bus.on("robot.event", self._on_event)
         self.bus.on("robot.link", self._on_link)
 
@@ -127,6 +129,7 @@ class Percy:
             "events": list(self.events)[-30:],
             "latency": self.latency.summary(),
             "panel": self.bus.last.get("ui.panel"),
+            "alert": self.alerts.view(),
             "brain": {
                 "version": __version__,
                 "profile": self.cfg.profile,

@@ -38,7 +38,7 @@ class TodoSkill(Skill):
         return f"ok: added '{a.text}'"
 
     def panel(self) -> dict[str, Any]:
-        rows = self.store.q("SELECT id, text FROM todos WHERE done=0 ORDER BY created LIMIT 20")
+        rows = self.store.q("SELECT id, text FROM todos WHERE done=0 ORDER BY created")
         return {"todos": [{"id": r["id"], "text": r["text"], "done": False} for r in rows]}
 
     def open_items(self) -> list[str]:

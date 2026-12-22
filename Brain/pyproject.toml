@@ -16,6 +16,7 @@ dependencies = [
     "apscheduler>=3.10,<4",
     "python-dateutil>=2.9",
     "dateparser>=1.2",
+    "qrcode>=7.4",
 ]
 
 [project.optional-dependencies]
@@ -24,7 +25,7 @@ stt-mlx = ["mlx-whisper"]
 stt = ["faster-whisper"]
 llm = ["ollama"]
 memory = ["fastembed"]
-vision = ["opencv-python", "mediapipe", "onnxruntime", "rapidocr-onnxruntime", "pupil-apriltags", "qrcode"]
+vision = ["opencv-python", "mediapipe", "onnxruntime", "rapidocr-onnxruntime", "pupil-apriltags"]
 yolo = ["ultralytics"]
 robot = ["pyserial"]   # RealHAL on the Pi 5 (UART to the RP2040)
 

@@ -211,16 +211,22 @@ def register(app: FastAPI, percy: Percy) -> None:
         rows = percy.store.q("SELECT role, text, t FROM conversations ORDER BY id DESC LIMIT ?", (max(1, min(n, 200)),))
         return [dict(r) for r in reversed(rows)]
 
+    viewers = 0
+
     @app.get("/face/stream")
     async def face_stream() -> StreamingResponse:
         """The robot's face as it is now (PNG frames from Unity's OLED), multipart for an <img>."""
         hal = percy.hal
-        await hal.send("subscribe", m.Subscribe(stream="face", enabled=True, fps=5))
 
         async def gen():  # type: ignore[no-untyped-def]
-            last = -1
+            nonlocal viewers
+            last, subscribed = -1, 0.0
+            viewers += 1
             try:
                 while True:
+                    if time.monotonic() - subscribed > 5.0:  # also after the robot reconnects
+                        subscribed = time.monotonic()
+                        await hal.send("subscribe", m.Subscribe(stream="face", enabled=True, fps=10))
                     seq = getattr(hal, "face_seq", 0)
                     png = getattr(hal, "face_png", None)
                     if png and seq != last:
@@ -228,6 +234,8 @@ def register(app: FastAPI, percy: Percy) -> None:
                         yield b"--frame\r\nContent-Type: image/png\r\n\r\n" + png + b"\r\n"
                     await asyncio.sleep(0.1)
             finally:
-                await hal.send("subscribe", m.Subscribe(stream="face", enabled=False))
+                viewers -= 1
+                if viewers == 0:  # other devices may still be watching
+                    await hal.send("subscribe", m.Subscribe(stream="face", enabled=False))
 
         return StreamingResponse(gen(), media_type="multipart/x-mixed-replace; boundary=frame")

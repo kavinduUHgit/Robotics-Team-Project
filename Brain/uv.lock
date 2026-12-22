@@ -1330,6 +1330,7 @@ dependencies = [
     { name = "pydantic" },
     { name = "python-dateutil" },
     { name = "pyyaml" },
+    { name = "qrcode" },
     { name = "structlog" },
     { name = "typer" },
     { name = "uvicorn" },
@@ -1364,7 +1365,6 @@ vision = [
     { name = "onnxruntime" },
     { name = "opencv-python" },
     { name = "pupil-apriltags" },
-    { name = "qrcode" },
     { name = "rapidocr-onnxruntime" },
 ]
 yolo = [
@@ -1404,7 +1404,7 @@ requires-dist = [
     { name = "pyserial", marker = "extra == 'robot'" },
     { name = "python-dateutil", specifier = ">=2.9" },
     { name = "pyyaml", specifier = ">=6" },
-    { name = "qrcode", marker = "extra == 'vision'" },
+    { name = "qrcode", specifier = ">=7.4" },
     { name = "rapidocr-onnxruntime", marker = "extra == 'vision'" },
     { name = "scipy", marker = "extra == 'audio'" },
     { name = "sounddevice", marker = "extra == 'audio'" },
