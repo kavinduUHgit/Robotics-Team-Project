@@ -14,31 +14,53 @@ This repository is the complete software stack, built as a **digital twin**:
   real robot (Raspberry Pi 5 + Hailo-10H + RP2040): only the hardware layer (HAL) is swapped.
 - **RP2040 firmware** (C) holds the motor control loop and the safety layer; Unity runs a C# mirror of it.
 
-![PerceptBot D3 on the desk](docs/screenshots/p01_d3_front_three_quarter.png)
+![PerceptBot D3 on the desk, light bar on, smiling](docs/screenshots/robot_front.jpg)
 
 ---
 
-## Screenshots
+## The robot
 
-| Web control panel (laptop) | Web control panel (phone) |
+These are pictures of the robot in the Unity simulation, built from the CAD model in [`CAD/`](CAD/).
+
+| Side: tracks and neck | Back: vents, speaker and USB-C |
 |---|---|
-| ![Home view of the web control panel](docs/screenshots/web_panel_home.jpg) | ![Adding a timer on a phone](docs/screenshots/web_panel_mobile.jpg) |
+| ![The robot from the side](docs/screenshots/robot_side.jpg) | ![The robot from behind](docs/screenshots/robot_rear.jpg) |
 
-| Schedule: timers, alarms, reminders and tasks |
+| A timer finishing, shown on its face | Exploded view (CAD render) |
+|---|---|
+| ![Hourglass alert on the robot's screen](docs/screenshots/robot_alert.jpg) | ![Every part of the robot](CAD/PerceptBot_D3/renders/04_exploded.png) |
+
+## Control panel
+
+The names, reminders and chat in these pictures are sample data.
+
+| Home (dark) | Home (light) |
+|---|---|
+| ![Home page in dark mode](docs/screenshots/web_panel_home.jpg) | ![Home page in light mode](docs/screenshots/web_panel_home_light.jpg) |
+
+| Drive, with the robot's own camera | Schedule: timers, alarms, reminders and tasks |
+|---|---|
+| ![Drive page](docs/screenshots/web_panel_drive.jpg) | ![Schedule page](docs/screenshots/web_panel_schedule.jpg) |
+
+| Chat | Ring the phone: Percy has to hear it |
+|---|---|
+| ![Chat page](docs/screenshots/web_panel_chat.jpg) | ![Phone page](docs/screenshots/web_panel_phone.jpg) |
+
+| System: settings, connection and robot state |
 |---|
-| ![Schedule view](docs/screenshots/web_panel_schedule.jpg) |
+| ![System page](docs/screenshots/web_panel_system.jpg) |
 
-| Ring the phone: Percy has to hear it | System view: modules and settings |
-|---|---|
-| ![Phone view](docs/screenshots/web_panel_phone.jpg) | ![System view](docs/screenshots/web_panel_system.jpg) |
+On a phone:
 
-| Unity simulation with the slim HUD | Robot camera stream |
-|---|---|
-| ![Unity scene with the status HUD and action dock](docs/screenshots/unity_hud.jpg) | ![What the robot's camera sees](docs/screenshots/p02_robot_cam_stream.png) |
+| Home | Schedule | Add a timer | Drive |
+|---|---|---|---|
+| ![Home on a phone](docs/screenshots/web_panel_mobile_home.jpg) | ![Schedule on a phone](docs/screenshots/web_panel_mobile_schedule.jpg) | ![Adding a timer on a phone](docs/screenshots/web_panel_mobile_add.jpg) | ![Driving from a phone](docs/screenshots/web_panel_mobile_drive.jpg) |
 
-| Developer panel (Tab in Unity) | LED bar and headlights |
+## Unity simulation
+
+| Normal view | Show sensors: ToF heatmap, camera with recognised objects, proximity, room, map |
 |---|---|
-| ![Full developer panel](docs/screenshots/p12_panel_full.jpg) | ![LED bar and headlights](docs/screenshots/p02_led_bar_headlights.png) |
+| ![Unity with the status box and action bar](docs/screenshots/unity_hud.jpg) | ![Unity with the sensor view on](docs/screenshots/unity_sensors.jpg) |
 
 ---
 
@@ -47,34 +69,38 @@ This repository is the complete software stack, built as a **digital twin**:
 | Area | Features |
 |---|---|
 | **Moving safely** | Drives on rubber tracks; maps the desk with an 8×8 ToF sensor; 4 cliff sensors stop it at every edge, also when reversing; IR proximity and stall detection; a firmware watchdog stops it if the brain goes quiet (< 1 s). |
+| **Going to things** | "Go near the mug", "go to the plant and then the book": drives up beside the object and faces it. Knows the mug, plant, phone, book, keyboard, mouse, laptop, monitor and toy cube, the middle of the desk, its dock and you. Copes with small typos and says so if it doesn't know a place. |
 | **Docking** | Finds its dock by AprilTag, does the final approach on ToF, charges on pogo pins, and goes home by itself when the battery is low. |
 | **Face and personality** | Procedural OLED eyes with emotions and expression clips (eyes, neck, LEDs, sound and caption together); a mood model (energy, curiosity, social) that changes how it behaves. |
 | **Attention** | Turns its head to whoever is speaking (2-mic direction of arrival), tracks your face, and looks at things it finds. |
 | **Voice** | Push-to-talk (web panel, keyboard or robot), local speech-to-text (Whisper), text-to-speech, half-duplex echo gate. |
 | **Brain** | Fast rule-based routing for everyday commands, then a small local LLM (Ollama, qwen2.5 0.5B) with tools; emotion tags drive the face. |
 | **Everyday tasks** | Timers, alarms (once, daily, weekdays, weekends), reminders (at a time or "when I'm back"), to-do list, notes, focus sessions, weather (opt-in), games, music. |
+| **Alerts on its face** | A full-screen animation when something needs you: hourglass (timer), ringing clock (alarm), swinging bell (reminder), buzzing phone (message). It stays until you clear it from the panel, by voice or with a pat; alarms and timers can be snoozed. |
 | **Memory** | People, faces, facts and photos, stored only on the machine; export and "forget everything". |
 | **Vision** | Object detection (YOLO) and face recognition on the robot camera or a webcam; "where's my mug?" |
 | **Phone** | Ring the desk phone and Percy *hears* the ringtone, turns towards it, finds the phone with its camera and tells you. Notifications from your phone are announced (who it's from; the content only when you ask). |
-| **Control panel** | A modern web app served by the brain, for laptop and phone (below). |
+| **Control panel** | A web app served by the brain, for laptop, tablet and phone (below). Turn it on and off from Unity. |
+| **Sensor view** | One switch shows or hides the ToF heatmap, camera with object boxes, proximity, room and map on the Unity screen. |
 
-## The web control panel
+## Using the control panel
 
-In Unity, press Play and click **Turn on control panel** (top left), or use the menu
-**DeskBuddy > Control Panel > Turn On And Open**. From a terminal: `make brain`, then open **http://localhost:8081**. To use it from a phone or tablet on the same Wi-Fi, choose
-**Connect a phone** and scan the code (once per device).
+1. In Unity, press **Play** and click **Turn on control panel** (top left). You can also use the menu
+   **DeskBuddy > Control Panel > Turn On And Open**, or run `make brain` in a terminal.
+2. It opens at **http://localhost:8081**. The dot beside the page title turns green when the robot is connected.
+3. For a phone or tablet on the same Wi-Fi, choose **Connect a phone** and scan the QR code, once per device.
+   **Unpair all devices** makes old links stop working. Use a network you trust: the link is plain HTTP.
 
-Say or type "go near the mug" or "go to the plant and then the book" to send it somewhere. **Show sensors** (top left in Unity,
-or the switch under Actions in the web panel) shows the ToF heatmap, camera with recognised objects, proximity, room and map
-on the Unity screen.
-
-- **Status bar:** Brain and Robot online/offline (reconnects by itself), battery, and a global **Stop**.
-- **Push-to-talk:** hold the mic button (or Space). Audio is transcribed locally and never stored.
-- **Home:** live face, what Percy is doing, mood, safety, battery, Ask Percy, quick actions, what's next, room readings.
-- **Drive:** touch joystick with a speed slider, the robot's camera, nudge and look buttons.
-- **Schedule:** timers, alarms, reminders and to-do, with create, cancel and done.
-- **Chat**, **Phone** (ring, silence, find, what Percy noticed, test notification), **Memory** (people, facts, photos,
-  privacy), **System** (connection, modules, settings, latency, events, logs).
+| Page | What it does |
+|---|---|
+| **Every page** | Connection and battery, and a **Stop** button that is always in reach. Follows your device's light or dark mode. |
+| **Home** | Live face, mood, what's coming up, quick actions, Ask Percy, room readings, and the **Show sensors** switch for Unity. |
+| **Schedule** | Timers, alarms (once, daily, weekdays, weekends), reminders and tasks in one list. Add, edit, delete and undo. |
+| **Drive** | Joystick with a speed slider, the robot's camera, small moves and look buttons. Letting go stops it. |
+| **Chat** | Type, or hold the mic button (or Space) to talk. Speech is transcribed locally and never stored as audio. |
+| **Phone** | Ring or silence the desk phone, ask Percy to find it, send a test notification. |
+| **Memory** | People, facts and photos, plus export and "forget everything". |
+| **System** | Settings, connection, robot state, modules, latency, events and logs. |
 
 Robot safety is not reachable from the panel: Stop cancels what the robot is doing, and E-STOP is released only on
 the robot itself.
@@ -167,11 +193,11 @@ make setup     # once: create the Python env and install dependencies
 make ollama    # optional: start the local LLM and pull the light model
 make brain     # PBP server ws://127.0.0.1:8765/pbp + control panel http://localhost:8081
 ```
-Open **http://localhost:8081**. Press Play in Unity and the robot connects by itself (the Robot chip turns green).
+Open **http://localhost:8081**. Press Play in Unity and the robot connects by itself.
 The Whisper speech model downloads on first use.
 
-From a phone on the same Wi-Fi: set `web.host: 0.0.0.0` in `Brain/config/default.yaml`, then open
-`http://<laptop-ip>:8081/?token=<web.token>` once.
+After `make setup` you can skip the terminal and use **Turn on control panel** in Unity instead. To use a phone, see
+[Using the control panel](#using-the-control-panel).
 
 ### Keyboard (Unity)
 
@@ -197,12 +223,13 @@ make report    # collect everything into docs/RESULTS.md
 In Unity: Test Runner (EditMode + PlayMode), and **F5** runs the scenario suite (T1–T12, T16–T19, T21–T23) into
 `TestResults/<timestamp>/` with a CSV per scenario and a `summary.md`.
 
-Latest checked results (2026-12-18):
+Latest checked results (tests 2026-12-22; coverage, firmware and T scenarios 2026-12-18):
 
 | Check | Result |
 |---|---|
-| Unity EditMode tests | 319 / 319 pass |
-| Brain tests | 170 pass, core coverage 91 % |
+| Unity tests | EditMode 332 / 332, PlayMode 3 / 3 pass |
+| Brain tests | 214 / 214 pass |
+| Brain core coverage | 91 % |
 | RP2040 firmware host tests | all pass |
 | T16 watchdog: brain killed mid-move | stops in ≤ 0.69 s, 10 / 10 (target < 1 s) |
 | T7 find an object (simulated detector) | 100 % |
