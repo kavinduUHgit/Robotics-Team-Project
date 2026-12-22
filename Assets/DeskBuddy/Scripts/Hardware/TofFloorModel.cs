@@ -98,6 +98,17 @@ namespace DeskBuddy.Hardware
             return measuredM - e < thresholdM;
         }
 
+        /// <summary>
+        /// How far short of the bare desk (m, positive) a zone must read before noise and body wobble can't explain it. At a
+        /// shallow angle (far out) both grow: 48 cm away, a fixed 15 mm was only 1.5 sigma and drew walls on empty desk.
+        /// </summary>
+        public float DeskMargin(int zone, Vector2 noise, float sigmas, float wobbleDeg)
+        {
+            float e = Expected[zone];
+            if (float.IsInfinity(e) || _height <= 0f) return 0f;
+            return sigmas * NoiseSigma(e, noise) + e * e / _height * wobbleDeg * Mathf.Deg2Rad;
+        }
+
         /// <summary>Bottom-row zone shows the desk ending (no return where the desk should be, or much farther).</summary>
         public bool IsDropOff(int zone, float measuredM, TofZoneStatus status, float thresholdM)
         {

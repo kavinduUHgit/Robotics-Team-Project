@@ -45,6 +45,18 @@ namespace DeskBuddy.Navigation
             set { if (_fallbackMode != value) { _fallbackMode = value; _builtVersion = -1; } }
         }
 
+        bool _squeeze;
+
+        /// <summary>
+        /// Plan with the hard limit round obstacles at <see cref="NavConfig.squeezeRadius"/>, for a gap that map blur has closed.
+        /// Edges keep their full margin, and the band in between stays dear, so the route runs down the middle of the gap.
+        /// </summary>
+        public bool Squeeze
+        {
+            get => _squeeze;
+            set { if (_squeeze != value) { _squeeze = value; _builtVersion = -1; } }
+        }
+
         /// <summary>The grid this cost map is built on.</summary>
         public OccupancyGrid Grid => _grid;
 
@@ -216,6 +228,7 @@ namespace DeskBuddy.Navigation
                     : _cfg.unknownCost;
             }
             float obstacleR = _cfg.robotRadius;
+            float wallR = _squeeze || _fallbackMode ? Mathf.Min(_cfg.squeezeRadius, _cfg.inscribedRadius) : _cfg.inscribedRadius;
             float edgeR = _cfg.robotRadius + _cfg.edgeMargin;
             for (int iz = 0; iz < h; iz++)
             for (int ix = 0; ix < w; ix++)
@@ -234,7 +247,7 @@ namespace DeskBuddy.Navigation
                 {
                     Inflate(ix, iz, obstacleR + _cfg.clearanceMargin, _cfg.clearanceCost);
                     Inflate(ix, iz, obstacleR, _cfg.tightCost);
-                    Inflate(ix, iz, _cfg.inscribedRadius, Blocked);
+                    Inflate(ix, iz, wallR, Blocked);
                 }
                 else if (s == CellState.Edge)
                 {

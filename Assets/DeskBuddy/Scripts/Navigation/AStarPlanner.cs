@@ -36,19 +36,39 @@ namespace DeskBuddy.Navigation
 
         /// <summary>
         /// Plan from start to goal (world, m). Returns waypoints (start excluded, goal last) or null.
-        /// If edges remembered from an earlier session leave no route, plan once more with them as
+        /// If there is no way, or only one far longer than the straight line, look for a tight way through (see
+        /// <see cref="CostMap.Squeeze"/>): blurred marks closed the gap in the middle of the desk, and the robot went all round
+        /// it, four metres on a 1.4 m desk, and got stuck on the way. If edges remembered from an earlier session leave no route, plan once more with them as
         /// "avoid if you can": they may be wrong, and the cliff sensors still guard the real edge.
         /// </summary>
         public List<Vector2> Plan(Vector2 start, Vector2 goal)
         {
             var path = PlanOnce(start, goal);
-            if (path != null || _map.FallbackMode) return path;
+            if (_map.FallbackMode) return path;
             string why = LastResult;
+            float straight = Vector2.Distance(start, goal), length = path != null ? Length(start, path) : float.PositiveInfinity;
+            if (length > straight * _cfg.longDetourFactor && length > straight + _cfg.longDetourMin)
+            {
+                List<Vector2> tight;
+                _map.Squeeze = true;
+                try { tight = PlanOnce(start, goal); }
+                finally { _map.Squeeze = false; }
+                if (tight != null && Length(start, tight) * _cfg.longDetourFactor < length) { LastResult = "ok (a tight way through)"; return tight; }
+                LastResult = why;
+            }
+            if (path != null) return path;
             _map.FallbackMode = true;
             try { path = PlanOnce(start, goal); }
             finally { _map.FallbackMode = false; }
             LastResult = path != null ? "ok (through remembered edges or low objects: no other way)" : why;
             return path;
+        }
+
+        static float Length(Vector2 start, List<Vector2> path)
+        {
+            float sum = 0f;
+            foreach (var p in path) { sum += Vector2.Distance(start, p); start = p; }
+            return sum;
         }
 
         List<Vector2> PlanOnce(Vector2 start, Vector2 goal)

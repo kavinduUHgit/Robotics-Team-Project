@@ -257,7 +257,8 @@ git-ignored and never committed. Raw audio is never written to disk unless `debu
 ## Credits
 
 Textures from [ambientCG](https://ambientcg.com) (CC0), listed in
-[`Assets/DeskBuddy/ThirdParty/CREDITS.md`](Assets/DeskBuddy/ThirdParty/CREDITS.md). The object detector uses
-Ultralytics YOLOv8n weights (AGPL-3.0). Everything else (robot model, props, face, sounds) was made for this project.
+[`Assets/DeskBuddy/ThirdParty/CREDITS.md`](Assets/DeskBuddy/ThirdParty/CREDITS.md). The object detector is
+Ultralytics YOLO11n (AGPL-3.0), trained further on synthetic pictures of this desk; the stock YOLOv8n weights
+(AGPL-3.0) are kept as a fallback. Everything else (robot model, props, face, sounds) was made for this project.
 
 Built by the PerceptBot team, with help from Claude Code.

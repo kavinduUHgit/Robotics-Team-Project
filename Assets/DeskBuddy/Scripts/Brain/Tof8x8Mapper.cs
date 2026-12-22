@@ -20,6 +20,10 @@ namespace DeskBuddy.Brain
 
         static readonly float[] Nearest = new float[8];   // scratch, filled afresh for every frame
 
+        // For the map only (the firmware has its own thresholds): never less strict than the spec's, stricter far out.
+        static float MarkDelta(TofFloorModel floor, int zone, NavConfig nav) =>
+            Mathf.Min(ObstacleDelta, -floor.DeskMargin(zone, nav.tofMapNoise, nav.tofMapSigmas, nav.tofMapWobbleDeg));
+
         static Vector3 ZoneDirection(TofFloorModel floor, int zone, int per, Quaternion pitch)
         {
             var dir = Vector3.zero;
@@ -66,7 +70,7 @@ namespace DeskBuddy.Brain
                 {
                     int z = floor.Index(r, c);
                     float range = f.RangeMm[z] * 0.001f;
-                    if (f.Status[z] != TofZoneStatus.Valid || range > MaxUse || !floor.IsObstacle(z, range, f.Status[z], ObstacleDelta)) continue;
+                    if (f.Status[z] != TofZoneStatus.Valid || range > MaxUse || !floor.IsObstacle(z, range, f.Status[z], MarkDelta(floor, z, nav))) continue;
                     var dir = ZoneDirection(floor, z, per, pitch);
                     Nearest[c] = Mathf.Min(Nearest[c], range * new Vector2(dir.x, dir.z).magnitude);
                 }
@@ -87,7 +91,7 @@ namespace DeskBuddy.Brain
                 if (status == TofZoneStatus.Valid) ClearHeadBand(map, nav, floor.MountHeight, origin, ahead, dir.y / horiz, range * horiz);
                 if (status == TofZoneStatus.Valid && !float.IsNaN(delta) && Mathf.Abs(delta) < DeskBand)
                     map.ClearSeenDesk(origin + ahead * range * horiz);
-                else if (floor.IsObstacle(z, range, status, ObstacleDelta))
+                else if (floor.IsObstacle(z, range, status, MarkDelta(floor, z, nav)))
                 {
                     bool atDock = MapBuilder.NearDock(bb, origin + ahead * range * horiz);
                     map.UpdateBeam(origin, angle, range * horiz, range * horiz, !atDock, Nearest[c]);

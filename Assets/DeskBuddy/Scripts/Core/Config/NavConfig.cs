@@ -34,6 +34,18 @@ namespace DeskBuddy.Core
                  "straight: the hard limit. Between this and robotRadius it fits going straight but could touch if it turned " +
                  "there (the ROS inscribed / circumscribed costmap idea), so those cells cost tightCost instead of being walls.")]
         public float inscribedRadius = 0.046f;
+        [Tooltip("8x8 ToF range noise used for mapping: x = fixed (m), y = share of the range (VL53L5CX: 3 mm + 1.5 %).")]
+        public Vector2 tofMapNoise = new Vector2(0.003f, 0.015f);
+        [Tooltip("A zone must read this many noise sigmas short of the bare desk before it is drawn on the map as an object.")]
+        public float tofMapSigmas = 3f;
+        [Tooltip("Body wobble allowed for as well (deg): far out the beam skims the desk, so a small tilt moves the reading a lot.")]
+        public float tofMapWobbleDeg = 0.5f;
+        [Tooltip("Hard limit when the normal plan finds no way, or only an absurdly long one (m): a little under inscribedRadius, because map marks are " +
+                 "a cell or so fatter than the things they stand for, which closed gaps the robot fits through. Never applies to edges.")]
+        public float squeezeRadius = 0.046f;
+        [Tooltip("A route longer than this many times the straight line is absurd: look for a tight way through instead...")]
+        public float longDetourFactor = 2f;
+        [Tooltip("...if it is also at least this much longer (m).")] public float longDetourMin = 0.5f;
         [Tooltip("Cost of a cell where the robot fits only driving straight (between inscribedRadius and robotRadius): used for " +
                  "a narrow gap when there is no roomier way, below bumpCost so it doesn't trigger replans.")]
         public float tightCost = 15f;

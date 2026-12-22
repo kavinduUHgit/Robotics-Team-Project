@@ -19,6 +19,26 @@ namespace DeskBuddy.Tests
         TofFloorModel Floor() => new TofFloorModel(8, 3, _hw.tof.fovDeg, 0.032f, _hw.tof.pitchDeg, _hw.tof.maxRange);
 
         [Test]
+        public void TofMapMargin_IgnoresNoiseOnBareDesk_ButStillSeesAPhone()
+        {
+            var floor = Floor();
+            var noise = new Vector2(0.003f, 0.015f);
+            int seen = 0;
+            for (int z = 0; z < floor.Expected.Length; z++)
+            {
+                float e = floor.Expected[z];
+                if (float.IsInfinity(e) || e > 0.5f) continue;
+                seen++;
+                float margin = Mathf.Max(0.015f, floor.DeskMargin(z, noise, 3f, 0.5f));
+                Assert.That(margin, Is.GreaterThanOrEqualTo(3f * TofFloorModel.NoiseSigma(e, noise)), $"zone {z}: noise alone must not mark");
+                // The beam meets the top of something h high at (1 - h / mount height) of the way to the desk.
+                float phoneTop = e * (1f - 0.008f / floor.MountHeight);
+                if (e > 0.12f) Assert.That(phoneTop - e, Is.LessThan(-margin), $"zone {z} at {e:F2} m: an 8 mm phone still counts");
+            }
+            Assert.That(seen, Is.GreaterThan(0), "set-up: some zones see the desk within half a metre");
+        }
+
+        [Test]
         public void Tof_BottomRowSeesTheDeskTopRowDoesNot()
         {
             var f = Floor();

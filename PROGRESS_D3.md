@@ -630,7 +630,13 @@ What was measured, what was wrong, and what changed. Numbers are from the scenar
     A robot caught on something "turned" by up to 4°/s while standing still, and the map was drawn rotated.
     It now measures the rotation that happened, as a real gyro does.
   - Tracks turning while the gyro sees no turn is treated as slip: the pose is held, and after 0.6 s it counts as jammed.
-- **Docking (T3):** **13 / 13**, no retries, sideways error ≤ 7 mm (limit 14) [`2026-12-22_1053`].
+- **Docking (T3):** **38 / 39** over three runs back to back (97 %), sideways error ≤ 13.2 mm (limit 14)
+  [`2026-12-22_1201`, `_1203`, `_1206`]. The run after 13 / 13 had failed 5 of 13, so one good run proves little.
+  - Bare desk 40–50 cm away was drawn as walls: the mapper took a ToF reading 15 mm short as an object, which out there is
+    only 1.5 sigma of the sensor's noise. The margin now grows with distance (map only; the firmware thresholds are unchanged).
+  - If the only route is absurdly long, the planner looks for a tight way through.
+  - The one failure had docked, then a "startled" reaction asked for earlier drove it off the charger. Body reactions are
+    now dropped if the robot is on the dock when they start (fixed after these runs).
   - The path follower could rock between two objects for ever before a turn. The easing now has a time limit.
   - Things that hang over the desk (monitor, laptop) are marked from the 8×8 ToF, and nothing is marked at the dock itself.
   - **The test changed too, so this number is not directly comparable with the 92 % of 18 December.** Three of the old starts

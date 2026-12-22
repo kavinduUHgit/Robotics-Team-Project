@@ -15,6 +15,8 @@ namespace DeskBuddy.Motion
         /// <inheritdoc/>
         public override MotorRequest Tick(BlackBoard bb, float dt)
         {
+            // Asked for before docking, reached after it: a startled hop back drove the robot off the charger it had just found.
+            if (bb.OnDock) return Fail("on the dock: body moves are skipped");
             float t = Elapsed(bb);
             if (t >= _p.Duration)
             {

@@ -53,6 +53,21 @@ namespace DeskBuddy.Tests
         }
 
         [Test]
+        public void ReactionThatWaitedInTheQueue_DoesNotDriveOffTheDock()
+        {
+            var hop = new DeskBuddy.Motion.MotionPrimitive("hop", 1f, true, t => new DeskBuddy.Motion.PrimitiveFrame { Linear = -0.06f });
+            var bb = new BlackBoard { Time = 0f };
+            var task = new DeskBuddy.Motion.PrimitiveBehaviour(hop);
+            task.OnEnter(bb);
+            Assert.That(task.Tick(bb, 0.02f).Linear, Is.LessThan(0f), "off the dock it moves");
+            bb.Telemetry.OnDockContacts = true;
+            task = new DeskBuddy.Motion.PrimitiveBehaviour(hop);
+            task.OnEnter(bb);
+            Assert.That(task.Tick(bb, 0.02f).Linear, Is.EqualTo(0f), "on the dock it stays put");
+            Assert.That(task.Status, Is.EqualTo(BehaviourStatus.Failed));
+        }
+
+        [Test]
         public void SeenObject_IsPlacedFromWhereTheRobotWasWhenTheFrameWasTaken()
         {
             var cfg = ScriptableObject.CreateInstance<DeskBuddyConfig>();

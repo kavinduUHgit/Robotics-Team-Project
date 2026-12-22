@@ -317,6 +317,28 @@ namespace DeskBuddy.Tests
         }
 
         [Test]
+        public void Planner_TakesATightGap_RatherThanAnAbsurdDetour()
+        {
+            var n = Nav();
+            n.robotRadius = 0.083f;
+            n.inscribedRadius = 0.063f;
+            var g = new OccupancyGrid(n);
+            // A wall across the map with a 12 cm gap in the middle (marks included) and a wide way round at the far right.
+            for (float x = -0.4f; x < 0.22f; x += 0.01f)
+                if (Mathf.Abs(x) > 0.06f) for (int i = 0; i < 5; i++) g.UpdateBeam(new Vector2(x, -0.1f), 0f, 0.1f, 0.1f);
+            var costs = new CostMap(g, n);
+            Vector2 from = new Vector2(0f, -0.12f), to = new Vector2(0f, 0.12f);
+            Assert.That(costs.IsBlocked(Vector2.zero), Is.True, "set-up: too tight for the normal plan");
+            var path = new AStarPlanner(costs, n).Plan(from, to);
+            Assert.That(path, Is.Not.Null);
+            float length = 0f;
+            var at = from;
+            foreach (var p in path) { length += Vector2.Distance(at, p); at = p; }
+            Assert.That(length, Is.LessThan(0.35f), "straight through the gap");
+            Assert.That(costs.Squeeze, Is.False, "only for that plan");
+        }
+
+        [Test]
         public void ClearestHeading_PointsAwayFromAWall()
         {
             var n = Nav();
