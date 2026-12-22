@@ -17,6 +17,9 @@ import structlog
 
 _log = structlog.get_logger("stt")
 
+# Words Percy hears every day, given to Whisper as context: without it a short "mug" came out as "Mog".
+VOCABULARY = "Percy, go near the mug, the plant, the phone, the keyboard, the book. Undock. Dock."
+
 
 @dataclass
 class Transcript:
@@ -65,12 +68,19 @@ class Stt:
     def _run(self, audio: np.ndarray) -> tuple[str, float, str]:
         if self.backend == "mlx-whisper":
             r = self._impl.transcribe(
-                audio.astype(np.float32), path_or_hf_repo=self._repo, language="en", condition_on_previous_text=False, temperature=0.0
+                audio.astype(np.float32),
+                path_or_hf_repo=self._repo,
+                language="en",
+                condition_on_previous_text=False,
+                temperature=0.0,
+                initial_prompt=VOCABULARY,
             )
             segs = r.get("segments") or []
             conf = float(np.exp(np.mean([s.get("avg_logprob", -1.0) for s in segs]))) if segs else 0.0
             return str(r.get("text", "")).strip(), conf, str(r.get("language", "en"))
-        segs, info = self._impl.transcribe(audio.astype(np.float32), language="en", beam_size=1, vad_filter=False)
+        segs, info = self._impl.transcribe(
+            audio.astype(np.float32), language="en", beam_size=1, vad_filter=False, initial_prompt=VOCABULARY
+        )
         segs = list(segs)
         conf = float(np.exp(np.mean([s.avg_logprob for s in segs]))) if segs else 0.0
         return " ".join(s.text.strip() for s in segs).strip(), conf, info.language

@@ -7,6 +7,7 @@ import pytest
 
 from percy.dialogue.intents import match
 from percy.dialogue.manager import DialogueModule
+from percy.dialogue.places import match_places
 from percy.protocol import models as m
 
 
@@ -109,3 +110,10 @@ async def test_trip(statuses: list[str], sent: list[str], sorry: bool) -> None:
     assert p.sent == sent
     assert p.said[0] == "Going to the mug, then the plant."
     assert (len(p.said) == 2 and "couldn't get to the mug" in p.said[1]) == sorry
+
+
+def test_take_me_near_and_misheard_mug() -> None:
+    for text in ("take me near mug", "take me to the mug", "go near the mog"):  # "Mog": how Whisper may write a short "mug"
+        go = match_places(text)
+        assert go is not None and [p.args.get("name") for p in go[0]] == ["cup"], text
+    assert match_places("take me through my day") is None

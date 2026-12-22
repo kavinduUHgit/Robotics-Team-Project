@@ -20,9 +20,10 @@ class Place:
     args: dict[str, Any] = field(default_factory=dict)
 
 
+# "mog" is how the speech recogniser often writes a short "mug".
 # Robot's name for the thing (COCO class, as its detector and memory use) → what to call it, words people use for it.
 _OBJECTS = {
-    "cup": ("the mug", "mug cup coffee tea"),
+    "cup": ("the mug", "mug cup coffee tea mog mugs"),
     "potted plant": ("the plant", "plant flower flowerpot pot"),
     "cell phone": ("the phone", "phone cellphone mobile cell iphone smartphone"),
     "book": ("the book", "book notebook"),
@@ -42,7 +43,8 @@ _LEAD = re.compile(r"^(?:(?:i want you to|i'd like you to|i need you to|now|and|
 _TAIL = re.compile(r"(?: (?:now|again|quickly|slowly|for me|percy|over there|on (?:the|my) (?:desk|table)|of (?:the|my) (?:desk|table)))+$")
 _GO = re.compile(
     r"^(?:(?P<verb>go|drive|move|head|roll|come|get|walk|run|navigate|travel)(?: (?:over|up|right|on|back|straight|yourself))*"
-    r" (?:near(?:er|by)?|next|close|closer|to|towards?|by|beside|at|in front|around)(?: (?:to|of|by))?|approach|visit|reach)"
+    r" (?:near(?:er|by)?|next|close|closer|to|towards?|by|beside|at|in front|around)(?: (?:to|of|by))?|approach|visit|reach"
+    r"|take (?:yourself|me) (?:near(?:er)?|next|close|closer|to|over|by)(?: to)?)"
     r" (?P<thing>.+)$"
 )
 _ARTICLE = re.compile(r"^(?:(?:the|my|your|that|this|a|an) )+")
