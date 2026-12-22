@@ -16,8 +16,8 @@ from pathlib import Path
 import yaml
 
 HERE = Path(__file__).parent
-PER_INTENT = 60
-OOS_TARGET = 300
+PER_INTENT = 90
+OOS_TARGET = 420
 PREFIXES = ["", "", "", "percy ", "hey percy ", "ok percy ", "percy can you ", "could you ", "can you ", "please ", "would you "]
 SUFFIXES = ["", "", "", " please", " now", " for me", " thanks", " mate"]
 FILLERS = ["", "", "um ", "erm ", "uh ", "so ", "right "]
@@ -50,9 +50,19 @@ def variants(seed: str, rng: random.Random) -> list[str]:
     return sorted(out)
 
 
+def load_seeds() -> dict[str, list[str]]:
+    """seeds.yaml + seeds_more.yaml, merged per intent without repeats (and never a test phrase: variants would leak it)."""
+    test = {norm(t) for t, _ in yaml.safe_load((HERE / "test_set.yaml").read_text())}
+    out: dict[str, list[str]] = {}
+    for name in ("seeds.yaml", "seeds_more.yaml"):
+        for label, phrases in yaml.safe_load((HERE / name).read_text()).items():
+            out[label] = list(dict.fromkeys(out.get(label, []) + [n for n in map(norm, phrases) if n not in test]))
+    return out
+
+
 def oos(rng: random.Random) -> list[str]:
     spec = yaml.safe_load((HERE / "oos_seeds.yaml").read_text())
-    out = {norm(s) for s in spec["seeds"]}
+    out = {norm(s) for s in spec["seeds"]} - {norm(t) for t, _ in yaml.safe_load((HERE / "test_set.yaml").read_text())}
     fills = spec["fills"]
     for tpl in spec["templates"]:
         keys = re.findall(r"{(\w+)}", tpl)
@@ -79,7 +89,7 @@ def paraphrase(text: str, model: str, url: str) -> list[str]:
 
 def build(seed: int = 7, para: bool = False, model: str = "qwen2.5:3b", url: str = "http://127.0.0.1:11434") -> Path:
     rng = random.Random(seed)
-    seeds: dict[str, list[str]] = yaml.safe_load((HERE / "seeds.yaml").read_text())
+    seeds = load_seeds()
     test = {norm(t) for t, _ in yaml.safe_load((HERE / "test_set.yaml").read_text())}
     rows: list[dict[str, str]] = []
     for label, phrases in seeds.items():

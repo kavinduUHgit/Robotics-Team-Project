@@ -30,6 +30,26 @@ seeds:
   - recommend a good book
   - why do cats purr
   - what language do they speak in brazil
+  - what's the best film you've ever seen
+  - write a birthday message for my friend
+  - give me some advice about my job
+  - sing me something silly
+  - what shall we talk about
+  - are robots going to take over the world
+  - who made you
+  - how old are you
+  - can you speak french
+  - make up a bedtime story about a dragon
+  - what's the difference between a crocodile and an alligator
+  - help me plan a holiday
+  - which is better tea or coffee
+  - i had an argument with my friend
+  - how do i get better at chess
+  - translate good morning into spanish
+  - what happens after we die
+  - give me ideas for a birthday present
+  - what's it like being a robot
+  - who is the prime minister
 templates:
   - "what is the capital of {country}"
   - "tell me about {topic}"

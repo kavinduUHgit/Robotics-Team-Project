@@ -19,3 +19,12 @@
   the LLM answers); `passed` uses the routed numbers.
 - Result (rules + classifier, LLM off): accuracy 0.887, OOS recall 0.933, 3/150 wrong tool. Most remaining misses are
   abstentions that the LLM handles once Ollama is running (measured by the tool-call eval).
+
+## Second round (2026-12-22)
+- `seeds_more.yaml`: ~12 more phrasings for every intent, 20 more out-of-scope questions. Phrases that also occur in the test
+  set are dropped by `load_seeds()`. Now 90 rows per intent, 420 OOS.
+- Model choice (logistic regression, C = 100, no isotonic step) by 4-fold cross-validation **grouped by seed phrase**.
+  Classifier alone at p ≥ 0.6, unseen wordings: 61 % → 82 % handled (the rest mostly fall through to the LLM).
+- The 150-phrase set was read again while this was done, so its score (rules + classifier 0.973) is optimistic.
+- **Quote the fresh set instead** (`test_set_fresh.yaml`, 96 phrases, written after freezing, scored once):
+  accuracy **0.906**, OOS recall **1.00**, 5/96 wrong tool; the previous model scores 0.813 (OOS 0.867, 6 wrong) on it. Below the 0.95 target.

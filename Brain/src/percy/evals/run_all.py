@@ -22,6 +22,7 @@ from percy import config
 
 BRAIN = Path(__file__).resolve().parents[3]
 TEST_SET = BRAIN / "training" / "intent" / "test_set.yaml"
+FRESH_SET = BRAIN / "training" / "intent" / "test_set_fresh.yaml"
 LLM_TEST = BRAIN / "training" / "llm" / "data" / "test.jsonl"
 
 
@@ -33,13 +34,13 @@ def _pct(xs: list[float], q: float) -> float | None:
 
 
 # ------------------------------------------------------------------ T14 intent routing
-def eval_intent(cfg: config.Config) -> dict[str, Any]:
-    """The real router on the 150 held-out phrases: rules → trained classifier (p ≥ 0.6) → else the LLM ("llm")."""
+def eval_intent(cfg: config.Config, test_set: Path = TEST_SET) -> dict[str, Any]:
+    """The real router on held-out phrases: rules → trained classifier (p ≥ 0.6) → else the LLM ("llm")."""
     from percy.dialogue.intent_clf import TRAINED_MIN_PROB, load_trained
     from percy.dialogue.intents import match
     from percy.memory.vectors import Embedder
 
-    rows = yaml.safe_load(TEST_SET.read_text())
+    rows = yaml.safe_load(test_set.read_text())
     emb = Embedder(cache_dir=cfg.models_dir / "embed", allow_download=False)
     clf = load_trained(cfg.models_dir) if emb.name != "hash" else None
     preds: list[str] = []
@@ -59,10 +60,12 @@ def eval_intent(cfg: config.Config) -> dict[str, Any]:
     acc = sum(p == g for p, g in zip(preds, gold, strict=True)) / len(gold)
     oos = [p == "llm" for p, g in zip(preds, gold, strict=True) if g == "llm"]
     errors = [{"text": t, "true": g, "pred": p} for (t, g), p in zip(rows, preds, strict=True) if p != g]
+    wrong = sum(p != g and p != "llm" for p, g in zip(preds, gold, strict=True))
     mode = "rules + trained classifier" if clf is not None else "rules only (no trained classifier/embeddings: run make train-intent)"
     return {
         "accuracy": round(acc, 4),
         "oos_recall": round(sum(oos) / max(1, len(oos)), 4),
+        "wrong_tool": wrong,  # acted on a wrong command; other misses only fall through to the LLM
         "n": len(gold),
         "mode": mode,
         "errors": errors[:40],
@@ -192,6 +195,7 @@ def main(argv: list[str] | None = None) -> dict[str, Any]:
     res: dict[str, Any] = {"date": time.strftime("%Y-%m-%d %H:%M"), "profile": a.profile}
     for key, fn in (
         ("intent", lambda: eval_intent(cfg)),
+        ("intent_fresh", lambda: eval_intent(cfg, FRESH_SET)),
         (
             "tool_calls",
             lambda: (

@@ -1,6 +1,6 @@
 """Train + evaluate the intent classifier (spec 18.1).
 
-bge-small embeddings (the brain's own Embedder) → logistic regression → isotonic calibration. Eval on a stratified 20 %
+bge-small embeddings (the brain's own Embedder) → logistic regression. Eval on a stratified 20 %
 hold-out and on the 150-phrase hand-written test set (never trained). Targets: accuracy ≥ 95 %, out-of-scope recall
 ≥ 90 %. Writes intent_clf.joblib, labels.json, metrics.json, confusion.png, errors.csv to Brain/models/intent_clf/<ts>/
 and registers it in models/registry.yaml.
@@ -16,7 +16,6 @@ from pathlib import Path
 import joblib
 import numpy as np
 import yaml
-from sklearn.calibration import CalibratedClassifierCV
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, confusion_matrix, recall_score
 from sklearn.model_selection import train_test_split
@@ -27,6 +26,12 @@ from training.common import MODELS, out_dir, register, write_metrics
 from training.intent.build_data import HERE, build, norm
 
 TARGET_ACC, TARGET_OOS = 0.95, 0.90
+
+
+def classifier() -> LogisticRegression:
+    """Chosen by 4-fold cross-validation grouped by seed phrase (so a phrase's variants never sit on both sides), not on
+    the test set: at p ≥ 0.6 it handles 82 % of unseen wordings against 68 % with C = 8 + isotonic calibration."""
+    return LogisticRegression(C=100.0, max_iter=3000, class_weight="balanced")
 
 
 def load_rows(path: Path) -> tuple[list[str], list[str]]:
@@ -63,8 +68,7 @@ def main(seed: int = 7, paraphrase: bool = False) -> dict[str, float]:
         raise SystemExit("bge-small embeddings unavailable (install the memory extra / allow the download)")
     x = emb.embed(texts)
     xtr, xte, ytr, yte, _, tte = train_test_split(x, labels, texts, test_size=0.2, stratify=labels, random_state=seed)
-    base = LogisticRegression(C=8.0, max_iter=3000)
-    clf = CalibratedClassifierCV(base, method="isotonic", cv=3).fit(xtr, ytr)
+    clf = classifier().fit(xtr, ytr)
     pte = list(clf.predict(xte))
 
     test = yaml.safe_load((HERE / "test_set.yaml").read_text())
@@ -102,7 +106,7 @@ def main(seed: int = 7, paraphrase: bool = False) -> dict[str, float]:
     m["passed"] = bool(m["routed_accuracy"] >= TARGET_ACC and m["routed_oos_recall"] >= TARGET_OOS)
 
     # Final model on all data.
-    final = CalibratedClassifierCV(LogisticRegression(C=8.0, max_iter=3000), method="isotonic", cv=3).fit(x, labels)
+    final = classifier().fit(x, labels)
     d = out_dir("intent_clf")
     joblib.dump(final, d / "intent_clf.joblib")
     (d / "labels.json").write_text(json.dumps(sorted(set(labels)), indent=1))

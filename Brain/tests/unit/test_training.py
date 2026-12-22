@@ -3,8 +3,8 @@ from collections import Counter
 
 import yaml
 from training.intent.build_data import HERE as INTENT
+from training.intent.build_data import OOS_TARGET, PER_INTENT, norm
 from training.intent.build_data import build as build_intent
-from training.intent.build_data import norm
 from training.llm.build_data import DATA, all_tools
 from training.llm.build_data import build as build_llm
 
@@ -12,7 +12,7 @@ from training.llm.build_data import build as build_llm
 def test_intent_dataset_balanced_and_no_test_leak() -> None:
     rows = [json.loads(x) for x in build_intent().read_text().splitlines() if x.strip()]
     c = Counter(r["label"] for r in rows)
-    assert len(c) == 41 and min(v for k, v in c.items() if k != "llm") == 60 and c["llm"] == 300
+    assert len(c) == 41 and min(v for k, v in c.items() if k != "llm") == PER_INTENT and c["llm"] == OOS_TARGET
     test = {norm(t) for t, _ in yaml.safe_load((INTENT / "test_set.yaml").read_text())}
     assert len(test) >= 150 and not test & {r["text"] for r in rows}
     labels = {lab for _, lab in yaml.safe_load((INTENT / "test_set.yaml").read_text())}
