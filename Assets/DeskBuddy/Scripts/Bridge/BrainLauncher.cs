@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Net.Sockets;
 using UnityEngine;
+using Debug = UnityEngine.Debug;
 
 namespace DeskBuddy.Bridge
 {
@@ -21,7 +22,7 @@ namespace DeskBuddy.Bridge
         const float PollS = 1f, StartTimeoutS = 90f;
 
         static Process _process;
-        static bool _starting, _up;
+        static bool _starting, _up, _restarting, _openWhenUp;
         static double _startedAt, _nextPoll;
 
         /// <summary>Why the last start failed (empty if it didn't).</summary>
@@ -40,9 +41,39 @@ namespace DeskBuddy.Bridge
         /// <summary>Turn the brain on; the panel opens in the browser when it is ready (at once if it already runs).</summary>
         public static void TurnOn()
         {
-            if (_starting) return;
+            if (_starting || _restarting) return;
             Error = "";
+            RestartIfOutdated();
+            _openWhenUp = true;
+            if (_restarting) return;
             if (PortOpen()) { _up = true; Application.OpenURL(Url); return; }
+            Launch();
+        }
+
+        /// <summary>
+        /// Restart a brain that Unity started before its code last changed: it outlives Play mode, so without this it would
+        /// keep running the old version. Called when Play starts. A brain started in a terminal is left alone.
+        /// </summary>
+        public static void RestartIfOutdated()
+        {
+            if (_starting || _restarting || !Owned || !PortOpen() || !Outdated()) return;
+            Debug.Log("[Brain] its code has changed since it started: restarting it");
+            TurnOff();
+            _restarting = true;
+            _openWhenUp = false;   // the panel's open tabs reconnect by themselves
+            _startedAt = Now;
+        }
+
+        static bool Outdated()
+        {
+            var started = File.GetLastWriteTimeUtc(PidFile);
+            foreach (var f in Directory.EnumerateFiles(Path.Combine(BrainDir, "src"), "*.py", SearchOption.AllDirectories))
+                if (File.GetLastWriteTimeUtc(f) > started) return true;
+            return false;
+        }
+
+        static void Launch()
+        {
             string percy = Path.Combine(BrainDir, ".venv", "bin", "percy");
             if (!File.Exists(percy)) { Error = "The brain isn't installed: run `make setup` once"; return; }
             Directory.CreateDirectory(Path.GetDirectoryName(LogFile));
@@ -65,7 +96,7 @@ namespace DeskBuddy.Bridge
             // The pid may have been reused since: only signal it if it is still percy.
             try { Shell("p=$(cat \"$1\"); ps -p \"$p\" -o command= | grep -q 'percy.* run' && kill -TERM \"$p\"; rm -f \"$1\"", PidFile).WaitForExit(2000); }
             catch (Exception e) { Error = "Couldn't stop the brain: " + e.Message; }
-            _starting = false;
+            _starting = _restarting = false;
             _process = null;
             _nextPoll = 0;
         }
@@ -77,14 +108,19 @@ namespace DeskBuddy.Bridge
             {
                 _nextPoll = Now + PollS;
                 _up = PortOpen();
-                if (_starting && _up) { _starting = false; Application.OpenURL(Url); }
+                if (_restarting)
+                {
+                    if (!_up) { _restarting = false; Launch(); }   // the old one has let go of the port
+                    else if (Now - _startedAt > StartTimeoutS) { _restarting = false; Error = "The old brain didn't stop"; }
+                }
+                else if (_starting && _up) { _starting = false; if (_openWhenUp) Application.OpenURL(Url); }
                 else if (_starting && (_process == null || _process.HasExited || Now - _startedAt > StartTimeoutS))
                 {
                     TurnOff();
                     Error = "The brain didn't start: see Brain/data/logs/unity_brain.log";
                 }
             }
-            return _starting ? Status.Starting : _up ? Status.On : Error.Length > 0 ? Status.Failed : Status.Off;
+            return _starting || _restarting ? Status.Starting : _up ? Status.On : Error.Length > 0 ? Status.Failed : Status.Off;
         }
 
         static bool PortOpen()

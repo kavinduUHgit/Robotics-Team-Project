@@ -54,6 +54,7 @@ namespace DeskBuddy.UI.V2
             var web = UiKit.Row(card);
             web.style.marginTop = 10;
             _link.style.whiteSpace = WhiteSpace.Normal;
+            BrainLauncher.RestartIfOutdated();
             _panel = Btn(web, "", BrainLauncher.TurnOn, "hud-btn-accent");
             _panel.style.flexGrow = 1;
             _panel.style.marginLeft = 0;
