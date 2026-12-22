@@ -61,14 +61,14 @@ SAFETY_RULES = (
 
 class Transport(Protocol):
     def read(self, n: int) -> bytes: ...
-    def write(self, data: bytes) -> int: ...
+    def write(self, data: bytes, /) -> int | None: ...
     def close(self) -> None: ...
 
 
 def open_serial(port: str, baud: int) -> Transport:
     import serial  # pyserial: `uv sync --extra robot`
 
-    return serial.Serial(port, baud, timeout=0.02)  # type: ignore[no-any-return]
+    return serial.Serial(port, baud, timeout=0.02)
 
 
 class RealHAL(HAL):

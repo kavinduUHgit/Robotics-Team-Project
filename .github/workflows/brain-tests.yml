@@ -1,0 +1,30 @@
+# Tests for the Python brain on every push and pull request. The Unity tests and scenarios need the editor and a GPU,
+# so they are run by hand (see .claude/skills/run-all-tests) and recorded in docs/RESULTS.md.
+name: Brain tests
+
+on:
+  push:
+    branches: [main, d3]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: Brain
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: Brain/uv.lock
+      - run: sudo apt-get update && sudo apt-get install -y libportaudio2 libgl1
+      - run: uv sync --locked --extra robot --extra llm --extra memory --extra vision --extra audio
+      - run: uv run ruff check src tests
+      - run: uv run mypy
+      - run: uv run pytest tests/unit tests/contract tests/integration -q

@@ -91,10 +91,10 @@ class HAL(abc.ABC):
 
     # Convenience wrappers ---------------------------------------------------------------------------------------
     async def face(self, op: str, **kw: Any) -> bool:
-        return await self.send("face", m.Face(op=op, **kw))  # type: ignore[arg-type]
+        return await self.send("face", m.Face(op=op, **kw))
 
     async def led(self, pattern: str, colour: str = "#33aaff", **kw: Any) -> bool:
-        return await self.send("led", m.Led(pattern=pattern, colour=colour, **kw))  # type: ignore[arg-type]
+        return await self.send("led", m.Led(pattern=pattern, colour=colour, **kw))
 
     async def speak(self, utterance_id: str, text: str, wav: bytes, emotion: str = "neutral", sample_rate: int = 22050) -> bool:
         return await self.send_binary(

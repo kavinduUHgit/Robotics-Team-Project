@@ -31,7 +31,7 @@ def next_id(prefix: str = "b") -> str:
 
 def make(t: str, payload: Msg | dict[str, Any], ts_ms: int, src: str = "brain", msg_id: str | None = None) -> Envelope:
     p = payload.model_dump(mode="json", exclude_none=True) if isinstance(payload, Msg) else dict(payload)
-    return Envelope(t=t, id=msg_id or next_id("b" if src == "brain" else "u"), ts=ts_ms, src=src, p=p)  # type: ignore[arg-type]
+    return Envelope(t=t, id=msg_id or next_id("b" if src == "brain" else "u"), ts=ts_ms, src=src, p=p)
 
 
 def encode_text(env: Envelope) -> str:

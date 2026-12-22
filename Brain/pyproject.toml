@@ -26,11 +26,21 @@ stt = ["faster-whisper"]
 llm = ["ollama"]
 memory = ["fastembed"]
 vision = ["opencv-python", "mediapipe", "onnxruntime", "rapidocr-onnxruntime", "pupil-apriltags"]
-yolo = ["ultralytics"]
+yolo = ["ultralytics", "onnx", "onnxslim"]   # onnx: exporting the trained detector for Unity
 robot = ["pyserial"]   # RealHAL on the Pi 5 (UART to the RP2040)
 
 [dependency-groups]
-dev = ["pytest>=8", "pytest-asyncio>=0.23", "pytest-cov", "hypothesis", "ruff", "mypy", "types-PyYAML", "types-python-dateutil"]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+    "pytest-cov",
+    "hypothesis",
+    "ruff",
+    "mypy",
+    "types-PyYAML",
+    "types-python-dateutil",
+    "types-pyserial>=3.5.0.20261216",
+]
 
 [project.scripts]
 percy = "percy.app:main"
