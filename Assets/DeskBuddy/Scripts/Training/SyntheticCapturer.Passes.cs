@@ -71,7 +71,11 @@ namespace DeskBuddy.Training
                 tilt = R(_s.tiltDeg.x, _s.aimMaxTiltDeg);
             }
             _cam.transform.SetPositionAndRotation(pos, Quaternion.Euler(-tilt, yaw, 0f));
-            _all = Object.FindObjectsByType<Renderer>(FindObjectsInactive.Exclude);
+            // The search skips objects with HideFlags.DontSave, so add the distractors: left out, they kept their own colours in
+            // the ID pass and an orange ball was labelled "phone".
+            var all = new List<Renderer>(Object.FindObjectsByType<Renderer>(FindObjectsInactive.Exclude));
+            foreach (var d in _distractors) all.Add(d.GetComponent<Renderer>());
+            _all = all.ToArray();
         }
 
         byte[] RenderColour()

@@ -61,5 +61,36 @@ Shader "DeskBuddy/OledFace"
             }
             ENDHLSL
         }
+        // Colour seen by the light tracer (Surface Cache GI) and the lightmapper.
+        Pass
+        {
+            Name "Meta"
+            Tags { "LightMode"="Meta" }
+            Cull Off
+            HLSLPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/MetaInput.hlsl"
+            CBUFFER_START(UnityPerMaterial)
+                float4 _BaseMap_ST;
+                float4 _Tint;
+                float _Emission;
+                float _Brightness;
+                float _GridDim;
+                float _OffLevel;
+                float4 _Resolution;
+                float _ColourMode;
+            CBUFFER_END
+            struct A { float4 p : POSITION; float2 uv1 : TEXCOORD1; float2 uv2 : TEXCOORD2; };
+            float4 vert (A i) : SV_POSITION { return UnityMetaVertexPosition(i.p.xyz, i.uv1, i.uv2); }
+            half4 frag () : SV_Target
+            {
+                MetaInput m = (MetaInput)0;
+                m.Albedo = 0.01;
+                return UnityMetaFragment(m);
+            }
+            ENDHLSL
+        }
     }
 }

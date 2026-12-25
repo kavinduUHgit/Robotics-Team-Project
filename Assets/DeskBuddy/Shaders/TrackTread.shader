@@ -88,5 +88,37 @@ Shader "DeskBuddy/TrackTread"
         UsePass "Universal Render Pipeline/Lit/ShadowCaster"
         UsePass "Universal Render Pipeline/Lit/DepthOnly"
         UsePass "Universal Render Pipeline/Lit/DepthNormals"
+        // Colour seen by the light tracer (Surface Cache GI) and the lightmapper.
+        Pass
+        {
+            Name "Meta"
+            Tags { "LightMode"="Meta" }
+            Cull Off
+            HLSLPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/MetaInput.hlsl"
+            CBUFFER_START(UnityPerMaterial)
+                float4 _BaseColor;
+                float4 _GrooveColor;
+                float _Pitch;
+                float _Groove;
+                float _AxleY;
+                float _AxleHalf;
+                float _Radius;
+                float _TreadTravel;
+                float _Smoothness;
+            CBUFFER_END
+            struct A { float4 p : POSITION; float2 uv1 : TEXCOORD1; float2 uv2 : TEXCOORD2; };
+            float4 vert (A i) : SV_POSITION { return UnityMetaVertexPosition(i.p.xyz, i.uv1, i.uv2); }
+            half4 frag () : SV_Target
+            {
+                MetaInput m = (MetaInput)0;
+                m.Albedo = _BaseColor.rgb;
+                return UnityMetaFragment(m);
+            }
+            ENDHLSL
+        }
     }
 }

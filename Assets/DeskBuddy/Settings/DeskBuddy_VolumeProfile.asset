@@ -55,10 +55,10 @@ MonoBehaviour:
   active: 1
   postExposure:
     m_OverrideState: 1
-    m_Value: 0.1
+    m_Value: 0.12
   contrast:
     m_OverrideState: 1
-    m_Value: 8
+    m_Value: 4
   colorFilter:
     m_OverrideState: 1
     m_Value: {r: 1, g: 1, b: 1, a: 1}
@@ -68,6 +68,75 @@ MonoBehaviour:
   saturation:
     m_OverrideState: 1
     m_Value: 0
+--- !u!114 &-5518925768805172621
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac1e685d8f7565142b879339cd471764, type: 3}
+  m_Name: SurfaceCacheGIVolumeOverride
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.SurfaceCacheGIVolumeOverride
+  active: 1
+  enabled:
+    m_OverrideState: 1
+    m_Value: 1
+  multiBounce:
+    m_OverrideState: 1
+    m_Value: 1
+  bouncePatchAllocation:
+    m_OverrideState: 0
+    m_Value: 1
+  sampleCount:
+    m_OverrideState: 1
+    m_Value: 2
+  temporalSmoothing:
+    m_OverrideState: 1
+    m_Value: 0.95
+  spatialFilterEnabled:
+    m_OverrideState: 0
+    m_Value: 1
+  spatialSampleCount:
+    m_OverrideState: 1
+    m_Value: 6
+  spatialRadius:
+    m_OverrideState: 1
+    m_Value: 0.6
+  temporalPostFilter:
+    m_OverrideState: 0
+    m_Value: 1
+  lookupSampleCount:
+    m_OverrideState: 1
+    m_Value: 8
+  upsamplingKernelSize:
+    m_OverrideState: 1
+    m_Value: 6
+  upsamplingSampleCount:
+    m_OverrideState: 1
+    m_Value: 12
+  volumeSize:
+    m_OverrideState: 1
+    m_Value: 128
+  volumeResolution:
+    m_OverrideState: 1
+    m_Value: 64
+  volumeCascadeCount:
+    m_OverrideState: 1
+    m_Value: 4
+  cascadeMovement:
+    m_OverrideState: 1
+    m_Value: 1
+  defragCount:
+    m_OverrideState: 0
+    m_Value: 2
+  renderingLayerMask:
+    m_OverrideState: 1
+    m_Value:
+      serializedVersion: 0
+      m_Bits: 4294967293
 --- !u!114 &-5423655125375545751
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -133,10 +202,89 @@ MonoBehaviour:
   active: 1
   temperature:
     m_OverrideState: 1
-    m_Value: 6
+    m_Value: 2
   tint:
     m_OverrideState: 1
     m_Value: 0
+--- !u!114 &-4449234646915681456
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2274cd80d4e22254d98d0282578183e0, type: 3}
+  m_Name: ScreenSpaceReflectionVolumeSettings
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.ScreenSpaceReflectionVolumeSettings
+  active: 1
+  mode:
+    m_OverrideState: 1
+    m_Value: 1
+  reflectionStrength:
+    m_OverrideState: 0
+    m_Value: 1
+  clampReflectedColor:
+    m_OverrideState: 0
+    m_Value: 0
+  maxColorValue:
+    m_OverrideState: 0
+    m_Value: 1
+  resolution:
+    m_OverrideState: 1
+    m_Value: 2
+  upscalingMethod:
+    m_OverrideState: 0
+    m_Value: 1
+  marchingMethod:
+    m_OverrideState: 0
+    m_Value: 1
+  hitRefinementSteps:
+    m_OverrideState: 0
+    m_Value: 5
+  finalThicknessMultiplier:
+    m_OverrideState: 0
+    m_Value: 0.16
+  roughnessFilter:
+    m_OverrideState: 0
+    m_Value: 2
+  roughnessScale:
+    m_OverrideState: 0
+    m_Value: 0
+  minimumSmoothness:
+    m_OverrideState: 1
+    m_Value: 0.35
+  smoothnessFadeStart:
+    m_OverrideState: 1
+    m_Value: 0.5
+  normalFade:
+    m_OverrideState: 0
+    m_Value: 0
+  screenEdgeFadeDistance:
+    m_OverrideState: 0
+    m_Value: 0.2
+  reflectSky:
+    m_OverrideState: 0
+    m_Value: 0
+  maxRayLength:
+    m_OverrideState: 1
+    m_Value: 2
+  rayLengthFade:
+    m_OverrideState: 0
+    m_Value: 1
+  maxRaySteps:
+    m_OverrideState: 0
+    m_Value: 64
+  objectThickness:
+    m_OverrideState: 1
+    m_Value: 0.03
+  temporalFiltering:
+    m_OverrideState: 0
+    m_Value: 0
+  baseBlendFactor:
+    m_OverrideState: 0
+    m_Value: 0.95
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -155,6 +303,8 @@ MonoBehaviour:
   - {fileID: -8160793781721270460}
   - {fileID: -4494903195823089485}
   - {fileID: 2079272828371012991}
+  - {fileID: -5518925768805172621}
+  - {fileID: -4449234646915681456}
 --- !u!114 &2079272828371012991
 MonoBehaviour:
   m_ObjectHideFlags: 3

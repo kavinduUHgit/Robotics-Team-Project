@@ -66,3 +66,6 @@ __pycache__/
 .coverage
 htmlcov/
 Firmware/rp2040/build/
+
+# Screenshots taken while working
+/Captures/

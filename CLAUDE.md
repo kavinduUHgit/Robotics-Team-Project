@@ -34,6 +34,9 @@ vision and the web dashboard, and only ever sends **high-level actions** (never 
 - Unity: open `DeskBuddy.unity`, Play. Works fully **Offline** (no brain needed). `H` shows the key map.
 - Rebuild/repair the scene: menu `DeskBuddy/D3/Swap Scene To D3` (dock + robot + software, idempotent), or
   `DeskBuddy/D3/Build D3 Robot` then `DeskBuddy/Install Robot Software` (works in both scenes; mode from the robot root name).
+- Realistic look (D3 scene only, visuals only, never colliders): menu `DeskBuddy/D3/Make Environment Realistic` (idempotent;
+  code in `Scripts/Editor/Realism/`). `Shift+F7` = Cinematic (traced light) / Fast; `F7` = time of day; camera view 6 = Room.
+  Only the view cameras use the cinematic renderer (index 1); the robot camera must stay on renderer 0.
 - Brain: `make setup` once, then the HUD button "Turn on control panel" (`BrainLauncher`) or `make brain` (WebSocket `ws://127.0.0.1:8765/pbp`, dashboard `http://localhost:8081`; phones pair with the QR
   code under "Connect a phone", ADR 012).
   Port 8080 is taken by the MCP-for-Unity server on this machine (ADR 009).

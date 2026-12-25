@@ -652,3 +652,22 @@ What was measured, what was wrong, and what changed. Numbers are from the scenar
 - **Understanding (T14):** wider training data. 0.973 on the original 150 phrases, but those were consulted while tuning;
   on 96 fresh phrases it is **0.906** (target 0.95), up from 0.813.
 - **Language model:** golden conversations 25 / 25 with `qwen2.5:0.5b`. Right tool in 70 % of cases after the rules.
+
+## Realistic environment (25 December 2026)
+
+Visuals only: all 77 colliders (size, place, tag, layer, albedo) are identical to the scene before.
+Rebuild with `DeskBuddy/D3/Make Environment Realistic`.
+
+- **Props:** scanned walnut, floor, wall and plants (Poly Haven, CC0); full RGB keyboard with legends; modern mouse; mug with
+  steam; curtains, shelf, posters, garden outside the window.
+- **Monitor is live:** code being typed, the robot's real event log, a clock.
+- **Light:** ray-traced bounce light (URP Surface Cache GI, traced in compute: the M1 has no ray-tracing hardware) and
+  screen-space reflections, both URP previews. Only the view cameras use them.
+- **Cost** (M1, 1692 x 930 Game view): Cinematic 29-35 ms (about 30 fps), Fast 23-24 ms (about 42 fps); before this change
+  13-15 ms. `Shift+F7` switches; sped-up test runs use Fast by themselves.
+- **Fixed on the way:** the post-processing volume was on a layer no camera reads, so its settings had never applied.
+- **Checks** [`2026-12-25_1738`]: T1 0 falls in 30, T3 13 / 13 docked, T16 10 / 10, T22 0 falls.
+- **Finding the phone (T7, trained detector): 6 / 10, below the 70 % target** [`2026-12-25_1811`]. It was 7 / 10 and 6 / 10 before,
+  and 5 / 10 on the new look before retraining. Ten trials cannot separate these.
+  - The labeller gave coloured distractor shapes the names of real objects (also in the first data set). Fixed.
+  - Adapted on 600 new pictures: mAP50 0.899 -> 0.933 on 150 unseen ones; false phones 8 -> 3 (mostly the sheet of paper).

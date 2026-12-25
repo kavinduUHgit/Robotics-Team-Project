@@ -22,7 +22,7 @@ namespace DeskBuddy.Perception
         {
             get
             {
-                if (_renderers == null || _renderers.Length == 0) _renderers = GetComponentsInChildren<Renderer>();
+                if (_renderers == null || _renderers.Length == 0) _renderers = SolidRenderers();
                 if (_renderers.Length == 0) return new Bounds(transform.position, Vector3.zero);
                 var b = _renderers[0].bounds;
                 for (int i = 1; i < _renderers.Length; i++) b.Encapsulate(_renderers[i].bounds);
@@ -45,6 +45,10 @@ namespace DeskBuddy.Perception
                 if (!Owns(h.collider) && h.point.y > best && h.point.y < b.max.y) best = h.point.y;
             return best;
         }
+
+        /// <summary>Its renderers without particles: steam over the mug is not part of the mug.</summary>
+        public Renderer[] SolidRenderers() =>
+            System.Array.FindAll(GetComponentsInChildren<Renderer>(), r => !(r is ParticleSystemRenderer));
 
         /// <summary>True if the collider belongs to this object.</summary>
         public bool Owns(Collider c)

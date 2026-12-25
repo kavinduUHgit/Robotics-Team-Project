@@ -4,6 +4,9 @@
 Brain/models/desk_yolo/<ts>/ (registered → the brain's ObjectEngine prefers it) and copies it to
 Assets/DeskBuddy/Models/ML/YOLO/desk_yolo11n.onnx + desk_classes.txt for the Unity detector.
 Make the data first: Unity menu DeskBuddy/D3/Synthetic Data Capture (or F6 in Play mode).
+
+After the scene's look changes, adapt the last model instead of starting over (minutes, not hours):
+`--dataset desk_synth_v2 --weights models/desk_yolo/<ts>/train/weights/best.pt --freeze 10 --epochs 10 --lr 0.0005`.
 """
 
 from __future__ import annotations
@@ -16,7 +19,7 @@ import yaml
 
 from training.common import BRAIN, out_dir, register, write_metrics
 
-DATASET = Path(__file__).parent / "datasets" / "desk_synth_v1"
+DATASETS = Path(__file__).parent / "datasets"
 UNITY = BRAIN.parent / "Assets" / "DeskBuddy" / "Models" / "ML" / "YOLO"
 
 
@@ -35,8 +38,18 @@ def squash(root: Path, size: int) -> int:
     return done
 
 
-def main(epochs: int = 50, imgsz: int = 640, device: str = "mps", batch: int = 16) -> dict[str, object]:
-    data = DATASET / "data.yaml"
+def main(
+    epochs: int = 50,
+    imgsz: int = 640,
+    device: str = "mps",
+    batch: int = 16,
+    dataset: str = "desk_synth_v1",
+    weights: str = "yolo11n.pt",
+    freeze: int = 0,
+    lr: float | None = None,
+) -> dict[str, object]:
+    root = DATASETS / dataset
+    data = root / "data.yaml"
     if not data.exists():
         raise SystemExit(f"{data} missing: run the Unity synthetic capture first (DeskBuddy/D3/Synthetic Data Capture)")
     try:
@@ -47,9 +60,10 @@ def main(epochs: int = 50, imgsz: int = 640, device: str = "mps", batch: int = 1
 
     if device == "mps" and not torch.backends.mps.is_available():
         device = "cpu"
-    print(f"{squash(DATASET, imgsz)} pictures stretched to {imgsz} × {imgsz}")
+    print(f"{squash(root, imgsz)} pictures stretched to {imgsz} × {imgsz}")
     d = out_dir("desk_yolo")
-    model = YOLO("yolo11n.pt")
+    model = YOLO(weights)
+    tune = {"optimizer": "AdamW", "lr0": lr, "close_mosaic": min(3, epochs)} if lr else {}
     model.train(
         data=str(data),
         epochs=epochs,
@@ -65,6 +79,8 @@ def main(epochs: int = 50, imgsz: int = 640, device: str = "mps", batch: int = 1
         exist_ok=True,
         plots=True,
         verbose=False,
+        freeze=freeze or None,
+        **tune,
     )
     best = d / "train" / "weights" / "best.pt"
     tuned = YOLO(str(best))
@@ -82,7 +98,8 @@ def main(epochs: int = 50, imgsz: int = 640, device: str = "mps", batch: int = 1
         "epochs": epochs,
         "imgsz": imgsz,
         "device": device,
-        "dataset": str(DATASET.relative_to(BRAIN)),
+        "dataset": str(root.relative_to(BRAIN)),
+        "weights": weights,
         "classes": len(names),
     }
     write_metrics(d, m)
@@ -97,5 +114,9 @@ if __name__ == "__main__":
     ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--device", default="mps")
     ap.add_argument("--batch", type=int, default=16)
+    ap.add_argument("--dataset", default="desk_synth_v1", help="folder in training/vision/datasets")
+    ap.add_argument("--weights", default="yolo11n.pt", help="start from these weights")
+    ap.add_argument("--freeze", type=int, default=0, help="keep the first n layers as they are (10 = the backbone)")
+    ap.add_argument("--lr", type=float, default=None, help="fixed start learning rate (AdamW), for adapting a model")
     a = ap.parse_args()
-    main(a.epochs, a.imgsz, device=a.device, batch=a.batch)
+    main(a.epochs, a.imgsz, a.device, a.batch, a.dataset, a.weights, a.freeze, a.lr)

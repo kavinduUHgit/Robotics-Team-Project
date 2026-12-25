@@ -71,7 +71,7 @@ namespace DeskBuddy.Training
             foreach (var d in Object.FindObjectsByType<DetectableObject>(FindObjectsSortMode.InstanceID))
             {
                 string cls = SyntheticSettings.Map(d.label);
-                if (cls != null) Add(cls, d.GetComponentsInChildren<Renderer>());
+                if (cls != null) Add(cls, d.SolidRenderers());
             }
             var dock = GameObject.Find("Environment/Dock");
             if (dock != null) Add("dock", dock.GetComponentsInChildren<Renderer>());
