@@ -58,6 +58,21 @@ On a phone:
 
 ## Unity simulation
 
+The desk is a realistic room: scanned walnut, plants and walls, a live monitor that types code and shows the robot's own
+event log, an RGB keyboard and mouse, and light that bounces around the room.
+
+![The room by day](docs/screenshots/room_day.jpg)
+
+| Evening, desk lamp on | Night |
+|---|---|
+| ![The room in the evening](docs/screenshots/room_evening.jpg) | ![The room at night](docs/screenshots/room_night.jpg) |
+
+![The desk with the RGB keyboard, mouse and robot](docs/screenshots/desk_setup.jpg)
+
+**F7** changes the time of day. **Shift+F7** switches between *Cinematic* (ray-traced bounce light and screen-space
+reflections, about 30 fps on an M1) and *Fast* (about 42 fps). The light is traced in compute shaders, so no ray-tracing
+hardware is needed. The robot's own camera doesn't use these effects.
+
 | Normal view | Show sensors: ToF heatmap, camera with recognised objects, proximity, room, map |
 |---|---|
 | ![Unity with the status box and action bar](docs/screenshots/unity_hud.jpg) | ![Unity with the sensor view on](docs/screenshots/unity_sensors.jpg) |
@@ -204,13 +219,14 @@ After `make setup` you can skip the terminal and use **Turn on control panel** i
 | Key | Action | Key | Action |
 |---|---|---|---|
 | W A S D | drive (safety applies) | Space | E-STOP toggle |
-| I / K, J / L, O | neck tilt, pan, centre | 1–5 | cameras (5 = face cam) |
+| I / K, J / L, O | neck tilt, pan, centre | 1–6 | cameras (5 = face cam, 6 = room) |
 | G | go dock | C | come here |
 | E | explore | R | spin 360° |
 | F | focus 25 min | Q | dance |
 | P | take photo | V (hold) | push-to-talk |
 | N / Shift+N | phone notification / ring the phone | Tab | panel mode (HUD → developer views) |
 | F1 | Demo Director (12-step demo) | F5 | run the test scenarios |
+| F7 | time of day | Shift+F7 | graphics: Cinematic / Fast |
 | H | help | ` | console |
 
 ## Testing
@@ -223,16 +239,20 @@ make report    # collect everything into docs/RESULTS.md
 In Unity: Test Runner (EditMode + PlayMode), and **F5** runs the scenario suite (T1–T12, T16–T19, T21–T23) into
 `TestResults/<timestamp>/` with a CSV per scenario and a `summary.md`.
 
-Latest checked results (tests 2026-12-22; coverage, firmware and T scenarios 2026-12-18):
+Latest checked results (tests, T1, T3, T7, T16 and T22: 2026-12-25; the rest 2026-12-18):
 
 | Check | Result |
 |---|---|
-| Unity tests | EditMode 332 / 332, PlayMode 3 / 3 pass |
-| Brain tests | 214 / 214 pass |
+| Unity tests | EditMode 344 / 344, PlayMode 3 / 3 pass |
+| Brain tests | 203 pass, 12 skipped |
 | Brain core coverage | 91 % |
 | RP2040 firmware host tests | all pass |
-| T16 watchdog: brain killed mid-move | stops in ≤ 0.69 s, 10 / 10 (target < 1 s) |
-| T7 find an object (simulated detector) | 100 % |
+| T1 driving at the desk edge | 0 falls in 30 runs |
+| T3 docking from beside each object | 13 / 13 |
+| T16 watchdog: brain killed mid-move | stops in ≤ 0.70 s, 10 / 10 (target < 1 s) |
+| T22 fault injection | 0 falls, safe stop 3 / 3 |
+| T7 find the phone, simulated detector | 9 / 10 |
+| T7 find the phone, trained detector | 6 / 10 (target 7 / 10, still being improved) |
 | T8 ToF accuracy per distance | all pass |
 | T19 room sensors (light, CO₂, window) | all pass |
 | T11 neck face tracking | lag 142 ms (pass); RMS 6.9° (target < 5°, still being tuned) |
@@ -256,9 +276,10 @@ git-ignored and never committed. Raw audio is never written to disk unless `debu
 
 ## Credits
 
-Textures from [ambientCG](https://ambientcg.com) (CC0), listed in
+Textures from [ambientCG](https://ambientcg.com) and plants, textures and the garden view from
+[Poly Haven](https://polyhaven.com) (all CC0), listed in
 [`Assets/DeskBuddy/ThirdParty/CREDITS.md`](Assets/DeskBuddy/ThirdParty/CREDITS.md). The object detector is
 Ultralytics YOLO11n (AGPL-3.0), trained further on synthetic pictures of this desk; the stock YOLOv8n weights
-(AGPL-3.0) are kept as a fallback. Everything else (robot model, props, face, sounds) was made for this project.
+(AGPL-3.0) are kept as a fallback. Everything else (robot model, other props, face, sounds) was made for this project.
 
 Built by the PerceptBot team, with help from Claude Code.
